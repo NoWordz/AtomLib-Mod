@@ -87,7 +87,7 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
                     List.of("level", "red", "green"), 2, 2, true, (tiles, width, height, full) -> {
                         assertFalse(full);
                         assertEquals(List.of("b"), tiles.stream().map(ItemIconAtlas.Tile::key).toList());
-                        var tile = tiles.getFirst();
+                        var tile = tiles.get(0);
                         glEnable(GL_SCISSOR_TEST);
                         glScissor(tile.x(), height - tile.y() - tile.size(), tile.size(), tile.size());
                         glClearColor(0, 1, 0, 1);
