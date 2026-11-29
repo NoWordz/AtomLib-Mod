@@ -40,10 +40,80 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
             try(var f=atlas.prepare(requests,1,ItemIconHiddenGlTest::pattern)){assertThrows(IllegalStateException.class,()->atlas.prepare(requests,2,ItemIconHiddenGlTest::pattern));bridge.draw(target,c->f.icon("a").paint(c,new Rect(0,0,16,16),1));assertArrayEquals(new int[]{255,0,0,255},pixel(target,8,12));}
             int texture=atlas.textureId();assertEquals(1,atlas.allocationCount());
             try(var f=atlas.prepare(requests,2,(tiles,w,h)->{glDisable(GL_SCISSOR_TEST);glClearColor(0,1,0,1);glClear(GL_COLOR_BUFFER_BIT);})){bridge.draw(target,c->f.icon("a").paint(c,new Rect(0,0,16,16),1));assertArrayEquals(new int[]{0,255,0,255},pixel(target,8,8),"same storage samples freshly drawn contents");}assertEquals(texture,atlas.textureId());assertEquals(1,atlas.allocationCount());
-            try(var f=atlas.prepare(List.of(new ItemIconAtlas.Entry("b",100,false)),3,ItemIconHiddenGlTest::pattern)){}assertEquals(2,atlas.allocationCount());assertFalse(glIsTexture(texture));
+            int hostTexture = glGenTextures(), hostDepth = glGenRenderbuffers();
+            int previousUnit = glGetInteger(GL_ACTIVE_TEXTURE);
+            int hostUnit = GL_TEXTURE0 + 7;
+            try {
+                glActiveTexture(hostUnit);
+                glBindTexture(GL_TEXTURE_2D, hostTexture);
+                glBindRenderbuffer(GL_RENDERBUFFER, hostDepth);
+                try (var frame = atlas.prepareVanillaModels(List.of(new ItemIconAtlas.Entry("b", 100, false)),
+                        3, List.of("level", "model-b"), 3, 2, (tiles, width, height, full) -> {
+                            assertEquals(hostUnit, glGetInteger(GL_ACTIVE_TEXTURE));
+                            assertEquals(hostTexture, glGetInteger(GL_TEXTURE_BINDING_2D));
+                            assertEquals(hostDepth, glGetInteger(GL_RENDERBUFFER_BINDING));
+                            glBindTexture(GL_TEXTURE_2D, 0);
+                            glActiveTexture(GL_TEXTURE0 + 1);
+                            pattern(tiles, width, height);
+                        })) {
+                    assertEquals(hostUnit, glGetInteger(GL_ACTIVE_TEXTURE));
+                    assertEquals(hostTexture, glGetInteger(GL_TEXTURE_BINDING_2D));
+                    assertEquals(hostDepth, glGetInteger(GL_RENDERBUFFER_BINDING));
+                }
+                assertEquals(2, atlas.allocationCount());
+                assertFalse(glIsTexture(texture));
+            } finally {
+                glDeleteTextures(hostTexture);
+                glDeleteRenderbuffers(hostDepth);
+                glActiveTexture(previousUnit);
+            }
             var f=atlas.prepare(requests,4,ItemIconHiddenGlTest::pattern);var icon=f.icon("a");texture=atlas.textureId();int depth=atlas.depthId(),fbo=atlas.framebufferId();atlas.invalidate();assertFalse(glIsTexture(texture));assertFalse(glIsRenderbuffer(depth));assertFalse(glIsFramebuffer(fbo));assertThrows(IllegalStateException.class,()->icon.paint(null,new Rect(0,0,1,1),1));f.close();
         }
     }
+    @Test void appendingStaticVanillaIconLeavesExistingTileAndStorageIntact() throws Exception {
+        var first = new ItemIconAtlas.Entry("a", 16, false);
+        var second = new ItemIconAtlas.Entry("b", 16, false);
+        var target = framebuffer(32, 16);
+        try (var runtime = AtomLibRuntime.open("item-append");
+             var bridge = new SkijaRenderBridge(runtime); var atlas = new ItemIconAtlas(bridge)) {
+            try (var icon = atlas.prepareVanillaModels(List.of(first), 1, List.of("level", "red"), 2, 2,
+                    (tiles, width, height, full) -> {
+                        assertTrue(full);
+                        pattern(tiles, width, height);
+                    })) {
+                assertNotNull(icon.pixelIdentity());
+            }
+            try (var icons = atlas.prepareVanillaModels(List.of(first, second), 2,
+                    List.of("level", "red", "green"), 2, 2, true, (tiles, width, height, full) -> {
+                        assertFalse(full);
+                        assertEquals(List.of("b"), tiles.stream().map(ItemIconAtlas.Tile::key).toList());
+                        var tile = tiles.getFirst();
+                        glEnable(GL_SCISSOR_TEST);
+                        glScissor(tile.x(), height - tile.y() - tile.size(), tile.size(), tile.size());
+                        glClearColor(0, 1, 0, 1);
+                        glClear(GL_COLOR_BUFFER_BIT);
+                    })) {
+                assertNull(icons.image);
+                bridge.drawFrame(target, (canvas, frame) -> icons.paintInFrame(frame, () -> {
+                    icons.icon("a").paint(canvas, new Rect(0, 0, 16, 16), 1);
+                    icons.icon("b").paint(canvas, new Rect(16, 0, 16, 16), 1);
+                }));
+                assertNull(icons.image);
+                assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 12));
+                assertArrayEquals(new int[]{0, 255, 0, 255}, pixel(target, 24, 8));
+                assertEquals(1, atlas.allocationCount());
+            }
+            try (var icons = atlas.prepareVanillaModels(List.of(first, second), 3,
+                    List.of("level", "changed", "green"), 2, 2, (tiles, width, height, full) -> {
+                        assertTrue(full);
+                        assertEquals(2, tiles.size());
+                        pattern(tiles, width, height);
+                    })) {
+                assertNotNull(icons.pixelIdentity());
+            }
+        }
+    }
+
     @Test void failureRestoresFramebufferAndPollutedPixelTransfersAndCanRetry(){
         var target=framebuffer(16,16);int pack=glGenBuffers(),unpack=glGenBuffers();
         try(var runtime=AtomLibRuntime.open("item-failure");var bridge=new SkijaRenderBridge(runtime);var atlas=new ItemIconAtlas(bridge)){
@@ -53,6 +123,37 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
             try(var f=atlas.prepare(request,1,ItemIconHiddenGlTest::pattern)){}
             assertThrows(IllegalArgumentException.class,()->atlas.prepare(List.of(request.get(0),request.get(0)),2,ItemIconHiddenGlTest::pattern));assertEquals(GL_NO_ERROR,glGetError());
         }finally{glBindBuffer(GL_PIXEL_PACK_BUFFER,0);glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);glDeleteBuffers(pack);glDeleteBuffers(unpack);}
+    }
+    @Test void identicalStaticModelReusesPixelsUntilChangedOrInvalidated() throws Exception {
+        var tiles = List.of(new ItemIconAtlas.Entry("diamond", 16, false));
+        var target = framebuffer(16, 16);
+        ItemIconAtlas.Pass red = (items, w, h) -> { glClearColor(1, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT); };
+        ItemIconAtlas.Pass green = (items, w, h) -> { glClearColor(0, 1, 0, 1); glClear(GL_COLOR_BUFFER_BIT); };
+        ItemIconAtlas.Pass unexpected = (items, w, h) -> fail("unchanged model repainted");
+        try (var runtime = AtomLibRuntime.open("item-static-model");
+             var bridge = new SkijaRenderBridge(runtime); var atlas = new ItemIconAtlas(bridge)) {
+            Object redPixels;
+            try (var frame = atlas.prepare(tiles, 1L, "model-a", red)) {
+                redPixels = frame.pixelIdentity();
+                assertNotNull(redPixels);
+                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+            }
+            try (var frame = atlas.prepare(tiles, 2L, "model-a", unexpected)) {
+                assertSame(redPixels, frame.pixelIdentity());
+                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 8));
+            }
+            try (var frame = atlas.prepare(tiles, 3L, "model-b", green)) {
+                assertNotSame(redPixels, frame.pixelIdentity());
+                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                assertArrayEquals(new int[]{0, 255, 0, 255}, pixel(target, 8, 8));
+            }
+            atlas.invalidate();
+            try (var frame = atlas.prepare(tiles, 4L, "model-b", red)) {
+                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 8));
+            }
+        }
     }
     @Test void nestedSkijaPrepareIsRejectedAndEmptyStackIsTransparent(){
         var target=framebuffer(16,16);try(var runtime=AtomLibRuntime.open("item-empty");var bridge=new SkijaRenderBridge(runtime);var atlas=new ItemIconAtlas(bridge)){

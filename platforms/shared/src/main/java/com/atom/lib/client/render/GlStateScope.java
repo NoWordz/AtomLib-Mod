@@ -13,7 +13,7 @@ import static org.lwjgl.opengl.GL33C.*;
  * A paired snapshot of core GL driver state. Uses no Blaze3D state mutator or
  * cache invalidation. Host object contents/lifetimes must not change in scope.
  *
- * <p>Two snapshot boundaries exist:
+ * <p>The snapshot boundary depends on the caller:
  * <ul>
  *   <li>{@link #capture()} keeps the full contract used by {@code withContext}
  *       and any arbitrary host GL caller.</li>
@@ -23,6 +23,9 @@ import static org.lwjgl.opengl.GL33C.*;
  *       distances, sample mask). Writing nothing means there is nothing to
  *       restore, so no state can leak. See {@code SlimSnapshotEvidenceTest} and
  *       {@code docs/evidence/gl-scope-slim-20261106.md}.</li>
+ *   <li>{@link #captureVanillaItemModels(int,int)} keeps that full state except texture targets
+ *       that the Minecraft 1.21.11 OpenGL command encoder cannot bind,
+ *       and indexed UBO slots beyond the active item pipelines' declarations.</li>
  * </ul>
  *
  * <p>Per-draw-buffer state stays in both boundaries: the probe test shows that
@@ -141,6 +144,9 @@ public final class GlStateScope implements AutoCloseable {
         GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_RECTANGLE, GL_TEXTURE_BINDING_BUFFER,
         GL_TEXTURE_BINDING_2D_MULTISAMPLE, GL_TEXTURE_BINDING_2D_MULTISAMPLE_ARRAY
     };
+    private static final int[] ITEM_TEXTURE_TARGETS = {GL_TEXTURE_2D, GL_TEXTURE_CUBE_MAP, GL_TEXTURE_BUFFER};
+    private static final int[] ITEM_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D, GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_BUFFER};
+    private enum Boundary { FULL, SKIA, VANILLA_ITEM_MODELS }
     private static final int[] PIXEL_STORES = {
         GL_PACK_ALIGNMENT, GL_PACK_ROW_LENGTH, GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_PIXELS, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_IMAGES, GL_PACK_SWAP_BYTES, GL_PACK_LSB_FIRST,
         GL_UNPACK_ALIGNMENT, GL_UNPACK_ROW_LENGTH, GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_SKIP_ROWS, GL_UNPACK_SKIP_IMAGES, GL_UNPACK_SWAP_BYTES, GL_UNPACK_LSB_FIRST
@@ -231,7 +237,17 @@ public final class GlStateScope implements AutoCloseable {
         return units;
     }
 
-    private GlStateScope(boolean skia) {
+    private static int[] itemUnits(int deviceUnits, int declaredUnits, int activeUnit) {
+        int count = Math.min(deviceUnits, declaredUnits);
+        if (activeUnit < count) return allUnits(count);
+        int[] units = new int[count + 1];
+        for (int unit = 0; unit < count; unit++) units[unit] = unit;
+        units[count] = activeUnit;
+        return units;
+    }
+
+    private GlStateScope(Boundary boundary, int itemTextureUnits, int itemUniformBindings) {
+        boolean skia = boundary == Boundary.SKIA;
         if (context == 0 || !capabilities.OpenGL32) throw new IllegalStateException("A current OpenGL 3.2+ context is required");
         limits = SkijaRenderBridge.fastState() ? cachedLimitsFor(context, capabilities) : null;
         slim = skia && slimSnapshot;
@@ -276,7 +292,9 @@ public final class GlStateScope implements AutoCloseable {
         buffers=new int[BUFFER_BINDINGS.length];for(int i=0;i<buffers.length;i++) buffers[i]=glGetInteger(BUFFER_BINDINGS[i]);spend(buffers.length);
         pixelStores=new int[PIXEL_STORES.length];for(int i=0;i<pixelStores.length;i++) pixelStores[i]=glGetInteger(PIXEL_STORES[i]);spend(pixelStores.length);
         if(captureDropped) {
-            uniformBuffers=new int[maxUniformBufferBindings()];uniformOffsets=new long[uniformBuffers.length];uniformSizes=new long[uniformBuffers.length];
+            int count = boundary == Boundary.VANILLA_ITEM_MODELS
+                    ? Math.min(maxUniformBufferBindings(), itemUniformBindings) : maxUniformBufferBindings();
+            uniformBuffers=new int[count];uniformOffsets=new long[count];uniformSizes=new long[count];
             for(int i=0;i<uniformBuffers.length;i++) {
                 uniformBuffers[i]=glGetIntegeri(GL_UNIFORM_BUFFER_BINDING,i);
                 // An unbound slot has no range. Its zero binding must still be restored.
@@ -291,10 +309,20 @@ public final class GlStateScope implements AutoCloseable {
         activeTexture=glGetInteger(GL_ACTIVE_TEXTURE);spend(1);
         hasSamplers=limits != null ? limits.hasSamplers : (capabilities.OpenGL33 || capabilities.GL_ARB_sampler_objects);
         SkiaTextures profile=skia ? skiaTextures(context,capabilities) : null;
-        textureTargets=profile!=null ? profile.targets : TEXTURE_TARGETS;
-        textureBindingNames=profile!=null ? profile.bindings : TEXTURE_BINDINGS;
+        textureTargets = switch (boundary) {
+            case FULL -> TEXTURE_TARGETS;
+            case SKIA -> profile.targets;
+            case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_TARGETS;
+        };
+        textureBindingNames = switch (boundary) {
+            case FULL -> TEXTURE_BINDINGS;
+            case SKIA -> profile.bindings;
+            case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_BINDINGS;
+        };
         int unitCount=profile!=null ? profile.units : maxCombinedTextureImageUnits();
-        int[] tierUnits=scanUnits(unitCount,slim);
+        int[] tierUnits = boundary == Boundary.VANILLA_ITEM_MODELS
+                ? itemUnits(unitCount, itemTextureUnits, activeTexture - GL_TEXTURE0)
+                : scanUnits(unitCount, slim);
         // Verify mode captures every unit so a skipped unit cannot leak, and
         // then reports the ones the configured tier would have missed.
         textureUnits=verifySlim ? allUnits(unitCount) : tierUnits;
@@ -336,19 +364,24 @@ public final class GlStateScope implements AutoCloseable {
     }
 
     public static GlStateScope capture() {
-        return capture(false);
+        return capture(Boundary.FULL, 0, 0);
     }
 
     /** Only for controlled Skia operations; arbitrary host GL uses capture(). */
-    static GlStateScope captureSkia() { return capture(true); }
+    static GlStateScope captureSkia() { return capture(Boundary.SKIA, 0, 0); }
 
-    private static GlStateScope capture(boolean skia) {
-        if(!GlScopeDiagnostics.enabled()) return new GlStateScope(skia);
+    /** For 1.21.11 vanilla models submitted through GlDevice, GlCommandEncoder, and the item atlas. */
+    public static GlStateScope captureVanillaItemModels(int declaredUnits, int uniformBindings) {
+        return capture(Boundary.VANILLA_ITEM_MODELS, declaredUnits, uniformBindings);
+    }
+
+    private static GlStateScope capture(Boundary boundary, int itemTextureUnits, int itemUniformBindings) {
+        if(!GlScopeDiagnostics.enabled()) return new GlStateScope(boundary, itemTextureUnits, itemUniformBindings);
         GlScopeDiagnostics event=new GlScopeDiagnostics();
         event.depth=SCOPES.get().size();
         event.startedAtNanos=System.nanoTime();
         try {
-            GlStateScope scope=new GlStateScope(skia);
+            GlStateScope scope=new GlStateScope(boundary, itemTextureUnits, itemUniformBindings);
             event.textureUnits=scope.textures.length;
             event.textureTargets=scope.textureTargets.length;
             event.nativeCalls=scope.captureCalls;

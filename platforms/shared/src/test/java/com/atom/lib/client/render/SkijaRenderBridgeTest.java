@@ -62,6 +62,28 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
         }
     }
 
+    @Test void detachedRecordingUsesTheLiveTargetWithoutDrawingIntoIt() {
+        var fallback = framebuffer(16, 16);
+        var layer = framebuffer(24, 24);
+        try (var runtime = AtomLibRuntime.open("record-detached"); var bridge = new SkijaRenderBridge(runtime)) {
+            bridge.draw(fallback, canvas -> canvas.clear(0xff102030));
+            bridge.draw(layer, canvas -> canvas.clear(0xff406080));
+            bridge.recordFrame(fallback, (canvas, frame) -> {
+                assertEquals(24, frame.surface().getWidth());
+                try (var recorder = new io.github.humbleui.skija.PictureRecorder()) {
+                    recorder.beginRecording(Rect.makeWH(16, 16)).clear(0xff8899aa);
+                    try (var picture = recorder.finishRecordingAsPicture()) {
+                        assertTrue(picture.getApproximateOpCount() > 0);
+                    }
+                }
+            });
+            assertArrayEquals(new int[]{64, 96, 128, 255}, pixel(layer, 4, 4));
+            assertArrayEquals(new int[]{16, 32, 48, 255}, pixel(fallback, 4, 4));
+            bridge.invalidate();
+            bridge.recordFrame(fallback, (canvas, frame) -> assertEquals(16, frame.surface().getWidth()));
+        }
+    }
+
     @Test void captureReturnsAnOwnedImageAndFrameAccessExceptionsExpireTheBorrow() {
         FramebufferTarget target=framebuffer(16,16);
         try(RuntimeHandle runtime=AtomLibRuntime.open("gl-capture");SkijaRenderBridge bridge=new SkijaRenderBridge(runtime)) {

@@ -2,7 +2,7 @@
 // Apply after module-layout.gradle, once per independent platform build.
 if (extensions.extraProperties.has('atomlibRenderAdapterApplied')) return
 ext.atomlibRenderAdapterApplied = true
-def renderVersions = new groovy.json.JsonSlurper().parse(file('../../versions/targets.json')).targets[project.name.replace('atomlib-', '')]
+def renderVersions = findProperty('atomlibTarget')
 if (renderVersions == null) throw new GradleException('render-adapter requires an AtomLib platform root')
 def renderLwjgl = renderVersions.yoga
 apply from: '../../gradle/test-natives.gradle'

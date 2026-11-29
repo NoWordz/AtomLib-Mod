@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.atom.lib.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GlItemCommandEncoderAccess",
+    "GuiItemRendererAccess",
+    "ItemModelStateAccess",
+    "ItemModelStateAccess$Layer",
+    "MinecraftClientShutdownMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

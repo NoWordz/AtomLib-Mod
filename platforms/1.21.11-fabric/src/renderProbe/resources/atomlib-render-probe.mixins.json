@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.atom.lib.probe.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GuiSubmissionProbe", "WindowPresentationProbe"],
+  "injectors": { "defaultRequire": 1 }
+}

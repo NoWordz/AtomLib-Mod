@@ -125,6 +125,23 @@ public final class SkijaRenderBridge implements AutoCloseable {
         } finally { PAINTING.remove(); }
     }
 
+    /** Borrow texture resources within an existing synchronous draw and its GL guard. */
+    public <T> T withTextureResources(BorrowedFrame frame, Function<TextureResources, T> action) {
+        Objects.requireNonNull(action);
+        requireThreadAndOpen();
+        runtime.requireOpen();
+        requireContext();
+        if (!PAINTING.get() || frame.context() != context) {
+            throw new IllegalStateException("The frame does not belong to this active Skija bridge");
+        }
+        TextureResources resources = new TextureResources(this);
+        try {
+            return action.apply(resources);
+        } finally {
+            resources.bridge = null;
+        }
+    }
+
     /** Synchronous lease for submission and RGBA8 texture borrowing. */
     public static final class TextureResources {
         private final Thread owner=Thread.currentThread();
@@ -178,8 +195,21 @@ public final class SkijaRenderBridge implements AutoCloseable {
         drawFrame(target,painter,false);
     }
 
+    /** Record to detached pictures and surfaces. The current host framebuffer is read-only. */
+    public void recordFrame(FramebufferTarget fallback, BorrowedFramePainter painter) {
+        requireThreadAndOpen();
+        // A current wrapper for the main target may have stale dimensions after a resize.
+        var target = current == null || invalidated || current.identity() == fallback.identity()
+                ? fallback : current;
+        drawFrame(target, painter, false, true);
+    }
+
     // Package-private reference path for identical-draw FULL/SKIA regression and timing.
     void drawFrame(FramebufferTarget target,BorrowedFramePainter painter,boolean fullState) {
+        drawFrame(target, painter, fullState, false);
+    }
+
+    private void drawFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean fullState, boolean recording) {
         Objects.requireNonNull(target);Objects.requireNonNull(painter);
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();
         requireContext();
@@ -198,7 +228,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
                 context.resetGLAll();
             }
             if(invalidated || !sameTarget(target,current)) rebuild(target);
-            surface.notifyContentWillChange(ContentChangeMode.RETAIN);
+            if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
             Throwable failure=null;
             try {
                 session.paint(canvas -> {
@@ -209,7 +239,10 @@ public final class SkijaRenderBridge implements AutoCloseable {
             } catch(RuntimeException | Error e) {
                 failure=e;throw e;
             } finally {
-                try { context.flushAndSubmit(surface); }
+                try {
+                    if (recording) context.flushAndSubmit(false);
+                    else context.flushAndSubmit(surface);
+                }
                 catch(RuntimeException | Error flushFailure) {
                     if(failure!=null) failure.addSuppressed(flushFailure);else throw flushFailure;
                 }
@@ -227,6 +260,17 @@ public final class SkijaRenderBridge implements AutoCloseable {
     /** Host calls this after reusing GL object names for a new attachment generation. */
     public void invalidate() {
         requireThreadAndOpen();requireOutsidePass();invalidated=true;
+    }
+
+    /** Drop the cached wrapper before its owner releases or resizes the framebuffer. */
+    void releaseTarget(Object identity) {
+        requireThreadAndOpen();
+        requireOutsidePass();
+        if (current == null || current.identity() != identity) return;
+        requireContext();
+        try (var state = GlStateScope.captureSkia()) {
+            dropSurface();
+        }
     }
 
     private void requireThreadAndOpen() {

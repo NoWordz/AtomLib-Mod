@@ -2,6 +2,37 @@
 
 **当前独立发行版为 0.8.0。** [GitHub Release](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.0)
 
+## 2026-11-29 · Fabric 1.21.11 纹理回传
+
+- GUI 分层回传完整的已合成 RGBA。Photon 将世界渲染成 Alpha 为零的像素时，动画里的面板颜色也能交回游戏。青柠主题固定场景六张图与参照零 RGB 像素差，实机使用 Photon 的开场和关闭均完成。340 项公共测试、86 项隐藏 OpenGL 测试及 1 项着色器回退测试通过。 [验收与配套部署](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-theme-avatar/validation.md)
+- 配套 1.21.11 JAR 已交付，用户在整合包复测确认所有主题通过。接下来依序验证 Fabric 26.1.2、26.2、26.3 的画面回传。各版都包含 Iris 兼容验收。
+
+## 2026-11-29 · Fabric 1.21.11 本机测试实例
+
+- 与完整 AtomChat 1.21.11 配套实测。部署的 AtomLib 与已通过 340 项公共测试及 87 项隐藏 GL 和故障回退的 1.21.11 JAR 摘要一致。已读回 D 盘平台和测试实例中的文件。 [部署回执](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-default-layers-delivery/full-port-deployment.json)
+- 视觉与后端已通过本轮约定的实机范围，性能调优按用户要求后置。 [验收](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-default-layers-delivery/full-port-validation.md)
+
+## 2026-11-29 · Fabric 1.21.11 默认分层配套候选
+
+- 原版静态模型按实际着色器可用的 OpenGL 状态范围保存。图集可以保留旧图块并只更新新出现的静态物品。合格的原版图集在现有 Skija 绘制回调中借用并当帧释放，退出和离场 Picture 持有独立像素。 [隐藏窗口与构建](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-default-layers-delivery/atomlib-record-build.log)
+- 340 项公共测试、86 项隐藏 OpenGL 测试和 1 项故障着色器回退通过。AtomChat 实机核对了实际加载的配套 JAR 和 13 处零像素差检查点。两仓候选已归档，首次即时关闭的整帧性能仍待追平 1.21.1。 [验收报告](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-default-layers-delivery/validation.md) · [候选回执](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-default-layers-delivery/candidate-receipt.json)
+
+## 2026-11-29 · Fabric 1.21.11 聊天渲染复测
+
+- 原版物品桥用 vanilla GUI 模型标识复用静态图集，动画、超大和附魔光效物品继续更新。退出录制通过有独立所有权的 Skija 图像保留当前图标。原版分层在当前背景上绘制一次，再以无混合 GUI 提交保留精度。读、写和裁剪状态按各自原状态恢复。
+- 配套 AtomChat 实测通过 10 个固定画面检查，分层热开整帧 p95 4.91–5.16 ms。340 项公共测试和 85 项隐藏 OpenGL 测试通过，配套 JAR 已对照运行记录核验。 [最终构建](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-render-comparison/final-retake-lib-build.log) · [帧时及交付](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-render-comparison/retake.md)
+
+## 2026-11-29 · Fabric 1.21.11 首轮聊天渲染对比
+
+- 1.21.11 平台支持把 Skija 透明纹理提交到指定游戏 GUI 层，并在真正读取纹理前绘制。独立实机测试对照了遮挡、半透明混合和奇数窗口尺寸。物品桥调用 Minecraft 的原版 GUI 模型绘制，钻石、草方块、固定相位附魔剑及空栈在两个窗口尺寸下与原版像素一致。 [GUI 层验证](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-render-comparison/layer-probe/host/build/render-probe-launcher.log) · [原版物品验证](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-render-comparison/item-probe/item-bridge-probe.log)
+- 两条接法均运行过 AtomChat 的真实聊天场景。正式合成方案按 AtomChat 的逐像素和整帧对照决定。 [实测对比](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-render-comparison/comparison.md)
+
+## 2026-11-28 · Fabric 1.21.11 渲染候选
+
+- 本地分支 `codex/fabric-1.21.11` 从发布提交 `752e2049` 开始，入口在 `platforms/1.21.11-fabric`。渲染候选直接借用原版 OpenGL 颜色和深度纹理对应的帧缓冲。发行格式 JAR 随 Fabric API 装入隔离的 Minecraft 客户端。独立探针在原版 GUI 提交之后绘制，随后在窗口后台缓冲读取到 `ff6afbbc`，窗口从 640×360 改到 736×424 后采样一致。
+- 340 项公共测试和 84 项隐藏窗口 OpenGL 与故障回退测试通过。用微软雅黑复跑覆盖了随附字体缺字回退用例。探针源码位于独立源集。构建回执及游戏验证日志放在 D 盘。 [构建验证](D:/AtomChat-Backups/2026-11-28-fabric-1.21.11/render/build-final-host-font.log) · [合成探针](D:/AtomChat-Backups/2026-11-28-fabric-1.21.11/render/render-probe-launcher.log)
+- 渲染候选完成主窗口画面验证，物品图标与 AtomChat 真实界面层级、输入、资源重载仍待验收。26.1.2、26.2、26.3 已登记路线，后续依序添加平台工程和安装包。 [渲染候选](D:/AtomLib/platforms/1.21.11-fabric/build/libs/atomlib-Fabric-1.21.11-v0.8.0-render-candidate.jar)
+
 ## 0.8.0 交付状态
 
 - 发行包含 Forge 1.20.1、Fabric 和 NeoForge 1.21.1 安装 JAR，四份桌面原生库离线包，以及七模块 Maven ZIP 与 SHA-256 校验文件。Maven ZIP 内的三端主 JAR 与安装附件逐字节一致。 [固定 Maven ZIP](https://github.com/NoWordz/AtomLib-Mod/releases/download/v0.8.0/atomlib-input-0.8.0.zip)
