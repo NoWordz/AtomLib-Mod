@@ -15,7 +15,7 @@
 
 ## Install
 
-The standalone **0.8.0** release includes installation JARs, desktop offline native bundles and a seven-module Maven archive for development.
+The release includes installation JARs, offline desktop native bundles and a Maven archive for development. Fabric supports Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2 and 26.3. Forge targets 1.20.1 and NeoForge targets 1.21.1.
 
 Choose the Forge, Fabric or NeoForge JAR that matches your Minecraft version and put it in `mods/` alongside the mod that requires AtomLib.
 

@@ -11,6 +11,9 @@ version = next(line.split("=", 1)[1].strip() for line in (root / "gradle.propert
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--maven', type=Path, default=root / 'build/test-maven')
 parser.add_argument('--output', type=Path, default=root / 'build' / f'atomlib-input-{version}.zip')
+targets = json.loads((root/'versions/targets.json').read_text())['targets']
+parser.add_argument('--target', action='append', choices=targets,
+                    help='Pack only the selected platforms and the shared compile modules')
 args = parser.parse_args()
 source = args.maven.resolve()
 output = args.output.resolve()
@@ -18,8 +21,7 @@ if not source.is_dir() or not any(source.rglob('*.jar')):
     parser.error(f'Maven input has no jars: {source}')
 if output.is_relative_to(source):
     parser.error('Output must be outside the input Maven tree')
-modules = ['core', 'runtime', 'ui', 'frontend-checker',
-           *json.loads((root/'versions/targets.json').read_text())['targets']]
+modules = ['core', 'runtime', 'ui', 'frontend-checker', *dict.fromkeys(args.target or targets)]
 selected = []
 for module in modules:
     artifact = f'atomlib-{module}'
@@ -28,7 +30,10 @@ for module in modules:
         required = directory/f'{artifact}-{version}.{extension}'
         if not required.is_file():
             parser.error(f'Missing current release artifact: {required}')
-    selected.extend(path for path in directory.rglob('*') if path.is_file())
+        if args.target:
+            selected.append(required)
+    if not args.target:
+        selected.extend(path for path in directory.rglob('*') if path.is_file())
 output.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     for path in sorted(selected):

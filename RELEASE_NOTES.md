@@ -1,21 +1,5 @@
 # Release Notes
 
-## v0.9.0
-
-**新增**
-
-- 新增 Fabric 1.21.11、26.1.2、26.2 和 26.3 安装包。
-- 支持 26.2 和 26.3 的 OpenGL 与原版 Vulkan 渲染，并适配 26.3 的 SDL3 输入。
-- 请按 Minecraft 版本和加载器选择 JAR，26.x 需要 Java 25。
-
-----
-
-**Added**
-
-- Added Fabric installation JARs for 1.21.11, 26.1.2, 26.2, and 26.3.
-- Added OpenGL and vanilla Vulkan rendering support on 26.2 and 26.3, plus SDL3 input support on 26.3.
-- Choose the JAR matching your Minecraft version and loader. Minecraft 26.x requires Java 25.
-
 ## v0.8.0
 
 **新增**
@@ -37,6 +21,10 @@
 - 请选择 Forge 1.20.1、Fabric 1.21.1 或 NeoForge 1.21.1 的安装 JAR；macOS 和 Linux 可按系统和架构选用桌面原生库离线 ZIP
 - 七模块 Maven ZIP 供模组开发使用，内含与安装附件一致的三端主 JAR
 
+**Fabric 补发**
+
+- 选择与 Minecraft 匹配的 1.21.11、26.1.2、26.2 或 26.3 Fabric 安装包。26.x 需要 Java 25。
+
 ----
 
 **Added**
@@ -57,6 +45,10 @@
 
 - Choose the installation JAR for Forge 1.20.1, Fabric 1.21.1 or NeoForge 1.21.1, and use the matching offline native ZIP if needed on macOS or Linux
 - The seven-module Maven ZIP is for mod development and contains the same platform JARs as the installation assets
+
+**Fabric distribution update**
+
+- Choose the Fabric JAR for Minecraft 1.21.11, 26.1.2, 26.2, or 26.3. Minecraft 26.x requires Java 25.
 
 ## v0.7.1
 

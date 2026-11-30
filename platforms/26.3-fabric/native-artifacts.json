@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.9.0",
+  "release": "0.8.0",
   "platforms": {
     "linux-x64": {
       "skija": {
@@ -38,7 +38,7 @@
         }
       },
       "bundle": {
-        "name": "atomlib-natives-0.9.0-fabric-26.3-linux-x64.zip",
+        "name": "atomlib-natives-0.8.0-fabric-26.3-linux-x64.zip",
         "urls": [],
         "size": 28412044,
         "sha256": "75b12d429893735e8da0691d36c259937de4e7cf1b97f1f29c7b315b0e02c574"
@@ -80,7 +80,7 @@
         }
       },
       "bundle": {
-        "name": "atomlib-natives-0.9.0-fabric-26.3-linux-arm64.zip",
+        "name": "atomlib-natives-0.8.0-fabric-26.3-linux-arm64.zip",
         "urls": [],
         "size": 27697616,
         "sha256": "c0e28bad3fe76da67e0f14b7b1baa600a14f2b882d4b09d91a2abdb12e95b966"
@@ -122,7 +122,7 @@
         }
       },
       "bundle": {
-        "name": "atomlib-natives-0.9.0-fabric-26.3-macos-x64.zip",
+        "name": "atomlib-natives-0.8.0-fabric-26.3-macos-x64.zip",
         "urls": [],
         "size": 27255224,
         "sha256": "af4620b6d314c25dc9cde31c2e724b4241218f71cda937e8ad8d86f1a6d3d75e"
@@ -164,7 +164,7 @@
         }
       },
       "bundle": {
-        "name": "atomlib-natives-0.9.0-fabric-26.3-macos-arm64.zip",
+        "name": "atomlib-natives-0.8.0-fabric-26.3-macos-arm64.zip",
         "urls": [],
         "size": 25937948,
         "sha256": "d375a4a65879b60a1cdc8b97cd8f935ecf6b3ba01528d92bb3aebda6b1931a52"

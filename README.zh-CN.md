@@ -15,7 +15,7 @@
 
 ## 安装
 
-**0.8.0** 独立发行版提供三端安装 JAR、桌面原生库离线包和供模组开发使用的七模块 Maven ZIP。
+独立发行版提供安装 JAR、桌面原生库离线包和供模组开发使用的 Maven ZIP。Fabric 支持 1.21.1、1.21.11、26.1.2、26.2 和 26.3，Forge 对应 1.20.1，NeoForge 对应 1.21.1。
 
 选择与 Minecraft 版本及 Forge、Fabric 或 NeoForge 加载器匹配的 JAR，与依赖 AtomLib 的模组一起放入 `mods/`。
 

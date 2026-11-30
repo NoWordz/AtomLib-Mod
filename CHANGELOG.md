@@ -1,29 +1,5 @@
 # Changelog
 
-## v0.9.0
-
-**新增**
-
-- 支持 Fabric 1.21.11、26.1.2、26.2 和 26.3。
-- 在 26.2 和 26.3 支持 OpenGL 与原版 Vulkan 的界面、模糊和物品图标。
-
-**更改**
-
-- 26.3 适配 SDL3 窗口、键鼠输入和 RenderPearl 渲染。
-- 构建用 Maven ZIP 提供四个新版 Fabric 平台和原有三端。
-
-----
-
-**Added**
-
-- Added support for Fabric 1.21.11, 26.1.2, 26.2, and 26.3.
-- Supported UI rendering, blur, and item icons on OpenGL and vanilla Vulkan in 26.2 and 26.3.
-
-**Changed**
-
-- Adapted 26.3 to SDL3 windows and input and RenderPearl rendering.
-- The Maven build archive includes the four new Fabric platforms and the three existing targets.
-
 ## v0.8.0
 
 **新增**
@@ -46,6 +22,11 @@
 
 - 三端物品图标可以通过专用纹理借用接口减少 OpenGL 状态查询，通用渲染回调继续完整保护宿主状态
 
+**Fabric 补发**
+
+- 增补 Fabric 1.21.11、26.1.2、26.2 和 26.3 安装包。
+- 适配 26.2 与 26.3 的原版 Vulkan 和 26.3 的 SDL3。
+
 ----
 
 **Added**
@@ -67,6 +48,11 @@
 **Performance**
 
 - Added a dedicated borrowed-texture path for item icons on all three loaders, with full host-state protection retained for general rendering callbacks
+
+**Fabric distribution update**
+
+- Added installation JARs for Fabric 1.21.11, 26.1.2, 26.2, and 26.3.
+- Adapted to vanilla Vulkan on 26.2 and 26.3 and SDL3 on 26.3.
 
 ## v0.7.1
 
