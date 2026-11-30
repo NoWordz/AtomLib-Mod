@@ -2,6 +2,11 @@
 
 **当前独立发行版为 0.8.0。** [GitHub Release](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.0)
 
+## 2026-11-30 · Fabric 四目标同版补发
+
+- 在现有 0.8.0 发行页补发 Fabric 1.21.11、26.1.2、26.2 和 26.3 的安装 JAR，并提供单独的 Maven 构建输入 ZIP。新附件的安装 JAR 与 Maven 主件摘要一致。 [安装包与构建输入](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.0)
+- macOS 和 Linux 的 26.1.2 与 26.2 共用 Yoga 3.4.1 离线包，26.3 提供对应 Yoga 3.4.3 的独立离线包。Windows 原生库仍随安装 JAR 提供。
+
 ## 2026-11-30 · Fabric 26.3 本地验收通过
 
 - 新平台使用 Java 25、Gradle 9.6.0、Loom 1.17.21、Loader 0.20.1 与 Yoga 3.4.3。GUI 桥迁移到 RenderPearl，ShaderC 输入输出使用显式位置。OpenGL 上下文由 SDL 绑定，Vulkan 继续使用 GPU 纹理与独立快照。原版物品图集采用当前版的显式渲染通道。
