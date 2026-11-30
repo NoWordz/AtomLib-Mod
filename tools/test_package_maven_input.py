@@ -1,4 +1,5 @@
 """Exercise release archive selection through the real command-line packager."""
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = next(line.split('=', 1)[1] for line in (ROOT/'gradle.properties').read_text().splitlines()
                if line.startswith('atomlib_version='))
-MODULES = ['core', 'runtime', 'ui', 'frontend-checker', '1.20.1-forge', '1.21.1-fabric', '1.21.1-neoforge']
+MODULES = ['core', 'runtime', 'ui', 'frontend-checker',
+           *json.loads((ROOT/'versions/targets.json').read_text(encoding='utf-8'))['targets']]
 
 
 class MavenArchiveTests(unittest.TestCase):
@@ -25,7 +27,7 @@ class MavenArchiveTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(ROOT/'tools/package_maven_input.py'),
                                '--maven', str(root), '--output', str(output)], capture_output=True, text=True)
 
-    def test_archive_contains_only_the_current_seven_module_versions(self):
+    def test_archive_contains_only_current_module_versions(self):
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
             source = temp/'maven'
@@ -37,7 +39,11 @@ class MavenArchiveTests(unittest.TestCase):
             self.assertEqual(0, result.returncode, result.stderr)
             with ZipFile(temp/'input.zip') as archive:
                 entries = archive.namelist()
-                self.assertEqual(21, len(entries))
+                expected = {
+                    f'com/atom/lib/atomlib-{module}/{VERSION}/atomlib-{module}-{VERSION}.{suffix}'
+                    for module in MODULES for suffix in ('jar', 'pom', 'module')
+                }
+                self.assertEqual(expected, set(entries))
                 self.assertNotIn(old.relative_to(source).as_posix(), entries)
             self.assertTrue((temp/'input.zip.sha256').is_file())
 

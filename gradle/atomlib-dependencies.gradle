@@ -8,7 +8,7 @@ def locked = new Properties()
 new File(atomlibRepoRoot, 'versions/dependencies.properties').withInputStream { locked.load(it) }
 ext.dependencyVersions = locked
 def platformMatrix = new JsonSlurper().parse(new File(atomlibRepoRoot, 'versions/targets.json'))
-ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey] ?: platformMatrix.candidateTargets?.get(atomlibTargetKey)
+ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")
 allprojects {
     group = 'com.atom.lib'

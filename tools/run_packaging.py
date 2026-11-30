@@ -9,6 +9,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 TARGETS=json.loads((ROOT/'versions/targets.json').read_text())['targets']
+CONSUMER_TARGETS = ('1.20.1-forge', '1.21.1-fabric', '1.21.1-neoforge')
 
 
 def java_home(version):
@@ -122,14 +123,17 @@ def main():
             results=list(pool.map(lambda key:run(ROOT/'platforms'/key,key,tasks,'packaging.log',args.test_font,args.maven),keys))
         if not all(results): return 1
     if args.stage in ['all','consumers']:
-        work=[(letter,key) for letter in ['a','b'] for key in keys]
+        consumer_keys = [key for key in keys if key in CONSUMER_TARGETS]
+        if not consumer_keys:
+            parser.error(f'No example consumers for {args.target}')
+        work=[(letter,key) for letter in ['a','b'] for key in consumer_keys]
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             results=list(pool.map(lambda pair:consumer(pair,args.maven),work))
         if not all(results): return 1
         # One shared Gradle project: run serially so target classpaths never race.
-        for key in keys:
+        for key in consumer_keys:
             if not plain_consumer(key,args.maven): return 1
-        if not plain_consumer(keys[0],args.maven,negative=True): return 1
+        if not plain_consumer(consumer_keys[0],args.maven,negative=True): return 1
     return 0
 
 

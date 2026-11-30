@@ -1,5 +1,21 @@
 # Release Notes
 
+## v0.9.0
+
+**新增**
+
+- 新增 Fabric 1.21.11、26.1.2、26.2 和 26.3 安装包。
+- 支持 26.2 和 26.3 的 OpenGL 与原版 Vulkan 渲染，并适配 26.3 的 SDL3 输入。
+- 请按 Minecraft 版本和加载器选择 JAR，26.x 需要 Java 25。
+
+----
+
+**Added**
+
+- Added Fabric installation JARs for 1.21.11, 26.1.2, 26.2, and 26.3.
+- Added OpenGL and vanilla Vulkan rendering support on 26.2 and 26.3, plus SDL3 input support on 26.3.
+- Choose the JAR matching your Minecraft version and loader. Minecraft 26.x requires Java 25.
+
 ## v0.8.0
 
 **新增**

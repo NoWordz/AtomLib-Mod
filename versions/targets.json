@@ -3,9 +3,7 @@
   "targets": {
     "1.20.1-forge": {"loader": "forge", "minecraft": "1.20.1", "java": 17, "gradle": "8.8", "forge": "47.4.10", "forgeGradle": "6.0.54", "yoga": "3.3.1", "icu": "71.1"},
     "1.21.1-fabric": {"loader": "fabric", "minecraft": "1.21.1", "java": 21, "gradle": "8.8", "loom": "1.7.4", "fabricLoader": "0.16.9", "yarn": "1.21.1+build.3", "yoga": "3.3.3", "icu": "73.2"},
-    "1.21.1-neoforge": {"loader": "neoforge", "minecraft": "1.21.1", "java": 21, "gradle": "9.2.1", "neoForge": "21.1.235", "modDevGradle": "2.0.141", "yoga": "3.3.3", "icu": "73.2"}
-  },
-  "candidateTargets": {
+    "1.21.1-neoforge": {"loader": "neoforge", "minecraft": "1.21.1", "java": 21, "gradle": "9.2.1", "neoForge": "21.1.235", "modDevGradle": "2.0.141", "yoga": "3.3.3", "icu": "73.2"},
     "26.1.2-fabric": {"loader": "fabric", "minecraft": "26.1.2", "java": 25, "gradle": "9.4.0", "loom": "1.15.5", "fabricLoader": "0.20.1", "fabricApi": "0.155.3+26.1.2", "remap": false, "yoga": "3.4.1", "icu": "77.1"},
     "26.2-fabric": {"loader": "fabric", "minecraft": "26.2", "java": 25, "gradle": "9.5.1", "loom": "1.17.21", "fabricLoader": "0.20.1", "fabricApi": "0.161.0+26.2", "remap": false, "yoga": "3.4.1", "icu": "77.1"},
     "26.3-fabric": {"loader": "fabric", "minecraft": "26.3", "java": 25, "gradle": "9.6.0", "loom": "1.17.21", "fabricLoader": "0.20.1", "fabricApi": "0.166.2+26.3", "remap": false, "yoga": "3.4.3", "icu": "77.1"},
