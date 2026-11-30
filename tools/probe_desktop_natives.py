@@ -79,7 +79,11 @@ def run_probe(java, classpath, game, platform, java_version, directory, mode):
 def probe(target, jars, platform, directory):
     label = LOADER_LABELS[target['loader']]
     java_version = str(target['java'])
-    (jar,) = jars.rglob(f"atomlib-{label}-{target['minecraft']}-v*.jar")
+    prefix = f"atomlib-{label}-{target['minecraft']}-v".casefold()
+    matches = [jar for jar in jars.rglob("*.jar") if jar.name.casefold().startswith(prefix)]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one {prefix}*.jar, found {matches}")
+    jar = matches[0]
     jdk = Path(os.environ[f'JAVA{java_version}_HOME']) / 'bin'
     suffix = '.exe' if os.name == 'nt' else ''
     game = directory / 'instance'
