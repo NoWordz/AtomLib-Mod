@@ -15,4 +15,4 @@ AtomLib combines Skija rendering, Yoga layout and optional controls for Minecraf
 | Integrate blur or vanilla item icons | [Backdrop](backdrop.md) · [Item icons](item-icons.md) |
 | Build and troubleshoot | [Development](development.md) |
 
-See the [installation overview](../../README.md#install) for desktop native libraries. Some detailed guides are available in Chinese.
+See the [compatibility and installation table](../../README_EN.md#compatibility) for desktop native libraries. Some detailed guides are available in Chinese.

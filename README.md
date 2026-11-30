@@ -1,54 +1,77 @@
-<p align="left"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
+**简体中文** · [English](README_EN.md)
 
-<p align="center"><img src="assets/branding/logo-original.png" width="120" alt="AtomLib logo"></p>
+<p align="center"><img src="assets/branding/logo-original.png" width="120" alt="AtomLib 标志"></p>
 
 <h1 align="center">AtomLib</h1>
 
-<p align="center"><em>Skija drawing and Yoga layout for Minecraft client mods.</em></p>
+<p align="center"><em>为 Minecraft 客户端模组提供 Skija 绘制与 Yoga 布局。</em></p>
 
 <p align="center">
-  <a href="https://github.com/NoWordz/AtomLib-Mod/releases/latest"><strong>Download</strong></a> ·
-  <a href="docs/wiki/getting-started.md">Getting started</a> ·
-  <a href="docs/wiki/English.md">Documentation</a> ·
-  <a href="RELEASE_NOTES.md">Release notes</a>
+  <a href="https://github.com/NoWordz/AtomLib-Mod/releases/latest"><strong>下载</strong></a> ·
+  <a href="https://github.com/NoWordz/AtomLib-Mod/wiki/getting-started">开始接入</a> ·
+  <a href="https://github.com/NoWordz/AtomLib-Mod/wiki">使用文档</a> ·
+  <a href="CHANGELOG.md">更新日志</a>
 </p>
 
-## Install
+## 这是什么
 
-The release includes installation JARs, offline desktop native bundles and a Maven archive for development. Fabric supports Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2 and 26.3. Forge targets 1.20.1 and NeoForge targets 1.21.1.
+AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组管理自己的界面、状态与生命周期。
 
-Choose the Forge, Fabric or NeoForge JAR that matches your Minecraft version and put it in `mods/` alongside the mod that requires AtomLib.
+## 主要功能
 
-| Client OS | JVM architectures | Native libraries |
+- **布局与绘制**包括 Yoga 布局、Skija 绘制，以及背景模糊和原版物品图标适配。
+- **窗口会话**让各窗口独立管理主题、动效和反馈。
+- **控件与集合**提供弹窗、文本与数值编辑，以及虚拟网格与表格。
+- **集合皮肤**可自定义条目底面、表头和滚动条，现有宿主继续使用原有外观。
+- **前端契约**支持使用 Gradle 校验已审定的界面设计、交互和反馈。
+
+## 兼容性
+
+| Minecraft | 加载器 | Java | 安装侧 | 必需前置 |
+| --- | --- | --- | --- | --- |
+| 26.3 | Fabric Loader 0.19.3+ | 25 | 客户端 | — |
+| 26.2 | Fabric Loader 0.18.4+ | 25 | 客户端 | — |
+| 26.1.2 | Fabric Loader 0.18.4+ | 25 | 客户端 | — |
+| 1.21.11 | Fabric Loader 0.17.3+ | 21 | 客户端 | — |
+| 1.21.1 | Fabric Loader 0.16.9+ | 21 | 客户端 | — |
+| 1.21.1 | NeoForge 21.1+ | 21 | 客户端 | — |
+| 1.20.1 | Forge 47+ | 17 | 客户端 | — |
+
+表中版本是主线构建的加载器要求。既有发行包以其 JAR 声明为准。AtomLib 自身无需 Fabric API，宿主模组可能另有要求。
+
+从发行页下载与 Minecraft 版本和加载器匹配的 JAR，与依赖 AtomLib 的模组一起放入实例的 `mods/`。开发用 Maven ZIP 和离线原生库 ZIP 见[接入指南](https://github.com/NoWordz/AtomLib-Mod/wiki/getting-started)。
+
+### 桌面原生库
+
+| 客户端系统 | JVM 架构 | 原生库来源 |
 | --- | --- | --- |
-| Windows | x64, ARM64 | Bundled in the JAR |
-| macOS, glibc Linux | x64, ARM64 | Downloaded in the background and cached for offline use |
+| Windows | x64、ARM64 | 内置于 JAR |
+| macOS、glibc Linux | x64、ARM64 | 后台下载，校验后缓存供离线使用 |
 
-On the first download, macOS and Linux try the Aliyun Maven mirror, then fall back to Maven Central. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry or import the matching offline ZIP from the release. Dedicated servers skip native preparation.
+macOS 和 Linux 首次下载会先尝试阿里云 Maven 镜像，失败后回退到 Maven Central。准备失败时，可从 Minecraft 主菜单打开 **AtomLib 原生库** 重试，或导入发行页上对应的离线 ZIP。专用服务器跳过原生库准备。
 
-## Features
+## 开发与构建
 
-- **Layout and rendering** with Yoga layout, Skija drawing and Minecraft adapters for backdrop blur and vanilla item icons.
-- **Window-local sessions** with independent themes, motion and feedback.
-- **Controls and collections** for dialogs, text and numeric editing, and virtual grids and tables.
-- **Collection skins** can supply their own item surfaces, table headers and scrollbars while retaining the default appearance for existing hosts.
-- **Frontend contracts** that check approved UI design, interactions and feedback using Gradle.
+宿主管理自己的界面、状态和生命周期。使用发行页的本地 Maven 包接入，等原生库就绪后再创建使用 Skija 或 Yoga 的界面。 [客户端原生库接入](docs/wiki/getting-started.md#client-natives)
 
-## Develop with AtomLib
+[接入示例](examples/) · [从源码构建](docs/releasing.md) · [项目状态](docs/STATUS.md)
 
-Your mod owns its screens, state and lifecycle. Use the local Maven archive from the release and wait for native preparation before creating a Skija or Yoga UI. [Client native integration](docs/wiki/getting-started.md#client-natives)
+## 第三方组件与致谢
 
-[Integration examples](examples/) · [Build from source](docs/releasing.md) · [Project status](docs/STATUS.md)
-
-## Acknowledgements
-
-| Contributor or project | Contribution |
+| 项目或贡献者 | 用途或贡献 |
 | --- | --- |
-| [ar_zhe / Module Shop](https://github.com/Ar-Zhe/Module-Shop) | Grid, table and input design references |
-| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | Rendering and GL state capture references |
-| [AtomChat](https://github.com/NoWordz/AtomChat-Mod) | UI primitives, themes and interaction design |
-| [Skija](https://github.com/HumbleUI/Skija), [Yoga](https://www.yogalayout.dev/), [LWJGL](https://www.lwjgl.org/) | Drawing, layout and native bindings |
+| [ar_zhe / Module Shop](https://github.com/Ar-Zhe/Module-Shop) | 网格、表格与输入设计参考 |
+| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | 渲染与 OpenGL 状态捕获参考 |
+| [AtomChat](https://github.com/NoWordz/AtomChat-Mod) | UI 原语、主题配色与交互设计 |
+| [Skija](https://github.com/HumbleUI/Skija)、[HumbleUI Types](https://github.com/HumbleUI/Types) | 绘制与几何类型 |
+| [Yoga](https://www.yogalayout.dev/)、[LWJGL](https://www.lwjgl.org/) | 布局引擎及原生绑定 |
+| [ICU4J](https://github.com/unicode-org/icu) | 可选段落排版使用的 Unicode 分段 |
+| [Lucide](https://lucide.dev/)、[Feather](https://feathericons.com/) | 控件图标 |
+| [DuffyBro](https://freesound.org/people/DuffyBro/sounds/319107/) | 反馈音效素材 |
+| [Noto Sans CJK SC](https://github.com/notofonts/noto-cjk) | 内置子集字体 |
 
-## License
+## 许可证
 
-AtomLib code is [Apache-2.0](LICENSE). AtomChat adaptations retain the MIT license. Third-party notices are listed in [NOTICE](NOTICE) and [licenses](licenses/).
+AtomLib 自有代码采用 [Apache-2.0](LICENSE)，AtomChat 改编内容保留 MIT 许可。第三方声明见 [NOTICE](NOTICE) 和 [licenses](licenses/)。
+
+Copyright © 2026 E33EPUS、NoWordz。

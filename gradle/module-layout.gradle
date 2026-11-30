@@ -47,9 +47,13 @@ if (!project.hasProperty('atomlibTargetKey')) {
     tasks.named('processResources') {
         from(atomlibRepoRoot) { include 'LICENSE','NOTICE'; into 'META-INF' }
         from(new File(atomlibRepoRoot,'licenses')) { into 'META-INF/licenses' }
-        inputs.property('version', project.version)
+        def modMetadata = [version: project.version]
+        if (atomlibTarget.loader == 'fabric') {
+            modMetadata.fabricLoaderMin = atomlibTarget.fabricLoader
+        }
+        inputs.properties modMetadata
         filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
-            expand version: project.version
+            expand modMetadata
         }
     }
     // Deferred until all module scripts have configured their source sets.

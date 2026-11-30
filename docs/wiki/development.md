@@ -2,7 +2,7 @@
 
 ## 获取与构建
 
-当前版本为 `0.5.0`，版本号正本是 `gradle.properties`。安装 JAR 与本地 Maven 输入包见 [Releases](https://github.com/NoWordz/AtomLib-Mod/releases)，尚无托管的公共 Maven 仓库。坐标与安装步骤见 [getting started](getting-started.md)。两个独立宿主样例位于 `examples/a` 和 `examples/b`，新会话与输入接线分别见 `AppearanceRecipe` 和各平台 `ControlsRecipe`。
+项目版本号来自 `gradle.properties`。安装 JAR 与本地 Maven 输入包见 [Releases](https://github.com/NoWordz/AtomLib-Mod/releases)，尚无托管的公共 Maven 仓库。坐标与安装步骤见 [getting started](getting-started.md)。两个独立宿主样例位于 `examples/a` 和 `examples/b`，新会话与输入接线分别见 `AppearanceRecipe` 和各平台 `ControlsRecipe`。
 
 在仓库根目录使用 JDK 17，并提供本机存在的测试字体：
 
@@ -14,7 +14,7 @@ python tools/verify_ui_examples.py
 python tools/run_packaging.py all --jobs 1
 ```
 
-目标平台打包分别使用 `platforms/1.20.1-forge`、`platforms/1.21.1-fabric`、`platforms/1.21.1-neoforge`；后两者需要 JDK 21。`--offline` 仅适用于依赖已在本地缓存时。更多步骤见[打包说明](../packaging.md)。
+各目标目录在 `platforms/`。Forge 1.20.1 用 JDK 17，Fabric 1.21.1、Fabric 1.21.11 和 NeoForge 1.21.1 用 JDK 21，Fabric 26.1.2、26.2 和 26.3 用 JDK 25。 [兼容性表](../../README.md#兼容性)`--offline` 仅适用于依赖已在本地缓存时。更多步骤见[打包说明](../packaging.md)。
 
 ## 排查
 

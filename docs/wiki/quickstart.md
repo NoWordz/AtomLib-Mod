@@ -1,6 +1,6 @@
 # Quickstart: build a client screen
 
-下文使用 `0.5.0`；安装包与 Maven 输入包见 [Releases](https://github.com/NoWordz/AtomLib-Mod/releases)。新界面优先使用 `AtomDefault.createSession(runtime)`，每窗口保留一个实例，在 `beginFrame` 后布局与绘制，并在移除时关闭；完整接线见 [隔离会话与编辑/容器](sessions.md)和可编译的 `examples/a/.../AppearanceRecipe.java`。完整转发 pointer/key-up/wheel/char/window-focus/removed，不能只抄 press/release 或再次乘像素比。
+安装包和 Maven 输入包见[接入指南](getting-started.md)。新界面优先使用 `AtomDefault.createSession(runtime)`，每窗口保留一个实例，在 `beginFrame` 后布局与绘制，并在移除时关闭；完整接线见 [隔离会话与编辑/容器](sessions.md)和可编译的 `examples/a/.../AppearanceRecipe.java`。完整转发 pointer/key-up/wheel/char/window-focus/removed，不能只抄 press/release 或再次乘像素比。
 
 This is the shortest path from an empty mod to a painted Skija screen. The
 compiled reference is examples/a (design package) and examples/b (raw Skija);
@@ -8,13 +8,7 @@ this page is the wiring those examples assume.
 
 ## 1. Install the jar
 
-Put one platform jar in mods/ next to your own mod:
-
-| Minecraft | Loader | Jar |
-|---|---|---|
-| 1.20.1 | Forge | atomlib-Forge-1.20.1-vVERSION.jar |
-| 1.21.1 | Fabric | atomlib-Fabric-1.21.1-vVERSION.jar |
-| 1.21.1 | NeoForge | atomlib-NeoForge-1.21.1-vVERSION.jar |
+Put the matching AtomLib JAR next to your own mod in `mods/`. Find your loader, JDK, and the correct input ZIP in [Compatibility](../../README_EN.md#compatibility) and [Getting started](getting-started.md).
 
 Declare it in development against the same coordinate:
 
@@ -22,7 +16,7 @@ Declare it in development against the same coordinate:
 repositories { maven { url = uri('/absolute/path/to/AtomLib/build/test-maven') } }
 dependencies {
     // Fabric: modImplementation; Forge and NeoForge: implementation
-    implementation 'com.atom.lib:atomlib-1.20.1-forge:0.5.0'
+    implementation 'com.atom.lib:atomlib-1.20.1-forge:0.8.0'
 }
 ~~~
 
