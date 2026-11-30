@@ -86,9 +86,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--artifacts", type=Path, default=ROOT / "build/native-upstream")
     parser.add_argument("--output", type=Path, default=ROOT / "build/native-bundles")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "versions/native-artifacts.json")
     parser.add_argument("--offline", action="store_true", help="only use downloaded upstream archives")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "versions/native-artifacts.json").read_text(encoding="utf-8"))
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     args.artifacts.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".bundles-", dir=args.output) as stage:

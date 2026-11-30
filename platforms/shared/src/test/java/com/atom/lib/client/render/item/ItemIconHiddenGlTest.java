@@ -4,6 +4,8 @@ import com.atom.lib.client.render.*;
 import com.atom.lib.geometry.Rect;
 import io.github.humbleui.skija.*;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import java.nio.file.*;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -124,7 +126,9 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
             assertThrows(IllegalArgumentException.class,()->atlas.prepare(List.of(request.get(0),request.get(0)),2,ItemIconHiddenGlTest::pattern));assertEquals(GL_NO_ERROR,glGetError());
         }finally{glBindBuffer(GL_PIXEL_PACK_BUFFER,0);glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);glDeleteBuffers(pack);glDeleteBuffers(unpack);}
     }
-    @Test void identicalStaticModelReusesPixelsUntilChangedOrInvalidated() throws Exception {
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void identicalStaticModelReusesPixelsUntilChangedOrInvalidated(boolean borrowInFrame) throws Exception {
         var tiles = List.of(new ItemIconAtlas.Entry("diamond", 16, false));
         var target = framebuffer(16, 16);
         ItemIconAtlas.Pass red = (items, w, h) -> { glClearColor(1, 0, 0, 1); glClear(GL_COLOR_BUFFER_BIT); };
@@ -133,27 +137,35 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
         try (var runtime = AtomLibRuntime.open("item-static-model");
              var bridge = new SkijaRenderBridge(runtime); var atlas = new ItemIconAtlas(bridge)) {
             Object redPixels;
-            try (var frame = atlas.prepare(tiles, 1L, "model-a", red)) {
+            try (var frame = atlas.prepare(tiles, 1L, "model-a", borrowInFrame, red)) {
                 redPixels = frame.pixelIdentity();
                 assertNotNull(redPixels);
-                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                drawStaticIcon(bridge, target, frame, borrowInFrame);
             }
-            try (var frame = atlas.prepare(tiles, 2L, "model-a", unexpected)) {
+            try (var frame = atlas.prepare(tiles, 2L, "model-a", borrowInFrame, unexpected)) {
                 assertSame(redPixels, frame.pixelIdentity());
-                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                drawStaticIcon(bridge, target, frame, borrowInFrame);
                 assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 8));
             }
-            try (var frame = atlas.prepare(tiles, 3L, "model-b", green)) {
+            try (var frame = atlas.prepare(tiles, 3L, "model-b", borrowInFrame, green)) {
                 assertNotSame(redPixels, frame.pixelIdentity());
-                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                drawStaticIcon(bridge, target, frame, borrowInFrame);
                 assertArrayEquals(new int[]{0, 255, 0, 255}, pixel(target, 8, 8));
             }
             atlas.invalidate();
-            try (var frame = atlas.prepare(tiles, 4L, "model-b", red)) {
-                bridge.draw(target, canvas -> frame.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1));
+            try (var frame = atlas.prepare(tiles, 4L, "model-b", borrowInFrame, red)) {
+                drawStaticIcon(bridge, target, frame, borrowInFrame);
                 assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 8));
             }
         }
+    }
+
+    private static void drawStaticIcon(SkijaRenderBridge bridge, FramebufferTarget target,
+                                       ItemIconFrame icons, boolean borrowInFrame) {
+        if (borrowInFrame) assertNull(icons.image);
+        bridge.drawFrame(target, (canvas, frame) -> icons.paintInFrame(frame, () ->
+                icons.icon("diamond").paint(canvas, new Rect(0, 0, 16, 16), 1)));
+        if (borrowInFrame) assertNull(icons.image);
     }
     @Test void nestedSkijaPrepareIsRejectedAndEmptyStackIsTransparent(){
         var target=framebuffer(16,16);try(var runtime=AtomLibRuntime.open("item-empty");var bridge=new SkijaRenderBridge(runtime);var atlas=new ItemIconAtlas(bridge)){

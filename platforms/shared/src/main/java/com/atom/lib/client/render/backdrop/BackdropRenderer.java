@@ -4,16 +4,15 @@ import com.atom.lib.client.render.*;
 import com.atom.lib.geometry.Rect;
 import org.lwjgl.opengl.GL;
 import java.util.*;
-import static org.lwjgl.glfw.GLFW.glfwGetCurrentContext;
 import static org.lwjgl.opengl.GL33C.*;
 /** Per-instance, explicit-target Raw GL blur; must be called after host batches flush and outside Skija. */
 public final class BackdropRenderer implements AutoCloseable {
-    private final Thread thread=Thread.currentThread();private final long context=glfwGetCurrentContext();
+    private final Thread thread=Thread.currentThread();private final long context=GlContext.current();
     private long generation,lastFrame=Long.MIN_VALUE,lastDrawGeneration,validations;private boolean closed;
     private final BackdropBuffers buffers=new BackdropBuffers();private final BackdropPrograms programs=new BackdropPrograms();
     private FramebufferTarget lastDestination;
     public BackdropRenderer(){if(context==0||!GL.getCapabilities().OpenGL33)throw new IllegalStateException("OpenGL 3.3 context required");}
-    private void check(){if(Thread.currentThread()!=thread||glfwGetCurrentContext()!=context)throw new IllegalStateException("Backdrop thread/context mismatch");if(closed)throw new IllegalStateException("Backdrop renderer closed");SkijaRenderBridge.assertOutsideSkijaPass();}
+    private void check(){if(Thread.currentThread()!=thread||GlContext.current()!=context)throw new IllegalStateException("Backdrop thread/context mismatch");if(closed)throw new IllegalStateException("Backdrop renderer closed");SkijaRenderBridge.assertOutsideSkijaPass();}
     public BackdropSnapshot capture(FramebufferTarget source,Rect paddedRegion,long frameId){
         check();Objects.requireNonNull(source);Objects.requireNonNull(paddedRegion);if(frameId<lastFrame)throw new IllegalArgumentException("Nonmonotonic backdrop frame");lastFrame=frameId;generation++;
         var clamped=paddedRegion.intersect(new Rect(0,0,source.width(),source.height()));

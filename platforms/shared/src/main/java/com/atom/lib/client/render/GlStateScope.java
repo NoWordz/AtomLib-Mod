@@ -6,7 +6,6 @@ import org.lwjgl.opengl.GLCapabilities;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.concurrent.atomic.AtomicLong;
-import static org.lwjgl.glfw.GLFW.glfwGetCurrentContext;
 import static org.lwjgl.opengl.GL33C.*;
 
 /**
@@ -160,7 +159,7 @@ public final class GlStateScope implements AutoCloseable {
         GL_PIXEL_UNPACK_BUFFER_BINDING, GL_UNIFORM_BUFFER_BINDING, GL_TRANSFORM_FEEDBACK_BUFFER_BINDING
     };
     private final Thread owner = Thread.currentThread();
-    private final long context = glfwGetCurrentContext();
+    private final long context = GlContext.current();
     private final GLCapabilities capabilities = GL.getCapabilities();
     /** True: the Skia-only boundary that omits state Ganesh never writes. */
     private final boolean slim;
@@ -408,7 +407,7 @@ public final class GlStateScope implements AutoCloseable {
     @Override public void close() {
         if(Thread.currentThread()!=owner) throw new IllegalStateException("GL scope belongs to another thread");
         if(closed) return;
-        if(glfwGetCurrentContext()!=context || GL.getCapabilities()!=capabilities) throw new IllegalStateException("GL scope belongs to another context");
+        if(GlContext.current()!=context || GL.getCapabilities()!=capabilities) throw new IllegalStateException("GL scope belongs to another context");
         Deque<GlStateScope> stack=SCOPES.get();
         if(stack.peek()!=this) throw new IllegalStateException("GL scopes must close in reverse order");
         if(verifySlim) verifyDroppedFamilies();

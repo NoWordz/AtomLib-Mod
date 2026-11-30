@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.atom.lib.mixin.client",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GlRenderBackendAccess$Device",
+    "GlRenderBackendAccess$GlDevice",
+    "GlRenderBackendAccess$Command",
+    "GlRenderBackendAccess$GlCommand",
+    "VulkanCommandAccess",
+    "GuiItemAtlasAccess",
+    "VulkanItemAtlasTextureMixin",
+    "MinecraftClientShutdownMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

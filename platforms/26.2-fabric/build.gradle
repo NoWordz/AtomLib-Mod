@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'fabric-loom' version '1.17.21'
+}
+
+ext.atomlibTargetKey = '26.2-fabric'
+ext.atomlibNativeManifest = file('native-artifacts.json')
+apply from: '../../gradle/atomlib-dependencies.gradle'
+dependencies {
+    minecraft "com.mojang:minecraft:${atomlibTarget.minecraft}"
+    implementation "net.fabricmc:fabric-loader:${atomlibTarget.fabricLoader}"
+}
+apply from: '../../gradle/module-layout.gradle'
+apply from: '../../gradle/render-adapter.gradle'
+
+tasks.named('distributionJar', Jar) {
+    archiveFileName = "AtomLib-Fabric-${atomlibTarget.minecraft}-v${project.version}.jar"
+}
+
+sourceSets {
+    renderProbe {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+tasks.register('renderProbeJar', Jar) {
+    from(sourceSets.renderProbe.output)
+    archiveClassifier = 'render-probe'
+    destinationDirectory = layout.buildDirectory.dir('render-probe')
+}
+
+def renderProbeFabricApi = configurations.detachedConfiguration(
+        dependencies.create("net.fabricmc.fabric-api:fabric-api:${atomlibTarget.fabricApi}") {
+            transitive = false
+        }
+)
+tasks.register('runRenderProbe', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from(tasks.named('distributionJar'), tasks.named('renderProbeJar'), renderProbeFabricApi)
+    runDir = layout.buildDirectory.dir('render-probe-run')
+    programArgs.addAll('--width', '640', '--height', '360', '--disableMultiplayer')
+}

@@ -88,7 +88,13 @@ if (!project.hasProperty('atomlibTargetKey')) {
     }
     tasks.named('javadoc') { options.encoding = 'UTF-8'; options.addBooleanOption('notimestamp', true) }
 
-    def production = tasks.named(atomlibTarget.loader == 'fabric' ? 'remapJar' : atomlibTarget.loader == 'forge' ? 'jarJar' : 'jar')
+    def productionTask = 'jar'
+    if (atomlibTarget.loader == 'fabric' && atomlibTarget.remap != false) {
+        productionTask = 'remapJar'
+    } else if (atomlibTarget.loader == 'forge') {
+        productionTask = 'jarJar'
+    }
+    def production = tasks.named(productionTask)
     production.configure { destinationDirectory = layout.buildDirectory.dir('intermediates') }
     if (atomlibTarget.loader == 'forge') {
         tasks.named('jar') { archiveClassifier = 'slim'; destinationDirectory = layout.buildDirectory.dir('intermediates') }
@@ -225,11 +231,14 @@ if (!project.hasProperty('atomlibTargetKey')) {
         workingDir atomlibRepoRoot
         commandLine((findProperty('pythonExecutable') ?: 'python').toString(), 'tools/verify_artifacts.py',
             dist.get().archiveFile.get().asFile.absolutePath, '--loader', atomlibTarget.loader,
-            '--version', project.version.toString(), '--skija', dependencyVersions.skija,
+            '--version', project.version.toString(), '--java', atomlibTarget.java, '--skija', dependencyVersions.skija,
             '--types', dependencyVersions.types, '--yoga', atomlibTarget.yoga,
             '--icu', dependencyVersions.icu4j,
             '--pom', layout.buildDirectory.file('publications/mavenJava/pom-default.xml').get().asFile.absolutePath,
             '--module', layout.buildDirectory.file('publications/mavenJava/module.json').get().asFile.absolutePath)
+        if (project.hasProperty('atomlibNativeManifest')) {
+            args '--native-manifest', atomlibNativeManifest
+        }
     }
     tasks.named('check') { dependsOn 'verifyArtifact' }
 }

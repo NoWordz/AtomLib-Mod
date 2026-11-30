@@ -2,6 +2,23 @@
 
 **当前独立发行版为 0.8.0。** [GitHub Release](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.0)
 
+## 2026-11-30 · Fabric 26.3 本地验收通过
+
+- 新平台使用 Java 25、Gradle 9.6.0、Loom 1.17.21、Loader 0.20.1 与 Yoga 3.4.3。GUI 桥迁移到 RenderPearl，ShaderC 输入输出使用显式位置。OpenGL 上下文由 SDL 绑定，Vulkan 继续使用 GPU 纹理与独立快照。原版物品图集采用当前版的显式渲染通道。
+- 干净构建的 Maven 主件、发行 JAR 与受测副本摘要一致。340 项公共测试、88 项隐藏 OpenGL、1 项坏着色器回退全部通过。三后端配套实机已验证即时关闭物品图标、设置切页和 SDL3 输入回放。用户通过既有 PCL2 入口完成实体桌面验收，正版公聊和 /msg 签名有配套专服回执。发行 JAR 已镜像到 D 盘平台目录并核对摘要。 [26.3 配套记录](D:/AtomChat-Backups/2026-11-29-fabric-26x-port/26.3-fabric/validation.md)
+
+## 2026-11-30 · Fabric 26.2 本地验收通过
+
+- 26.2 平台使用 Java 25、Gradle 9.5.1、Loom 1.17.21、Loader 0.20.1。初版 OpenGL 适配已编译并打包到本地配套 Maven。在默认 OpenGL 和 Iris + Photon 的真实世界里打开 AtomChat。
+- Vulkan GPU 路径使用独立的背景、快照和 Skija 输出纹理。开关面板、同帧原版物品、零 Alpha RGB 及模糊在实际客户端通过。Windows 全屏切换暴露消费者使用旧尺寸 GUI 层，已在 AtomChat 提交该层前检查尺寸，AtomLib 候选包保持同一摘要。 [26.2 证据](D:/AtomChat-Backups/2026-11-29-fabric-26x-port/26.2-fabric/validation.md)
+- AtomChat 最终候选搭配同一只 AtomLib JAR 通过真 Vulkan、默认 OpenGL 与 Iris + Photon 的实机对照、双向客户端联测与专服。配套包已镜像到 26.2 本地平台目录和现有 PCL2 测试入口。 [交付](D:/AtomChat-Backups/2026-11-29-fabric-26x-port/26.2-fabric/deployment.json)
+
+## 2026-11-29 · Fabric 26.1.2 本地验收通过
+
+- 新平台使用 Minecraft 官方名称和无重映射 Loom，工具链为 Java 25、Gradle 9.4.0、Loom 1.15.5、Fabric Loader 0.20.1。独立渲染探针使用 Fabric API 0.155.3+26.1.2。公共模块继续产出 Java 17 字节码。
+- 原版 GUI 层保留无混合的 RGBA 回传。物品桥在原版 `GuiItemAtlas` 绘制，静态内容可复用，同帧借用由 Skija 绘制回调归还。26.1.2 使用 Yoga 3.4.1，Windows 依赖随包提供，Linux 和 macOS 的离线包单独提供。
+- 本地构建、安装包检查与隐藏 OpenGL 回归见当站证据。同一对配套包已复测 Minecraft 普通客户端、实际 Iris + Photon、RGBA 回传和专服。两种客户端均通过 Windows 剪贴板、原生选图、全屏和焦点切换。 [当站证据](D:/AtomChat-Backups/2026-11-29-fabric-26x-port/26.1.2-fabric/atomlib-evidence) · [配套验收](D:/AtomChat-Backups/2026-11-29-fabric-26x-port/26.1.2-fabric/validation.md)
+
 ## 2026-11-29 · Fabric 1.21.11 纹理回传
 
 - GUI 分层回传完整的已合成 RGBA。Photon 将世界渲染成 Alpha 为零的像素时，动画里的面板颜色也能交回游戏。青柠主题固定场景六张图与参照零 RGB 像素差，实机使用 Photon 的开场和关闭均完成。340 项公共测试、86 项隐藏 OpenGL 测试及 1 项着色器回退测试通过。 [验收与配套部署](D:/AtomChat-Backups/2026-11-29-fabric-1.21.11-theme-avatar/validation.md)

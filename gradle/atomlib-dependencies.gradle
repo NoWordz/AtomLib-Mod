@@ -19,7 +19,15 @@ allprojects {
         // libraries (a stalled HEAD otherwise hides an available Yoga release).
         exclusiveContent {
             forRepository { maven { name = 'AtomLibCentral'; url = 'https://repo.maven.apache.org/maven2/' } }
-            filter { includeGroup 'org.lwjgl'; includeGroup 'io.github.humbleui' }
+            filter {
+                // Let Loom resolve Mojang's patched LWJGL builds from its game library repository.
+                if (atomlibTarget.remap == false) {
+                    includeVersionByRegex('org[.]lwjgl', '.*', '[0-9]+[.][0-9]+[.][0-9]+')
+                } else {
+                    includeGroup 'org.lwjgl'
+                }
+                includeGroup 'io.github.humbleui'
+            }
         }
     }
 }

@@ -1,5 +1,5 @@
 // The JSON lock also drives the offline packager. Generate a JDK-only runtime index.
-def nativeLock = file('../versions/native-artifacts.json')
+def nativeLock = rootProject.findProperty('atomlibNativeManifest') ?: file('../versions/native-artifacts.json')
 def targetYoga = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga :
         new groovy.json.JsonSlurper().parse(file('../versions/targets.json')).targets['1.20.1-forge'].yoga
 tasks.named('processResources') {

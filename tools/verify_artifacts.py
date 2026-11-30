@@ -26,9 +26,11 @@ SHIPPED_SHADERS = {f'assets/atomlib/shaders/backdrop/{name}':(_SHADER_ROOT/name)
 _NATIVE_LOCK = Path(__file__).resolve().parents[1] / 'versions/native-artifacts.json'
 
 
-def verify_native_manifest(jar, version, skija, yoga):
-    expected = json.loads(_NATIVE_LOCK.read_text(encoding='utf-8'))
+def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
+    expected = json.loads((native_manifest or _NATIVE_LOCK).read_text(encoding='utf-8'))
     if version != expected['release']:
+        if native_manifest:
+            raise ValueError('native manifest release differs from the mod version')
         return
     prefix = 'META-INF/atomlib/native-artifacts'
     if json.loads(jar.read(prefix + '.json')) != expected:
@@ -109,10 +111,12 @@ def expected_dependencies(skija, types, yoga):
     return result
 
 
-def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1', consumer=False):
+def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1',
+                    consumer=False, java=None, native_manifest=None):
     errors, classes, nested, modules = [], {}, {}, {}
     path = Path(path)
     expected = expected_dependencies(skija, types, yoga)
+    platform_java = java if java is not None else (17 if loader == 'forge' else 21)
 
     def error(message):
         errors.append(f'{path.name}: {message}')
@@ -179,7 +183,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                         error(f'LWJGL core or unrelated module: {here}')
                     if consumer and name.startswith(('io/github/humbleui/', 'org/lwjgl/', 'com/atom/lib/')):
                         error(f'consumer bundles library class: {here}')
-                    limit = 61 if depth or loader == 'forge' else 65
+                    limit = 61 if depth else platform_java + 44
                     if len(data) < 8 or data[:4] != b'\xca\xfe\xba\xbe' or struct.unpack('>H', data[6:8])[0] > limit:
                         error(f'bytecode exceeds Java {limit - 44}: {here}')
                 elif name.endswith(('.so', '.dylib')) or data.startswith((b'\x7fELF', b'\xcf\xfa\xed\xfe')):
@@ -201,7 +205,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
             if consumer:
                 return
             try:
-                verify_native_manifest(z, version, skija, yoga)
+                verify_native_manifest(z, version, skija, yoga, native_manifest)
             except (KeyError, TypeError, ValueError) as exc:
                 error(f'missing/invalid native manifest: {exc}')
             for name in SHIPPED_FONTS:
@@ -329,6 +333,7 @@ def main():
     parser.add_argument('jar', type=Path)
     parser.add_argument('--loader', choices=['forge','fabric','neoforge'], required=True)
     parser.add_argument('--version', default='0.3.0')
+    parser.add_argument('--java', type=int)
     parser.add_argument('--skija', default='0.143.18')
     parser.add_argument('--types', default='0.2.0')
     parser.add_argument('--icu', default='71.1')
@@ -336,8 +341,10 @@ def main():
     parser.add_argument('--pom', type=Path)
     parser.add_argument('--module', type=Path)
     parser.add_argument('--consumer', action='store_true')
+    parser.add_argument('--native-manifest', type=Path)
     args = parser.parse_args()
-    errors = verify_artifact(args.jar, loader=args.loader, version=args.version, skija=args.skija, types=args.types, yoga=args.yoga, consumer=args.consumer)
+    errors = verify_artifact(args.jar, loader=args.loader, version=args.version, skija=args.skija, types=args.types,
+                             yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest)
     if args.pom:
         errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu)
     if args.module:

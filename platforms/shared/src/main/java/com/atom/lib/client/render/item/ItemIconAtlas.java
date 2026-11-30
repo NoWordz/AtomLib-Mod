@@ -5,7 +5,6 @@ import java.nio.ByteBuffer;
 import java.util.*;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
-import static org.lwjgl.glfw.GLFW.glfwGetCurrentContext;
 import static org.lwjgl.opengl.GL33C.*;
 /** Library-owned offscreen storage with one optional, immutable model batch key. */
 public final class ItemIconAtlas implements AutoCloseable {
@@ -17,7 +16,7 @@ public final class ItemIconAtlas implements AutoCloseable {
         void draw(List<Tile> tiles, int width, int height, boolean replaceEntireAtlas);
     }
     private final SkijaRenderBridge bridge;
-    private final Thread thread=Thread.currentThread();private final long window=glfwGetCurrentContext();private final GLCapabilities capabilities=GL.getCapabilities();
+    private final Thread thread=Thread.currentThread();private final long window=GlContext.current();private final GLCapabilities capabilities=GL.getCapabilities();
     private int texture,fbo,depth,width,height,allocations;private long generation=1,lastFrame=Long.MIN_VALUE;private boolean closed;private ItemIconFrame active;
     private record StaticBatch(Object modelKey, List<Entry> requests, List<Tile> tiles, boolean vanillaModels) {}
     private StaticBatch staticBatch;
@@ -27,9 +26,9 @@ public final class ItemIconAtlas implements AutoCloseable {
     public int allocationCount(){check();return allocations;}
     long generation(){return generation;}
     int textureId(){return texture;}int framebufferId(){return fbo;}int depthId(){return depth;}
-    void check(){if(closed||Thread.currentThread()!=thread||window==0||glfwGetCurrentContext()!=window||GL.getCapabilities()!=capabilities)throw new IllegalStateException("Item icon atlas requires its live render context and thread");SkijaRenderBridge.assertOutsideSkijaPass();}
+    void check(){if(closed||Thread.currentThread()!=thread||window==0||GlContext.current()!=window||GL.getCapabilities()!=capabilities)throw new IllegalStateException("Item icon atlas requires its live render context and thread");SkijaRenderBridge.assertOutsideSkijaPass();}
     // Painting a handle occurs inside a Skija pass; only owner/context validity applies there.
-    void checkHandle(){if(closed||Thread.currentThread()!=thread||glfwGetCurrentContext()!=window||GL.getCapabilities()!=capabilities)throw new IllegalStateException("Item icon frame belongs to another or closed context");}
+    void checkHandle(){if(closed||Thread.currentThread()!=thread||GlContext.current()!=window||GL.getCapabilities()!=capabilities)throw new IllegalStateException("Item icon frame belongs to another or closed context");}
     public ItemIconFrame prepare(List<Entry> requests,long frameId,Pass pass){
         return prepare(requests, frameId, null, pass);
     }
@@ -39,8 +38,14 @@ public final class ItemIconAtlas implements AutoCloseable {
      * produce identical pixels. Pass null for animated or otherwise uncertain items.
      */
     public ItemIconFrame prepare(List<Entry> requests, long frameId, Object modelKey, Pass pass) {
+        return prepare(requests, frameId, modelKey, false, pass);
+    }
+
+    /** Use the full GL state scope and borrow the finished atlas during the supplied frame. */
+    public ItemIconFrame prepare(List<Entry> requests, long frameId, Object modelKey, boolean borrowInFrame, Pass pass) {
         Objects.requireNonNull(pass);
-        return prepare(requests, frameId, modelKey, (tiles, width, height, full) -> pass.draw(tiles, width, height), -1, -1, false);
+        return prepare(requests, frameId, modelKey, (tiles, width, height, full) -> pass.draw(tiles, width, height),
+                -1, -1, borrowInFrame);
     }
 
     /**

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "atomlib_render_probe",
+  "version": "1.0.0",
+  "environment": "client",
+  "depends": { "atomlib": "*" },
+  "mixins": ["atomlib-render-probe.mixins.json"]
+}

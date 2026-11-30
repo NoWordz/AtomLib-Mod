@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "atomlib",
+  "version": "${version}",
+  "name": "AtomLib",
+  "license": "Apache-2.0",
+  "environment": "*",
+  "mixins": [
+    "atomlib.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "com.atom.lib.platform.fabric.AtomLibClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "=26.3",
+    "java": ">=25"
+  },
+  "description": "Skija & Yoga for Minecraft.",
+  "authors": [
+    "E33EPUS",
+    "NoWordz"
+  ],
+  "contact": {
+    "homepage": "https://github.com/NoWordz/AtomLib-Mod",
+    "sources": "https://github.com/NoWordz/AtomLib-Mod",
+    "issues": "https://github.com/NoWordz/AtomLib-Mod/issues"
+  },
+  "icon": "atomlib.png"
+}

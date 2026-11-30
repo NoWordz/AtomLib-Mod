@@ -1,0 +1,245 @@
+// SPDX-License-Identifier: Apache-2.0
+package com.atom.lib.client.render;
+
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.ShaderType;
+import com.mojang.renderpearl.api.pipeline.UniformType;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
+import java.util.Objects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.render.TextureSetup;
+import net.minecraft.client.renderer.state.gui.BlitRenderState;
+import net.minecraft.client.renderer.state.gui.GuiRenderState;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import org.joml.Matrix3x2f;
+import org.joml.Vector4f;
+import static org.lwjgl.opengl.GL30C.*;
+
+/**
+ * A host-owned GPU surface for a Skija layer submitted to the 26.3 GUI.
+ * Paint once per layer per frame. The texture must stay live until that frame's
+ * GuiRenderer has consumed the submitted state.
+ */
+public final class GuiTextureLayer implements AutoCloseable {
+    private static final RenderPipeline REPLACEMENT = replacementPipeline("gui_replacement", false);
+    private static final RenderPipeline VULKAN_REPLACEMENT = replacementPipeline("gui_vulkan_replacement", true);
+
+    private static RenderPipeline replacementPipeline(String name, boolean needsBackdrop) {
+        var opaqueGui = RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND;
+        var builder = RenderPipeline.builder()
+                .withLocation(Identifier.fromNamespaceAndPath("atomlib", "pipeline/" + name))
+                .withVertexShader(opaqueGui.getShaders().get(ShaderType.VERTEX))
+                .withFragmentShader(Identifier.fromNamespaceAndPath("atomlib", "core/" + name))
+                .withVertexBinding(0, opaqueGui.getVertexFormatBinding(0))
+                .withPrimitiveTopology(opaqueGui.getPrimitiveTopology())
+                .withColorTargetState(ColorTargetState.DEFAULT);
+        opaqueGui.getBindGroupLayouts().forEach(builder::withBindGroupLayout);
+        if (needsBackdrop) builder.withBindGroupLayout(
+                BindGroupLayout.builder()
+                        .withUniform("Sampler1", UniformType.COMBINED_IMAGE_SAMPLER)
+                        .withUniform("Sampler2", UniformType.COMBINED_IMAGE_SAMPLER).build());
+        return builder.build();
+    }
+
+    private final String label;
+    private TextureTarget target;
+    private VulkanGuiBackend vulkan;
+    private GpuTexture input;
+    private GpuTexture output;
+    private GpuTexture blur;
+    private GpuTextureView inputView;
+    private GpuTextureView outputView;
+    private GpuTextureView blurView;
+    private VulkanGuiBackend.OutputSurface overlay;
+    private VulkanGuiBackend.OutputSurface blurOverlay;
+    private boolean drewBlur;
+    private boolean closed;
+
+    public GuiTextureLayer(String label) {
+        this.label = Objects.requireNonNull(label);
+    }
+
+    /** Paint in physical framebuffer coordinates and submit at the current GUI stratum. */
+    public void submit(GuiRenderState state, BorrowedFramePainter painter) {
+        Objects.requireNonNull(painter);
+        if (reserve(state) == null) return;
+        draw((canvas, frame) -> {
+            canvas.clear(0);
+            painter.paint(canvas, frame);
+        });
+    }
+
+    /**
+     * Reserve this stratum before GUI preparation. Clear or paint the returned
+     * texture before its draw starts and keep it live until submission ends.
+     */
+    public GpuTextureView reserve(GuiRenderState state) {
+        return reserve(state, RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA);
+    }
+
+    /** Replace already-composited RGBA, including visible RGB with zero host alpha. */
+    public GpuTextureView reserveReplacement(GuiRenderState state) {
+        return reserve(state, MinecraftRenderBridge.usesVulkan() ? VULKAN_REPLACEMENT : REPLACEMENT);
+    }
+
+    private GpuTextureView reserve(GuiRenderState state, RenderPipeline pipeline) {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        Objects.requireNonNull(state);
+        if (closed) throw new IllegalStateException("GUI texture layer is closed");
+        var minecraft = Minecraft.getInstance();
+        var main = minecraft.gameRenderer.mainRenderTarget();
+        int width = main.width;
+        int height = main.height;
+        if (width <= 0 || height <= 0) return null;
+        int scale = minecraft.getWindow().getGuiScale();
+        boolean usesVulkan = MinecraftRenderBridge.usesVulkan();
+        if (usesVulkan) {
+            ensureVulkanTextures(width, height, pipeline == VULKAN_REPLACEMENT);
+        } else if (target == null) {
+            target = new TextureTarget(label, width, height, GpuFormat.RGBA8_UNORM, null);
+        } else if (target.width != width || target.height != height) {
+            MinecraftRenderBridge.releaseTargetIfOpen(target);
+            target.resize(width, height);
+        }
+
+        // Vanilla's projection uses physical size / GUI scale, which can have a
+        // fractional last GUI unit. Extend UV with the rounded quad so a visible
+        // fragment still lands on its original pixel, including at odd sizes.
+        int guiWidth = Math.ceilDiv(width, scale);
+        int guiHeight = Math.ceilDiv(height, scale);
+        float uRight = (float) (guiWidth * scale) / width;
+        float vBottom = 1f - (float) (guiHeight * scale) / height;
+        var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
+        var view = usesVulkan ? outputView : target.getColorTextureView();
+        var textures = pipeline == VULKAN_REPLACEMENT
+                ? new TextureSetup(view, inputView, blurView, sampler, sampler, sampler)
+                : TextureSetup.singleTexture(view, sampler);
+        state.addGuiElement(new BlitRenderState(pipeline,
+                textures, new Matrix3x2f(), 0, 0, guiWidth, guiHeight,
+                0f, uRight, usesVulkan ? 0f : 1f, usesVulkan ? 1f - vBottom : vBottom, -1, null));
+        return view;
+    }
+
+    private void ensureVulkanTextures(int width, int height, boolean needsBackdrop) {
+        vulkan = MinecraftRenderBridge.get().vulkan();
+        var device = RenderSystem.getDevice();
+        if (output != null && (output.getWidth(0) != width || output.getHeight(0) != height)) dropVulkanTextures();
+        if (output == null) {
+            output = vulkan.newOutput(label + " overlay", width, height);
+            outputView = device.createTextureView(output);
+            overlay = vulkan.wrapOutput(output);
+        }
+        if (needsBackdrop && input == null) {
+            input = vulkan.newInput(label + " backdrop", width, height);
+            inputView = device.createTextureView(input);
+            blur = vulkan.newOutput(label + " blur", width, height);
+            blurView = device.createTextureView(blur);
+        }
+        drewBlur = false;
+    }
+
+    /** Initialize a replacement pass with the host pixels under its reserved stratum. */
+    public void copyMainColor() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        if (vulkan != null) {
+            vulkan.assertIdle();
+            if (input == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
+            RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(main.getColorTexture(), input,
+                    0, 0, 0, 0, 0, main.width, main.height);
+            return;
+        }
+        var target = requireTarget();
+        int read = glGetInteger(GL_READ_FRAMEBUFFER_BINDING);
+        int draw = glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);
+        boolean scissor = glIsEnabled(GL_SCISSOR_TEST);
+        try {
+            glDisable(GL_SCISSOR_TEST);
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, MinecraftRenderBridge.framebuffer(main).framebuffer());
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, MinecraftRenderBridge.framebuffer(target).framebuffer());
+            glBlitFramebuffer(0, 0, main.width, main.height, 0, 0, target.width, target.height,
+                    GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        } finally {
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, read);
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, draw);
+            if (scissor) glEnable(GL_SCISSOR_TEST);
+        }
+    }
+
+    public void clear() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        RenderSystem.getDevice().createCommandEncoder().clearColorTexture(
+                vulkan == null ? requireTarget().getColorTexture() : output, new Vector4f(0, 0, 0, 0));
+    }
+
+    /** Paint into the reserved texture before vanilla samples it. */
+    public void draw(BorrowedFramePainter painter) {
+        Objects.requireNonNull(painter);
+        if (vulkan == null) MinecraftRenderBridge.get().drawFrame(requireTarget(), painter);
+        else {
+            if (blur != null && !drewBlur) {
+                RenderSystem.getDevice().createCommandEncoder().clearColorTexture(blur, new Vector4f(0, 0, 0, 0));
+            }
+            vulkan.draw(output, overlay, painter);
+        }
+    }
+
+    /** Paint an RGB-only effect below Skija ink while keeping the original host alpha. */
+    public void drawVulkanBackdrop(BorrowedFramePainter painter) {
+        if (vulkan == null || blur == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
+        if (blurOverlay == null) blurOverlay = vulkan.wrapOutput(blur);
+        vulkan.draw(blur, blurOverlay, Objects.requireNonNull(painter), !drewBlur);
+        drewBlur = true;
+    }
+
+    private TextureTarget requireTarget() {
+        if (target == null) throw new IllegalStateException("No GUI texture layer is reserved");
+        return target;
+    }
+
+    /** Close after the last submitted frame has been consumed. */
+    @Override
+    public void close() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        if (closed) return;
+        if (vulkan != null) dropVulkanTextures();
+        if (target != null) {
+            MinecraftRenderBridge.releaseTargetIfOpen(target);
+            target.destroyBuffers();
+            target = null;
+        }
+        closed = true;
+    }
+
+    private void dropVulkanTextures() {
+        vulkan.drain();
+        if (overlay != null) overlay.close();
+        if (blurOverlay != null) blurOverlay.close();
+        if (outputView != null) outputView.close();
+        if (output != null) output.close();
+        if (inputView != null) inputView.close();
+        if (input != null) input.close();
+        if (blurView != null) blurView.close();
+        if (blur != null) blur.close();
+        overlay = null;
+        blurOverlay = null;
+        outputView = null;
+        output = null;
+        inputView = null;
+        input = null;
+        blurView = null;
+        blur = null;
+    }
+}

@@ -23,11 +23,10 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.concurrent.atomic.AtomicReference;
 import io.github.humbleui.skija.Image;
-import static org.lwjgl.glfw.GLFW.glfwGetCurrentContext;
 import static org.lwjgl.opengl.GL33C.*;
 
 /**
- * Owns one Skija DirectContext on one render thread and one GLFW context. The
+ * Owns one Skija DirectContext on one render thread and one native OpenGL context. The
  * framebuffer and its Canvas are borrowed; the host retains attachment ownership.
  */
 public final class SkijaRenderBridge implements AutoCloseable {
@@ -281,13 +280,13 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if(PAINTING.get()) throw new IllegalStateException("Recursive Skija pass, vanilla drawing or lifecycle change inside a Skija pass");
     }
     private void requireContext() {
-        long now=glfwGetCurrentContext();
-        if(now==0) throw new IllegalStateException("Bridge requires a current GLFW OpenGL context");
+        long now=GlContext.current();
+        if(now==0) throw new IllegalStateException("Bridge requires a current native OpenGL context");
         if(window!=0 && (now!=window || GL.getCapabilities()!=capabilities)) throw new IllegalStateException("Bridge belongs to another GL context; close it before destroying that context");
     }
     private void ensureContext() {
         if(context!=null) return;
-        long now=glfwGetCurrentContext();
+        long now=GlContext.current();
         synchronized(OWNERS) {
             SkijaRenderBridge other=OWNERS.get(now);
             if(other!=null && other!=this) throw new IllegalStateException("This GL context already has an AtomLib bridge");
