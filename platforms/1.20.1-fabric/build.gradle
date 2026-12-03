@@ -1,0 +1,15 @@
+plugins { id 'java-library'; id 'maven-publish'; id 'fabric-loom' version '1.7.4' }
+
+ext.atomlibTargetKey = '1.20.1-fabric'
+apply from: '../../gradle/atomlib-dependencies.gradle'
+dependencies {
+    minecraft "com.mojang:minecraft:${atomlibTarget.minecraft}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${atomlibTarget.fabricLoader}"
+}
+loom {
+    mixin { defaultRefmapName = 'atomlib.refmap.json' }
+}
+apply from: '../../gradle/module-layout.gradle'
+apply from: '../../gradle/render-adapter.gradle'
+sourceSets.main.java.srcDir '../shared/src/mojmap/java'
