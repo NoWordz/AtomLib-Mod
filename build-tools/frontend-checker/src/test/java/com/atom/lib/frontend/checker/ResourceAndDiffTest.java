@@ -60,6 +60,74 @@ class ResourceAndDiffTest {
         assertTrue(run(c,r).diagnostics().stream().anyMatch(x->x.startsWith("RESOURCE_CHANGED com/atom/lib/fonts/regular.otf")));
         assertThrows(IllegalArgumentException.class,()->config("escape","Map.of(\"font\",new Asset(AssetKind.FONT,\"classpath:../private.otf\",\"invalid\"))"));
     }
+    @Test void managedUiRejectsUnlistedArtAndKeepsOtherResourcesOutsideThePolicy() throws Exception {
+        Path current = config("current", "");
+        Path reviewed = config("reviewed", "");
+        for (Path config : List.of(current, reviewed)) {
+            Files.writeString(config, "managedUiRoots=assets/sample/textures/gui;assets/sample/font\n",
+                    StandardOpenOption.APPEND);
+            Files.write(config.resolveSibling("design.bin"), ProjectCheck.proposed(config));
+        }
+        Path resources = current.resolveSibling("src/main/resources");
+        Path item = resources.resolve("assets/sample/textures/item/allowed.png");
+        Files.createDirectories(item.getParent());
+        Files.write(item, new byte[]{1});
+        assertTrue(run(current, reviewed).ordinarySuccess());
+
+        String entry = "assets/sample/textures/gui/nested/new.png";
+        Path art = resources.resolve(entry);
+        Files.createDirectories(art.getParent());
+        Files.write(art, new byte[]{2});
+        var unlisted = run(current, reviewed);
+        assertTrue(unlisted.diagnostics().contains("UNREVIEWED_UI_RESOURCE " + entry), unlisted.toString());
+
+        for (Path config : List.of(current, reviewed)) {
+            pin(config, entry, new byte[]{2});
+        }
+        assertTrue(run(current, reviewed).ordinarySuccess());
+        Files.write(art, new byte[]{3});
+        var changed = run(current, reviewed);
+        assertTrue(changed.diagnostics().stream().anyMatch(x -> x.startsWith("RESOURCE_CHANGED " + entry)),
+                changed.toString());
+    }
+
+    @Test void latePackagedUiFilesStillNeedApprovedBytes() throws Exception {
+        String approvedPath = "assets/sample/textures/gui/approved.png";
+        String latePath = "assets/sample/textures/gui/late.png";
+        String missingPath = "assets/sample/textures/gui/omitted.png";
+        byte[] expected = {1, 2, 3};
+        var config = new Properties();
+        config.setProperty("managedUiRoots", "assets/sample/textures/gui");
+        config.setProperty("resource." + approvedPath, ProjectCheck.digest(expected));
+        config.setProperty("resource." + missingPath, ProjectCheck.digest(expected));
+        config.setProperty("resource.assets/sample/textures/gui/supplied-by-dependency.png",
+                ProjectCheck.digest(expected));
+        Path resourceRoot = tempResourceRoot(missingPath, expected);
+        Path archive = root.resolve("consumer.jar");
+        try (var zip = new java.util.zip.ZipOutputStream(Files.newOutputStream(archive))) {
+            for (var entry : Map.of(approvedPath, new byte[]{3, 2, 1}, latePath, expected,
+                    "assets/sample/textures/item/other.png", expected).entrySet()) {
+                zip.putNextEntry(new java.util.zip.ZipEntry(entry.getKey()));
+                zip.write(entry.getValue());
+                zip.closeEntry();
+            }
+        }
+        var errors = ManagedUiResources.inspectArchive(archive, config, List.of(resourceRoot));
+        assertEquals(3, errors.size(), errors.toString());
+        assertTrue(errors.stream().anyMatch(x -> x.startsWith("RESOURCE_CHANGED " + approvedPath)));
+        assertTrue(errors.stream().anyMatch(x -> x.startsWith("UNREVIEWED_UI_RESOURCE " + latePath)));
+        assertTrue(errors.stream().anyMatch(x -> x.startsWith("RESOURCE_MISSING " + missingPath)));
+        assertTrue(ManagedUiResources.inspectArchive(archive, new Properties(), List.of(resourceRoot)).isEmpty());
+    }
+
+    private Path tempResourceRoot(String entry, byte[] expected) throws Exception {
+        Path resourceRoot = root.resolve("owned-resources");
+        Path resource = resourceRoot.resolve(entry);
+        Files.createDirectories(resource.getParent());
+        Files.write(resource, expected);
+        return resourceRoot;
+    }
+
     @Test void candidateReportsNormalizedChangesAndAffectedConsumers()throws Exception {
         Path c=config("current",""),r=config("reviewed","");
         Path a=c.resolveSibling("Design.java");Files.writeString(a,Files.readString(a).replace("\"sample\",\"1\"","\"sample\",\"2\"").replace("new NumberValue(8,","new NumberValue(12,"));

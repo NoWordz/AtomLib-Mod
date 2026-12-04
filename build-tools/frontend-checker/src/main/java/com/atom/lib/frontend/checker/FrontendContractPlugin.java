@@ -26,7 +26,19 @@ public final class FrontendContractPlugin implements Plugin<Project> {
         project.getTasks().named("check").configure(t->t.dependsOn(normal));
         project.getTasks().matching(t->t.getName().equals("jar") || t.getName().equals("distributionJar") || t.getName().startsWith("publish") || t.getName().equals("remapJar") || t.getName().equals("jarJar")).configureEach(t->{t.dependsOn(normal);if(t instanceof org.gradle.api.tasks.bundling.AbstractArchiveTask archive){t.notCompatibleWithConfigurationCache("Frontend draft archive inspection uses the resolved source-set output catalog");t.doLast(ignored->{
             Set<String> forbidden=new HashSet<>();for(File folder:sourceSets.getByName("frontendDraft").getOutput())if(folder.isDirectory())for(File file:project.fileTree(folder).getFiles())forbidden.add(folder.toPath().relativize(file.toPath()).toString().replace('\\','/'));
-            try{var errors=DraftCheck.archive(archive.getArchiveFile().get().getAsFile().toPath(),forbidden);if(!errors.isEmpty())throw new GradleException(String.join("\n",errors));}catch(java.io.IOException e){throw new GradleException("MISSING_EVIDENCE production archive unreadable",e);}
+            try {
+                var archivePath = archive.getArchiveFile().get().getAsFile().toPath();
+                var errors = new ArrayList<>(DraftCheck.archive(archivePath, forbidden));
+                Properties approved = sceneSettings(config);
+                if ("2".equals(approved.getProperty("protocol"))) {
+                    // The source and scene tasks already admitted this exact configuration.
+                    var resources = main.getResources().getSrcDirs().stream().map(File::toPath).toList();
+                    errors.addAll(ManagedUiResources.inspectArchive(archivePath, approved, resources));
+                }
+                if (!errors.isEmpty()) throw new GradleException(String.join("\n", errors));
+            } catch (java.io.IOException e) {
+                throw new GradleException("Frontend archive verification failed: " + e.getMessage(), e);
+            }
         });}});
     }
     private org.gradle.api.tasks.TaskProvider<JavaExec> register(Project project,FrontendContractExtension config,String name,String mode) {
@@ -94,12 +106,16 @@ public final class FrontendContractPlugin implements Plugin<Project> {
             t.doFirst(ignored->{
                 if(config.getContract()==null)throw new GradleException("MISSING_EVIDENCE contract config required");
                 var main = sets.getByName("main");
-                var runtime = useTest ? main.getOutput().plus(test.getRuntimeClasspath()) : main.getRuntimeClasspath();
+                // Production classes must win when a test dependency declares the same type.
+                // The admitted entry point is separately required to be unique.
+                var runtime = useTest ? main.getOutput().plus(test.getOutput().getClassesDirs()).plus(test.getRuntimeClasspath())
+                    : main.getRuntimeClasspath();
                 List<String> args=new ArrayList<>(List.of("--config",config.getContract().getAbsolutePath(),"--java",t.getJavaLauncher().get().getExecutablePath().getAsFile().getAbsolutePath(),"--runtime-classpath",runtime.getAsPath(),"--output",project.getLayout().getBuildDirectory().file("frontend-contract-lock/current.fcs").get().getAsFile().getAbsolutePath(),"--report",project.getLayout().getBuildDirectory().file("frontend-contract-lock/scenes.txt").get().getAsFile().getAbsolutePath()));
                 if (useTest) {
                     Set<File> roots = new LinkedHashSet<>(test.getJava().getSrcDirs());
                     roots.addAll(test.getResources().getSrcDirs());
-                    args.addAll(List.of("--scene-test-roots", project.files(roots).getAsPath()));
+                    args.addAll(List.of("--scene-test-roots", project.files(roots).getAsPath(),
+                            "--scene-test-classes", test.getOutput().getClassesDirs().getAsPath()));
                 }
                 if (useAgent) args.addAll(List.of("--scene-agent", agentJar.get().getArchiveFile().get().getAsFile().getAbsolutePath()));
                 if(config.getReviewed()!=null)args.addAll(List.of("--reviewed",config.getReviewed().getAbsolutePath()));

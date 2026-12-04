@@ -1,16 +1,21 @@
 package com.atom.lib.frontend.checker;
 
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.*;
+import java.util.jar.JarFile;
+import java.util.regex.Pattern;
+import java.util.zip.ZipFile;
 import java.util.*;
 
 /** Independent process/capture gate, composed with source admission by the build adapter. */
 public final class SceneCheckerMain {
     private SceneCheckerMain(){}
     public static ProjectCheck.Result check(Path config,Path reviewed,String javaExecutable,String runtimeClasspath,Path output)throws Exception{
-        return check(config, reviewed, javaExecutable, runtimeClasspath, output, List.of(), null);
+        return check(config, reviewed, javaExecutable, runtimeClasspath, output, List.of(), List.of(), null);
     }
     static ProjectCheck.Result check(Path config,Path reviewed,String javaExecutable,String runtimeClasspath,Path output,
-                                     List<Path> testRoots, Path agent)throws Exception{
+                                     List<Path> testRoots, List<Path> testClasses, Path agent)throws Exception{
         Properties current=load(config),old=load(reviewed);
         if("1".equals(current.getProperty("protocol")))return new ProjectCheck.Result("PROTOTYPE_SOURCE_ONLY",List.of("NOT_ACTIVATED protocol 1 has no production scenario contract"));
         if(!"2".equals(current.getProperty("protocol"))||!"2".equals(old.getProperty("protocol")))return new ProjectCheck.Result("UNSUPPORTED",List.of("UNSUPPORTED scene protocol"));
@@ -26,7 +31,9 @@ public final class SceneCheckerMain {
         if (useTest) {
             var sourceErrors = checkTestInputs(old, testRoots, agent);
             if (!sourceErrors.isEmpty()) return new ProjectCheck.Result("INVALID", sourceErrors);
-        } else if (!testRoots.isEmpty() || agent != null) {
+            String ownerError = testRunnerOwner(main, pathList(runtimeClasspath), testClasses);
+            if (!ownerError.isEmpty()) return new ProjectCheck.Result("INVALID", List.of(ownerError));
+        } else if (!testRoots.isEmpty() || !testClasses.isEmpty() || agent != null) {
             return new ProjectCheck.Result("INVALID", List.of("UNREVIEWED_SCENE_CLASSPATH"));
         }
         var capture=SceneCaptureIO.read(safe(reviewed,reference));
@@ -79,6 +86,37 @@ public final class SceneCheckerMain {
         }
         return errors;
     }
+    static String testRunnerOwner(String main, List<Path> runtimeClasspath, List<Path> testClasses)
+            throws IOException {
+        String member = main.replace('.', '/') + ".class";
+        Set<Path> matches = new LinkedHashSet<>();
+        for (Path entry : runtimeClasspath) {
+            if (Files.isDirectory(entry) && Files.isRegularFile(entry.resolve(member))) {
+                Path owner = entry.toRealPath();
+                if (!entry.resolve(member).toRealPath().startsWith(owner)) {
+                    return "UNREVIEWED_SCENE_RUNNER " + main + " class escapes its output directory";
+                }
+                matches.add(owner);
+            } else if (Files.isRegularFile(entry)) {
+                try (var jar = new JarFile(entry.toFile(), false, ZipFile.OPEN_READ, Runtime.version())) {
+                    if (jar.getJarEntry(member) != null) matches.add(entry.toRealPath());
+                }
+            }
+        }
+        if (matches.isEmpty()) return "MISSING_SCENE_RUNNER " + main;
+        if (matches.size() != 1) return "AMBIGUOUS_SCENE_RUNNER " + main + " found in " + matches;
+        Path owner = matches.iterator().next();
+        for (Path root : testClasses) {
+            if (Files.isDirectory(root) && owner.equals(root.toRealPath())) return "";
+        }
+        return "UNREVIEWED_SCENE_RUNNER " + main + " loaded from " + owner;
+    }
+
+    private static List<Path> pathList(String paths) {
+        if (paths == null || paths.isBlank()) return List.of();
+        return Arrays.stream(paths.split(Pattern.quote(File.pathSeparator))).map(Path::of).toList();
+    }
+
     private static boolean isClassName(String value) {
         return value.matches("[a-zA-Z_$][a-zA-Z0-9_$]*(\\.[a-zA-Z_$][a-zA-Z0-9_$]*)*");
     }
@@ -96,10 +134,10 @@ public final class SceneCheckerMain {
             Path reviewed=options.containsKey("--reviewed")?Path.of(options.get("--reviewed")):null;
             if(options.containsKey("--reviewed-ref")){if(reviewed!=null)throw new IllegalArgumentException("ambiguous reviewed sources");reviewed=GitReviewedSource.materialize(Path.of(options.get("--reviewed-repo")),options.get("--reviewed-ref"),options.get("--reviewed-config"),report.toAbsolutePath().getParent().resolve("git-scene-inputs")).config();}
             if(reviewed==null)throw new IllegalArgumentException("MISSING_EVIDENCE independent reviewed scenario source");
-            String roots=options.get("--scene-test-roots");
-            List<Path> testRoots=roots==null?List.of():Arrays.stream(roots.split(java.util.regex.Pattern.quote(java.io.File.pathSeparator))).map(Path::of).toList();
+            List<Path> testRoots = pathList(options.get("--scene-test-roots"));
+            List<Path> testClasses = pathList(options.get("--scene-test-classes"));
             Path agent=options.containsKey("--scene-agent")?Path.of(options.get("--scene-agent")):null;
-            result=check(Path.of(options.get("--config")),reviewed,options.get("--java"),options.get("--runtime-classpath"),Path.of(options.get("--output")),testRoots,agent);
+            result=check(Path.of(options.get("--config")),reviewed,options.get("--java"),options.get("--runtime-classpath"),Path.of(options.get("--output")),testRoots,testClasses,agent);
         }catch(Exception e){result=new ProjectCheck.Result("INVALID",List.of("SCENE_CHECK_FAILED "+e.getMessage()));}
         String text="scope=PRODUCTION_SCENARIOS\nstatus="+result.status()+"\n"+String.join("\n",result.diagnostics())+"\n";Files.createDirectories(report.toAbsolutePath().getParent());Files.writeString(report,text);System.out.print(text);
         if(!Set.of("SCENARIOS_VALID","PROTOTYPE_SOURCE_ONLY").contains(result.status()))System.exit(2);

@@ -32,4 +32,19 @@ class SceneBuildGateTest {
         assertEquals(List.of("SCENE_INPUT_CHANGED app/SettingsScene.java"), SceneCheckerMain.checkTestInputs(reviewed,List.of(roots),null));
         assertEquals(List.of("MISSING_SCENE_TEST_CLASSPATH"),SceneCheckerMain.checkTestInputs(reviewed,List.of(),null));
     }
+    @Test void compiledTestRunnerMustBeUniqueAndComeFromTheReviewedSourceSet() throws Exception {
+        Path approved = Files.createDirectories(temp.resolve("test-classes/app"));
+        Path other = Files.createDirectories(temp.resolve("main-classes/app"));
+        Path classFile = approved.resolve("SettingsScene.class");
+        Files.write(classFile, new byte[]{1});
+        assertEquals("", SceneCheckerMain.testRunnerOwner("app.SettingsScene",
+                List.of(approved.getParent()), List.of(approved.getParent())));
+        Files.write(other.resolve(classFile.getFileName()), new byte[]{2});
+        assertTrue(SceneCheckerMain.testRunnerOwner("app.SettingsScene",
+                List.of(other.getParent(), approved.getParent()), List.of(approved.getParent()))
+                .startsWith("AMBIGUOUS_SCENE_RUNNER app.SettingsScene"));
+        assertTrue(SceneCheckerMain.testRunnerOwner("app.SettingsScene",
+                List.of(other.getParent()), List.of(approved.getParent()))
+                .startsWith("UNREVIEWED_SCENE_RUNNER app.SettingsScene"));
+    }
 }

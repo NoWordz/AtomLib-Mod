@@ -81,6 +81,28 @@ the default framebuffer or claim HDR/multisample support.
 
 `open(ModalDialog, Consumer<ModalCloseReason>)` 打开单层模态，`closeModal` 在无活动模态时幂等。关闭原因区分完成、取消、宿主关闭、失焦和坐标尺度变化。正常关闭后退场期间继续隔离底页；失焦、宿主关闭、坐标尺度变化和抛异常的关闭回调会释放会话所有权。焦点与滚动使用成功绘制的几何，画布保存栈在异常时恢复；不要缓存上帧布局来命中新的内容。保留已有 `ConfirmationDialog` 接口。
 
+## Managed UI resources
+
+A protocol 2 project can opt into resource admission with the reviewed configuration
+`managedUiRoots=assets/example/textures/gui;assets/example/font`. Each entry names
+a resource-root-relative subdirectory under `assets/<namespace>/`. Every file
+under the listed roots needs an approved `resource.<path>=<SHA-256>` entry.
+The ordinary Gradle source check inventories the configured production resource
+roots. Production archive tasks also inspect the files they actually packaged in
+the same directories and compare their bytes with the reviewed pins. Reviewed
+files in the project resource roots are also required in its archive. Resources
+supplied by dependencies keep their existing byte checks without requiring copies. Projects
+without the setting retain their existing resource checks.
+
+Keep managed colors in the design package as `Aspect.COLOR` families with
+`NumberValue` values in `Unit.ARGB`. Read those values from the admitted
+package in the rendering layer. The ordinary check compares the compiled package
+against the reviewed version, including palette values. For pixel regression,
+have the scene runner call the production painter on a deterministic rendering
+surface with fixed business inputs. For test-source runners, the Gradle adapter
+passes both source roots and compiled test output locations. The checker rejects
+missing or duplicate entry classes and runners outside that output.
+
 ## Frontend contract compatibility
 
 From AtomLib 0.7.1, newly compiled protocol 2 contracts bind

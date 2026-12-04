@@ -66,7 +66,12 @@ public final class ProjectCheck {
                                       List<Path> classpath, int release, List<Path> resourceRoots,
                                       List<Path> dependencyInputs) throws Exception {
         List<Path> resolved=new ArrayList<>(new LinkedHashSet<>(classpath));for(Path dependency:dependencyInputs)if(!resolved.contains(dependency))resolved.add(dependency);
-        if("2".equals(c.getProperty("protocol"))){var resources=ResourceCheck.inspect(com.atom.lib.frontend.contract.ContractCodec.decode(proposed),resourceRoots,resolved,c);if(!resources.diagnostics().isEmpty())return new Result("INVALID",resources.diagnostics());}
+        if ("2".equals(c.getProperty("protocol"))) {
+            var uiResources = ManagedUiResources.inspectSources(resourceRoots, c, r);
+            if (!uiResources.isEmpty()) return new Result("INVALID", uiResources);
+            var resources = ResourceCheck.inspect(ContractCodec.decode(proposed), resourceRoots, resolved, c);
+            if (!resources.diagnostics().isEmpty()) return new Result("INVALID", resources.diagnostics());
+        }
         // Reviewed policy stays authoritative even when the candidate edits its policy.
         Map<String,String> legacy=new TreeMap<>();
         for(String k:r.stringPropertyNames()) if(k.startsWith("legacy.")) legacy.put(k.substring(7),new String(Base64.getDecoder().decode(r.getProperty(k)),java.nio.charset.StandardCharsets.UTF_8));
