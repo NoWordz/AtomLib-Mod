@@ -36,7 +36,11 @@ public final class MinecraftRenderBridge implements AutoCloseable {
     /** Explicit source and destination supports a host's own HUD/cache stage. */
     public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId);}
     public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId,float maxLuminance){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId,maxLuminance);}
-    private MinecraftRenderBridge() { }
+    private MinecraftRenderBridge() {
+        if (System.getProperty("atomlib.bridge.fastState") == null) {
+            SkijaRenderBridge.setFastState(true);
+        }
+    }
 
     public static MinecraftRenderBridge get() {
         RenderSystem.assertOnRenderThread();

@@ -60,6 +60,7 @@ public final class GlStateScope implements AutoCloseable {
      * with more than 12 samplers would otherwise leave a binding behind.
      */
     private static volatile int SLIM_TEXTURE_UNITS = Integer.getInteger("atomlib.glscope.units", 0);
+    private static volatile boolean directTextureState = !Boolean.getBoolean("atomlib.replay.legacyTextureState");
     private static final AtomicLong TOTAL_CAPTURE_CALLS = new AtomicLong();
     private static final AtomicLong TOTAL_RESTORE_CALLS = new AtomicLong();
     private static volatile int lastCaptureCalls, lastRestoreCalls;
@@ -98,6 +99,7 @@ public final class GlStateScope implements AutoCloseable {
     static boolean verifySlimEnabled() { return VERIFY_SLIM; }
     static void setLogCalls(boolean value) { logCalls = value; }
     static void setSlimTextureUnits(int value) { SLIM_TEXTURE_UNITS = value; }
+    static void setDirectTextureState(boolean value) { directTextureState = value; }
     static int lastCaptureCalls() { return lastCaptureCalls; }
     static int lastRestoreCalls() { return lastRestoreCalls; }
     static long totalCaptureCalls() { return TOTAL_CAPTURE_CALLS.get(); }
@@ -185,6 +187,7 @@ public final class GlStateScope implements AutoCloseable {
     private final int[] unwatchedUnits;
     private final int[] samplers;
     private final boolean hasSamplers, hasPipeline, hasIndexedBlend;
+    private final boolean directTextures, bulkSamplers;
     private final int pipeline;
     private final float[] blendColor, clearColor;
     private final double[] depthRange;
@@ -326,15 +329,27 @@ public final class GlStateScope implements AutoCloseable {
         // then reports the ones the configured tier would have missed.
         textureUnits=verifySlim ? allUnits(unitCount) : tierUnits;
         unwatchedUnits=verifySlim ? complement(unitCount,tierUnits) : new int[0];
+        directTextures = boundary == Boundary.SKIA && directTextureState && capabilities.GL_EXT_direct_state_access;
+        bulkSamplers = boundary == Boundary.SKIA && directTextureState && hasSamplers
+                && (capabilities.OpenGL44 || capabilities.GL_ARB_multi_bind)
+                && textureUnits.length > 0 && textureUnits[textureUnits.length - 1] - textureUnits[0] == textureUnits.length - 1;
         textures=new int[textureUnits.length][textureBindingNames.length];samplers=new int[textureUnits.length];
         try {
             for(int pos=0;pos<textureUnits.length;pos++) {
-                glActiveTexture(GL_TEXTURE0+textureUnits[pos]);
-                for(int i=0;i<textureBindingNames.length;i++) textures[pos][i]=glGetInteger(textureBindingNames[i]);
-                if(hasSamplers) samplers[pos]=glGetIntegeri(GL_SAMPLER_BINDING,textureUnits[pos]);
-                spend(1+textureBindingNames.length+(hasSamplers?1:0));
+                int unit = textureUnits[pos];
+                if (!directTextures) { glActiveTexture(GL_TEXTURE0 + unit); spend(1); }
+                for (int i = 0; i < textureBindingNames.length; i++) {
+                    int binding = textureBindingNames[i];
+                    textures[pos][i] = directTextures
+                            ? org.lwjgl.opengl.EXTDirectStateAccess.glGetIntegerIndexedEXT(binding, unit)
+                            : glGetInteger(binding);
+                }
+                if(hasSamplers) samplers[pos]=glGetIntegeri(GL_SAMPLER_BINDING,unit);
+                spend(textureBindingNames.length+(hasSamplers?1:0));
             }
-        } finally { glActiveTexture(activeTexture);spend(1); }
+        } finally {
+            if (!directTextures) { glActiveTexture(activeTexture); spend(1); }
+        }
         indexedUniform=indexedStateIsUniform();
         captureCalls=calls;calls=0;
         lastCaptureCalls=captureCalls;TOTAL_CAPTURE_CALLS.addAndGet(captureCalls);
@@ -460,10 +475,22 @@ public final class GlStateScope implements AutoCloseable {
         for(int i=0;i<buffers.length;i++) glBindBuffer(BUFFER_TARGETS[i],buffers[i]);spend(buffers.length);
         for(int i=0;i<pixelStores.length;i++) glPixelStorei(PIXEL_STORES[i],pixelStores[i]);spend(pixelStores.length);
         for(int pos=0;pos<textureUnits.length;pos++) {
-            glActiveTexture(GL_TEXTURE0+textureUnits[pos]);
-            for(int i=0;i<textureTargets.length;i++) glBindTexture(textureTargets[i],textures[pos][i]);
-            if(hasSamplers) glBindSampler(textureUnits[pos],samplers[pos]);
-            spend(1+textureTargets.length+(hasSamplers?1:0));
+            int unit = textureUnits[pos];
+            int active = GL_TEXTURE0 + unit;
+            if (!directTextures) { glActiveTexture(active); spend(1); }
+            for (int i = 0; i < textureTargets.length; i++) {
+                if (directTextures) {
+                    org.lwjgl.opengl.EXTDirectStateAccess.glBindMultiTextureEXT(active, textureTargets[i], textures[pos][i]);
+                } else {
+                    glBindTexture(textureTargets[i], textures[pos][i]);
+                }
+            }
+            if (hasSamplers && !bulkSamplers) { glBindSampler(unit, samplers[pos]); spend(1); }
+            spend(textureTargets.length);
+        }
+        if (bulkSamplers) {
+            org.lwjgl.opengl.ARBMultiBind.glBindSamplers(textureUnits[0], samplers);
+            spend(1);
         }
         glActiveTexture(activeTexture);spend(1);
         closed=true;stack.pop();if(stack.isEmpty()) SCOPES.remove();
