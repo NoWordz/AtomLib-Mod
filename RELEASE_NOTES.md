@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.8.1
+
+- 模组开发者可登记受管 UI 素材，让构建检查拦住未经审定的新增和换图。
+- 前端画面回归现在会校验场景入口，并优先加载游戏实际使用的绘制代码。
+
+----
+
+- Mod developers can register managed UI assets so builds catch unreviewed additions and replacements.
+- Frontend visual regression checks now verify the scene entry point and give the game's production painter priority.
+
 ## v0.8.0
 
 **新增**

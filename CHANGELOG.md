@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.8.1
+
+**新增**
+
+- 前端契约可登记受管 UI 素材目录，源码与成品检查会识别未审定、已改动或漏装的项目素材。
+- 前端契约文档补充审定调色板和生产 Skija 绘制回归的接入方法。
+
+**修复**
+
+- 前端场景检查会验证入口来自已审定的测试输出，并拒绝运行类路径上的同名入口。
+- 前端场景回放优先加载生产绘制类，防止测试同名类遮蔽实际实现。
+
+----
+
+**Added**
+
+- Frontend contracts can register managed UI resource directories so source and artifact checks detect unreviewed, modified or missing project assets.
+- Documented how to use a reviewed palette and test the production Skija painter.
+
+**Fixed**
+
+- Frontend scene checks verify that the entry point comes from the reviewed test output and reject duplicate entry classes on the runtime classpath.
+- Scene replays load production painters first so same-named test classes cannot mask the actual implementation.
+
 ## v0.8.0
 
 **新增**
