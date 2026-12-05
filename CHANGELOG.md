@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.8.2
+
+**新增**
+
+- Android x64 和 ARM64 客户端按 JVM 架构从 Maven 镜像或 Maven Central 下载 Skija，校验后复用本地缓存。
+- 安装 JAR 内置与各 Minecraft 目标配套的 Android Yoga 原生库。
+
+----
+
+**Added**
+
+- Android x64 and ARM64 clients download Skija for their JVM from a Maven mirror or Maven Central and reuse the verified local copy.
+- Installation JARs bundle Android Yoga natives matching each Minecraft target.
+
 ## v0.8.1
 
 **新增**

@@ -1,6 +1,7 @@
 """Validate final loader jars recursively; never load Java classes or native code."""
 import argparse
 from collections import Counter
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -24,18 +25,32 @@ _SHADER_ROOT = Path(__file__).resolve().parents[1]/'platforms/shared/src/main/re
 SHIPPED_SHADERS = {f'assets/atomlib/shaders/backdrop/{name}':(_SHADER_ROOT/name).read_bytes()
                    for name in ('fullscreen.vert','kawase.frag','composite.frag')}
 _NATIVE_LOCK = Path(__file__).resolve().parents[1] / 'versions/native-artifacts.json'
+_ANDROID_LOCK = _NATIVE_LOCK.with_name('android-native-artifacts.json')
+_ANDROID_YOGA = {f'META-INF/atomlib/android/{arch}/liblwjgl_yoga.so': machine
+                 for arch, machine in (('arm64', 183), ('x64', 62))}
+_ANDROID_LICENSES = ('libcxx', 'libcxxabi', 'libunwind', 'compiler-rt')
+
+
+def read_native_index(jar):
+    index = {}
+    for line in jar.read('META-INF/atomlib/native-artifacts.properties').decode('ascii').splitlines():
+        key, sep, value = line.partition('=')
+        if not sep or not re.fullmatch(r'[A-Za-z0-9_.-]+', key) or '\\' in value or key in index:
+            raise ValueError(f'invalid or duplicate native index key: {key!r}')
+        index[key] = value
+    return index
 
 
 def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
     expected = json.loads((native_manifest or _NATIVE_LOCK).read_text(encoding='utf-8'))
     if version != expected['release']:
-        if native_manifest:
+        if native_manifest or _ANDROID_YOGA.keys() & set(jar.namelist()):
             raise ValueError('native manifest release differs from the mod version')
         return
     prefix = 'META-INF/atomlib/native-artifacts'
     if json.loads(jar.read(prefix + '.json')) != expected:
         raise ValueError('packaged native manifest differs from the versioned lock')
-    index = dict(line.split('=', 1) for line in jar.read(prefix + '.properties').decode('ascii').splitlines())
+    index = read_native_index(jar)
     if index.get('yogaVersion') != yoga:
         raise ValueError(f'native index does not select Yoga {yoga}')
     for platform, plan in expected['platforms'].items():
@@ -56,6 +71,38 @@ def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
                              entries=','.join(f'{platform}.{name}' for name in artifacts))
         if any(index.get(f'{platform}.bundle.{field}') != str(value) for field, value in bundle_fields.items()):
             raise ValueError(f'native bundle index differs from the lock for {platform}')
+
+
+def verify_android_natives(jar, entries, version, skija, yoga):
+    expected = json.loads(_ANDROID_LOCK.read_text(encoding='utf-8'))
+    if version != expected['release'] and not (_ANDROID_YOGA.keys() & entries.keys()):
+        return
+    index = read_native_index(jar)
+    for component in _ANDROID_LICENSES:
+        if entries[f'META-INF/licenses/Android-NDK-{component}-LICENSE.txt'] != 1:
+            raise ValueError(f'missing or duplicate Android NDK notice for {component}')
+    if index['yogaVersion'] != yoga:
+        raise ValueError(f'native index does not select Yoga {yoga}')
+    for platform, plan in expected['platforms'].items():
+        if plan['skija']['version'] != skija or not plan['skija']['urls']:
+            raise ValueError(f'Android Skija source invalid for {platform}')
+        for key, artifact in (('skija', plan['skija']), (f'yoga.{yoga}', plan['yoga'][yoga])):
+            fields = {field: artifact[field] for field in ('size', 'sha256') if field in artifact}
+            if 'urls' in artifact:
+                fields['urls'] = ','.join(artifact['urls'])
+            file = artifact['file']
+            fields.update(path=file['path'], packPath=file['packPath'])
+            fields.update({f'file.{field}': file[field] for field in ('size', 'sha256')})
+            if any(index.get(f'{platform}.{key}.{field}') != str(value) for field, value in fields.items()):
+                raise ValueError(f'Android native index differs from the lock for {platform}.{key}')
+        file = plan['yoga'][yoga]['file']
+        if entries[file['path']] != 1:
+            raise ValueError(f'missing or duplicate bundled Android Yoga for {platform}')
+        data = jar.read(file['path'])
+        if len(data) != file['size'] or hashlib.sha256(data).hexdigest() != file['sha256']:
+            raise ValueError(f'bundled Android Yoga differs from the lock for {platform}')
+        if data[:6] != b'\x7fELF\x02\x01' or struct.unpack_from('<H', data, 18)[0] != _ANDROID_YOGA[file['path']]:
+            raise ValueError(f'bundled Android Yoga architecture mismatch for {platform}')
 
 
 def module_name(data):
@@ -187,7 +234,8 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                     if len(data) < 8 or data[:4] != b'\xca\xfe\xba\xbe' or struct.unpack('>H', data[6:8])[0] > limit:
                         error(f'bytecode exceeds Java {limit - 44}: {here}')
                 elif name.endswith(('.so', '.dylib')) or data.startswith((b'\x7fELF', b'\xcf\xfa\xed\xfe')):
-                    error(f'unsupported native: {here}')
+                    if depth or consumer or name not in _ANDROID_YOGA:
+                        error(f'unsupported native: {here}')
                 elif name.lower().endswith('.dll'):
                     arch = 'arm64' if '/arm64/' in name else 'x64' if '/x64/' in name else None
                     wanted = 0xaa64 if arch == 'arm64' else 0x8664
@@ -206,6 +254,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                 return
             try:
                 verify_native_manifest(z, version, skija, yoga, native_manifest)
+                verify_android_natives(z, entries, version, skija, yoga)
             except (KeyError, TypeError, ValueError) as exc:
                 error(f'missing/invalid native manifest: {exc}')
             for name in SHIPPED_FONTS:

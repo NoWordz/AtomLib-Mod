@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.8.2
+
+- Android x64 和 ARM64 客户端首次启动时自动下载 Skija，Yoga 随安装 JAR 提供。
+
+----
+
+- Android x64 and ARM64 clients download Skija on first launch. The installation JAR includes Yoga.
+
 ## v0.8.1
 
 - 模组开发者可登记受管 UI 素材，让构建检查拦住未经审定的新增和换图。

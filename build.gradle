@@ -36,6 +36,14 @@ subprojects {
         }
     }
 }
+project(':runtime') {
+    tasks.named('jar') {
+        from(rootProject.file('licenses')) {
+            include 'Android-NDK-*-LICENSE.txt', 'LWJGL-3.3.1-BSD-3-Clause.txt', 'Yoga-upstream-MIT.txt'
+            into 'META-INF/licenses'
+        }
+    }
+}
 project(':ui') {
     tasks.named('jar') { from(rootProject.file('licenses/AtomChat-MIT.txt')) { into 'META-INF/licenses' } }
     tasks.named('sourcesJar') { from(rootProject.file('licenses/AtomChat-MIT.txt')) { into 'META-INF/licenses' } }

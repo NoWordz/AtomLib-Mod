@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "release": "0.8.2",
+  "platforms": {
+    "android-arm64": {
+      "skija": {
+        "version": "0.143.18",
+        "size": 11941027,
+        "sha256": "a166e1e37099d5a8c9bc757d5f6bb9dd18f5396be7fc711ee97678b48980b144",
+        "urls": [
+          "https://maven.aliyun.com/repository/central/io/github/humbleui/skija-android-arm64/0.143.18/skija-android-arm64-0.143.18.jar",
+          "https://repo.maven.apache.org/maven2/io/github/humbleui/skija-android-arm64/0.143.18/skija-android-arm64-0.143.18.jar"
+        ],
+        "file": {
+          "path": "io/github/humbleui/skija/android/arm64/libskija.so",
+          "packPath": "skija/0.143.18/libskija.so",
+          "size": 34604112,
+          "sha256": "6b3fdb0ee486545e78e263e39e78e240d17f93c15f290abeb9bfc287bf025aae"
+        }
+      },
+      "yoga": {
+        "3.3.1": {
+          "file": {
+            "path": "META-INF/atomlib/android/arm64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.3.1/liblwjgl_yoga.so",
+            "size": 411528,
+            "sha256": "b21eb9461d1e42f3efad057dfcc0ad7d878a3cbabac8c176cbc1b8b732546b13"
+          }
+        },
+        "3.3.3": {
+          "file": {
+            "path": "META-INF/atomlib/android/arm64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.3.3/liblwjgl_yoga.so",
+            "size": 411448,
+            "sha256": "c7d95d7915d425807c900a4acce1b6e7263faa1bb4f2ddfce7813806d06ba3f0"
+          }
+        },
+        "3.4.1": {
+          "file": {
+            "path": "META-INF/atomlib/android/arm64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.4.1/liblwjgl_yoga.so",
+            "size": 410784,
+            "sha256": "84957bfc687b4e791e1c2c165d83d5bc3a49ae7235d44b2baedfd0571b9926cf"
+          }
+        },
+        "3.4.3": {
+          "file": {
+            "path": "META-INF/atomlib/android/arm64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.4.3/liblwjgl_yoga.so",
+            "size": 410784,
+            "sha256": "84957bfc687b4e791e1c2c165d83d5bc3a49ae7235d44b2baedfd0571b9926cf"
+          }
+        }
+      }
+    },
+    "android-x64": {
+      "skija": {
+        "version": "0.143.18",
+        "size": 12167411,
+        "sha256": "c27d709ef7c5f308b1d404b6c41d697a5a2874bc816969ef37ee56cf5f3cf191",
+        "urls": [
+          "https://maven.aliyun.com/repository/central/io/github/humbleui/skija-android-x64/0.143.18/skija-android-x64-0.143.18.jar",
+          "https://repo.maven.apache.org/maven2/io/github/humbleui/skija-android-x64/0.143.18/skija-android-x64-0.143.18.jar"
+        ],
+        "file": {
+          "path": "io/github/humbleui/skija/android/x64/libskija.so",
+          "packPath": "skija/0.143.18/libskija.so",
+          "size": 34607736,
+          "sha256": "ad976136cc796b48d2e22fad4f102d6730f91b1b865f8218d7fc639a2b2051f5"
+        }
+      },
+      "yoga": {
+        "3.3.1": {
+          "file": {
+            "path": "META-INF/atomlib/android/x64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.3.1/liblwjgl_yoga.so",
+            "size": 397688,
+            "sha256": "f92685b7206cf863c360deec4eedbd3e5655cd774a24063450222a6ac92437f8"
+          }
+        },
+        "3.3.3": {
+          "file": {
+            "path": "META-INF/atomlib/android/x64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.3.3/liblwjgl_yoga.so",
+            "size": 396744,
+            "sha256": "ca9b2bef02c12598fb954a4760ed545f012c21150c8e3d4f223499d33170f354"
+          }
+        },
+        "3.4.1": {
+          "file": {
+            "path": "META-INF/atomlib/android/x64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.4.1/liblwjgl_yoga.so",
+            "size": 416832,
+            "sha256": "a9261f2701dd5c1083503a003534ab38cba2154f9e6c743488d231c50a701049"
+          }
+        },
+        "3.4.3": {
+          "file": {
+            "path": "META-INF/atomlib/android/x64/liblwjgl_yoga.so",
+            "packPath": "yoga/3.4.3/liblwjgl_yoga.so",
+            "size": 416832,
+            "sha256": "a9261f2701dd5c1083503a003534ab38cba2154f9e6c743488d231c50a701049"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.7.0",
+  "release": "0.8.2",
   "platforms": {
     "linux-x64": {
       "skija": {

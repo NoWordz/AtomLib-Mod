@@ -10,6 +10,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.URI;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
@@ -189,6 +191,57 @@ class NativeCacheTest {
         assertEquals("macos-x64", NativePlatform.detect("Mac OS X", "x86_64", "OpenJDK", "", false).id());
         assertThrows(IOException.class, () -> NativePlatform.detect("Linux", "armv7", "OpenJDK", "", false));
         assertThrows(IOException.class, () -> NativePlatform.detect("FreeBSD", "amd64", "OpenJDK", "", false));
+    }
+
+    @Test void androidManifestDownloadsSkijaForTheDetectedJvm() throws Exception {
+        for (String architecture : List.of("aarch64", "amd64")) {
+            String abi = architecture.equals("aarch64") ? "arm64" : "x64";
+            var platform = NativePlatform.detect("Linux", architecture, "OpenJDK", "", true);
+            var plan = NativeManifest.load(platform, false, false);
+            assertEquals(1, plan.artifacts().size());
+            var skija = plan.artifacts().get(0);
+            assertEquals(List.of("maven.aliyun.com", "repo.maven.apache.org"),
+                    skija.sources().stream().map(URI::getHost).toList());
+            for (URI source : skija.sources()) {
+                assertTrue(source.getPath().endsWith("/skija-android-" + abi + "-0.143.18.jar"), source.toString());
+            }
+            assertEquals("io/github/humbleui/skija/android/" + abi + "/libskija.so",
+                    skija.entries().get(0).jarPath());
+            assertTrue(NativeManifest.load(platform, true, true).artifacts().isEmpty());
+        }
+    }
+
+    @Test void installsAndRepairsTheBundledYogaForEachAndroidArchitecture() throws Exception {
+        for (String abi : List.of("arm64", "x64")) {
+            var platform = new NativePlatform("android", abi);
+            var plan = NativeManifest.load(platform, true, false);
+            assertTrue(plan.artifacts().isEmpty());
+            assertNull(NativeManifest.load(platform, false, true).bundledYoga());
+            var cache = new NativeCache(temp, platform.id());
+            var yoga = plan.bundledYoga();
+            Path installed = cache.installBundled(yoga, Duration.ofSeconds(2));
+            var binary = ByteBuffer.wrap(Files.readAllBytes(installed)).order(ByteOrder.LITTLE_ENDIAN);
+            assertEquals(0x464c457f, binary.getInt(0));
+            assertEquals(abi.equals("arm64") ? 183 : 62, binary.getShort(18));
+            Files.write(installed, new byte[]{1, 2, 3});
+            assertEquals(installed, cache.installBundled(yoga, Duration.ofSeconds(2)));
+            assertEquals(yoga.blob(), blob(Files.readAllBytes(installed)));
+        }
+    }
+
+    @Test void androidNativesStayInsideTheLaunchersPrivateStorage() throws Exception {
+        Path data = Files.createDirectory(temp.resolve("data")).toRealPath();
+        Path runtime = Files.createDirectory(data.resolve("jre"));
+        Path appCache = Files.createDirectory(data.resolve("cache"));
+        Path shared = Files.createDirectory(temp.resolve("shared"));
+        var internal = Path.of("atomlib", "natives");
+        assertEquals(runtime.resolve(internal), NativePlatform.androidCacheDirectory(data, runtime.toString(), appCache.toString()));
+        assertEquals(appCache.resolve(internal), NativePlatform.androidCacheDirectory(data, shared.toString(), appCache.toString()));
+        Path blockedRuntime = Files.createDirectory(data.resolve("blocked-runtime"));
+        Files.createFile(blockedRuntime.resolve("atomlib"));
+        assertEquals(appCache.resolve(internal), NativePlatform.androidCacheDirectory(data, blockedRuntime.toString(), appCache.toString()));
+        assertThrows(IOException.class, () -> NativePlatform.androidCacheDirectory(data, shared.toString(), ""));
+        assertEquals(shared.resolve("atomlib/natives"), new NativePlatform("linux", "x64").cacheDirectory(shared));
     }
 
     private CompletableFuture<Path> prepareInBackground(NativeManifest.Archive artifact) {

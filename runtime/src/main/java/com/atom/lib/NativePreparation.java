@@ -20,6 +20,10 @@ public final class NativePreparation {
         public Status(State state, String platform, String detail, Throwable failure) {
             this(state, platform, detail, failure, state == State.FAILED);
         }
+
+        public boolean supportsOfflineImport() {
+            return !platform.startsWith("android-");
+        }
     }
 
     public static Status status() { return ClientNatives.status(); }

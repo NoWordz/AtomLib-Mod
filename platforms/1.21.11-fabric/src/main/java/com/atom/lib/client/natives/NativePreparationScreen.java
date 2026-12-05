@@ -49,10 +49,11 @@ public final class NativePreparationScreen extends Screen {
         zip.setMaxLength(4096);
         zip.setValue(previous);
         addRenderableWidget(zip);
+        int retryX = width / 2 - (NativePreparation.status().supportsOfflineImport() ? 103 : 50);
         retry = addRenderableWidget(Button.builder(translatableWithFallback("atomlib.natives.retry", "Retry"), button -> {
             inputError = null;
             NativePreparation.retry();
-        }).bounds(width / 2 - 103, height / 2 + 25, 100, 20).build());
+        }).bounds(retryX, height / 2 + 25, 100, 20).build());
         importZip = addRenderableWidget(Button.builder(translatableWithFallback("atomlib.natives.import", "Import ZIP"), button -> importZip())
                 .bounds(width / 2 + 3, height / 2 + 25, 100, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.back"), button -> onClose())
@@ -79,10 +80,13 @@ public final class NativePreparationScreen extends Screen {
     }
 
     private void refresh() {
-        boolean failed = NativePreparation.status().retryable();
-        retry.active = failed;
-        importZip.active = failed && !zip.getValue().isBlank();
-        zip.setEditable(failed);
+        var status = NativePreparation.status();
+        boolean canImport = status.supportsOfflineImport();
+        retry.active = status.retryable();
+        importZip.visible = canImport;
+        importZip.active = canImport && status.retryable() && !zip.getValue().isBlank();
+        zip.setVisible(canImport);
+        zip.setEditable(canImport && status.retryable());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {

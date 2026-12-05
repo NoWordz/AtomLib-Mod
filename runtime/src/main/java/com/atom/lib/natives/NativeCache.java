@@ -49,6 +49,22 @@ final class NativeCache {
         }
     }
 
+    Path installBundled(Entry entry, Duration timeout) throws IOException {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        Path target = entry.cachePath(root);
+        if (verified(target, entry.blob(), deadline)) return target;
+        Files.createDirectories(target.getParent());
+        Path staged = Files.createTempFile(target.getParent(), ".bundled-", ".part");
+        try (InputStream input = NativeCache.class.getResourceAsStream("/" + entry.jarPath())) {
+            if (input == null) throw new IOException("Bundled AtomLib native is missing: " + entry.jarPath());
+            verifyStream(input, staged, entry.blob(), deadline);
+            Files.move(staged, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            return target;
+        } finally {
+            Files.deleteIfExists(staged);
+        }
+    }
+
     private Map<Entry, Path> prepareLocked(List<Archive> artifacts, Archive bundle, Path offlineZip,
                                             NativePreparation.Source mode, Consumer<String> progress, long deadline)
             throws IOException, InterruptedException {
@@ -74,7 +90,8 @@ final class NativeCache {
                 }
                 if (missing.isEmpty()) return result;
                 if (mode == NativePreparation.Source.OFFLINE) {
-                    throw new IOException("Native cache missing or damaged. Import the matching offline ZIP.");
+                throw new IOException(bundle == null ? "Native cache missing or damaged. Select an online source."
+                        : "Native cache missing or damaged. Import the matching offline ZIP.");
                 }
                 var download = new NativeDownload();
                 if (bundle != null && !bundle.sources().isEmpty()) {

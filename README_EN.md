@@ -41,14 +41,15 @@ The table lists loader requirements for main-branch builds. Existing release JAR
 
 Download the JAR for your Minecraft version and loader and put it in the instance's `mods/` folder alongside the host mod. For the Maven archive and offline native ZIPs, see [Getting started](https://github.com/NoWordz/AtomLib-Mod/wiki/getting-started).
 
-### Desktop natives
+### Client natives
 
 | Client OS | JVM architectures | Native libraries |
 | --- | --- | --- |
 | Windows | x64, ARM64 | Bundled in the JAR |
 | macOS, glibc Linux | x64, ARM64 | Downloaded in the background and cached for offline use |
+| Android | x64, ARM64 | From 0.8.2, Skija downloads in the background and Yoga ships in the installation JAR |
 
-On the first download, macOS and Linux try the Aliyun Maven mirror, then fall back to Maven Central. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry or import the matching offline ZIP from the release. Dedicated servers skip native preparation.
+The first download tries the Aliyun Maven mirror by default, then falls back to Maven Central. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry. On macOS and Linux, you can also import the matching offline ZIP from the release. In-game Android compatibility still needs device testing. Devices with 16 KiB pages and 4 KiB compatibility mode disabled cannot load the current upstream Android Skija. Dedicated servers skip native preparation.
 
 ## Development
 

@@ -34,7 +34,7 @@ final class NativeManifest {
         }
     }
 
-    record Plan(List<Archive> artifacts, Archive bundle) {}
+    record Plan(List<Archive> artifacts, Archive bundle, Entry bundledYoga) {}
 
     private final Properties properties = new Properties();
 
@@ -55,17 +55,20 @@ final class NativeManifest {
             throw new IOException("No AtomLib native distribution for " + platform.id() + " (Yoga "
                     + required("yogaVersion") + ")");
         }
+        if (platform.os().equals("android")) {
+            return new Plan(skijaProvided ? List.of() : List.of(artifact(skija)), null,
+                    yogaProvided ? null : entry(yoga));
+        }
         var artifacts = new ArrayList<Archive>();
         if (!skijaProvided) artifacts.add(artifact(skija));
         if (!yogaProvided) artifacts.add(artifact(yoga));
         List<Entry> bundled = List.of(required(prefix + ".bundle.entries").split(",")).stream()
                 .map(this::entry).toList();
         String bundle = prefix + ".bundle";
-        return new Plan(List.copyOf(artifacts), new Archive(blob(bundle), sources(bundle), bundled));
+        return new Plan(List.copyOf(artifacts), new Archive(blob(bundle), sources(bundle), bundled), null);
     }
 
     private Archive artifact(String key) {
-        // Android entries are distributed together in the versioned bundle.
         return new Archive(properties.containsKey(key + ".size") ? blob(key) : null, sources(key), List.of(entry(key)));
     }
 

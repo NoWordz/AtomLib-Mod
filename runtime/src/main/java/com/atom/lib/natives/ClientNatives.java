@@ -22,12 +22,12 @@ public final class ClientNatives {
 
     private ClientNatives() {}
 
-    private record Client(Path cache, BooleanSupplier hostYoga, Consumer<Path> configureYoga, Runnable loadYoga) {}
+    private record Client(Path gameDirectory, BooleanSupplier hostYoga, Consumer<Path> configureYoga, Runnable loadYoga) {}
 
     public static synchronized void start(Path gameDirectory, BooleanSupplier hostYoga, Consumer<Path> configureYoga,
                                           Runnable loadYoga) {
         if (client != null) return;
-        client = new Client(gameDirectory.resolve("atomlib").resolve("natives"), hostYoga, configureYoga, loadYoga);
+        client = new Client(gameDirectory, hostYoga, configureYoga, loadYoga);
         try {
             NativePlatform platform = NativePlatform.detect();
             if (platform.os().equals("windows")) {
@@ -64,7 +64,8 @@ public final class ClientNatives {
     }
 
     public static synchronized boolean importBundle(Path zip) {
-        return restart(Source.OFFLINE, Objects.requireNonNull(zip));
+        Objects.requireNonNull(zip);
+        return status.supportsOfflineImport() && restart(Source.OFFLINE, zip);
     }
 
     private static boolean restart(Source source, Path zip) {
@@ -95,9 +96,14 @@ public final class ClientNatives {
             boolean yogaProvided = configuration.hostYoga().getAsBoolean();
             if (!skijaProvided || !yogaProvided || zip != null) {
                 var plan = NativeManifest.load(platform, skijaProvided, yogaProvided);
-                var cache = new NativeCache(configuration.cache(), platform.id());
-                var libraries = cache.prepare(plan.artifacts(), plan.bundle(), zip, source, Duration.ofSeconds(60),
+                var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());
+                Duration timeout = platform.os().equals("android") ? Duration.ofMinutes(4) : Duration.ofSeconds(60);
+                var libraries = cache.prepare(plan.artifacts(), plan.bundle(), zip, source, timeout,
                         detail -> status = new Status(State.PREPARING, platform.id(), detail, null));
+                if (plan.bundledYoga() != null) {
+                    Path yoga = cache.installBundled(plan.bundledYoga(), Duration.ofSeconds(10));
+                    configuration.configureYoga().accept(yoga.getParent());
+                }
                 for (var library : libraries.entrySet()) {
                     Path directory = library.getValue().getParent();
                     if (library.getKey().isSkija()) {

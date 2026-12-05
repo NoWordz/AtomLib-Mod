@@ -1,34 +1,45 @@
 // The JSON lock also drives the offline packager. Generate a JDK-only runtime index.
 def nativeLock = rootProject.findProperty('atomlibNativeManifest') ?: file('../versions/native-artifacts.json')
+def androidLock = file('../versions/android-native-artifacts.json')
 def targetYoga = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga :
         new groovy.json.JsonSlurper().parse(file('../versions/targets.json')).targets['1.20.1-forge'].yoga
 tasks.named('processResources') {
-    inputs.file(nativeLock)
+    inputs.files(nativeLock, androidLock)
     inputs.property('nativeYogaVersion', targetYoga)
     from(nativeLock) { into 'META-INF/atomlib' }
+    ['arm64', 'x64'].each { arch ->
+        def library = file("../natives/android-yoga/${targetYoga}/${arch}/liblwjgl_yoga.so")
+        inputs.file(library)
+        from(library) { into "META-INF/atomlib/android/${arch}" }
+    }
     doLast {
-        def spec = new groovy.json.JsonSlurper().parse(nativeLock)
-        if (spec.schemaVersion != 1) throw new GradleException('Unsupported native lock schema')
+        def parser = new groovy.json.JsonSlurper()
+        def spec = parser.parse(nativeLock)
+        def android = parser.parse(androidLock)
+        if (spec.schemaVersion != 1 || android.schemaVersion != 1) throw new GradleException('Unsupported native lock schema')
         def index = ["yogaVersion=${targetYoga}"]
-        spec.platforms.each { platform, plan ->
-            def keys = []
-            def writeArtifact = { key, item ->
-                keys.add(key)
-                ['size', 'sha256'].each { field ->
-                    if (item[field] != null) index.add("${key}.${field}=${item[field]}")
-                }
-                index.add("${key}.urls=${item.urls.join(',')}")
-                index.add("${key}.path=${item.file.path}")
-                index.add("${key}.packPath=${item.file.packPath}")
-                index.add("${key}.file.size=${item.file.size}")
-                index.add("${key}.file.sha256=${item.file.sha256}")
+        def writeArtifact = { key, item ->
+            ['size', 'sha256'].each { field ->
+                if (item[field] != null) index.add("${key}.${field}=${item[field]}")
             }
+            if (item.urls != null) index.add("${key}.urls=${item.urls.join(',')}")
+            index.add("${key}.path=${item.file.path}")
+            index.add("${key}.packPath=${item.file.packPath}")
+            index.add("${key}.file.size=${item.file.size}")
+            index.add("${key}.file.sha256=${item.file.sha256}")
+        }
+        spec.platforms.each { platform, plan ->
             writeArtifact("${platform}.skija", plan.skija)
             plan.yoga.each { version, item -> writeArtifact("${platform}.yoga.${version}", item) }
+            def keys = ["${platform}.skija"] + plan.yoga.keySet().collect { "${platform}.yoga.${it}" }
             index.add("${platform}.bundle.entries=${keys.join(',')}")
             index.add("${platform}.bundle.size=${plan.bundle.size}")
             index.add("${platform}.bundle.sha256=${plan.bundle.sha256}")
             index.add("${platform}.bundle.urls=${plan.bundle.urls.join(',')}")
+        }
+        android.platforms.each { platform, plan ->
+            writeArtifact("${platform}.skija", plan.skija)
+            writeArtifact("${platform}.yoga.${targetYoga}", plan.yoga[targetYoga])
         }
         new File(destinationDir, 'META-INF/atomlib/native-artifacts.properties').setText(index.join('\n') + '\n', 'UTF-8')
     }

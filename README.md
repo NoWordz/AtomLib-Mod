@@ -41,14 +41,15 @@ AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组
 
 从发行页下载与 Minecraft 版本和加载器匹配的 JAR，与依赖 AtomLib 的模组一起放入实例的 `mods/`。开发用 Maven ZIP 和离线原生库 ZIP 见[接入指南](https://github.com/NoWordz/AtomLib-Mod/wiki/getting-started)。
 
-### 桌面原生库
+### 客户端原生库
 
 | 客户端系统 | JVM 架构 | 原生库来源 |
 | --- | --- | --- |
 | Windows | x64、ARM64 | 内置于 JAR |
 | macOS、glibc Linux | x64、ARM64 | 后台下载，校验后缓存供离线使用 |
+| Android | x64、ARM64 | 0.8.2 起后台下载 Skija，Yoga 随安装 JAR 提供 |
 
-macOS 和 Linux 首次下载会先尝试阿里云 Maven 镜像，失败后回退到 Maven Central。准备失败时，可从 Minecraft 主菜单打开 **AtomLib 原生库** 重试，或导入发行页上对应的离线 ZIP。专用服务器跳过原生库准备。
+首次下载默认先尝试阿里云 Maven 镜像，失败后回退到 Maven Central。准备失败时，从 Minecraft 主菜单打开 **AtomLib 原生库** 重试。macOS 和 Linux 也可导入发行页上对应的离线 ZIP。Android 游戏内兼容性仍待实机验证。使用 16 KiB 内存页并关闭 4 KiB 兼容模式的设备无法加载当前的上游 Android Skija。专用服务器跳过原生库准备。
 
 ## 开发与构建
 

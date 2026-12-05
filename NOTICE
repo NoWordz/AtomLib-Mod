@@ -57,6 +57,9 @@ Yoga is the LWJGL binding selected by the locked dependency matrix. Its Java and
 Windows native artifacts retain the LWJGL BSD-3-Clause license; Yoga itself is
 MIT. Full texts are in `licenses/LWJGL-3.3.1-BSD-3-Clause.txt`,
 `licenses/LWJGL-3.3.3-BSD-3-Clause.txt`, and `licenses/Yoga-upstream-MIT.txt`.
+Bundled Android Yoga libraries are built from the same LWJGL sources for each
+target version with Android NDK r27d. The statically linked LLVM runtime notices
+are included as `licenses/Android-NDK-*-LICENSE.txt`.
 The per-target dependency manifest and nested JAR identities are generated from
 the actual build rather than inferred from candidate records.
 
