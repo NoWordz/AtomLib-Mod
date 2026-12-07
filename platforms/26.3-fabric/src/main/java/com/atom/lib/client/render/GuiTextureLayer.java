@@ -12,6 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
+import io.github.humbleui.skija.Image;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -60,6 +61,9 @@ public final class GuiTextureLayer implements AutoCloseable {
     private GpuTextureView blurView;
     private VulkanGuiBackend.OutputSurface overlay;
     private VulkanGuiBackend.OutputSurface blurOverlay;
+    private boolean replacementReserved;
+    private GpuTexture replacementBaseHost;
+    private long replacementBaseRevision;
     private boolean drewBlur;
     private boolean closed;
 
@@ -95,6 +99,8 @@ public final class GuiTextureLayer implements AutoCloseable {
         SkijaRenderBridge.assertOutsideSkijaPass();
         Objects.requireNonNull(state);
         if (closed) throw new IllegalStateException("GUI texture layer is closed");
+        replacementReserved = false;
+        replacementBaseHost = null;
         var minecraft = Minecraft.getInstance();
         var main = minecraft.gameRenderer.mainRenderTarget();
         int width = main.width;
@@ -126,6 +132,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         state.addGuiElement(new BlitRenderState(pipeline,
                 textures, new Matrix3x2f(), 0, 0, guiWidth, guiHeight,
                 0f, uRight, usesVulkan ? 0f : 1f, usesVulkan ? 1f - vBottom : vBottom, -1, null));
+        replacementReserved = pipeline == VULKAN_REPLACEMENT;
         return view;
     }
 
@@ -166,10 +173,49 @@ public final class GuiTextureLayer implements AutoCloseable {
         else vulkan.paintWithBatch(label, blur, output, painter);
     }
 
+    /**
+     * Copies current host RGBA into this Vulkan replacement's input and captures
+     * an independent, opaque Skija image from those same pixels. The caller
+     * closes the image. Returns null without a matching Vulkan reservation.
+     * Follow with prepareVulkanReplacementColor before drawing the ink.
+     * Bracket any intervening native writes to main color in a new
+     * {@link MinecraftRenderBridge#vanillaPass} call, even inside a callback
+     * already passed to vanillaPass. This invalidates the saved host pixels.
+     */
+    public Image captureVulkanReplacementBase() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        if (closed) throw new IllegalStateException("GUI texture layer is closed");
+        replacementBaseHost = null;
+        if (!replacementReserved || input == null) return null;
+        var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        if (main.width != input.getWidth(0) || main.height != input.getHeight(0)) return null;
+        var host = main.getColorTexture();
+        Image captured = vulkan.captureReplacementBackdrop(host, input);
+        replacementBaseRevision = vulkan.hostWorkRevision();
+        replacementBaseHost = host;
+        return captured;
+    }
+
+    /** Uses the captured RGBA only until the host texture or native work changes. */
+    public void prepareVulkanReplacementColor() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        var host = replacementBaseHost;
+        replacementBaseHost = null;
+        if (host != null && replacementBaseRevision == vulkan.hostWorkRevision()
+                && host == Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture()) {
+            vulkan.beforeMainColorCopy(output);
+            return;
+        }
+        copyMainColor();
+    }
+
     /** Initialize a replacement pass with the host pixels under its reserved stratum. */
     public void copyMainColor() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
+        replacementBaseHost = null;
         var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (vulkan != null) {
             vulkan.beforeMainColorCopy(output);
@@ -245,6 +291,7 @@ public final class GuiTextureLayer implements AutoCloseable {
     }
 
     private void dropVulkanTextures() {
+        replacementBaseHost = null;
         vulkan.drain();
         if (overlay != null) overlay.close();
         if (blurOverlay != null) blurOverlay.close();

@@ -77,9 +77,16 @@ final class VulkanGuiBackend implements AutoCloseable {
         if (batchUnavailable) throw new IllegalStateException("Vulkan GUI batch lost its render context");
     }
 
+    private long hostWorkRevision;
+
+    long hostWorkRevision() {
+        return hostWorkRevision;
+    }
+
     void beforeHostWork() {
         assertIdle();
         if (batch != null) batch.finish();
+        hostWorkRevision++;
     }
 
     void beforeMainColorCopy(GpuTexture layerOutput) {
@@ -302,6 +309,24 @@ final class VulkanGuiBackend implements AutoCloseable {
             else if (items) itemInput = input;
             else captureInput = input;
         }
+        return captureInto(source, input, alpha, origin);
+    }
+
+    Image captureReplacementBackdrop(GpuTexture source, GpuTexture input) {
+        beforeHostWork();
+        try {
+            return captureInto(source, input, ColorAlphaType.OPAQUE, SurfaceOrigin.BOTTOM_LEFT);
+        } catch (RuntimeException | Error failure) {
+            // The native GUI samples this input. Block further use or retirement
+            // when a failed capture may have left it in Skija's layout or queue.
+            batchUnavailable = true;
+            ownershipUnresolved = true;
+            throw failure;
+        }
+    }
+
+    private Image captureInto(GpuTexture source, GpuTexture input, ColorAlphaType alpha, SurfaceOrigin origin) {
+        int width = source.getWidth(0), height = source.getHeight(0);
         var encoder = device.createCommandEncoder();
         encoder.copyTextureToTexture(source, input, 0, 0, 0, 0, 0, width, height);
         transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
