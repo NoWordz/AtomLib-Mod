@@ -288,6 +288,59 @@ final class VulkanGuiBackend implements AutoCloseable {
         }
     }
 
+    /** Samples the copied host color in the same Skija pass that paints the blur. */
+    boolean drawBorrowedBackdrop(GpuTexture source, GpuTexture input, GpuTexture output,
+                                 OutputSurface overlay, java.util.function.Function<Image, BorrowedFramePainter> painter) {
+        assertIdle();
+        if (batch != null) return false;
+        beforeHostWork();
+        var encoder = device.createCommandEncoder();
+        boolean returned = false;
+        try {
+            encoder.copyTextureToTexture(source, input, 0, 0, 0, 0, 0,
+                    source.getWidth(0), source.getHeight(0));
+            transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
+                    VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, true);
+            transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                    VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
+            encoder.submit();
+            try (var borrowed = borrowInput(input, ColorAlphaType.OPAQUE, SurfaceOrigin.BOTTOM_LEFT);
+                 var surface = newSurface(source.getWidth(0), source.getHeight(0));
+                 var shader = borrowed.makeShader(FilterTileMode.CLAMP, FilterTileMode.CLAMP, SamplingMode.DEFAULT, null);
+                 var materialize = new Paint().setBlendMode(BlendMode.SRC).setShader(shader)) {
+                // Match captureInto's native RGBA8 materialization before linear sampling.
+                // Keep it in the blur submission rather than returning a separate capture.
+                surface.getCanvas().drawRect(Rect.makeWH(source.getWidth(0), source.getHeight(0)), materialize);
+                try (var snapshot = surface.makeImageSnapshot()) {
+                    try {
+                        overlay.surface().getCanvas().clear(0);
+                        paint(overlay.surface(), (canvas, frame) -> painter.apply(snapshot).paint(canvas, frame));
+                    } finally {
+                        // Keep the borrowed image and its read layout until every recorded read is submitted.
+                        context.flushAndSubmit(overlay.surface(), false);
+                        transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                                VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+                        transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
+                                VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, false);
+                        encoder.submit();
+                        returned = true;
+                    }
+                }
+            }
+            return true;
+        } catch (RuntimeException | Error failure) {
+            if (!returned) {
+                batchUnavailable = true;
+                ownershipUnresolved = true;
+            } else {
+                // A painter failure can leave partial blur pixels after ownership is returned.
+                beforeHostWork();
+                device.createCommandEncoder().clearColorTexture(output, new org.joml.Vector4f(0, 0, 0, 0));
+            }
+            throw failure;
+        }
+    }
+
     /** Copy color to an independent Skija-owned image. World captures use all raw RGB as visible. */
     Image capture(GpuTexture source, ColorAlphaType alpha) {
         return capture(source, alpha, SurfaceOrigin.BOTTOM_LEFT);

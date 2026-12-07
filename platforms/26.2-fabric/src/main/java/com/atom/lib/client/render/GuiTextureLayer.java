@@ -207,6 +207,28 @@ public final class GuiTextureLayer implements AutoCloseable {
         copyMainColor();
     }
 
+    /**
+     * Copies main color and materializes its opaque RGB in the blur pass. The image is valid only
+     * inside the painter and must not be retained. Call prepareVulkanReplacementColor next.
+     * Returns false when this reservation cannot use the borrowed path.
+     */
+    public boolean drawVulkanBackdropFromMain(java.util.function.Function<Image, BorrowedFramePainter> painter) {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        Objects.requireNonNull(painter);
+        if (closed) throw new IllegalStateException("GUI texture layer is closed");
+        if (!replacementReserved || input == null || drewBlur) return false;
+        var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        if (main.width != input.getWidth(0) || main.height != input.getHeight(0)) return false;
+        if (blurOverlay == null) blurOverlay = vulkan.wrapOutput(blur);
+        var host = main.getColorTexture();
+        if (!vulkan.drawBorrowedBackdrop(host, input, blur, blurOverlay, painter)) return false;
+        drewBlur = true;
+        replacementBaseRevision = vulkan.hostWorkRevision();
+        replacementBaseHost = host;
+        return true;
+    }
+
     /** Initialize a replacement pass with the host pixels under its reserved stratum. */
     public void copyMainColor() {
         RenderSystem.assertOnRenderThread();
