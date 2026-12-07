@@ -50,6 +50,7 @@ final class VulkanGuiBackend implements AutoCloseable {
     private Surface recording;
     private boolean painting;
     private boolean closed;
+    private boolean retainedOwnershipUnresolved;
 
     VulkanGuiBackend(GpuDevice device) {
         this.device = device;
@@ -63,6 +64,7 @@ final class VulkanGuiBackend implements AutoCloseable {
     }
 
     void assertIdle() {
+        requireKnownOwnership();
         if (painting || closed || RenderSystem.getDevice() != device) {
             throw new IllegalStateException("Outside a live Vulkan paint is required");
         }
@@ -161,6 +163,35 @@ final class VulkanGuiBackend implements AutoCloseable {
         }
     }
 
+    /** A retainable result is usable only after checked submit and native hand-back. */
+    void drawRetainable(GpuTexture output, OutputSurface overlay, BorrowedFramePainter painter) {
+        assertIdle();
+        var encoder = device.createCommandEncoder();
+        boolean returned = false;
+        try {
+            transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                    VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
+            encoder.submit();
+            try {
+                overlay.surface().getCanvas().clear(0);
+                paint(overlay.surface(), painter);
+            } finally {
+                context.flush(overlay.surface());
+                if (!context.submit(false)) throw new IllegalStateException("Skija could not submit retained GUI ink");
+                transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                        VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+                encoder.submit();
+                returned = true;
+            }
+        } finally {
+            if (!returned) retainedOwnershipUnresolved = true;
+        }
+    }
+
+    private void requireKnownOwnership() {
+        if (retainedOwnershipUnresolved) throw new IllegalStateException("Vulkan retained GUI ownership is unresolved");
+    }
+
     /** Copy color to an independent Skija-owned image. World captures use all raw RGB as visible. */
     Image capture(GpuTexture source, ColorAlphaType alpha) {
         return capture(source, alpha, SurfaceOrigin.BOTTOM_LEFT);
@@ -238,6 +269,7 @@ final class VulkanGuiBackend implements AutoCloseable {
 
     void drain() {
         if (closed) return;
+        requireKnownOwnership();
         var encoder = device.createCommandEncoder();
         try (var fence = encoder.createFence()) {
             encoder.submit();
