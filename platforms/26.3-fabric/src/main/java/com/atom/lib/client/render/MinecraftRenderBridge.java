@@ -161,12 +161,14 @@ public final class MinecraftRenderBridge implements AutoCloseable {
     @Override public void close() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
-        if (itemIcons != null) {
-            itemIcons.close();
-            itemIcons = null;
-        }
+        var icons = itemIcons;
+        itemIcons = null;
         try {
-            closeBackdropAndBridge();
+            try {
+                if (icons != null) icons.close();
+            } finally {
+                closeBackdropAndBridge();
+            }
         } finally {
             if (instance == this) instance = null;
         }

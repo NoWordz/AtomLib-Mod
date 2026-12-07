@@ -116,6 +116,92 @@ class ItemIconHiddenGlTest extends HiddenGlFixture {
         }
     }
 
+    @Test void borrowedImagesSurviveUntilSubmissionEvenWhenPainterFails() {
+        var target = framebuffer(32, 32);
+        var request = List.of(new ItemIconAtlas.Entry("icon", 16, false));
+        var failure = new IllegalArgumentException("paint interrupted");
+        var image = new java.util.concurrent.atomic.AtomicReference<io.github.humbleui.skija.Image>();
+        try (var runtime = AtomLibRuntime.open(); var bridge = new SkijaRenderBridge(runtime);
+             var atlas = new ItemIconAtlas(bridge);
+             var icons = atlas.prepareVanillaModels(request, 1, List.of("level", "red"),
+                     2, 2, true, (tiles, width, height, replacement) -> pattern(tiles, width, height))) {
+            assertSame(failure, assertThrows(IllegalArgumentException.class, () ->
+                    bridge.drawFrame(target, (canvas, borrowed) -> {
+                        icons.paintInFrame(borrowed, () -> {
+                            image.set(icons.image);
+                            icons.icon("icon").paint(canvas, new Rect(0, 0, 16, 16), 1);
+                        });
+                        assertFalse(image.get().isClosed(), "Keep the borrowed image until frame submission");
+                        assertNull(icons.image, "The paint lease has still ended");
+                        throw failure;
+                    })));
+            assertTrue(image.get().isClosed());
+            assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 8, 24));
+        }
+    }
+
+    @Test void detachedSnapshotKeepsOldIconAfterAtlasPixelsAreReplaced() {
+        var target = framebuffer(32, 32);
+        var request = List.of(new ItemIconAtlas.Entry("icon", 16, false));
+        var snapshot = new java.util.concurrent.atomic.AtomicReference<Image>();
+        var bounds = new Rect(4, 4, 16, 16);
+        try (var runtime = AtomLibRuntime.open(); var bridge = new SkijaRenderBridge(runtime);
+             var atlas = new ItemIconAtlas(bridge)) {
+            try (var first = atlas.prepareVanillaModels(request, 1, List.of("level", "red"),
+                    2, 2, true, (tiles, width, height, replacement) -> pattern(tiles, width, height))) {
+                bridge.drawFrame(target, (canvas, borrowed) -> {
+                    try (var detached = Surface.makeRenderTarget(borrowed.context(), false,
+                            new ImageInfo(32, 32, ColorType.RGBA_8888, ColorAlphaType.PREMUL))) {
+                        detached.getCanvas().clear(0);
+                        first.paintInFrame(borrowed, () -> first.icon("icon").paint(detached.getCanvas(), bounds, 1));
+                        snapshot.set(detached.makeImageSnapshot());
+                    }
+                });
+            }
+            try (var old = snapshot.get();
+                 var second = atlas.prepareVanillaModels(request, 2, List.of("level", "green"),
+                         2, 2, true, (tiles, width, height, replacement) -> {
+                             glClearColor(0, 1, 0, 1);
+                             glClear(GL_COLOR_BUFFER_BIT);
+                         })) {
+                bridge.drawFrame(target, (canvas, borrowed) ->
+                        second.paintInFrame(borrowed, () -> second.icon("icon").paint(canvas, bounds, 1)));
+                assertArrayEquals(new int[]{0, 255, 0, 255}, pixel(target, 8, 24));
+                bridge.draw(target, canvas -> canvas.drawImage(old, 0, 0));
+                assertArrayEquals(new int[]{255, 0, 0, 255}, pixel(target, 12, 24));
+                assertEquals(1, atlas.allocationCount(), "The same backing storage was overwritten");
+            }
+        }
+    }
+
+    @Test void abandonedContextPreventsAtlasOverwriteButStillRetiresOnClose() {
+        var target = framebuffer(32, 32);
+        var request = List.of(new ItemIconAtlas.Entry("icon", 16, false));
+        try (var runtime = AtomLibRuntime.open(); var bridge = new SkijaRenderBridge(runtime);
+             var atlas = new ItemIconAtlas(bridge)) {
+            int texture;
+            try (var icons = atlas.prepareVanillaModels(request, 1, List.of("level", "old"),
+                    2, 2, true, (tiles, width, height, replacement) -> pattern(tiles, width, height))) {
+                texture = atlas.textureId();
+                var failure = assertThrows(IllegalStateException.class, () ->
+                        bridge.drawFrame(target, (canvas, frame) -> {
+                            icons.paintInFrame(frame, () ->
+                                    icons.icon("icon").paint(canvas, new Rect(0, 0, 16, 16), 1));
+                            frame.context().abandon();
+                        }));
+                assertTrue(failure.getMessage().contains("could not submit"));
+            }
+            assertThrows(IllegalStateException.class, () ->
+                    atlas.prepareVanillaModels(request, 2, List.of("level", "new"),
+                            2, 2, true, (tiles, width, height, replacement) -> fail("pending atlas reused")));
+            assertTrue(glIsTexture(texture));
+            assertThrows(IllegalStateException.class, atlas::close);
+            assertFalse(glIsTexture(texture));
+            assertDoesNotThrow(atlas::close);
+            assertEquals(GL_NO_ERROR, glGetError());
+        }
+    }
+
     @Test void failureRestoresFramebufferAndPollutedPixelTransfersAndCanRetry(){
         var target=framebuffer(16,16);int pack=glGenBuffers(),unpack=glGenBuffers();
         try(var runtime=AtomLibRuntime.open("item-failure");var bridge=new SkijaRenderBridge(runtime);var atlas=new ItemIconAtlas(bridge)){

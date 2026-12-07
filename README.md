@@ -4,7 +4,7 @@
 
 <h1 align="center">AtomLib</h1>
 
-<p align="center"><em>为 Minecraft 客户端模组提供 Skija 绘制与 Yoga 布局。</em></p>
+<p align="center"><em>为 Minecraft 模组提供界面绘制、布局和动画的客户端库。</em></p>
 
 <p align="center">
   <a href="https://github.com/NoWordz/AtomLib-Mod/releases/latest"><strong>下载</strong></a> ·

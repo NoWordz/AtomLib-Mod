@@ -130,24 +130,18 @@ public final class ItemIconAtlas implements AutoCloseable {
     void paintInFrame(ItemIconFrame frame, BorrowedFrame borrowed, Runnable paint) {
         if (frame.image != null) throw new IllegalStateException("The item frame is already painting");
         bridge.withTextureResources(borrowed, resources -> {
-            try (Image image = resources.borrowRgba8Texture(width, height, texture, () -> {})) {
-                frame.image = image;
-                samplesPending = true;
-                Throwable failure = null;
-                try {
-                    paint.run();
-                } catch (RuntimeException | Error error) {
-                    failure = error;
-                    throw error;
-                } finally {
-                    frame.image = null;
-                    try {
-                        submitSamples(resources);
-                    } catch (RuntimeException | Error submitFailure) {
-                        if (failure != null) failure.addSuppressed(submitFailure);
-                        else throw submitFailure;
-                    }
-                }
+            Image image = resources.borrowRgba8Texture(width, height, texture, () -> {});
+            try {
+                resources.releaseAfterFrameSubmit(image, () -> samplesPending = false);
+            } catch (RuntimeException | Error failure) {
+                try (image) { throw failure; }
+            }
+            samplesPending = true;
+            frame.image = image;
+            try {
+                paint.run();
+            } finally {
+                frame.image = null;
             }
             return null;
         });
@@ -249,12 +243,32 @@ public final class ItemIconAtlas implements AutoCloseable {
 
     public void invalidate() {
         check();
+        finishSampling();
+        retireStorage();
+    }
+
+    private void finishSampling() {
         if (active != null) release(active);
         if (samplesPending) bridge.withTextureResources(this::submitSamples);
+    }
+
+    private void retireStorage() {
         try (GlStateScope ignored = GlStateScope.capture()) {
             drop();
             generation++;
         }
     }
-    public void close(){if(closed)return;invalidate();closed=true;}
+
+    public void close() {
+        if (closed) return;
+        check();
+        try {
+            finishSampling();
+        } finally {
+            // Deletion retires this atlas even when an abandoned Skija
+            // context cannot submit. A live atlas never overwrites on failure.
+            try { retireStorage(); }
+            finally { closed = true; }
+        }
+    }
 }

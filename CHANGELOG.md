@@ -6,6 +6,17 @@
 
 - Android x64 和 ARM64 客户端按 JVM 架构从 Maven 镜像或 Maven Central 下载 Skija，校验后复用本地缓存。
 - 安装 JAR 内置与各 Minecraft 目标配套的 Android Yoga 原生库。
+- 新增 Fabric 1.20.1 安装包。
+
+**更改**
+
+- 模组列表简介改用通俗文字说明库提供的绘制、布局和动画功能。
+
+**性能**
+
+- 缩小 OpenGL 背景模糊的状态快照，并减少 Skija 绘制前后的重复状态操作。
+- 将帧内物品图标的纹理采样合并到帧尾提交。
+- 相同的 Yoga 布局直接复用快照，重排时只更新发生变化的有效边距。
 
 ----
 
@@ -13,6 +24,17 @@
 
 - Android x64 and ARM64 clients download Skija for their JVM from a Maven mirror or Maven Central and reuse the verified local copy.
 - Installation JARs bundle Android Yoga natives matching each Minecraft target.
+- Added an installation JAR for Fabric 1.20.1.
+
+**Changed**
+
+- Updated the mod list summary to explain the library’s drawing, layout, and animation features in plain language.
+
+**Performance**
+
+- Reduced the OpenGL state saved for backdrop blur and removed redundant state operations around Skija drawing.
+- Batched texture sampling for borrowed item icons into the frame-end submission.
+- Reused unchanged Yoga layout snapshots and updated margins only when their effective values changed.
 
 ## v0.8.1
 

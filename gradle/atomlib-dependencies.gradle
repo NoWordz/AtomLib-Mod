@@ -7,6 +7,7 @@ new File(atomlibRepoRoot, 'gradle.properties').withInputStream { identity.load(i
 def locked = new Properties()
 new File(atomlibRepoRoot, 'versions/dependencies.properties').withInputStream { locked.load(it) }
 ext.dependencyVersions = locked
+ext.atomlibDescription = identity.getProperty('atomlib_description')
 def platformMatrix = new JsonSlurper().parse(new File(atomlibRepoRoot, 'versions/targets.json'))
 ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")

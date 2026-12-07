@@ -37,7 +37,7 @@ public final class GlStateScope implements AutoCloseable {
      * P0-2: GL implementation limits are constant for one (context, capabilities)
      * pair. They only decide array lengths; the actual state snapshot is still
      * captured and restored in full, so the legacy GL contract is unchanged.
-     * Cached only on the fast path; the legacy path keeps its per-frame queries.
+     * Shared by bridge-owned rendering paths and the existing comparison mode.
      */
     private static final AtomicLong LIMIT_QUERY_COUNT = new AtomicLong();
     private static volatile Limits cachedLimits;
@@ -145,7 +145,10 @@ public final class GlStateScope implements AutoCloseable {
     };
     private static final int[] ITEM_TEXTURE_TARGETS = {GL_TEXTURE_2D, GL_TEXTURE_CUBE_MAP, GL_TEXTURE_BUFFER};
     private static final int[] ITEM_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D, GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_BUFFER};
-    private enum Boundary { FULL, SKIA, VANILLA_ITEM_MODELS }
+    private static final int[] BACKDROP_TEXTURE_UNITS = {0};
+    private static final int[] BACKDROP_TEXTURE_TARGETS = {GL_TEXTURE_2D};
+    private static final int[] BACKDROP_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D};
+    private enum Boundary { FULL, SKIA, VANILLA_ITEM_MODELS, BACKDROP }
     private static final int[] PIXEL_STORES = {
         GL_PACK_ALIGNMENT, GL_PACK_ROW_LENGTH, GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_PIXELS, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_IMAGES, GL_PACK_SWAP_BYTES, GL_PACK_LSB_FIRST,
         GL_UNPACK_ALIGNMENT, GL_UNPACK_ROW_LENGTH, GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_SKIP_ROWS, GL_UNPACK_SKIP_IMAGES, GL_UNPACK_SWAP_BYTES, GL_UNPACK_LSB_FIRST
@@ -166,6 +169,7 @@ public final class GlStateScope implements AutoCloseable {
     /** True when the slim path also captured the omitted families to report leaks. */
     private final boolean verifySlim;
     private final int drawFbo, readFbo, readBuffer, renderbuffer, program, vao, elementBuffer, activeTexture;
+    private final float[] backdropViewport;
     private final int[] viewport, scissor, colorMask, blend, stencilFront, stencilBack, drawBuffers;
     private final int[] buffers, pixelStores;
     /** Null when the slim boundary omitted the family. Otherwise the full snapshot. */
@@ -248,18 +252,43 @@ public final class GlStateScope implements AutoCloseable {
     private GlStateScope(Boundary boundary, int itemTextureUnits, int itemUniformBindings) {
         boolean skia = boundary == Boundary.SKIA;
         if (context == 0 || !capabilities.OpenGL32) throw new IllegalStateException("A current OpenGL 3.2+ context is required");
-        limits = SkijaRenderBridge.fastState() ? cachedLimitsFor(context, capabilities) : null;
+        limits = skia || boundary == Boundary.BACKDROP || SkijaRenderBridge.fastState()
+                ? cachedLimitsFor(context, capabilities) : null;
         slim = skia && slimSnapshot;
         verifySlim = slim && VERIFY_SLIM;
         // The verify tripwire captures the omitted families so it can report a
         // leak instead of causing one; it is debug-only and off by default.
         boolean captureDropped = !slim || verifySlim;
         drawFbo=glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING);readFbo=glGetInteger(GL_READ_FRAMEBUFFER_BINDING);spend(2);
-        readBuffer=glGetInteger(GL_READ_BUFFER);renderbuffer=glGetInteger(GL_RENDERBUFFER_BINDING);spend(2);
-        drawBuffers=new int[drawFbo == 0 ? 1 : maxDrawBuffers()];
-        for(int i=0;i<drawBuffers.length;i++) drawBuffers[i]=glGetInteger(GL_DRAW_BUFFER0+i);
-        spend(drawBuffers.length);
-        viewport=ints(GL_VIEWPORT,4);scissor=ints(GL_SCISSOR_BOX,4);colorMask=ints(GL_COLOR_WRITEMASK,4);spend(3);
+        renderbuffer = glGetInteger(GL_RENDERBUFFER_BINDING);
+        spend(1);
+        // Draw/read buffer selections belong to the bound framebuffer.
+        // Ganesh (Skia da51f0d60e) switches FBOs without changing their
+        // selections. The backdrop restores selections explicitly where it
+        // touches a host FBO. Unknown host callbacks keep the full snapshot.
+        if (captureDropped && boundary != Boundary.BACKDROP) {
+            readBuffer = glGetInteger(GL_READ_BUFFER);
+            drawBuffers = new int[drawFbo == 0 ? 1 : maxDrawBuffers()];
+            for (int i = 0; i < drawBuffers.length; i++) drawBuffers[i] = glGetInteger(GL_DRAW_BUFFER0 + i);
+            spend(1 + drawBuffers.length);
+        } else {
+            readBuffer = 0;
+            drawBuffers = null;
+        }
+        if (boundary == Boundary.BACKDROP && (capabilities.OpenGL41 || capabilities.GL_ARB_viewport_array)) {
+            backdropViewport = new float[4];
+            org.lwjgl.opengl.GL41C.glGetFloati_v(GL_VIEWPORT, 0, backdropViewport);
+            viewport = null;
+            scissor = null; // The blur only toggles the index-zero enable.
+            spend(1);
+        } else {
+            backdropViewport = null;
+            viewport = ints(GL_VIEWPORT, 4);
+            scissor = ints(GL_SCISSOR_BOX, 4);
+            spend(2);
+        }
+        colorMask = ints(GL_COLOR_WRITEMASK, 4);
+        spend(1);
         blend=new int[]{glGetInteger(GL_BLEND_SRC_RGB),glGetInteger(GL_BLEND_DST_RGB),glGetInteger(GL_BLEND_SRC_ALPHA),glGetInteger(GL_BLEND_DST_ALPHA),glGetInteger(GL_BLEND_EQUATION_RGB),glGetInteger(GL_BLEND_EQUATION_ALPHA)};spend(6);
         blendColor=floats(org.lwjgl.opengl.ARBImaging.GL_BLEND_COLOR,4);clearColor=floats(GL_COLOR_CLEAR_VALUE,4);spend(2);
         int drawCount=maxDrawBuffers();
@@ -267,18 +296,30 @@ public final class GlStateScope implements AutoCloseable {
         hasIndexedBlend=limits != null ? limits.hasIndexedBlend : (capabilities.OpenGL40 || capabilities.GL_ARB_draw_buffers_blend);
         drawBlendFunctions=hasIndexedBlend ? new int[drawCount][6] : null;
         int[] blendNames={GL_BLEND_SRC_RGB,GL_BLEND_DST_RGB,GL_BLEND_SRC_ALPHA,GL_BLEND_DST_ALPHA,GL_BLEND_EQUATION_RGB,GL_BLEND_EQUATION_ALPHA};
-        for(int i=0;i<drawCount;i++) {
+        // Non-indexed blend and color-mask queries already read draw buffer zero.
+        for(int i=1;i<drawCount;i++) {
             drawBlendEnabled[i]=glIsEnabledi(GL_BLEND,i);glGetIntegeri_v(GL_COLOR_WRITEMASK,i,drawColorMasks[i]);
             spend(2);
             if(hasIndexedBlend) { for(int j=0;j<blendNames.length;j++) drawBlendFunctions[i][j]=glGetIntegeri(blendNames[j],i);spend(blendNames.length); }
         }
-        depthRange=new double[2];glGetDoublev(GL_DEPTH_RANGE,depthRange);spend(1);
+        if (boundary == Boundary.BACKDROP) {
+            depthRange = null;
+        } else {
+            depthRange = new double[2];
+            glGetDoublev(GL_DEPTH_RANGE, depthRange);
+            spend(1);
+        }
         depthMask=glGetBoolean(GL_DEPTH_WRITEMASK);depthFunc=glGetInteger(GL_DEPTH_FUNC);clearDepth=glGetDouble(GL_DEPTH_CLEAR_VALUE);spend(3);
         cullFace=glGetInteger(GL_CULL_FACE_MODE);frontFace=glGetInteger(GL_FRONT_FACE);polygonMode=ints(GL_POLYGON_MODE,2)[0];spend(3);
         polygonOffsetFactor=glGetFloat(GL_POLYGON_OFFSET_FACTOR);polygonOffsetUnits=glGetFloat(GL_POLYGON_OFFSET_UNITS);lineWidth=glGetFloat(GL_LINE_WIDTH);spend(3);
         clearStencil=glGetInteger(GL_STENCIL_CLEAR_VALUE);primitiveRestart=glGetInteger(GL_PRIMITIVE_RESTART_INDEX);spend(2);
         stencilFront=stencil(false);stencilBack=stencil(true);spend(14);
-        enables=new boolean[ENABLES.length];for(int i=0;i<ENABLES.length;i++) enables[i]=glIsEnabled(ENABLES[i]);spend(ENABLES.length);
+        enables = new boolean[ENABLES.length];
+        for (int i = 0; i < ENABLES.length; i++) {
+            int cap = ENABLES[i];
+            enables[i] = backdropViewport != null && cap == GL_SCISSOR_TEST ? glIsEnabledi(cap, 0) : glIsEnabled(cap);
+        }
+        spend(ENABLES.length);
         clipDistances=captureDropped ? new boolean[maxClipDistances()] : null;
         if(clipDistances!=null) { for(int i=0;i<clipDistances.length;i++) clipDistances[i]=glIsEnabled(GL_CLIP_DISTANCE0+i);spend(clipDistances.length); }
         sampleCoverage=glGetFloat(GL_SAMPLE_COVERAGE_VALUE);sampleInvert=glGetBoolean(GL_SAMPLE_COVERAGE_INVERT);spend(2);
@@ -290,7 +331,7 @@ public final class GlStateScope implements AutoCloseable {
         if(hasPipeline) spend(1);
         buffers=new int[BUFFER_BINDINGS.length];for(int i=0;i<buffers.length;i++) buffers[i]=glGetInteger(BUFFER_BINDINGS[i]);spend(buffers.length);
         pixelStores=new int[PIXEL_STORES.length];for(int i=0;i<pixelStores.length;i++) pixelStores[i]=glGetInteger(PIXEL_STORES[i]);spend(pixelStores.length);
-        if(captureDropped) {
+        if(captureDropped && boundary != Boundary.BACKDROP) {
             int count = boundary == Boundary.VANILLA_ITEM_MODELS
                     ? Math.min(maxUniformBufferBindings(), itemUniformBindings) : maxUniformBufferBindings();
             uniformBuffers=new int[count];uniformOffsets=new long[count];uniformSizes=new long[count];
@@ -312,16 +353,24 @@ public final class GlStateScope implements AutoCloseable {
             case FULL -> TEXTURE_TARGETS;
             case SKIA -> profile.targets;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_TARGETS;
+            case BACKDROP -> BACKDROP_TEXTURE_TARGETS;
         };
         textureBindingNames = switch (boundary) {
             case FULL -> TEXTURE_BINDINGS;
             case SKIA -> profile.bindings;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_BINDINGS;
+            case BACKDROP -> BACKDROP_TEXTURE_BINDINGS;
         };
-        int unitCount=profile!=null ? profile.units : maxCombinedTextureImageUnits();
-        int[] tierUnits = boundary == Boundary.VANILLA_ITEM_MODELS
-                ? itemUnits(unitCount, itemTextureUnits, activeTexture - GL_TEXTURE0)
-                : scanUnits(unitCount, slim);
+        int unitCount = switch (boundary) {
+            case SKIA -> profile.units;
+            case BACKDROP -> 1;
+            default -> maxCombinedTextureImageUnits();
+        };
+        int[] tierUnits = switch (boundary) {
+            case VANILLA_ITEM_MODELS -> itemUnits(unitCount, itemTextureUnits, activeTexture - GL_TEXTURE0);
+            case BACKDROP -> BACKDROP_TEXTURE_UNITS;
+            default -> scanUnits(unitCount, slim);
+        };
         // Verify mode captures every unit so a skipped unit cannot leak, and
         // then reports the ones the configured tier would have missed.
         textureUnits=verifySlim ? allUnits(unitCount) : tierUnits;
@@ -350,7 +399,7 @@ public final class GlStateScope implements AutoCloseable {
     private boolean indexedStateIsUniform() {
         int[] globalMask = colorMask;
         int[] globalBlend = blend;
-        for(int i=0;i<drawBlendEnabled.length;i++) {
+        for(int i=1;i<drawBlendEnabled.length;i++) {
             if(drawBlendEnabled[i] != enables[0]) return false;
             int[] mask = drawColorMasks[i];
             for(int c=0;c<4;c++) if((mask[c]!=0?1:0) != globalMask[c]) return false;
@@ -368,6 +417,9 @@ public final class GlStateScope implements AutoCloseable {
 
     /** Only for controlled Skia operations; arbitrary host GL uses capture(). */
     static GlStateScope captureSkia() { return capture(Boundary.SKIA, 0, 0); }
+
+    /** For the built-in blur shaders, which only bind unit zero's 2D texture and sampler. */
+    public static GlStateScope captureBackdrop() { return capture(Boundary.BACKDROP, 0, 0); }
 
     /** For 1.21.11 vanilla models submitted through GlDevice, GlCommandEncoder, and the item atlas. */
     public static GlStateScope captureVanillaItemModels(int declaredUnits, int uniformBindings) {
@@ -404,6 +456,22 @@ public final class GlStateScope implements AutoCloseable {
     }
     private static void enabled(int cap,boolean value) { if(value) glEnable(cap);else glDisable(cap); }
 
+    /** Normalize just the pixel-transfer state that differs from the Skija baseline. */
+    void normalizePixelTransfer() {
+        // A bound PBO makes Skija's JNI pixel pointers look like offsets.
+        for (int i = 0; i < BUFFER_TARGETS.length; i++) {
+            int target = BUFFER_TARGETS[i];
+            if (buffers[i] != 0 && (target == GL_PIXEL_PACK_BUFFER || target == GL_PIXEL_UNPACK_BUFFER)) {
+                glBindBuffer(target, 0);
+            }
+        }
+        for (int i = 0; i < PIXEL_STORES.length; i++) {
+            int state = PIXEL_STORES[i];
+            int value = state == GL_PACK_ALIGNMENT || state == GL_UNPACK_ALIGNMENT ? 1 : 0;
+            if (pixelStores[i] != value) glPixelStorei(state, value);
+        }
+    }
+
     @Override public void close() {
         if(Thread.currentThread()!=owner) throw new IllegalStateException("GL scope belongs to another thread");
         if(closed) return;
@@ -411,24 +479,56 @@ public final class GlStateScope implements AutoCloseable {
         Deque<GlStateScope> stack=SCOPES.get();
         if(stack.peek()!=this) throw new IllegalStateException("GL scopes must close in reverse order");
         if(verifySlim) verifyDroppedFamilies();
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,drawFbo);spend(1);
-        if(drawFbo==0) glDrawBuffer(drawBuffers[0]);else glDrawBuffers(drawBuffers);spend(1);
-        glBindFramebuffer(GL_READ_FRAMEBUFFER,readFbo);glReadBuffer(readBuffer);spend(2);
+        if (drawBuffers == null && drawFbo == readFbo) {
+            glBindFramebuffer(GL_FRAMEBUFFER, drawFbo);
+            spend(1);
+        } else {
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER, drawFbo);
+            if (drawBuffers != null) {
+                if (drawFbo == 0) glDrawBuffer(drawBuffers[0]);
+                else glDrawBuffers(drawBuffers);
+            }
+            glBindFramebuffer(GL_READ_FRAMEBUFFER, readFbo);
+            if (drawBuffers != null) glReadBuffer(readBuffer);
+            spend(drawBuffers == null ? 2 : 4);
+        }
         glBindRenderbuffer(GL_RENDERBUFFER,renderbuffer);spend(1);
-        glViewport(viewport[0],viewport[1],viewport[2],viewport[3]);glScissor(scissor[0],scissor[1],scissor[2],scissor[3]);spend(2);
+        if (backdropViewport != null) {
+            org.lwjgl.opengl.GL41C.glViewportIndexedfv(0, backdropViewport);
+            spend(1);
+        } else {
+            glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+            glScissor(scissor[0], scissor[1], scissor[2], scissor[3]);
+            spend(2);
+        }
         glColorMask(colorMask[0]!=0,colorMask[1]!=0,colorMask[2]!=0,colorMask[3]!=0);spend(1);
         glBlendFuncSeparate(blend[0],blend[1],blend[2],blend[3]);glBlendEquationSeparate(blend[4],blend[5]);glBlendColor(blendColor[0],blendColor[1],blendColor[2],blendColor[3]);spend(3);
-        glDepthMask(depthMask);glDepthFunc(depthFunc);glDepthRange(depthRange[0],depthRange[1]);spend(3);
+        glDepthMask(depthMask);
+        glDepthFunc(depthFunc);
+        spend(2);
+        if (depthRange != null) {
+            glDepthRange(depthRange[0], depthRange[1]);
+            spend(1);
+        }
         glCullFace(cullFace);glFrontFace(frontFace);glPolygonMode(GL_FRONT_AND_BACK,polygonMode);glPolygonOffset(polygonOffsetFactor,polygonOffsetUnits);glLineWidth(lineWidth);spend(5);
         glClearColor(clearColor[0],clearColor[1],clearColor[2],clearColor[3]);glClearDepth(clearDepth);glClearStencil(clearStencil);spend(3);
         stencil(GL_FRONT,stencilFront);stencil(GL_BACK,stencilBack);spend(6);
         glPrimitiveRestartIndex(primitiveRestart);spend(1);
-        for(int i=0;i<ENABLES.length;i++) enabled(ENABLES[i],enables[i]);spend(ENABLES.length);
+        for (int i = 0; i < ENABLES.length; i++) {
+            int cap = ENABLES[i];
+            if (backdropViewport != null && cap == GL_SCISSOR_TEST) {
+                if (enables[i]) glEnablei(cap, 0);
+                else glDisablei(cap, 0);
+            } else {
+                enabled(cap, enables[i]);
+            }
+        }
+        spend(ENABLES.length);
         // Global glEnable/glColorMask/glBlendFunc update every draw buffer.
         // Restore the independent indexed values after the global state — but
         // only when the host actually had per-buffer differences.
         if(!indexedUniform) {
-            for(int i=0;i<drawBlendEnabled.length;i++) {
+            for(int i=1;i<drawBlendEnabled.length;i++) {
                 if(drawBlendEnabled[i]) glEnablei(GL_BLEND,i);else glDisablei(GL_BLEND,i);
                 int[] mask=drawColorMasks[i];glColorMaski(i,mask[0]!=0,mask[1]!=0,mask[2]!=0,mask[3]!=0);
                 spend(2);

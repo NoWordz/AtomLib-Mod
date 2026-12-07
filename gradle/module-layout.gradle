@@ -47,7 +47,7 @@ if (!project.hasProperty('atomlibTargetKey')) {
     tasks.named('processResources') {
         from(atomlibRepoRoot) { include 'LICENSE','NOTICE'; into 'META-INF' }
         from(new File(atomlibRepoRoot,'licenses')) { into 'META-INF/licenses' }
-        def modMetadata = [version: project.version]
+        def modMetadata = [version: project.version, description: atomlibDescription]
         if (atomlibTarget.loader == 'fabric') {
             modMetadata.fabricLoaderMin = atomlibTarget.fabricLoader
         }

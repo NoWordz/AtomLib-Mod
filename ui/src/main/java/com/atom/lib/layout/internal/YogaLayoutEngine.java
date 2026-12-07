@@ -35,7 +35,19 @@ public final class YogaLayoutEngine implements LayoutEngine {
         LeafMeasure measure;
         long measureRevision;
         List<NodeId> children=List.of();
+        float rightMargin = Float.NaN, bottomMargin = Float.NaN;
         YGMeasureFunc callback;
+
+        void setTrailingMargins(float right, float bottom) {
+            if (right != rightMargin) {
+                YGNodeStyleSetMargin(pointer, YGEdgeRight, right);
+                rightMargin = right;
+            }
+            if (bottom != bottomMargin) {
+                YGNodeStyleSetMargin(pointer, YGEdgeBottom, bottom);
+                bottomMargin = bottom;
+            }
+        }
         void setMeasure(LayoutNode node){
             if((measure==null)==(node.measure()==null)&&measureRevision==node.measureRevision()){
                 measure=node.measure();return;
@@ -74,6 +86,9 @@ public final class YogaLayoutEngine implements LayoutEngine {
     private LayoutSnapshot layout(LayoutTree tree,Viewport nextViewport,boolean naturalHeight){
         checkOpen();Objects.requireNonNull(tree);Objects.requireNonNull(nextViewport);
         if(layoutInProgress)throw new IllegalStateException("Cannot reenter an active Yoga layout");
+        if (nativeStateValid && tree == previous && nextViewport.equals(viewport) && intrinsicHeight == naturalHeight) {
+            return snapshot;
+        }
         for(var node:tree.nodes())if(node.style().wrap()&&node.style().gap()>0)throw new IllegalArgumentException("wrap with gap is not supported by the locked Yoga adapter: "+node.id());
         layoutInProgress=true;
         try{return layoutTransaction(tree,nextViewport,naturalHeight);}
@@ -81,7 +96,8 @@ public final class YogaLayoutEngine implements LayoutEngine {
         finally{layoutInProgress=false;}
     }
     private LayoutSnapshot layoutTransaction(LayoutTree tree,Viewport nextViewport,boolean naturalHeight){
-        if(nativeStateValid&&previous!=null&&sameLayout(previous.root(),tree.root())&&nextViewport.equals(viewport)&&intrinsicHeight==naturalHeight){
+        if (nativeStateValid && previous != null && nextViewport.equals(viewport) && intrinsicHeight == naturalHeight
+                && sameLayout(previous.root(), tree.root())) {
             for(var node:tree.nodes())entries.get(node.id()).measure=node.measure();
             previous=tree;return snapshot;
         }
@@ -106,25 +122,31 @@ public final class YogaLayoutEngine implements LayoutEngine {
         for(var node:tree.nodes()){
             var entry=entries.get(node.id());entry.setMeasure(node);
             if(!node.style().equals(entry.style)){applyStyle(entry.pointer,node.style());entry.style=node.style();}
-            // Re-apply the style's own margins every frame: the gap pass below
-            // overwrites the trailing edges with margin+gap, and a node that
-            // became the root must not keep a stale gap-only margin.
-            var margin=node.style().margin();
-            YGNodeStyleSetMargin(entry.pointer,YGEdgeTop,margin.top());
-            YGNodeStyleSetMargin(entry.pointer,YGEdgeBottom,margin.bottom());
-            YGNodeStyleSetMargin(entry.pointer,YGEdgeLeft,margin.left());
-            YGNodeStyleSetMargin(entry.pointer,YGEdgeRight,margin.right());
         }
-        for(var node:tree.nodes()){
-            var entry=entries.get(node.id());var children=node.children().stream().map(LayoutNode::id).toList();
-            if(!entry.children.equals(children)){for(int i=0;i<children.size();i++)YGNodeInsertChild(entry.pointer,entries.get(children.get(i)).pointer,i);entry.children=children;}
-            var visible=node.children().stream().filter(n->!n.style().hidden()).toList();
-            for(var child:node.children()){
-                float gap=visible.isEmpty()||visible.get(visible.size()-1).id().equals(child.id())?0:node.style().gap();
-                long p=entries.get(child.id()).pointer;
-                var childMargin=child.style().margin();
-                YGNodeStyleSetMargin(p,YGEdgeRight,childMargin.right()+(node.style().direction()==LayoutStyle.Direction.ROW?gap:0));
-                YGNodeStyleSetMargin(p,YGEdgeBottom,childMargin.bottom()+(node.style().direction()==LayoutStyle.Direction.COLUMN?gap:0));
+        // The root has no parent gap, including after a node becomes the root.
+        var root = tree.root();
+        var rootMargin = root.style().margin();
+        entries.get(root.id()).setTrailingMargins(rootMargin.right(), rootMargin.bottom());
+        for (var node : tree.nodes()) {
+            var entry = entries.get(node.id());
+            var children = node.children();
+            var childIds = children.stream().map(LayoutNode::id).toList();
+            if (!entry.children.equals(childIds)) {
+                for (int i = 0; i < childIds.size(); i++) {
+                    YGNodeInsertChild(entry.pointer, entries.get(childIds.get(i)).pointer, i);
+                }
+                entry.children = childIds;
+            }
+            if (children.isEmpty()) continue;
+            int lastVisible = children.size() - 1;
+            while (lastVisible >= 0 && children.get(lastVisible).style().hidden()) lastVisible--;
+            boolean row = node.style().direction() == LayoutStyle.Direction.ROW;
+            for (int i = 0; i < children.size(); i++) {
+                var child = children.get(i);
+                var margin = child.style().margin();
+                float gap = lastVisible < 0 || i == lastVisible ? 0 : node.style().gap();
+                entries.get(child.id()).setTrailingMargins(margin.right() + (row ? gap : 0),
+                        margin.bottom() + (row ? 0 : gap));
             }
         }
         YGConfigSetPointScaleFactor(config,precision==Precision.FRACTIONAL?0:nextViewport.pixelsPerUnit());
@@ -180,6 +202,8 @@ public final class YogaLayoutEngine implements LayoutEngine {
         YGNodeStyleSetMaxWidth(p,Float.isInfinite(s.maxWidth())?Float.NaN:s.maxWidth());YGNodeStyleSetMaxHeight(p,Float.isInfinite(s.maxHeight())?Float.NaN:s.maxHeight());
         YGNodeStyleSetFlexGrow(p,s.grow());YGNodeStyleSetFlexShrink(p,s.shrink());
         switch(s.basis().unit()){case AUTO->YGNodeStyleSetFlexBasisAuto(p);case POINTS->YGNodeStyleSetFlexBasis(p,s.basis().value());case PERCENT->YGNodeStyleSetFlexBasisPercent(p,s.basis().value());}
+        YGNodeStyleSetMargin(p, YGEdgeTop, s.margin().top());
+        YGNodeStyleSetMargin(p, YGEdgeLeft, s.margin().left());
         YGNodeStyleSetPadding(p,YGEdgeTop,s.padding().top());
         YGNodeStyleSetPadding(p,YGEdgeBottom,s.padding().bottom());
         YGNodeStyleSetPadding(p,YGEdgeLeft,s.padding().left());

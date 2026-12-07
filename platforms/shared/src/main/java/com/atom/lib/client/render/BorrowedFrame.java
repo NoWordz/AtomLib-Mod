@@ -3,7 +3,9 @@ package com.atom.lib.client.render;
 
 import io.github.humbleui.skija.BackendRenderTarget;
 import io.github.humbleui.skija.DirectContext;
+import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.Surface;
+import java.util.ArrayList;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -17,7 +19,10 @@ public final class BorrowedFrame {
     private final DirectContext context;
     private final BackendRenderTarget backend;
     private final Surface surface;
+    private ArrayList<DeferredImage> pendingImages;
     private boolean valid=true;
+
+    private record DeferredImage(Image image, Runnable onSubmit) {}
 
     BorrowedFrame(DirectContext context,BackendRenderTarget backend,Surface surface) {
         this(context, backend, surface, glContext());
@@ -43,5 +48,31 @@ public final class BorrowedFrame {
         if(!valid) throw new IllegalStateException("Borrowed frame callback has ended");
         if (!currentDevice.getAsBoolean()) throw new IllegalStateException("Borrowed frame belongs to another render device");
     }
+    void releaseAfterSubmit(Image image, Runnable onSubmit) {
+        requireActive();
+        if (pendingImages == null) pendingImages = new ArrayList<>();
+        pendingImages.add(new DeferredImage(image, onSubmit));
+    }
+
+    boolean hasPendingImages() { return pendingImages != null; }
+
+    void releasePendingImages(Throwable submitFailure) {
+        if (pendingImages == null) return;
+        Throwable failure = submitFailure;
+        for (var pending : pendingImages) {
+            try (var image = pending.image()) {
+                if (submitFailure == null) pending.onSubmit().run();
+            } catch (RuntimeException | Error e) {
+                if (failure == null) failure = e;
+                else if (failure != e) failure.addSuppressed(e);
+            }
+        }
+        pendingImages = null;
+        if (submitFailure == null) {
+            if (failure instanceof RuntimeException e) throw e;
+            if (failure instanceof Error e) throw e;
+        }
+    }
+
     void invalidate() { valid=false; }
 }

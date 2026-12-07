@@ -97,8 +97,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
     public <T> T withContext(Function<DirectContext,T> action) {
         Objects.requireNonNull(action);
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();requireContext();
-        try(GlStateScope ignored=GlStateScope.capture()) {
-            normalizePixelTransfer();
+        try(GlStateScope scope=GlStateScope.capture()) {
+            scope.normalizePixelTransfer();
             ensureContext();
             return action.apply(context);
         }
@@ -113,12 +113,12 @@ public final class SkijaRenderBridge implements AutoCloseable {
         Objects.requireNonNull(action);
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();requireContext();
         PAINTING.set(true);
-        try(GlStateScope ignored=GlStateScope.captureSkia()) {
+        try(GlStateScope scope=GlStateScope.captureSkia()) {
             glActiveTexture(GL_TEXTURE0);
-            normalizePixelTransfer();
+            scope.normalizePixelTransfer();
             ensureContext();
             context.resetGLAll();
-            TextureResources resources=new TextureResources(this);
+            TextureResources resources=new TextureResources(this, null);
             try { return action.apply(resources); }
             finally { resources.bridge=null; }
         } finally { PAINTING.remove(); }
@@ -133,11 +133,12 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if (!PAINTING.get() || frame.context() != context) {
             throw new IllegalStateException("The frame does not belong to this active Skija bridge");
         }
-        TextureResources resources = new TextureResources(this);
+        TextureResources resources = new TextureResources(this, frame);
         try {
             return action.apply(resources);
         } finally {
             resources.bridge = null;
+            resources.frame = null;
         }
     }
 
@@ -145,14 +146,30 @@ public final class SkijaRenderBridge implements AutoCloseable {
     public static final class TextureResources {
         private final Thread owner=Thread.currentThread();
         private SkijaRenderBridge bridge;
+        private BorrowedFrame frame;
 
-        private TextureResources(SkijaRenderBridge bridge) { this.bridge=bridge; }
+        private TextureResources(SkijaRenderBridge bridge, BorrowedFrame frame) {
+            this.bridge = bridge;
+            this.frame = frame;
+        }
 
         /** Stable, retainable identity token for the lifetime of this bridge's context. */
         public Object ownerIdentity() { return requireActive().textureOwnerIdentity; }
 
         /** Submit queued sampling before retiring previously borrowed images. */
-        public void flush() { requireActive().context.flushAndSubmit(false); }
+        public void flush() { submitTextureReads(requireActive().context); }
+
+        /**
+         * Transfer an image to the enclosing frame. Its backing texture must
+         * stay unchanged until command submission. Images recorded for a
+         * later frame need independent backing storage. Runs onSubmit after
+         * successful submission and closes the transferred image on exit.
+         */
+        public void releaseAfterFrameSubmit(Image image, Runnable onSubmit) {
+            requireActive();
+            if (frame == null) throw new IllegalStateException("No active Skija frame");
+            frame.releaseAfterSubmit(Objects.requireNonNull(image), Objects.requireNonNull(onSubmit));
+        }
 
         /**
          * Borrow a completed, non-mipmapped, premultiplied GL_TEXTURE_2D.
@@ -213,10 +230,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();
         requireContext();
         PAINTING.set(true);
-        try(GlStateScope ignored=fullState ? GlStateScope.capture() : GlStateScope.captureSkia()) {
-            // rebuild binds a 2D attachment before Skia selects its scratch unit.
-            glActiveTexture(GL_TEXTURE0);
-            normalizePixelTransfer();
+        try(GlStateScope scope=fullState ? GlStateScope.capture() : GlStateScope.captureSkia()) {
+            scope.normalizePixelTransfer();
             ensureContext();
             if(fastState) {
                 int flags=0;
@@ -226,27 +241,53 @@ public final class SkijaRenderBridge implements AutoCloseable {
             } else {
                 context.resetGLAll();
             }
-            if(invalidated || !sameTarget(target,current)) rebuild(target);
+            if (invalidated || !sameTarget(target, current)) {
+                // Rebuild binds a 2D attachment before Skia selects its scratch unit.
+                glActiveTexture(GL_TEXTURE0);
+                rebuild(target);
+            }
             if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
-            Throwable failure=null;
+            var frame = new BorrowedFrame(context, backend, surface);
+            Throwable failure = null;
             try {
                 session.paint(canvas -> {
-                    BorrowedFrame frame=new BorrowedFrame(context,backend,surface);
-                    try { painter.paint(canvas,frame); }
+                    try { painter.paint(canvas, frame); }
                     finally { frame.invalidate(); }
                 });
-            } catch(RuntimeException | Error e) {
-                failure=e;throw e;
+            } catch (RuntimeException | Error e) {
+                failure = e;
+                throw e;
             } finally {
+                frame.invalidate();
                 try {
-                    if (recording) context.flushAndSubmit(false);
-                    else context.flushAndSubmit(surface);
-                }
-                catch(RuntimeException | Error flushFailure) {
-                    if(failure!=null) failure.addSuppressed(flushFailure);else throw flushFailure;
+                    submitFrame(frame, recording);
+                } catch (RuntimeException | Error submitFailure) {
+                    if (failure == null) throw submitFailure;
+                    if (failure != submitFailure) failure.addSuppressed(submitFailure);
                 }
             }
         } finally { PAINTING.remove(); }
+    }
+
+    private void submitFrame(BorrowedFrame frame, boolean recording) {
+        Throwable failure = null;
+        try {
+            // Borrowed textures may have been sampled by a detached surface.
+            // Submit all of this context's work before releasing their images.
+            if (frame.hasPendingImages()) submitTextureReads(context);
+            else if (recording) context.flushAndSubmit(false);
+            else context.flushAndSubmit(surface);
+        } catch (RuntimeException | Error e) {
+            failure = e;
+            throw e;
+        } finally {
+            frame.releasePendingImages(failure);
+        }
+    }
+
+    private static void submitTextureReads(DirectContext context) {
+        context.flush();
+        if (!context.submit(false)) throw new IllegalStateException("Skija could not submit borrowed texture sampling");
     }
 
     /** Run host drawing only between fully flushed Skija passes. */
@@ -328,14 +369,6 @@ public final class SkijaRenderBridge implements AutoCloseable {
             backend=nextBackend;surface=next;session=new RenderSession(runtime,next.getCanvas());current=target;invalidated=false;
         } catch(RuntimeException | Error e) { nextBackend.close();throw e; }
     }
-    private static void normalizePixelTransfer() {
-        // A host PBO changes JNI pixel pointers into offsets. Isolate both
-        // directions before Skija initializes/uploads/reads any resources.
-        glBindBuffer(GL_PIXEL_PACK_BUFFER,0);glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);
-        for(int p:new int[]{GL_PACK_ROW_LENGTH,GL_PACK_IMAGE_HEIGHT,GL_PACK_SKIP_PIXELS,GL_PACK_SKIP_ROWS,GL_PACK_SKIP_IMAGES,GL_PACK_SWAP_BYTES,GL_PACK_LSB_FIRST,
-            GL_UNPACK_ROW_LENGTH,GL_UNPACK_IMAGE_HEIGHT,GL_UNPACK_SKIP_PIXELS,GL_UNPACK_SKIP_ROWS,GL_UNPACK_SKIP_IMAGES,GL_UNPACK_SWAP_BYTES,GL_UNPACK_LSB_FIRST}) glPixelStorei(p,0);
-        glPixelStorei(GL_PACK_ALIGNMENT,1);glPixelStorei(GL_UNPACK_ALIGNMENT,1);
-    }
     private void dropSurface() {
         try { if(session!=null) session.close(); }
         finally {
@@ -355,8 +388,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
         requireOutsidePass();
         if(context==null) { closed=true;return; }
         requireContext();
-        try(GlStateScope ignored=GlStateScope.capture()) {
-            normalizePixelTransfer();
+        try(GlStateScope scope=GlStateScope.capture()) {
+            scope.normalizePixelTransfer();
             try { context.flushAndSubmit(false); }
             finally {
                 try { dropSurface(); }

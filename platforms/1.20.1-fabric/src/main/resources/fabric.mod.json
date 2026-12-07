@@ -18,7 +18,7 @@
     "minecraft": "=1.20.1",
     "java": ">=17"
   },
-  "description": "Skija & Yoga for Minecraft.",
+  "description": "${description}",
   "authors": [
     "E33EPUS",
     "NoWordz"

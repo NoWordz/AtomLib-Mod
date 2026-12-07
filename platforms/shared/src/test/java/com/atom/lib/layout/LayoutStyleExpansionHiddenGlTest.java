@@ -94,6 +94,28 @@ class LayoutStyleExpansionHiddenGlTest {
                     "30 width + 10 style margin + 8 gap");
         }
     }
+    @Test void trailingGapFollowsTheLastVisibleChildAndParentDirection() {
+        var cell = LayoutStyle.column().size(Length.points(30), Length.points(20)).margin(new Edges(0, 4, 3, 0));
+        var a = node("a", cell);
+        var b = node("b", cell);
+        var c = node("c", cell);
+        var row = LayoutStyle.row().spacing(0, 8);
+        var column = LayoutStyle.column().spacing(0, 8);
+        var viewport = new Viewport(200, 120, 1);
+        try (var engine = new YogaLayoutEngine()) {
+            var horizontal = new LayoutTree(node("root", row, a, b, c));
+            assertEquals(84, engine.layout(horizontal, viewport).box(c.id()).border().x(), 1e-4);
+            var folded = new LayoutTree(node("root", row, a, b, node("c", cell.behavior(false, true, false, false))));
+            assertEquals(42, engine.layout(folded, viewport).box(b.id()).border().x(), 1e-4);
+            var vertical = new LayoutTree(node("root", column, a, b, c));
+            var moved = engine.layout(vertical, viewport);
+            assertEquals(62, moved.box(c.id()).border().y(), 1e-4);
+            assertEquals(0, moved.box(c.id()).border().x(), 1e-4);
+            assertSame(moved, engine.layout(vertical, viewport));
+            assertEquals(84, engine.layout(horizontal, viewport).box(c.id()).border().x(), 1e-4);
+        }
+    }
+
     @Test void justifyDistributesChildrenOnTheMainAxis() {
         var base=LayoutStyle.column().size(Length.points(100),Length.points(90));
         var children=new LayoutNode[]{

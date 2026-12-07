@@ -4,7 +4,7 @@
 
 <h1 align="center">AtomLib</h1>
 
-<p align="center"><em>Skija drawing and Yoga layout for Minecraft client mods.</em></p>
+<p align="center"><em>A client-side library for drawing, arranging, and animating Minecraft mod interfaces.</em></p>
 
 <p align="center">
   <a href="https://github.com/NoWordz/AtomLib-Mod/releases/latest"><strong>Download</strong></a> ·

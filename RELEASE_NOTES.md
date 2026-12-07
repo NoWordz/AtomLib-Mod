@@ -3,10 +3,16 @@
 ## v0.8.2
 
 - Android x64 和 ARM64 客户端首次启动时自动下载 Skija，Yoga 随安装 JAR 提供。
+- 新增 Fabric 1.20.1 安装包。
+- 降低背景模糊、物品图标和界面布局的开销。
+- 模组列表简介改用通俗文字介绍 AtomLib。
 
 ----
 
 - Android x64 and ARM64 clients download Skija on first launch. The installation JAR includes Yoga.
+- Added an installation JAR for Fabric 1.20.1.
+- Reduced overhead for backdrop blur, item icons, and interface layout.
+- Rewrote the AtomLib mod list summary in plain language.
 
 ## v0.8.1
 
