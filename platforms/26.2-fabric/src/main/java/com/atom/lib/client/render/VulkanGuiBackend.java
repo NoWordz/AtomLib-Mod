@@ -312,18 +312,30 @@ final class VulkanGuiBackend implements AutoCloseable {
                 // Keep it in the blur submission rather than returning a separate capture.
                 surface.getCanvas().drawRect(Rect.makeWH(source.getWidth(0), source.getHeight(0)), materialize);
                 try (var snapshot = surface.makeImageSnapshot()) {
+                    Throwable paintFailure = null;
                     try {
                         overlay.surface().getCanvas().clear(0);
                         paint(overlay.surface(), (canvas, frame) -> painter.apply(snapshot).paint(canvas, frame));
+                    } catch (RuntimeException | Error failure) {
+                        paintFailure = failure;
+                        throw failure;
                     } finally {
-                        // Keep the borrowed image and its read layout until every recorded read is submitted.
-                        context.flushAndSubmit(overlay.surface(), false);
-                        transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
-                                VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
-                        transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
-                                VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, false);
-                        encoder.submit();
-                        returned = true;
+                        try {
+                            // The painter may fail before connecting its scratch reads to the output.
+                            context.flush();
+                            if (!context.submit(false)) {
+                                throw new IllegalStateException("Skija rejected the borrowed Vulkan backdrop submission");
+                            }
+                            transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                                    VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+                            transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
+                                    VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, false);
+                            encoder.submit();
+                            returned = true;
+                        } catch (RuntimeException | Error submitFailure) {
+                            if (paintFailure == null) throw submitFailure;
+                            if (paintFailure != submitFailure) paintFailure.addSuppressed(submitFailure);
+                        }
                     }
                 }
             }
