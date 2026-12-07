@@ -257,7 +257,11 @@ public final class SkijaRenderBridge implements AutoCloseable {
         long started = diagnostics == null ? 0 : System.nanoTime();
         try {
             GlStateScope scope = fullState ? GlStateScope.capture() : GlStateScope.captureSkia();
-            if (diagnostics != null) diagnostics.captureNativeCalls = scope.captureNativeCalls();
+            if (diagnostics != null) {
+                diagnostics.captureNativeCalls = scope.captureNativeCalls();
+                diagnostics.captureTextureUnits = scope.capturedTextureUnits();
+                diagnostics.indexedTextureCapture = scope.usedIndexedTextureCapture();
+            }
             return scope;
         } finally {
             if (diagnostics != null) diagnostics.captureNanos = System.nanoTime() - started;

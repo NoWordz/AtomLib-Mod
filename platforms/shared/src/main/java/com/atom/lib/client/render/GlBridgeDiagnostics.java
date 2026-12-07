@@ -26,9 +26,11 @@ final class GlBridgeDiagnostics extends Event {
     @Timespan(Timespan.NANOSECONDS) long submitNanos;
     @Timespan(Timespan.NANOSECONDS) long restoreNanos;
     int captureNativeCalls;
+    int captureTextureUnits;
     int normalizeNativeCalls;
     int restoreNativeCalls;
     boolean fastState;
+    boolean indexedTextureCapture;
     boolean fullState;
     boolean recording;
     boolean contextCreated;

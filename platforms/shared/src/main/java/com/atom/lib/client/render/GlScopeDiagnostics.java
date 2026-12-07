@@ -26,6 +26,7 @@ final class GlScopeDiagnostics extends Event {
     /** Native GL entry count of this snapshot; proves the boundary actually shrank. */
     int nativeCalls;
     boolean slim;
+    boolean indexedTextureCapture;
     boolean success;
 
     static boolean enabled() { return TYPE.isEnabled(); }
