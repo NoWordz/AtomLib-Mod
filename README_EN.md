@@ -35,6 +35,7 @@ AtomLib is a UI library for Minecraft client mod developers. Host mods own their
 | 1.21.11 | Fabric Loader 0.17.3+ | 21 | Client | — |
 | 1.21.1 | Fabric Loader 0.16.9+ | 21 | Client | — |
 | 1.21.1 | NeoForge 21.1+ | 21 | Client | — |
+| 1.20.1 | Fabric Loader 0.16.9+ | 17 | Client | — |
 | 1.20.1 | Forge 47+ | 17 | Client | — |
 
 The table lists loader requirements for main-branch builds. Existing release JARs retain their declared requirements. AtomLib itself needs no Fabric API. Host mods may have their own requirements.

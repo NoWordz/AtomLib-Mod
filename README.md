@@ -35,6 +35,7 @@ AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组
 | 1.21.11 | Fabric Loader 0.17.3+ | 21 | 客户端 | — |
 | 1.21.1 | Fabric Loader 0.16.9+ | 21 | 客户端 | — |
 | 1.21.1 | NeoForge 21.1+ | 21 | 客户端 | — |
+| 1.20.1 | Fabric Loader 0.16.9+ | 17 | 客户端 | — |
 | 1.20.1 | Forge 47+ | 17 | 客户端 | — |
 
 表中版本是主线构建的加载器要求。既有发行包以其 JAR 声明为准。AtomLib 自身无需 Fabric API，宿主模组可能另有要求。
