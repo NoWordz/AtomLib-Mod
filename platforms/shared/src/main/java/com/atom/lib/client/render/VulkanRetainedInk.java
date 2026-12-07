@@ -7,16 +7,24 @@ import java.util.Objects;
 final class VulkanRetainedInk {
     private Object requested;
     private Object published;
+    private Object publishedContent;
     private boolean hostCopied;
 
     void reserve(Object key) {
-        if (!Objects.equals(key, published)) published = null;
+        if (!Objects.equals(key, published)) {
+            published = null;
+            publishedContent = null;
+        }
         requested = key;
         hostCopied = false;
     }
 
     boolean canReuse() {
         return requested != null && !hostCopied && requested.equals(published);
+    }
+
+    boolean canReuse(Object content) {
+        return content != null && canReuse() && content.equals(publishedContent);
     }
 
     void hostCopied() {
@@ -26,11 +34,17 @@ final class VulkanRetainedInk {
     /** Any attempt to write replaces the old image, including a failed one. */
     boolean beginDraw() {
         published = null;
+        publishedContent = null;
         return requested != null && hostCopied;
     }
 
     void submitted() {
+        submitted(null);
+    }
+
+    void submitted(Object content) {
         published = requested;
+        publishedContent = content;
     }
 
     void invalidate() {

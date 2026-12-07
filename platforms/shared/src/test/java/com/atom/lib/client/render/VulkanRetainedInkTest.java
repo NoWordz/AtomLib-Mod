@@ -45,4 +45,23 @@ class VulkanRetainedInkTest {
         ink.reserve("stable");
         assertFalse(ink.canReuse());
     }
+    @Test void deferredInkRequiresTheActualPublishedContentAndItsOwner() {
+        var ink = new VulkanRetainedInk();
+        ink.reserve("chat slot proprietor");
+        assertFalse(ink.canReuse("first painted rows"));
+        ink.hostCopied();
+        assertTrue(ink.beginDraw());
+        ink.submitted("first painted rows");
+
+        ink.reserve("chat slot proprietor");
+        assertTrue(ink.canReuse("first painted rows"));
+        assertFalse(ink.canReuse("different rows"));
+        assertFalse(ink.canReuse(null));
+
+        ink.reserve("different proprietor");
+        assertFalse(ink.canReuse("first painted rows"));
+        ink.reserve("chat slot proprietor");
+        assertFalse(ink.canReuse("first painted rows"));
+    }
+
 }
