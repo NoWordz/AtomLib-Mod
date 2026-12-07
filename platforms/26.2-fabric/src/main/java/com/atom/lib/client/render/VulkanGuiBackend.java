@@ -26,6 +26,7 @@ import io.github.humbleui.skija.SurfaceOrigin;
 import io.github.humbleui.skija.VkImageInfo;
 import io.github.humbleui.skija.VulkanAlloc;
 import io.github.humbleui.types.Rect;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 import org.lwjgl.system.MemoryStack;
@@ -49,6 +50,9 @@ final class VulkanGuiBackend implements AutoCloseable {
     private GpuTexture spriteInput;
     private Surface recording;
     private boolean painting;
+    private VulkanLayerBatch<GpuTexture> batch;
+    private boolean batchUnavailable;
+    private boolean ownershipUnresolved;
     private boolean closed;
 
     VulkanGuiBackend(GpuDevice device) {
@@ -62,10 +66,89 @@ final class VulkanGuiBackend implements AutoCloseable {
                 logical.getCapabilities().vkGetDeviceProcAddr, VK_API_VERSION_1_2);
     }
 
-    void assertIdle() {
+    private void assertIdleDevice() {
         if (painting || closed || RenderSystem.getDevice() != device) {
             throw new IllegalStateException("Outside a live Vulkan paint is required");
         }
+    }
+
+    private void assertIdle() {
+        assertIdleDevice();
+        if (batchUnavailable) throw new IllegalStateException("Vulkan GUI batch lost its render context");
+    }
+
+    void beforeHostWork() {
+        assertIdle();
+        if (batch != null) batch.finish();
+    }
+
+    void beforeMainColorCopy(GpuTexture layerOutput) {
+        assertIdle();
+        // The owning layer copies main color into its separate input texture.
+        // The queued Skija passes only write that layer's blur and overlay textures.
+        if (batch != null && !batch.isOverlay(layerOutput)) batch.finish();
+    }
+
+    void paintWithBatch(String label, GpuTexture blur, GpuTexture output, Runnable painter) {
+        assertIdle();
+        if (batch != null) throw new IllegalStateException("Vulkan GUI batches cannot overlap");
+        var group = new VulkanLayerBatch<>(blur, output, () -> context.submit(false),
+                this::abandonBatchContext, this::returnOutputs);
+        var event = VulkanGuiBatchEvent.TYPE.isEnabled() ? new VulkanGuiBatchEvent() : null;
+        if (event != null) event.begin();
+        batch = group;
+        boolean completed = false;
+        try {
+            try (group) {
+                painter.run();
+            }
+            group.requireReturned();
+            completed = true;
+        } finally {
+            batch = null;
+            if (event != null) {
+                event.layer = label;
+                event.acquiredSurfaces = group.acquiredCount();
+                event.flushedSurfaces = group.flushedCount();
+                event.skijaSubmitCalls = group.submitCount();
+                event.successfulSkijaSubmits = group.successfulSubmitCount();
+                event.returnedSurfaces = group.returnedCount();
+                event.hostHandoffSubmits = group.handoffCount();
+                event.completed = completed;
+                event.ownershipUnresolved = ownershipUnresolved;
+                event.commit();
+            }
+        }
+    }
+
+    private void abandonBatchContext() {
+        batchUnavailable = true;
+        try {
+            context.abandon();
+        } catch (RuntimeException | Error failure) {
+            ownershipUnresolved = true;
+            throw failure;
+        }
+    }
+
+    private void returnOutputs(List<GpuTexture> outputs) {
+        requireKnownOwnership();
+        try {
+            var encoder = device.createCommandEncoder();
+            for (var output : outputs) {
+                transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                        VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+            }
+            encoder.submit();
+        } catch (RuntimeException | Error failure) {
+            batchUnavailable = true;
+            ownershipUnresolved = true;
+            throw failure;
+        }
+    }
+
+    private void requireKnownOwnership() {
+        if (ownershipUnresolved) throw new IllegalStateException("Vulkan GUI image ownership is unresolved");
     }
 
     GpuTexture newInput(String label, int width, int height) {
@@ -84,6 +167,7 @@ final class VulkanGuiBackend implements AutoCloseable {
     }
 
     OutputSurface wrapOutput(GpuTexture output) {
+        beforeHostWork();
         int usage = VulkanConst.textureUsageToVk(output.usage(), output.getFormat());
         var target = BackendRenderTarget.makeVulkan(output.getWidth(0), output.getHeight(0),
                 ((VulkanGpuTexture) output).vkImage(), VK_IMAGE_TILING_OPTIMAL,
@@ -104,12 +188,12 @@ final class VulkanGuiBackend implements AutoCloseable {
     }
 
     <T> T withContext(Function<DirectContext, T> action) {
-        assertIdle();
+        beforeHostWork();
         return action.apply(context);
     }
 
     void record(int width, int height, BorrowedFramePainter painter) {
-        assertIdle();
+        beforeHostWork();
         if (recording == null || recording.getWidth() != width || recording.getHeight() != height) {
             if (recording != null) recording.close();
             recording = newSurface(width, height);
@@ -122,11 +206,11 @@ final class VulkanGuiBackend implements AutoCloseable {
     }
 
     private void paint(Surface surface, BorrowedFramePainter painter) {
-        painting = true;
         var frame = new BorrowedFrame(context, null, surface, () -> !closed && RenderSystem.getDevice() == device);
         var canvas = surface.getCanvas();
         int saves = canvas.getSaveCount();
         canvas.save();
+        painting = true;
         try {
             painter.paint(canvas, frame);
         } finally {
@@ -143,10 +227,25 @@ final class VulkanGuiBackend implements AutoCloseable {
 
     void draw(GpuTexture output, OutputSurface overlay, BorrowedFramePainter painter, boolean clear) {
         assertIdle();
+        var group = batch != null && batch.beforeDraw(output) ? batch : null;
         var encoder = device.createCommandEncoder();
-        transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
-                VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
-        encoder.submit();
+        try {
+            transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                    VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
+            encoder.submit();
+        } catch (RuntimeException | Error failure) {
+            if (group != null) {
+                // A failed native submission can leave the acquire's execution status unknown.
+                ownershipUnresolved = true;
+                group.abort(failure);
+            }
+            throw failure;
+        }
+        if (group != null) {
+            group.acquired(output);
+            paintBatched(group, overlay.surface(), painter, clear);
+            return;
+        }
         try {
             if (clear) overlay.surface().getCanvas().clear(0);
             paint(overlay.surface(), painter);
@@ -161,13 +260,34 @@ final class VulkanGuiBackend implements AutoCloseable {
         }
     }
 
+    private void paintBatched(VulkanLayerBatch<GpuTexture> group, Surface surface,
+                              BorrowedFramePainter painter, boolean clear) {
+        Throwable paintFailure = null;
+        try {
+            if (clear) surface.getCanvas().clear(0);
+            paint(surface, painter);
+        } catch (RuntimeException | Error failure) {
+            paintFailure = failure;
+            throw failure;
+        } finally {
+            try {
+                context.flush(surface);
+                group.flushed();
+            } catch (RuntimeException | Error failure) {
+                group.abort(failure);
+                if (paintFailure == null) throw failure;
+                paintFailure.addSuppressed(failure);
+            }
+        }
+    }
+
     /** Copy color to an independent Skija-owned image. World captures use all raw RGB as visible. */
     Image capture(GpuTexture source, ColorAlphaType alpha) {
         return capture(source, alpha, SurfaceOrigin.BOTTOM_LEFT);
     }
 
     Image capture(GpuTexture source, ColorAlphaType alpha, SurfaceOrigin origin) {
-        assertIdle();
+        beforeHostWork();
         int width = source.getWidth(0), height = source.getHeight(0);
         boolean items = alpha == ColorAlphaType.PREMUL;
         boolean sprite = origin == SurfaceOrigin.TOP_LEFT;
@@ -238,6 +358,9 @@ final class VulkanGuiBackend implements AutoCloseable {
 
     void drain() {
         if (closed) return;
+        assertIdleDevice();
+        requireKnownOwnership();
+        if (batch != null) batch.finish();
         var encoder = device.createCommandEncoder();
         try (var fence = encoder.createFence()) {
             encoder.submit();
@@ -251,7 +374,7 @@ final class VulkanGuiBackend implements AutoCloseable {
     @Override
     public void close() {
         if (closed) return;
-        assertIdle();
+        assertIdleDevice();
         drain();
         closed = true;
         if (recording != null) recording.close();

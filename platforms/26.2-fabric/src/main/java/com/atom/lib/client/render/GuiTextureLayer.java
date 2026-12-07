@@ -126,7 +126,10 @@ public final class GuiTextureLayer implements AutoCloseable {
     }
 
     private void ensureVulkanTextures(int width, int height, boolean needsBackdrop) {
-        vulkan = MinecraftRenderBridge.get().vulkan();
+        var current = MinecraftRenderBridge.get().vulkan();
+        if (vulkan != null && vulkan != current) dropVulkanTextures();
+        vulkan = current;
+        vulkan.beforeHostWork();
         var device = RenderSystem.getDevice();
         if (output != null && (output.getWidth(0) != width || output.getHeight(0) != height)) dropVulkanTextures();
         if (output == null) {
@@ -143,13 +146,29 @@ public final class GuiTextureLayer implements AutoCloseable {
         drewBlur = false;
     }
 
+    /**
+     * Opt in to batching this reserved Vulkan replacement layer's blur and ink paints.
+     * Draws stay on distinct textures. The images are returned before this method completes.
+     * Call after reservation and before native GUI consumption. Use {@link MinecraftRenderBridge#vanillaPass}
+     * for intervening host work. Painters record Skija drawing without directly submitting or reading back
+     * the context. Capture, raw context leases and other texture owners finish any pending group.
+     */
+    public void paintWithVulkanBatch(Runnable painter) {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        Objects.requireNonNull(painter);
+        if (closed) throw new IllegalStateException("GUI texture layer is closed");
+        if (vulkan == null || blur == null) painter.run();
+        else vulkan.paintWithBatch(label, blur, output, painter);
+    }
+
     /** Initialize a replacement pass with the host pixels under its reserved stratum. */
     public void copyMainColor() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (vulkan != null) {
-            vulkan.assertIdle();
+            vulkan.beforeMainColorCopy(output);
             if (input == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
             RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(main.getColorTexture(), input,
                     0, 0, 0, 0, 0, main.width, main.height);
@@ -175,6 +194,7 @@ public final class GuiTextureLayer implements AutoCloseable {
     public void clear() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
+        if (vulkan != null) vulkan.beforeHostWork();
         RenderSystem.getDevice().createCommandEncoder().clearColorTexture(
                 vulkan == null ? requireTarget().getColorTexture() : output, new Vector4f(0, 0, 0, 0));
     }
@@ -185,6 +205,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         if (vulkan == null) MinecraftRenderBridge.get().drawFrame(requireTarget(), painter);
         else {
             if (blur != null && !drewBlur) {
+                vulkan.beforeHostWork();
                 RenderSystem.getDevice().createCommandEncoder().clearColorTexture(blur, new Vector4f(0, 0, 0, 0));
             }
             vulkan.draw(output, overlay, painter);
