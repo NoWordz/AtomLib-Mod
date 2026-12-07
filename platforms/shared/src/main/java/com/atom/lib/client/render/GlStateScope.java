@@ -458,11 +458,16 @@ public final class GlStateScope implements AutoCloseable {
 
     /** Normalize just the pixel-transfer state that differs from the Skija baseline. */
     void normalizePixelTransfer() {
+        normalizePixelTransfer(null);
+    }
+
+    void normalizePixelTransfer(GlBridgeDiagnostics diagnostics) {
         // A bound PBO makes Skija's JNI pixel pointers look like offsets.
         for (int i = 0; i < BUFFER_TARGETS.length; i++) {
             int target = BUFFER_TARGETS[i];
             if (buffers[i] != 0 && (target == GL_PIXEL_PACK_BUFFER || target == GL_PIXEL_UNPACK_BUFFER)) {
                 glBindBuffer(target, 0);
+                if (diagnostics != null) diagnostics.normalizeNativeCalls++;
             }
         }
         for (int i = 0; i < PIXEL_STORES.length; i++) {
@@ -471,6 +476,10 @@ public final class GlStateScope implements AutoCloseable {
             if (pixelStores[i] != value) glPixelStorei(state, value);
         }
     }
+
+    int captureNativeCalls() { return captureCalls; }
+
+    int restoreNativeCalls() { return restoreCalls; }
 
     @Override public void close() {
         if(Thread.currentThread()!=owner) throw new IllegalStateException("GL scope belongs to another thread");

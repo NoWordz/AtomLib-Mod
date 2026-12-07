@@ -229,58 +229,110 @@ public final class SkijaRenderBridge implements AutoCloseable {
         Objects.requireNonNull(target);Objects.requireNonNull(painter);
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();
         requireContext();
+        GlBridgeDiagnostics diagnostics = GlBridgeDiagnostics.start(fullState, recording);
         PAINTING.set(true);
-        try(GlStateScope scope=fullState ? GlStateScope.capture() : GlStateScope.captureSkia()) {
-            scope.normalizePixelTransfer();
-            ensureContext();
-            if(fastState) {
-                int flags=0;
-                for(BackendState state:FAST_RESET_STATES) flags|=state.getValue();
-                lastResetFlags=flags;
+        try {
+            GlStateScope scope = captureFrameState(fullState, diagnostics);
+            long restoreStarted = 0;
+            try (scope) {
+                try {
+                    paintFrame(target, painter, recording, scope, diagnostics);
+                } finally {
+                    if (diagnostics != null) restoreStarted = System.nanoTime();
+                }
+            } finally {
+                if (diagnostics != null) {
+                    diagnostics.restoreNanos = System.nanoTime() - restoreStarted;
+                    diagnostics.restoreNativeCalls = scope.restoreNativeCalls();
+                }
+            }
+            if (diagnostics != null) diagnostics.success = true;
+        } finally {
+            PAINTING.remove();
+            if (diagnostics != null) diagnostics.commit();
+        }
+    }
+
+    private static GlStateScope captureFrameState(boolean fullState, GlBridgeDiagnostics diagnostics) {
+        long started = diagnostics == null ? 0 : System.nanoTime();
+        try {
+            GlStateScope scope = fullState ? GlStateScope.capture() : GlStateScope.captureSkia();
+            if (diagnostics != null) diagnostics.captureNativeCalls = scope.captureNativeCalls();
+            return scope;
+        } finally {
+            if (diagnostics != null) diagnostics.captureNanos = System.nanoTime() - started;
+        }
+    }
+
+    private void paintFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean recording,
+                            GlStateScope scope, GlBridgeDiagnostics diagnostics) {
+        long normalizeStarted = diagnostics == null ? 0 : System.nanoTime();
+        try {
+            scope.normalizePixelTransfer(diagnostics);
+        } finally {
+            if (diagnostics != null) diagnostics.normalizeNanos = System.nanoTime() - normalizeStarted;
+        }
+        if (diagnostics != null) diagnostics.contextCreated = context == null;
+        ensureContext();
+        boolean fastReset = fastState;
+        if (diagnostics != null) diagnostics.fastState = fastReset;
+        long resetStarted = diagnostics == null ? 0 : System.nanoTime();
+        try {
+            if (fastReset) {
+                int flags = 0;
+                for (BackendState state : FAST_RESET_STATES) flags |= state.getValue();
+                lastResetFlags = flags;
                 context.reset(FAST_RESET_STATES);
             } else {
                 context.resetGLAll();
             }
-            if (invalidated || !sameTarget(target, current)) {
-                // Rebuild binds a 2D attachment before Skia selects its scratch unit.
-                glActiveTexture(GL_TEXTURE0);
-                rebuild(target);
-            }
-            if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
-            var frame = new BorrowedFrame(context, backend, surface);
-            Throwable failure = null;
-            try {
-                session.paint(canvas -> {
-                    try { painter.paint(canvas, frame); }
-                    finally { frame.invalidate(); }
-                });
-            } catch (RuntimeException | Error e) {
-                failure = e;
-                throw e;
-            } finally {
-                frame.invalidate();
-                try {
-                    submitFrame(frame, recording);
-                } catch (RuntimeException | Error submitFailure) {
-                    if (failure == null) throw submitFailure;
-                    if (failure != submitFailure) failure.addSuppressed(submitFailure);
-                }
-            }
-        } finally { PAINTING.remove(); }
-    }
-
-    private void submitFrame(BorrowedFrame frame, boolean recording) {
+        } finally {
+            if (diagnostics != null) diagnostics.resetNanos = System.nanoTime() - resetStarted;
+        }
+        if (invalidated || !sameTarget(target, current)) {
+            if (diagnostics != null) diagnostics.targetRebuilt = true;
+            // Rebuild binds a 2D attachment before Skia selects its scratch unit.
+            glActiveTexture(GL_TEXTURE0);
+            rebuild(target);
+        }
+        if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
+        var frame = new BorrowedFrame(context, backend, surface);
         Throwable failure = null;
         try {
+            session.paint(canvas -> {
+                try { painter.paint(canvas, frame); }
+                finally { frame.invalidate(); }
+            });
+        } catch (RuntimeException | Error e) {
+            failure = e;
+            throw e;
+        } finally {
+            frame.invalidate();
+            try {
+                submitFrame(frame, recording, diagnostics);
+            } catch (RuntimeException | Error submitFailure) {
+                if (failure == null) throw submitFailure;
+                if (failure != submitFailure) failure.addSuppressed(submitFailure);
+            }
+        }
+    }
+
+    private void submitFrame(BorrowedFrame frame, boolean recording, GlBridgeDiagnostics diagnostics) {
+        Throwable failure = null;
+        long started = diagnostics == null ? 0 : System.nanoTime();
+        try {
+            boolean pendingImageReads = frame.hasPendingImages();
+            if (diagnostics != null) diagnostics.pendingImageReads = pendingImageReads;
             // Borrowed textures may have been sampled by a detached surface.
             // Submit all of this context's work before releasing their images.
-            if (frame.hasPendingImages()) submitTextureReads(context);
+            if (pendingImageReads) submitTextureReads(context);
             else if (recording) context.flushAndSubmit(false);
             else context.flushAndSubmit(surface);
         } catch (RuntimeException | Error e) {
             failure = e;
             throw e;
         } finally {
+            if (diagnostics != null) diagnostics.submitNanos = System.nanoTime() - started;
             frame.releasePendingImages(failure);
         }
     }
