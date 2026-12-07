@@ -298,6 +298,7 @@ public final class GuiTextureLayer implements AutoCloseable {
     public void clear() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
+        invalidateRetainedInk();
         RenderSystem.getDevice().createCommandEncoder().clearColorTexture(
                 vulkan == null ? requireTarget().getColorTexture() : output, new Vector4f(0, 0, 0, 0));
     }
@@ -305,7 +306,6 @@ public final class GuiTextureLayer implements AutoCloseable {
     /** Paint into the reserved texture before vanilla samples it. */
     public void draw(BorrowedFramePainter painter) {
         Objects.requireNonNull(painter);
-        invalidateRetainedInk();
         boundedCopy = null;
         boolean publish = retainedInk.beginDraw() && !drewBlur && matchesRetainedReservation();
         if (vulkan == null) MinecraftRenderBridge.get().drawFrame(requireTarget(), painter);
