@@ -473,7 +473,10 @@ public final class GlStateScope implements AutoCloseable {
         for (int i = 0; i < PIXEL_STORES.length; i++) {
             int state = PIXEL_STORES[i];
             int value = state == GL_PACK_ALIGNMENT || state == GL_UNPACK_ALIGNMENT ? 1 : 0;
-            if (pixelStores[i] != value) glPixelStorei(state, value);
+            if (pixelStores[i] != value) {
+                glPixelStorei(state, value);
+                if (diagnostics != null) diagnostics.normalizeNativeCalls++;
+            }
         }
     }
 
