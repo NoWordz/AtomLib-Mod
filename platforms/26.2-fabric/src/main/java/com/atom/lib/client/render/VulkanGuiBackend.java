@@ -172,16 +172,30 @@ final class VulkanGuiBackend implements AutoCloseable {
             transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
                     VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
             encoder.submit();
+            Throwable paintFailure = null;
             try {
                 overlay.surface().getCanvas().clear(0);
                 paint(overlay.surface(), painter);
+            } catch (RuntimeException | Error failure) {
+                paintFailure = failure;
+                throw failure;
             } finally {
-                context.flush(overlay.surface());
-                if (!context.submit(false)) throw new IllegalStateException("Skija could not submit retained GUI ink");
-                transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
-                        VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
-                encoder.submit();
-                returned = true;
+                try {
+                    if (paintFailure == null) {
+                        context.flush(overlay.surface());
+                    } else {
+                        // A failed painter may leave its off-screen work disconnected from the output.
+                        context.flush();
+                    }
+                    if (!context.submit(false)) throw new IllegalStateException("Skija could not submit retained GUI ink");
+                    transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                            VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+                    encoder.submit();
+                    returned = true;
+                } catch (RuntimeException | Error handoffFailure) {
+                    if (paintFailure == null) throw handoffFailure;
+                    if (paintFailure != handoffFailure) paintFailure.addSuppressed(handoffFailure);
+                }
             }
         } finally {
             if (!returned) retainedOwnershipUnresolved = true;
