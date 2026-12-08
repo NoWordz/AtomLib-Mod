@@ -41,7 +41,8 @@ public final class GlStateScope implements AutoCloseable {
      */
     private static final AtomicLong LIMIT_QUERY_COUNT = new AtomicLong();
     private static volatile Limits cachedLimits;
-    private record SkiaTextures(long context, GLCapabilities capabilities, int units, int[] targets, int[] bindings) {}
+    private record SkiaTextures(long context, GLCapabilities capabilities, int units, int[] targets, int[] bindings,
+                                boolean external) {}
     private static volatile SkiaTextures cachedSkiaTextures;
 
     /**
@@ -60,6 +61,8 @@ public final class GlStateScope implements AutoCloseable {
      * with more than 12 samplers would otherwise leave a binding behind.
      */
     private static volatile int SLIM_TEXTURE_UNITS = Integer.getInteger("atomlib.glscope.units", 0);
+    private static volatile boolean indexedTextureCapture =
+            Boolean.getBoolean("atomlib.glscope.indexedTextureCapture");
     private static final AtomicLong TOTAL_CAPTURE_CALLS = new AtomicLong();
     private static final AtomicLong TOTAL_RESTORE_CALLS = new AtomicLong();
     private static volatile int lastCaptureCalls, lastRestoreCalls;
@@ -76,7 +79,7 @@ public final class GlStateScope implements AutoCloseable {
         int[] targets=external ? new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE,0x8D65} : new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE};
         int[] bindings=external ? new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE,0x8D67} : new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE};
         // GrGLCaps.cpp:495-497 pins kMaxSaneSamplers to 32 in this Skia revision.
-        SkiaTextures fresh=new SkiaTextures(context,capabilities,Math.min(32,glGetInteger(GL_MAX_TEXTURE_IMAGE_UNITS)),targets,bindings);
+        SkiaTextures fresh=new SkiaTextures(context,capabilities,Math.min(32,glGetInteger(GL_MAX_TEXTURE_IMAGE_UNITS)),targets,bindings,external);
         cachedSkiaTextures=fresh;
         return fresh;
     }
@@ -98,6 +101,8 @@ public final class GlStateScope implements AutoCloseable {
     static boolean verifySlimEnabled() { return VERIFY_SLIM; }
     static void setLogCalls(boolean value) { logCalls = value; }
     static void setSlimTextureUnits(int value) { SLIM_TEXTURE_UNITS = value; }
+    static boolean indexedTextureCaptureEnabled() { return indexedTextureCapture; }
+    static void setIndexedTextureCapture(boolean value) { indexedTextureCapture = value; }
     static int lastCaptureCalls() { return lastCaptureCalls; }
     static int lastRestoreCalls() { return lastRestoreCalls; }
     static long totalCaptureCalls() { return TOTAL_CAPTURE_CALLS.get(); }
@@ -189,6 +194,7 @@ public final class GlStateScope implements AutoCloseable {
     private final int[] unwatchedUnits;
     private final int[] samplers;
     private final boolean hasSamplers, hasPipeline, hasIndexedBlend;
+    private final boolean usedIndexedTextureCapture;
     private final int pipeline;
     private final float[] blendColor, clearColor;
     private final double[] depthRange;
@@ -376,19 +382,45 @@ public final class GlStateScope implements AutoCloseable {
         textureUnits=verifySlim ? allUnits(unitCount) : tierUnits;
         unwatchedUnits=verifySlim ? complement(unitCount,tierUnits) : new int[0];
         textures=new int[textureUnits.length][textureBindingNames.length];samplers=new int[textureUnits.length];
-        try {
-            for(int pos=0;pos<textureUnits.length;pos++) {
-                glActiveTexture(GL_TEXTURE0+textureUnits[pos]);
-                for(int i=0;i<textureBindingNames.length;i++) textures[pos][i]=glGetInteger(textureBindingNames[i]);
-                if(hasSamplers) samplers[pos]=glGetIntegeri(GL_SAMPLER_BINDING,textureUnits[pos]);
-                spend(1+textureBindingNames.length+(hasSamplers?1:0));
-            }
-        } finally { glActiveTexture(activeTexture);spend(1); }
+        // ARB DSA adds indexed queries for the desktop binding enums. Keep the
+        // external target and the separately controlled reduced-unit tier on the legacy path.
+        usedIndexedTextureCapture = skia && indexedTextureCapture && !profile.external
+                && tierUnits.length == unitCount && (capabilities.OpenGL45 || capabilities.GL_ARB_direct_state_access);
+        if (usedIndexedTextureCapture) captureIndexedTextureBindings();
+        else captureActiveTextureBindings();
         indexedUniform=indexedStateIsUniform();
         captureCalls=calls;calls=0;
         lastCaptureCalls=captureCalls;TOTAL_CAPTURE_CALLS.addAndGet(captureCalls);
         if(logCalls) System.out.println("[AtomLib] GlStateScope capture slim="+slim+" calls="+captureCalls);
         SCOPES.get().push(this);
+    }
+
+    private void captureIndexedTextureBindings() {
+        for (int pos = 0; pos < textureUnits.length; pos++) {
+            int unit = textureUnits[pos];
+            for (int i = 0; i < textureBindingNames.length; i++) {
+                textures[pos][i] = glGetIntegeri(textureBindingNames[i], unit);
+            }
+            if (hasSamplers) samplers[pos] = glGetIntegeri(GL_SAMPLER_BINDING, unit);
+            spend(textureBindingNames.length + (hasSamplers ? 1 : 0));
+        }
+    }
+
+    private void captureActiveTextureBindings() {
+        try {
+            for (int pos = 0; pos < textureUnits.length; pos++) {
+                int unit = textureUnits[pos];
+                glActiveTexture(GL_TEXTURE0 + unit);
+                for (int i = 0; i < textureBindingNames.length; i++) {
+                    textures[pos][i] = glGetInteger(textureBindingNames[i]);
+                }
+                if (hasSamplers) samplers[pos] = glGetIntegeri(GL_SAMPLER_BINDING, unit);
+                spend(1 + textureBindingNames.length + (hasSamplers ? 1 : 0));
+            }
+        } finally {
+            glActiveTexture(activeTexture);
+            spend(1);
+        }
     }
 
     /**
@@ -436,6 +468,7 @@ public final class GlStateScope implements AutoCloseable {
             event.textureUnits=scope.textures.length;
             event.textureTargets=scope.textureTargets.length;
             event.nativeCalls=scope.captureCalls;
+            event.indexedTextureCapture=scope.usedIndexedTextureCapture;
             event.slim=scope.slim;
             event.success=true;
             return scope;
@@ -458,19 +491,35 @@ public final class GlStateScope implements AutoCloseable {
 
     /** Normalize just the pixel-transfer state that differs from the Skija baseline. */
     void normalizePixelTransfer() {
+        normalizePixelTransfer(null);
+    }
+
+    void normalizePixelTransfer(GlBridgeDiagnostics diagnostics) {
         // A bound PBO makes Skija's JNI pixel pointers look like offsets.
         for (int i = 0; i < BUFFER_TARGETS.length; i++) {
             int target = BUFFER_TARGETS[i];
             if (buffers[i] != 0 && (target == GL_PIXEL_PACK_BUFFER || target == GL_PIXEL_UNPACK_BUFFER)) {
                 glBindBuffer(target, 0);
+                if (diagnostics != null) diagnostics.normalizeNativeCalls++;
             }
         }
         for (int i = 0; i < PIXEL_STORES.length; i++) {
             int state = PIXEL_STORES[i];
             int value = state == GL_PACK_ALIGNMENT || state == GL_UNPACK_ALIGNMENT ? 1 : 0;
-            if (pixelStores[i] != value) glPixelStorei(state, value);
+            if (pixelStores[i] != value) {
+                glPixelStorei(state, value);
+                if (diagnostics != null) diagnostics.normalizeNativeCalls++;
+            }
         }
     }
+
+    int captureNativeCalls() { return captureCalls; }
+
+    boolean usedIndexedTextureCapture() { return usedIndexedTextureCapture; }
+
+    int capturedTextureUnits() { return textureUnits.length; }
+
+    int restoreNativeCalls() { return restoreCalls; }
 
     @Override public void close() {
         if(Thread.currentThread()!=owner) throw new IllegalStateException("GL scope belongs to another thread");
