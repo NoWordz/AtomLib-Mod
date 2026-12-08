@@ -1,6 +1,11 @@
 # AtomLib status
 
-**当前独立发行版为 0.8.0。** [GitHub Release](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.0)
+## 2026-12-08 · 0.8.3 八端已发布
+
+- GitHub 正式版为 `v0.8.3`，发布提交为 `2dc7fc2`。六个 Fabric 目标、Forge 1.20.1 和 NeoForge 1.21.1 的八个安装包全部发布，同时提供离线原生库和 Maven 构建输入。安装包摘要已核对。 [发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.3) · [Build](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48009580302) · [Release](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48009586784)
+- Forge 1.20.1 与 NeoForge 1.21.1 的 0.8.2 安装包会在缺少客户端 LWJGL 的专服上触发 Yoga 模块解析错误。0.8.3 将 Forge 系 Yoga 绑定改为自动模块。两个真实专服均复现旧包故障，并用新包单装或配 AtomChat r3 通过原故障阶段至 EULA 检查。两个新包的 Windows 模块路径均实际调用了 Yoga JNI。六个 Fabric 目标继续沿用原嵌套加载方式。报告者的原整合包和启动侧仍缺原始日志。 [八端审计](yoga-dedicated-server-audit.md)
+- 26.2、26.3 的 Vulkan GUI 支持共享宿主颜色拷贝和合并兼容的模糊与界面提交，提供可选限区绘制和墨迹留存。OpenGL 桥提供可选索引式纹理绑定查询及诊断。性能观测限受测路径。 [版本日志](../CHANGELOG.md#v083)
+- 本轮发布范围为 GitHub。CurseForge 上次完成公开回读的版本为 0.8.2，共八个安装包。 [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/all)
 
 ## 2026-11-30 · Fabric 四目标同版补发
 
