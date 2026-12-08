@@ -130,11 +130,11 @@ public final class MinecraftRenderBridge implements AutoCloseable {
     public void vanillaPass(Runnable painter) {
         RenderSystem.assertOnRenderThread();
         if (usesVulkan()) {
-            vulkan().assertIdle();
+            vulkan().beforeHostWork();
             painter.run();
         } else bridge.vanillaPass(painter);
     }
-    public void invalidate() { RenderSystem.assertOnRenderThread();SkijaRenderBridge.assertOutsideSkijaPass();if(itemIcons!=null)itemIcons.invalidate();if(backdrop!=null)backdrop.invalidate();bridge.invalidate(); }
+    public void invalidate() { RenderSystem.assertOnRenderThread();SkijaRenderBridge.assertOutsideSkijaPass();if(vulkan!=null)vulkan.beforeHostWork();if(itemIcons!=null)itemIcons.invalidate();if(backdrop!=null)backdrop.invalidate();bridge.invalidate(); }
     /**
      * Client shutdown: release a bridge that was actually created. Never makes
      * one, so a session that never drew does not pay for native setup at exit.

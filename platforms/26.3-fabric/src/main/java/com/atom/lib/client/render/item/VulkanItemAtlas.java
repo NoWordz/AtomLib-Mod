@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.atom.lib.client.render.item;
 
+import com.atom.lib.client.render.MinecraftRenderBridge;
 import com.atom.lib.client.render.VulkanTextureSnapshots;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -58,8 +59,10 @@ final class VulkanItemAtlas implements AutoCloseable {
                     slot / columns * cell + 2, entry.pixelSize(), entry.empty()));
         }
         if (count == 0) return lease(null, tiles, null);
-        ensureSize(columns * cell, rows * cell);
-        pass.drawVulkan(tiles, models, texture);
+        MinecraftRenderBridge.get().vanillaPass(() -> {
+            ensureSize(columns * cell, rows * cell);
+            pass.drawVulkan(tiles, models, texture);
+        });
         image = VulkanTextureSnapshots.itemAtlas(texture);
         if (modelsKey != null) cached = new Batch(List.copyOf(entries), modelsKey, List.copyOf(tiles));
         return lease(image, tiles, cached);
