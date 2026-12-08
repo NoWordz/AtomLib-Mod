@@ -1,5 +1,11 @@
 # AtomLib status
 
+## 2026-12-08 · 0.8.4 跨平台原生库修复
+
+- Android 启动器可按系统版本和环境标记选择 Android 原生库。Skija 的显式目录缺少库文件时，Windows 回退到内置库，其余支持的平台继续使用缓存和下载流程。
+- WSL Fabric 1.21.1 实测双下载源失败、错误 ZIP 被拒绝、正确 ZIP 导入并在当前进程加载原生库。Android 两个 ABI 已验证下载和缓存，游戏内 JNI 加载待验。
+- AtomChat Preview.r3 仍拒绝非 Windows 客户端，其 HUD Mixin 会在原生库就绪前初始化 Skija。 [兼容性记录与复测项](atomchat-native-startup-compatibility.md)
+
 ## 2026-12-08 · 0.8.3 八端已发布
 
 - GitHub 正式版为 `v0.8.3`，发布提交为 `2dc7fc2`。六个 Fabric 目标、Forge 1.20.1 和 NeoForge 1.21.1 的八个安装包全部发布，同时提供离线原生库和 Maven 构建输入。安装包摘要已核对。 [发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.8.3) · [Build](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48009580302) · [Release](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48009586784)

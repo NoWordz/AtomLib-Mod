@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.8.4
+
+- 识别启动器通过系统版本或环境变量报告的 Android，并按 JVM 架构下载对应的 Skija。
+- 修复失效的 Skija 目录阻断桌面和 Android 客户端原生库准备的问题。
+- 在启动日志中记录后台原生库准备的平台和完成状态。
+
+----
+
+- Recognize Android from launcher-reported OS versions or environment variables and download Skija for the JVM architecture.
+- Fix missing Skija files in configured directories blocking native preparation on desktop and Android clients.
+- Log the platform and completion of background native preparation at startup.
+
 ## v0.8.3
 
 **修复**

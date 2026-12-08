@@ -212,6 +212,12 @@ class NativeCacheTest {
         }
     }
 
+    @Test void androidLauncherHintsDoNotOverrideADesktopOs() throws Exception {
+        assertEquals("windows-x64", NativePlatform.detect("Windows 11", "amd64", "OpenJDK", "", true).id());
+        assertEquals("macos-arm64", NativePlatform.detect("Mac OS X", "aarch64", "OpenJDK", "", true).id());
+        assertEquals("android-x64", NativePlatform.detect("Windows 11", "amd64", "OpenJDK", "android", false).id());
+    }
+
     @Test void installsAndRepairsTheBundledYogaForEachAndroidArchitecture() throws Exception {
         for (String abi : List.of("arm64", "x64")) {
             var platform = new NativePlatform("android", abi);

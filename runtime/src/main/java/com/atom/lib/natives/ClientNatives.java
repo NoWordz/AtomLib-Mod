@@ -6,7 +6,10 @@ import com.atom.lib.NativePreparation.State;
 import com.atom.lib.NativePreparation.Status;
 import io.github.humbleui.skija.impl.Library;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Locale;
@@ -17,6 +20,7 @@ import java.util.function.Consumer;
 /** Loader and runtime integration for the process-wide client native paths. */
 public final class ClientNatives {
     private static final System.Logger LOGGER = System.getLogger("AtomLib");
+    private static final String SKIJA_DIRECTORY_PROPERTY = "skija.library.path";
     private static Client client;
     private static volatile Status status = new Status(State.NOT_STARTED, "", "", null);
 
@@ -31,6 +35,9 @@ public final class ClientNatives {
         try {
             NativePlatform platform = NativePlatform.detect();
             if (platform.os().equals("windows")) {
+                if (System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null && !hasHostSkija()) {
+                    System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
+                }
                 status = new Status(State.AVAILABLE, platform.id(), "", null);
                 return;
             }
@@ -82,6 +89,7 @@ public final class ClientNatives {
     private static void schedule(NativePlatform platform, Source source, Path zip) {
         Client configuration = client;
         status = new Status(State.PREPARING, platform.id(), "", null);
+        LOGGER.log(System.Logger.Level.INFO, "Preparing AtomLib native libraries for {0}", platform.id());
         Thread worker = new Thread(() -> prepare(configuration, platform, source, zip), "AtomLib native preparation");
         worker.setDaemon(true);
         worker.start();
@@ -107,7 +115,7 @@ public final class ClientNatives {
                 for (var library : libraries.entrySet()) {
                     Path directory = library.getValue().getParent();
                     if (library.getKey().isSkija()) {
-                        if (!hasHostSkija()) System.setProperty("skija.library.path", directory.toString());
+                        if (!hasHostSkija()) System.setProperty(SKIJA_DIRECTORY_PROPERTY, directory.toString());
                     } else {
                         configuration.configureYoga().accept(directory);
                     }
@@ -118,14 +126,22 @@ public final class ClientNatives {
             Library.load();
             configuration.loadYoga().run();
             status = new Status(State.AVAILABLE, platform.id(), "", null);
+            LOGGER.log(System.Logger.Level.INFO, "AtomLib native libraries ready for {0}", platform.id());
         } catch (IOException | RuntimeException | LinkageError failure) {
             failed(platform.id(), failure, !initializing);
         }
     }
 
     private static boolean hasHostSkija() {
-        return Library._loaded || System.getProperty("skija.library.path") != null
-                || "true".equals(System.getProperty("skija.loadFromLibraryPath"));
+        if (Library._loaded || "true".equals(System.getProperty("skija.loadFromLibraryPath"))) return true;
+        String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
+        if (directory == null) return false;
+        // Skija tries an explicit directory before its bundled resources and does not recover from a missing file there.
+        try {
+            return Files.isRegularFile(new File(directory, System.mapLibraryName("skija")).toPath());
+        } catch (InvalidPathException ignored) {
+            return false;
+        }
     }
 
     private static void failed(String platform, Throwable failure, boolean retryable) {

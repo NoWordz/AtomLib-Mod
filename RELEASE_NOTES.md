@@ -1,5 +1,17 @@
 # Release Notes
 
+## v0.8.4
+
+- 改进 Android 启动器的识别，避免下载桌面 Linux 的原生库。
+- 配置的 Skija 目录里缺少库文件时，客户端会使用内置库或自动下载。
+- 后台准备原生库时，启动日志会记录所选平台以及准备完成的时间。
+
+----
+
+- Improve Android launcher detection so it selects Android natives.
+- If the configured Skija directory lacks the library, use the bundled copy or download it automatically.
+- Log the chosen platform and when background native preparation finishes.
+
 ## v0.8.3
 
 - 修复 Forge 和 NeoForge 专用服务端扫描 Yoga 依赖时的启动崩溃。

@@ -48,14 +48,16 @@ def lwjgl_classpath(version, classifier, directory):
 def run_probe(java, classpath, game, platform, java_version, directory, mode):
     directory.mkdir()
     source = 'offline' if mode == 'cold-offline' else mode
+    windows = platform.startswith('windows-')
+    # A launcher can leave a path to a native it no longer supplies.
+    extra_properties = [f'-Dskija.library.path={directory / "missing-skija"}'] if windows or mode == 'auto' else []
     result = subprocess.run(
         [java, f'-Djava.io.tmpdir={directory}', f'-Djava.library.path={directory}',
-         f'-Datomlib.natives.source={source}', '-Xlog:library=info', '-cp', classpath,
+         f'-Datomlib.natives.source={source}', *extra_properties, '-Xlog:library=info', '-cp', classpath,
          'PackagedNativeProbe', str(game), platform, java_version, mode],
         cwd=game, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         encoding='utf-8', errors='replace', timeout=100,
     )
-    windows = platform.startswith('windows-')
     extension = 'dll' if windows else 'dylib' if platform.startswith('macos-') else 'so'
     prefix = '' if windows else 'lib'
     libraries = {f'{prefix}{library}.{extension}' for library in ('skija', 'lwjgl_yoga')}

@@ -5,6 +5,7 @@ import com.atom.lib.AtomLibRuntime;
 import com.atom.lib.geometry.Rect;
 import io.github.humbleui.skija.impl.Library;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -14,9 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RuntimeLoadingTest {
     @Test void classLoadingDoesNotInitializeNativeAndCloseDoesNotUnload() throws Exception {
-        Set<String> classpath = new LinkedHashSet<>();
-        for (Class<?> type : List.of(NativeLoadingProbe.class, AtomLibRuntime.class, Rect.class, Library.class, io.github.humbleui.types.Rect.class))
-            classpath.add(Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
+        Set<String> classpath = probeClasspath();
         // Locate the native jar without changing production startup or relying on global library paths.
         boolean windows = System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows");
         String arch = Set.of("aarch64", "arm64").contains(System.getProperty("os.arch")) ? "arm64" : "x64";
@@ -26,15 +25,57 @@ class RuntimeLoadingTest {
         assertNotNull(resource, "Current-platform native test runtime must be configured");
         var nativeJar = (java.net.JarURLConnection) resource.openConnection();
         classpath.add(Path.of(nativeJar.getJarFileURL().toURI()).toString());
-        var command = List.of(Path.of(System.getProperty("java.home"), "bin", windows ? "java.exe" : "java").toString(), "-cp",
-                String.join(File.pathSeparator, classpath), NativeLoadingProbe.class.getName());
-        Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+        String output = runProbe(classpath);
+        for (String expected : List.of("before=false", "afterClasses=false", "opened=true", "afterClose=true"))
+            assertTrue(output.contains(expected), output);
+    }
+
+    @Test void launcherOsVersionSelectsAndroidWithoutLauncherEnvironment(@TempDir Path game) throws Exception {
+        String output = runProbe(preparationClasspath(), game.toString(), "Linux", "Android-17");
+        assertTrue(output.contains("platform=android-arm64"), output);
+    }
+
+    @Test void missingSkijaOverrideLeavesDesktopPreparationRetryable(@TempDir Path game) throws Exception {
+        String output = runProbe(preparationClasspath(), game.toString(), "Linux", "6.8.0-desktop");
+        for (String expected : List.of("platform=linux-arm64", "state=FAILED", "retryable=true",
+                "Native cache missing or damaged", "loaded=false")) assertTrue(output.contains(expected), output);
+    }
+
+    @Test void missingSkijaOverrideDoesNotSuppressTheBundledWindowsLibrary(@TempDir Path game) throws Exception {
+        String output = runProbe(preparationClasspath(), game.toString(), "Windows 11", "10.0");
+        for (String expected : List.of("platform=windows-arm64", "state=AVAILABLE", "skijaPath=null"))
+            assertTrue(output.contains(expected), output);
+    }
+
+    private static Set<String> preparationClasspath() throws Exception {
+        Set<String> classpath = probeClasspath();
+        var manifest = AtomLibRuntime.class.getResource("/META-INF/atomlib/native-artifacts.properties");
+        assertNotNull(manifest, "Native manifest must be generated for the test runtime");
+        classpath.add(Path.of(manifest.toURI()).getParent().getParent().getParent().toString());
+        return classpath;
+    }
+
+    private static Set<String> probeClasspath() throws Exception {
+        Set<String> classpath = new LinkedHashSet<>();
+        for (Class<?> type : List.of(NativeLoadingProbe.class, AtomLibRuntime.class, Rect.class, Library.class, io.github.humbleui.types.Rect.class))
+            classpath.add(Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
+        return classpath;
+    }
+
+    private static String runProbe(Set<String> classpath, String... args) throws Exception {
+        boolean windows = File.separatorChar == '\\';
+        var command = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"), "bin", windows ? "java.exe" : "java").toString(),
+                "-cp", String.join(File.pathSeparator, classpath), NativeLoadingProbe.class.getName()));
+        command.addAll(List.of(args));
+        var builder = new ProcessBuilder(command).redirectErrorStream(true);
+        for (String hint : List.of("POJAV_NATIVEDIR", "FCL_NATIVEDIR", "ZALITH_VERSION_CODE", "ANDROID_ROOT"))
+            builder.environment().remove(hint);
+        Process process = builder.start();
         try {
             assertTrue(process.waitFor(20, TimeUnit.SECONDS), "Native probe timed out");
             String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
             assertEquals(0, process.exitValue(), output);
-            for (String expected : List.of("before=false", "afterClasses=false", "opened=true", "afterClose=true"))
-                assertTrue(output.contains(expected), output);
+            return output;
         } finally { process.destroyForcibly(); }
     }
 }
