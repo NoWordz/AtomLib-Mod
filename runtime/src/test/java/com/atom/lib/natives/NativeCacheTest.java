@@ -168,8 +168,9 @@ class NativeCacheTest {
             var artifact = new NativeManifest.Archive(blob(jar),
                     List.of(url(server, "/stalled"), url(server, "/short"), url(server, "/wrong"), url(server, "/missing")),
                     List.of(entry));
+            // Leave room for connection setup before the five-second body idle timer fires.
             var error = assertThrows(IOException.class, () -> new NativeCache(temp, "linux-x64")
-                    .prepare(List.of(artifact), null, null, NativePreparation.Source.AUTO, Duration.ofSeconds(24), ignored -> {}));
+                    .prepare(List.of(artifact), null, null, NativePreparation.Source.AUTO, Duration.ofSeconds(48), ignored -> {}));
             assertTrue(error.getMessage().contains("stalled"), error.getMessage());
             assertTrue(error.getMessage().contains("ended early"), error.getMessage());
             assertTrue(error.getMessage().contains("checksum mismatch"), error.getMessage());

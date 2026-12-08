@@ -25,14 +25,13 @@ jobs:
       - id: java25
         uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "25" }
-      - name: Build platform jars
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build and verify platform jars
         env:
           JAVA17_HOME: ${{ steps.java17.outputs.path }}
           JAVA21_HOME: ${{ steps.java21.outputs.path }}
           JAVA25_HOME: ${{ steps.java25.outputs.path }}
         run: python tools/run_packaging.py platforms --jobs 1
-      - name: Verify jars
-        run: python tools/run_packaging.py verify
       - name: Build consumers
         env:
           JAVA17_HOME: ${{ steps.java17.outputs.path }}
