@@ -49,6 +49,9 @@ final class VulkanGuiBackend implements AutoCloseable {
     private GpuTexture itemInput;
     private GpuTexture spriteInput;
     private Surface recording;
+    private static final boolean REUSE_BACKDROP_SURFACE = Boolean.getBoolean("atomlib.experimental.vulkanBackdropSurfaceReuse");
+    private Surface backdropScratch;
+    private int backdropWidth, backdropHeight;
     private boolean painting;
     private VulkanLayerBatch<GpuTexture> batch;
     private boolean batchUnavailable;
@@ -89,11 +92,9 @@ final class VulkanGuiBackend implements AutoCloseable {
         hostWorkRevision++;
     }
 
-    void beforeMainColorCopy(GpuTexture layerOutput) {
+    void beforeMainColorCopy(GpuTexture layerOutput, GpuTexture copyDestination) {
         assertIdle();
-        // The owning layer copies main color into its separate input texture.
-        // The queued Skija passes only write that layer's blur and overlay textures.
-        if (batch != null && !batch.isOverlay(layerOutput)) batch.finish();
+        if (batch != null && (!batch.isOverlay(layerOutput) || batch.holdsInput(copyDestination))) batch.finish();
     }
 
     void paintWithBatch(String label, GpuTexture blur, GpuTexture output, Runnable painter) {
@@ -138,13 +139,17 @@ final class VulkanGuiBackend implements AutoCloseable {
         }
     }
 
-    private void returnOutputs(List<GpuTexture> outputs) {
+    private void returnOutputs(List<GpuTexture> outputs, GpuTexture sampledInput) {
         requireKnownOwnership();
         try {
             var encoder = device.createCommandEncoder();
             for (var output : outputs) {
                 transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
                         VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, false);
+            }
+            if (sampledInput != null) {
+                transition(sampledInput, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
+                        VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, false);
             }
             encoder.submit();
         } catch (RuntimeException | Error failure) {
@@ -277,22 +282,32 @@ final class VulkanGuiBackend implements AutoCloseable {
             paintFailure = failure;
             throw failure;
         } finally {
-            try {
-                context.flush(surface);
-                group.flushed();
-            } catch (RuntimeException | Error failure) {
-                group.abort(failure);
-                if (paintFailure == null) throw failure;
-                paintFailure.addSuppressed(failure);
-            }
+            flushBatched(group, surface, paintFailure);
+        }
+    }
+
+    private void flushBatched(VulkanLayerBatch<GpuTexture> group, Surface surface, Throwable paintFailure) {
+        try {
+            if (paintFailure == null) context.flush(surface);
+            else context.flush(); // Work recorded before the error may not reach the output.
+            group.flushed();
+        } catch (RuntimeException | Error failure) {
+            group.abort(failure);
+            if (paintFailure == null) throw failure;
+            if (paintFailure != failure) paintFailure.addSuppressed(failure);
         }
     }
 
     /** Samples the copied host color in the same Skija pass that paints the blur. */
     boolean drawBorrowedBackdrop(GpuTexture source, GpuTexture input, GpuTexture output,
-                                 OutputSurface overlay, java.util.function.Function<Image, BorrowedFramePainter> painter) {
+                                 OutputSurface overlay, Rect sourceBounds,
+                                 java.util.function.Function<Image, BorrowedFramePainter> painter) {
         assertIdle();
-        if (batch != null) return false;
+        if (batch != null) {
+            if (!batch.beforeDraw(output)) return false;
+            drawBorrowedBatched(batch, source, input, output, overlay, sourceBounds, painter);
+            return true;
+        }
         beforeHostWork();
         var encoder = device.createCommandEncoder();
         boolean returned = false;
@@ -304,13 +319,15 @@ final class VulkanGuiBackend implements AutoCloseable {
             transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
                     VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
             encoder.submit();
-            try (var borrowed = borrowInput(input, ColorAlphaType.OPAQUE, SurfaceOrigin.BOTTOM_LEFT);
-                 var surface = newSurface(source.getWidth(0), source.getHeight(0));
+            var surface = backdropSurface(source.getWidth(0), source.getHeight(0));
+            try (var temporary = REUSE_BACKDROP_SURFACE ? null : surface;
+                 var borrowed = borrowInput(input, ColorAlphaType.OPAQUE, SurfaceOrigin.BOTTOM_LEFT);
                  var shader = borrowed.makeShader(FilterTileMode.CLAMP, FilterTileMode.CLAMP, SamplingMode.DEFAULT, null);
                  var materialize = new Paint().setBlendMode(BlendMode.SRC).setShader(shader)) {
                 // Match captureInto's native RGBA8 materialization before linear sampling.
                 // Keep it in the blur submission rather than returning a separate capture.
-                surface.getCanvas().drawRect(Rect.makeWH(source.getWidth(0), source.getHeight(0)), materialize);
+                surface.getCanvas().drawRect(backdropWriteBounds(sourceBounds, source.getWidth(0), source.getHeight(0)),
+                        materialize);
                 try (var snapshot = surface.makeImageSnapshot()) {
                     Throwable paintFailure = null;
                     try {
@@ -351,6 +368,83 @@ final class VulkanGuiBackend implements AutoCloseable {
             }
             throw failure;
         }
+    }
+
+    private static final class BackdropPins implements AutoCloseable {
+        private Surface temporary;
+        private Image source, snapshot;
+
+        @Override
+        public void close() {
+            try (var ownedSurface = temporary; var borrowedImage = source; var capturedImage = snapshot) {
+                // Close in reverse order after the batch no longer samples these resources.
+            }
+        }
+    }
+
+    private void drawBorrowedBatched(VulkanLayerBatch<GpuTexture> group, GpuTexture source, GpuTexture input,
+                                     GpuTexture output, OutputSurface overlay, Rect sourceBounds,
+                                     Function<Image, BorrowedFramePainter> painter) {
+        beforeHostWork();
+        int width = source.getWidth(0);
+        int height = source.getHeight(0);
+        var pins = new BackdropPins();
+        Runnable unpin = pins::close;
+        var encoder = device.createCommandEncoder();
+        try {
+            encoder.copyTextureToTexture(source, input, 0, 0, 0, 0, 0, width, height);
+            transition(input, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_ACCESS_SHADER_READ_BIT,
+                    VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, true);
+            transition(output, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, COLOR_ACCESS,
+                    VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, true);
+            encoder.submit();
+        } catch (RuntimeException | Error failure) {
+            ownershipUnresolved = true;
+            group.abort(failure);
+            throw failure;
+        }
+        group.acquired(output);
+        group.borrowedInput(input, unpin);
+        try {
+            Surface surface = backdropSurface(width, height);
+            if (!REUSE_BACKDROP_SURFACE) pins.temporary = surface;
+            pins.source = borrowInput(input, ColorAlphaType.OPAQUE, SurfaceOrigin.BOTTOM_LEFT);
+            try (var shader = pins.source.makeShader(FilterTileMode.CLAMP, FilterTileMode.CLAMP, SamplingMode.DEFAULT, null);
+                 var materialize = new Paint().setBlendMode(BlendMode.SRC).setShader(shader)) {
+                surface.getCanvas().drawRect(backdropWriteBounds(sourceBounds, width, height), materialize);
+                pins.snapshot = surface.makeImageSnapshot();
+            }
+        } catch (RuntimeException | Error failure) {
+            flushBatched(group, overlay.surface(), failure);
+            throw failure;
+        }
+        paintBatched(group, overlay.surface(), (canvas, frame) -> painter.apply(pins.snapshot).paint(canvas, frame), true);
+    }
+
+    private Surface backdropSurface(int width, int height) {
+        if (!REUSE_BACKDROP_SURFACE) return newSurface(width, height);
+        if (backdropScratch == null || backdropWidth != width || backdropHeight != height) {
+            Surface next = newSurface(width, height);
+            if (backdropScratch != null) backdropScratch.close();
+            backdropScratch = next;
+            backdropWidth = width;
+            backdropHeight = height;
+        }
+        // The last snapshot closed after submission. The next paint replaces all pixels it samples.
+        return backdropScratch;
+    }
+
+    private static Rect backdropWriteBounds(Rect source, int width, int height) {
+        if (source == null || !(source.getLeft() >= 0 && source.getTop() >= 0
+                && source.getRight() <= width && source.getBottom() <= height
+                && source.getWidth() > 0 && source.getHeight() > 0)) {
+            return Rect.makeWH(width, height);
+        }
+        // Retain the full-size pixel grid and a one-texel halo for the first linear read.
+        return Rect.makeLTRB((float) Math.max(0, Math.floor(source.getLeft()) - 1),
+                (float) Math.max(0, Math.floor(source.getTop()) - 1),
+                (float) Math.min(width, Math.ceil(source.getRight()) + 1),
+                (float) Math.min(height, Math.ceil(source.getBottom()) + 1));
     }
 
     /** Copy color to an independent Skija-owned image. World captures use all raw RGB as visible. */
@@ -468,6 +562,7 @@ final class VulkanGuiBackend implements AutoCloseable {
         drain();
         closed = true;
         if (recording != null) recording.close();
+        if (backdropScratch != null) backdropScratch.close();
         if (captureInput != null) captureInput.close();
         if (itemInput != null) itemInput.close();
         if (spriteInput != null) spriteInput.close();

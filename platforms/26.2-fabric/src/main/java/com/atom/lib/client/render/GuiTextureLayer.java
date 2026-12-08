@@ -11,6 +11,7 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import io.github.humbleui.skija.Image;
+import io.github.humbleui.types.Rect;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -201,7 +202,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         replacementBaseHost = null;
         if (host != null && replacementBaseRevision == vulkan.hostWorkRevision()
                 && host == Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTexture()) {
-            vulkan.beforeMainColorCopy(output);
+            vulkan.beforeMainColorCopy(output, null);
             return;
         }
         copyMainColor();
@@ -213,6 +214,20 @@ public final class GuiTextureLayer implements AutoCloseable {
      * Returns false when this reservation cannot use the borrowed path.
      */
     public boolean drawVulkanBackdropFromMain(java.util.function.Function<Image, BorrowedFramePainter> painter) {
+        return drawBorrowedBackdrop(null, painter);
+    }
+
+    /**
+     * Same full-size image coordinate space as drawVulkanBackdropFromMain. The painter may only
+     * read the declared source rectangle with nearest or strict linear sampling.
+     */
+    public boolean drawVulkanBackdropRegionFromMain(Rect sourceBounds,
+                                                    java.util.function.Function<Image, BorrowedFramePainter> painter) {
+        return drawBorrowedBackdrop(Objects.requireNonNull(sourceBounds), painter);
+    }
+
+    private boolean drawBorrowedBackdrop(Rect sourceBounds,
+                                         java.util.function.Function<Image, BorrowedFramePainter> painter) {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         Objects.requireNonNull(painter);
@@ -222,7 +237,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         if (main.width != input.getWidth(0) || main.height != input.getHeight(0)) return false;
         if (blurOverlay == null) blurOverlay = vulkan.wrapOutput(blur);
         var host = main.getColorTexture();
-        if (!vulkan.drawBorrowedBackdrop(host, input, blur, blurOverlay, painter)) return false;
+        if (!vulkan.drawBorrowedBackdrop(host, input, blur, blurOverlay, sourceBounds, painter)) return false;
         drewBlur = true;
         replacementBaseRevision = vulkan.hostWorkRevision();
         replacementBaseHost = host;
@@ -236,7 +251,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         replacementBaseHost = null;
         var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (vulkan != null) {
-            vulkan.beforeMainColorCopy(output);
+            vulkan.beforeMainColorCopy(output, input);
             if (input == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
             RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(main.getColorTexture(), input,
                     0, 0, 0, 0, 0, main.width, main.height);

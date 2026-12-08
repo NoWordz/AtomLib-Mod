@@ -71,6 +71,73 @@ class VulkanLayerBatchTest {
     }
 
     @Test
+    void borrowedInputSurvivesBothOutputsAndReturnsAfterTheSingleSubmit() {
+        var input = new Object();
+        var group = new VulkanLayerBatch<>(blur, overlay, () -> {
+            commands.add("submit");
+            return true;
+        }, () -> fail("valid batch abandoned"), (outputs, borrowed) -> {
+            assertSame(input, borrowed);
+            assertEquals(List.of(blur, overlay), outputs);
+            commands.add("return");
+        });
+        group.acquired(blur);
+        group.borrowedInput(input, () -> commands.add("close"));
+        assertTrue(group.holdsInput(input));
+        assertTrue(group.beforeDraw(overlay));
+        group.acquired(overlay);
+        assertTrue(commands.isEmpty());
+        group.finish();
+        assertEquals(List.of("submit", "return", "close"), commands);
+        assertFalse(group.holdsInput(input));
+    }
+
+    @Test
+    void rejectedBorrowedSubmitAbandonsBeforeHandingBackEitherImage() {
+        var input = new Object();
+        var group = new VulkanLayerBatch<>(blur, overlay, () -> {
+            commands.add("reject");
+            return false;
+        }, () -> commands.add("abandon"), (outputs, borrowed) -> {
+            assertSame(input, borrowed);
+            assertEquals(List.of(blur), outputs);
+            commands.add("return");
+        });
+        group.acquired(blur);
+        group.borrowedInput(input, () -> commands.add("close"));
+        assertThrows(IllegalStateException.class, group::finish);
+        assertEquals(List.of("reject", "abandon", "return", "close"), commands);
+        assertThrows(IllegalStateException.class, group::requireReturned);
+    }
+
+    @Test
+    void painterFailureWithFlushedWorkReturnsImagesWithoutAbandoningContext() {
+        var failure = new IllegalStateException("painter failed");
+        var input = new Object();
+        var group = new VulkanLayerBatch<>(blur, overlay, () -> {
+            commands.add("submit");
+            return true;
+        }, () -> fail("a painter error cannot abandon a context with flushed work"),
+                (outputs, borrowed) -> {
+                    assertSame(input, borrowed);
+                    assertEquals(List.of(blur), outputs);
+                    commands.add("return");
+                });
+        assertSame(failure, assertThrows(IllegalStateException.class, () -> {
+            try (group) {
+                group.acquired(blur);
+                group.borrowedInput(input, () -> commands.add("close"));
+                group.flushed();
+                throw failure;
+            }
+        }));
+        assertDoesNotThrow(group::requireReturned);
+        paint(overlay);
+        assertDoesNotThrow(batch::finish);
+        assertEquals(List.of("submit", "return", "close", "submit", "return"), commands);
+    }
+
+    @Test
     void rejectedSubmitDiscardsGaneshWorkBeforeReturningImages() {
         var failing = new VulkanLayerBatch<>(blur, overlay, () -> {
             commands.add("rejected");
