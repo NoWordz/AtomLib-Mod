@@ -2,6 +2,10 @@
 
 ## v0.8.3
 
+**修复**
+
+- 修复 Forge 和 NeoForge 专用服务端在扫描 Yoga 依赖时因缺少客户端 LWJGL 模块而退出。
+
 **性能**
 
 - Fabric 26.2 和 26.3 的 Vulkan GUI 支持共享宿主颜色拷贝，将兼容的模糊层与界面层合并提交。
@@ -9,6 +13,10 @@
 - OpenGL 渲染桥增加可选的索引式纹理绑定查询和桥接阶段诊断。
 
 ----
+
+**Fixed**
+
+- Fixed a Forge and NeoForge dedicated-server crash while resolving Yoga with no client LWJGL module.
 
 **Performance**
 

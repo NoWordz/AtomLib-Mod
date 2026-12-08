@@ -324,6 +324,11 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                     manifest = z.read('META-INF/MANIFEST.MF').decode()
                     if f'Specification-Version: {yoga}' not in manifest.splitlines():
                         error(f'Yoga version mismatch: {n}')
+                    if loader != 'fabric' and name == f'lwjgl-yoga-{yoga}.jar':
+                        if any(entry.endswith('module-info.class') for entry in z.namelist()):
+                            error(f'Yoga client module descriptor is not safe on dedicated servers: {n}')
+                        if not {'Automatic-Module-Name: org.lwjgl.yoga', 'FMLModType: LIBRARY'} <= set(manifest.splitlines()):
+                            error(f'Yoga binding is not the automatic loader library: {n}')
                     if 'natives-windows' in name:
                         arch = 'arm64' if 'natives-windows-arm64' in name else 'x64'
                         wanted = f'windows/{arch}/org/lwjgl/yoga/lwjgl_yoga.dll'

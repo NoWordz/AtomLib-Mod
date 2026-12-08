@@ -34,10 +34,13 @@ def clazz(major=61):
 
 
 def fixture(loader='forge', version='0.1.0-beta', yoga='3.3.1'):
+    yoga_manifest = f'Specification-Version: {yoga}\n'
+    if loader != 'fabric':
+        yoga_manifest += 'Automatic-Module-Name: org.lwjgl.yoga\nFMLModType: LIBRARY\n'
     deps = {
         'skija-shared-0.143.18.jar': [('io/github/humbleui/skija/Canvas.class', clazz()), ('io/github/humbleui/skija/Font.class', clazz())],
         'types-0.2.0.jar': [('io/github/humbleui/types/Rect.class', clazz())],
-        f'lwjgl-yoga-{yoga}.jar': [('org/lwjgl/util/yoga/Yoga.class', clazz()), ('META-INF/MANIFEST.MF', f'Specification-Version: {yoga}\n')],
+        f'lwjgl-yoga-{yoga}.jar': [('org/lwjgl/util/yoga/Yoga.class', clazz()), ('META-INF/MANIFEST.MF', yoga_manifest)],
     }
     for arch, machine, classifier in [('x64', 0x8664, 'natives-windows'), ('arm64', 0xaa64, 'natives-windows-arm64')]:
         deps[f'skija-windows-{arch}-0.143.18.jar'] = [(f'io/github/humbleui/skija/windows/{arch}/skija.dll', pe(machine)), (f'io/github/humbleui/skija/windows/{arch}/skija.version', '0.143.18')]
@@ -102,6 +105,13 @@ class ArtifactTests(unittest.TestCase):
     def test_valid_three_platform_distributions(self):
         for loader,yoga in [('forge','3.3.1'),('fabric','3.3.3'),('neoforge','3.3.3')]:
             with self.subTest(loader=loader): self.assertEqual([],self.check_entries(fixture(loader,yoga=yoga),loader,yoga))
+
+    def test_forge_family_yoga_does_not_require_the_client_lwjgl_module(self):
+        for loader, yoga in [('forge', '3.3.1'), ('neoforge', '3.3.3')]:
+            with self.subTest(loader=loader):
+                entries = mutate_nested(fixture(loader, yoga=yoga), f'lwjgl-yoga-{yoga}.jar',
+                                        lambda files: files + [('META-INF/versions/9/module-info.class', clazz())])
+                self.reject(entries, 'Yoga client module descriptor', loader=loader, yoga=yoga)
 
     def test_missing_native(self):
         self.reject([(n,d) for n,d in fixture() if not n.endswith('skija-windows-arm64-0.143.18.jar')], 'missing')

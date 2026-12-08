@@ -113,6 +113,8 @@ if (!project.hasProperty('atomlibTargetKey')) {
     // (ContainedJarIdentifier is group+artifact only). Generate one selection
     // identity per classifier. Yoga native descriptors also share one JPMS
     // module name, so wrap resource jars with distinct automatic module names.
+    // The Yoga binding's upstream descriptor requires org.lwjgl at launch.
+    // Dedicated servers lack that module; the client entrypoint owns actual Yoga use.
     def metadataTask = tasks.register('distributionMetadata') {
         def output = layout.buildDirectory.file('generated/distribution/META-INF/jarjar/metadata.json')
         inputs.property('embedded', JsonOutput.toJson(atomlibEmbedded))
@@ -129,18 +131,21 @@ if (!project.hasProperty('atomlibTargetKey')) {
             f.setText(JsonOutput.prettyPrint(JsonOutput.toJson([jars: records])) + '\n', 'UTF-8')
         }
     }
-    def nativeJars = atomlibTarget.loader == 'fabric' ? [] : atomlibEmbedded.findAll { it.classifier }.collect { d ->
+    def yogaJars = atomlibTarget.loader == 'fabric' ? [] : atomlibEmbedded.findAll { it.name == 'lwjgl-yoga' }.collect { d ->
         def cfg = configurations.detachedConfiguration(dependencies.create(atomlibCoordinate(d)))
         cfg.transitive = false
-        tasks.register(d.classifier == 'natives-windows' ? 'yogaWindowsX64Resources' : 'yogaWindowsArm64Resources', Jar) {
+        def arch = d.classifier == 'natives-windows-arm64' ? 'arm64' : 'x64'
+        def wrapper = d.classifier ? (arch == 'arm64' ? 'yogaWindowsArm64Resources' : 'yogaWindowsX64Resources') : 'yogaBindingLibrary'
+        tasks.register(wrapper, Jar) {
             from({ zipTree(cfg.singleFile) }) {
                 exclude '**/module-info.class', 'module-info.class', 'META-INF/MANIFEST.MF'
             }
-            archiveFileName = "${d.name}-${d.version}-${d.classifier}.jar"
-            destinationDirectory = layout.buildDirectory.dir('native-resources')
+            archiveFileName = "${d.name}-${d.version}${d.classifier ? '-' + d.classifier : ''}.jar"
+            destinationDirectory = layout.buildDirectory.dir('wrapped-yoga')
             manifest {
-                attributes('Automatic-Module-Name': "org.lwjgl.yoga.natives.windows.${d.classifier.endsWith('arm64') ? 'arm64' : 'x64'}",
-                    'Specification-Version': d.version, 'LWJGL-Platform': "windows/${d.classifier.endsWith('arm64') ? 'arm64' : 'x64'}", 'FMLModType': 'LIBRARY')
+                attributes('Automatic-Module-Name': d.classifier ? "org.lwjgl.yoga.natives.windows.${arch}" : 'org.lwjgl.yoga',
+                    'Specification-Version': d.version, 'FMLModType': 'LIBRARY')
+                if (d.classifier) attributes('LWJGL-Platform': "windows/${arch}")
             }
         }
     }
@@ -153,14 +158,14 @@ if (!project.hasProperty('atomlibTargetKey')) {
         from({ zipTree(production.get().archiveFile.get().asFile) }) {
             exclude 'META-INF/MANIFEST.MF'
             if (atomlibTarget.loader != 'fabric') {
-                exclude 'META-INF/jarjar/metadata.json', 'META-INF/jarjar/lwjgl-yoga-*-natives-*.jar'
+                exclude 'META-INF/jarjar/metadata.json', 'META-INF/jarjar/lwjgl-yoga-*.jar'
             }
         }
         manifest { attributes('Implementation-Version': project.version, 'Automatic-Module-Name': 'com.atom.lib') }
         if (atomlibTarget.loader != 'fabric') {
             dependsOn metadataTask
             from(layout.buildDirectory.dir('generated/distribution'))
-            nativeJars.each { nativeJar -> from(nativeJar) { into 'META-INF/jarjar' } }
+            yogaJars.each { yogaJar -> from(yogaJar) { into 'META-INF/jarjar' } }
         }
         duplicatesStrategy = DuplicatesStrategy.FAIL
     }

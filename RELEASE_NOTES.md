@@ -2,11 +2,13 @@
 
 ## v0.8.3
 
+- 修复 Forge 和 NeoForge 专用服务端扫描 Yoga 依赖时的启动崩溃。
 - Minecraft 26.2 和 26.3 的 Vulkan 客户端可合并兼容界面的模糊与绘制提交。
 - 为模组提供可选的 Vulkan 限区绘制与墨迹留存，以及 OpenGL 渲染桥诊断。
 
 ----
 
+- Fixed a Forge and NeoForge dedicated-server crash during Yoga dependency loading.
 - Vulkan clients on Minecraft 26.2 and 26.3 can submit compatible blur and UI layers together.
 - Mods can opt in to bounded draws and retained ink on Vulkan, with additional OpenGL bridge diagnostics available.
 
