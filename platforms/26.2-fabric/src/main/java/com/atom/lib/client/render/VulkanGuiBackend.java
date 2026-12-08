@@ -49,7 +49,8 @@ final class VulkanGuiBackend implements AutoCloseable {
     private GpuTexture itemInput;
     private GpuTexture spriteInput;
     private Surface recording;
-    private static final boolean REUSE_BACKDROP_SURFACE = Boolean.getBoolean("atomlib.experimental.vulkanBackdropSurfaceReuse");
+    private static final boolean REUSE_BACKDROP_SURFACE = Boolean.parseBoolean(
+            System.getProperty("atomlib.experimental.vulkanBackdropSurfaceReuse", "true"));
     private Surface backdropScratch;
     private int backdropWidth, backdropHeight;
     private boolean painting;
