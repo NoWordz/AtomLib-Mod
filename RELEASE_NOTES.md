@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.8.3
+
+- Minecraft 26.2 和 26.3 的 Vulkan 客户端可合并兼容界面的模糊与绘制提交。
+- 为模组提供可选的 Vulkan 限区绘制与墨迹留存，以及 OpenGL 渲染桥诊断。
+
+----
+
+- Vulkan clients on Minecraft 26.2 and 26.3 can submit compatible blur and UI layers together.
+- Mods can opt in to bounded draws and retained ink on Vulkan, with additional OpenGL bridge diagnostics available.
+
 ## v0.8.2
 
 - Android x64 和 ARM64 客户端首次启动时自动下载 Skija，Yoga 随安装 JAR 提供。

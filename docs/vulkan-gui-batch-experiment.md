@@ -1,6 +1,6 @@
 # Fabric 26.2 和 26.3 Vulkan GUI 批量提交实验
 
-在完成 replacement 预约之后、原版可采样图层之前，调用实例方法 GuiTextureLayer.paintWithVulkanBatch(Runnable)。不调用此方法时继续使用原有绘制入口。OpenGL 及无模糊 Surface 的图层继续直接执行画笔。AtomLib 包元数据为 0.8.2。需要保留 0.8.0 兼容的消费者可在运行时探测这个可选方法，缺失时执行原画笔。
+在完成 replacement 预约之后、原版可采样图层之前，调用实例方法 GuiTextureLayer.paintWithVulkanBatch(Runnable)。不调用此方法时继续使用原有绘制入口。OpenGL 及无模糊 Surface 的图层继续直接执行画笔。早期实验的包元数据为 0.8.2，整合候选使用 0.8.3。需要保留 0.8.0 兼容的消费者可在运行时探测这个可选方法，缺失时执行原画笔。
 
 批次只接纳这一图层的私有 blur 和 overlay Surface，保留录制顺序、原生 GUI 层位置和原有三纹理 RGBA 合成。每个 Surface 在 Vulkan 原版 encoder 完成 acquire 后单独执行 Skija flush。有效分组末尾执行一次有结果检查的 Skija submit，然后把整组已借用图片转回 GENERAL，并将宿主归还命令提交。原版绘制只能在批次成功返回后消费已预约的纹理。
 

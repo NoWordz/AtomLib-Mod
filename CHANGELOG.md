@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.8.3
+
+**性能**
+
+- Fabric 26.2 和 26.3 的 Vulkan GUI 支持共享宿主颜色拷贝，将兼容的模糊层与界面层合并提交。
+- Vulkan GUI 增加可选的限区绘制和墨迹留存，原版合成前继续核对纹理归还。
+- OpenGL 渲染桥增加可选的索引式纹理绑定查询和桥接阶段诊断。
+
+----
+
+**Performance**
+
+- Vulkan GUIs on Fabric 26.2 and 26.3 can share a host color copy and submit compatible blur and UI layers together.
+- Vulkan GUIs can opt in to bounded draws and retained ink, with texture ownership checked before vanilla composition.
+- Added optional indexed texture binding queries and phase diagnostics to the OpenGL bridge.
+
 ## v0.8.2
 
 **新增**
