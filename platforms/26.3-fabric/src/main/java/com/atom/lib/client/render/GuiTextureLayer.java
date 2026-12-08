@@ -16,6 +16,7 @@ import io.github.humbleui.skija.Image;
 import io.github.humbleui.types.Rect;
 import java.util.Objects;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
@@ -67,6 +68,15 @@ public final class GuiTextureLayer implements AutoCloseable {
     private long replacementBaseRevision;
     private boolean drewBlur;
     private boolean closed;
+    private BoundedCopy boundedCopy;
+    private final VulkanRetainedInk retainedInk = new VulkanRetainedInk();
+    private RetainedReservation retainedReservation;
+    private boolean deferredCapture, acceptingStamp;
+    private Object paintedStamp;
+
+    private record BoundedCopy(GpuTexture source, VulkanReplacementRegion region) {}
+    private record RetainedReservation(Object key, VulkanGuiBackend backend, GpuTexture host, GpuTexture output,
+                                       int width, int height, int scale, VulkanReplacementRegion region, boolean deferred) {}
 
     public GuiTextureLayer(String label) {
         this.label = Objects.requireNonNull(label);
@@ -95,18 +105,71 @@ public final class GuiTextureLayer implements AutoCloseable {
         return reserve(state, MinecraftRenderBridge.usesVulkan() ? VULKAN_REPLACEMENT : REPLACEMENT);
     }
 
+    /**
+     * Reserve a Vulkan replacement bounded by a top-left GUI rectangle with exclusive right and bottom.
+     * The caller must bound all ink and backdrop writes and use the usual copy-then-draw order.
+     * A non-Vulkan device, empty region or mismatched viewport uses the full replacement.
+     */
+    public GpuTextureView reserveVulkanReplacementRegion(GuiRenderState state,
+                                                         int left, int top, int right, int bottom) {
+        var pipeline = MinecraftRenderBridge.usesVulkan() ? VULKAN_REPLACEMENT : REPLACEMENT;
+        return reserve(state, pipeline, left, top, right, bottom);
+    }
+
     private GpuTextureView reserve(GuiRenderState state, RenderPipeline pipeline) {
+        return reserve(state, pipeline, 0, 0, 0, 0);
+    }
+
+    /**
+     * Reserve a Vulkan replacement with a complete, immutable ink identity.
+     * The caller uses this only for stable painters with no backdrop writes.
+     * Zero bounds select the same full quad as reserveReplacement.
+     */
+    public GpuTextureView reserveVulkanRetainedReplacement(GuiRenderState state, Object key,
+                                                           int left, int top, int right, int bottom) {
+        return reserveRetained(state, key, left, top, right, bottom, false);
+    }
+
+    /** Reserve a full replacement whose immutable content identity is supplied during painting. */
+    public GpuTextureView reserveVulkanDeferredRetainedReplacement(GuiRenderState state, Object owner) {
+        return reserveRetained(state, owner, 0, 0, 0, 0, true);
+    }
+
+    private GpuTextureView reserveRetained(GuiRenderState state, Object key, int left, int top,
+                                           int right, int bottom, boolean deferred) {
+        var pipeline = MinecraftRenderBridge.usesVulkan() ? VULKAN_REPLACEMENT : REPLACEMENT;
+        try {
+            return reserve(state, pipeline, left, top, right, bottom, Objects.requireNonNull(key), deferred);
+        } catch (RuntimeException | Error failure) {
+            invalidateRetainedInk();
+            throw failure;
+        }
+    }
+
+    private GpuTextureView reserve(GuiRenderState state, RenderPipeline pipeline,
+                                   int left, int top, int right, int bottom) {
+        return reserve(state, pipeline, left, top, right, bottom, null, false);
+    }
+
+    private GpuTextureView reserve(GuiRenderState state, RenderPipeline pipeline,
+                                   int left, int top, int right, int bottom, Object inkKey, boolean deferred) {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         Objects.requireNonNull(state);
         if (closed) throw new IllegalStateException("GUI texture layer is closed");
         replacementReserved = false;
         replacementBaseHost = null;
+        boundedCopy = null;
+        deferredCapture = false;
+        if (inkKey == null) invalidateRetainedInk();
         var minecraft = Minecraft.getInstance();
         var main = minecraft.gameRenderer.mainRenderTarget();
         int width = main.width;
         int height = main.height;
-        if (width <= 0 || height <= 0) return null;
+        if (width <= 0 || height <= 0) {
+            invalidateRetainedInk();
+            return null;
+        }
         int scale = minecraft.getWindow().getGuiScale();
         boolean usesVulkan = MinecraftRenderBridge.usesVulkan();
         if (usesVulkan) {
@@ -130,11 +193,31 @@ public final class GuiTextureLayer implements AutoCloseable {
         var textures = pipeline == VULKAN_REPLACEMENT
                 ? new TextureSetup(view, inputView, blurView, sampler, sampler, sampler)
                 : TextureSetup.singleTexture(view, sampler);
+        var region = usesVulkan && pipeline == VULKAN_REPLACEMENT && left < right && top < bottom
+                && matchesViewport(minecraft, width, height, scale)
+                ? VulkanReplacementRegion.clip(width, height, scale, left, top, right, bottom) : null;
+        var scissor = region == null ? null : new ScreenRectangle(
+                region.left(), region.top(), region.right() - region.left(), region.bottom() - region.top());
+        // Keep the full quad and its original UV interpolation. Scissoring changes only coverage.
         state.addGuiElement(new BlitRenderState(pipeline,
                 textures, new Matrix3x2f(), 0, 0, guiWidth, guiHeight,
-                0f, uRight, usesVulkan ? 0f : 1f, usesVulkan ? 1f - vBottom : vBottom, -1, null));
+                0f, uRight, usesVulkan ? 0f : 1f, usesVulkan ? 1f - vBottom : vBottom, -1, scissor));
         replacementReserved = pipeline == VULKAN_REPLACEMENT;
+        if (region != null) boundedCopy = new BoundedCopy(main.getColorTexture(), region);
+        if (inkKey != null && usesVulkan && matchesViewport(minecraft, width, height, scale)) {
+            retainedReservation = new RetainedReservation(inkKey, vulkan, main.getColorTexture(), output,
+                    width, height, scale, region, deferred);
+            retainedInk.reserve(retainedReservation);
+        } else {
+            invalidateRetainedInk();
+        }
         return view;
+    }
+
+    private static boolean matchesViewport(Minecraft minecraft, int width, int height, int scale) {
+        // GuiRenderer.enableScissor uses the extracted window state, not the texture size.
+        var viewport = minecraft.gameRenderer.gameRenderState().windowRenderState;
+        return viewport != null && viewport.width == width && viewport.height == height && viewport.guiScale == scale;
     }
 
     private void ensureVulkanTextures(int width, int height, boolean needsBackdrop) {
@@ -170,7 +253,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         SkijaRenderBridge.assertOutsideSkijaPass();
         Objects.requireNonNull(painter);
         if (closed) throw new IllegalStateException("GUI texture layer is closed");
-        if (vulkan == null || blur == null) painter.run();
+        if (vulkan == null || blur == null || boundedCopy != null || retainedReservation != null) painter.run();
         else vulkan.paintWithBatch(label, blur, output, painter);
     }
 
@@ -188,7 +271,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         SkijaRenderBridge.assertOutsideSkijaPass();
         if (closed) throw new IllegalStateException("GUI texture layer is closed");
         replacementBaseHost = null;
-        if (!replacementReserved || input == null) return null;
+        if (!replacementReserved || input == null || boundedCopy != null || retainedReservation != null) return null;
         var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (main.width != input.getWidth(0) || main.height != input.getHeight(0)) return null;
         var host = main.getColorTexture();
@@ -236,7 +319,7 @@ public final class GuiTextureLayer implements AutoCloseable {
         SkijaRenderBridge.assertOutsideSkijaPass();
         Objects.requireNonNull(painter);
         if (closed) throw new IllegalStateException("GUI texture layer is closed");
-        if (!replacementReserved || input == null || drewBlur) return false;
+        if (!replacementReserved || input == null || drewBlur || boundedCopy != null || retainedReservation != null) return false;
         var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
         if (main.width != input.getWidth(0) || main.height != input.getHeight(0)) return false;
         if (blurOverlay == null) blurOverlay = vulkan.wrapOutput(blur);
@@ -248,17 +331,96 @@ public final class GuiTextureLayer implements AutoCloseable {
         return true;
     }
 
+    /** Reuse only the returned ink, while taking a fresh host copy for this stratum. */
+    public boolean reuseVulkanRetainedInk() {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        if (retainedReservation == null || retainedReservation.deferred() || !retainedInk.canReuse()) return false;
+        if (!matchesRetainedReservation()) {
+            invalidateRetainedInk();
+            return false;
+        }
+        copyMainColor();
+        return true;
+    }
+
+    /** Try a late content identity. A null or changed stamp starts a checked, recordable paint. */
+    public boolean reuseVulkanDeferredRetainedInk(Object stamp) {
+        RenderSystem.assertOnRenderThread();
+        SkijaRenderBridge.assertOutsideSkijaPass();
+        if (retainedReservation == null || !retainedReservation.deferred()) return false;
+        if (!matchesRetainedReservation()) {
+            invalidateRetainedInk();
+            return false;
+        }
+        if (!retainedInk.canReuse(stamp)) {
+            deferredCapture = true;
+            return false;
+        }
+        copyMainColor();
+        return true;
+    }
+
+    /** Record the actual immutable draw stamp from inside the armed deferred painter. */
+    public void recordVulkanDeferredRetainedInk(Object stamp) {
+        RenderSystem.assertOnRenderThread();
+        if (acceptingStamp) paintedStamp = Objects.requireNonNull(stamp);
+    }
+
+    private boolean matchesRetainedReservation() {
+        var reservation = retainedReservation;
+        if (reservation == null || reservation.backend() != vulkan || reservation.output() != output) return false;
+        var minecraft = Minecraft.getInstance();
+        var target = minecraft.gameRenderer.mainRenderTarget();
+        return target.getColorTexture() == reservation.host()
+                && target.width == reservation.width() && target.height == reservation.height()
+                && minecraft.getWindow().getGuiScale() == reservation.scale()
+                && matchesViewport(minecraft, target.width, target.height, reservation.scale());
+    }
+
+    private void invalidateRetainedInk() {
+        retainedReservation = null;
+        deferredCapture = false;
+        acceptingStamp = false;
+        paintedStamp = null;
+        retainedInk.invalidate();
+    }
+
     /** Initialize a replacement pass with the host pixels under its reserved stratum. */
     public void copyMainColor() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         replacementBaseHost = null;
-        var main = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        try {
+            copyReservedMainColor();
+            retainedInk.hostCopied();
+        } catch (RuntimeException | Error failure) {
+            invalidateRetainedInk();
+            throw failure;
+        }
+    }
+
+    private void copyReservedMainColor() {
+        var minecraft = Minecraft.getInstance();
+        var main = minecraft.gameRenderer.mainRenderTarget();
+        var copy = boundedCopy;
+        boundedCopy = null;
         if (vulkan != null) {
             vulkan.beforeMainColorCopy(output, input);
             if (input == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
-            RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(main.getColorTexture(), input,
-                    0, 0, 0, 0, 0, main.width, main.height);
+            var source = main.getColorTexture();
+            var encoder = RenderSystem.getDevice().createCommandEncoder();
+            if (copy != null && copy.source() == source) {
+                var region = copy.region();
+                if (region.framebufferWidth() == main.width && region.framebufferHeight() == main.height
+                        && matchesViewport(minecraft, main.width, main.height, region.scale())) {
+                    int x = region.copyX(), y = region.copyY();
+                    encoder.copyTextureToTexture(source, input, 0, x, y, x, y,
+                            region.copyWidth(), region.copyHeight());
+                    return;
+                }
+            }
+            encoder.copyTextureToTexture(source, input, 0, 0, 0, 0, 0, main.width, main.height);
             return;
         }
         var target = requireTarget();
@@ -281,6 +443,7 @@ public final class GuiTextureLayer implements AutoCloseable {
     public void clear() {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
+        invalidateRetainedInk();
         if (vulkan != null) vulkan.beforeHostWork();
         RenderSystem.getDevice().createCommandEncoder().clearColorTexture(
                 vulkan == null ? requireTarget().getColorTexture() : output, new Vector4f(0, 0, 0, 0));
@@ -289,18 +452,35 @@ public final class GuiTextureLayer implements AutoCloseable {
     /** Paint into the reserved texture before vanilla samples it. */
     public void draw(BorrowedFramePainter painter) {
         Objects.requireNonNull(painter);
+        boundedCopy = null;
+        boolean canPublish = retainedInk.beginDraw() && !drewBlur && matchesRetainedReservation();
+        boolean deferred = canPublish && retainedReservation.deferred();
+        boolean publish = canPublish && (!deferred || deferredCapture);
         if (vulkan == null) MinecraftRenderBridge.get().drawFrame(requireTarget(), painter);
         else {
             if (blur != null && !drewBlur) {
                 vulkan.beforeHostWork();
                 RenderSystem.getDevice().createCommandEncoder().clearColorTexture(blur, new Vector4f(0, 0, 0, 0));
             }
-            vulkan.draw(output, overlay, painter);
+            if (publish) {
+                acceptingStamp = deferred;
+                paintedStamp = null;
+                try {
+                    vulkan.drawRetainable(output, overlay, painter);
+                    if (!deferred || paintedStamp != null) retainedInk.submitted(paintedStamp);
+                } finally {
+                    acceptingStamp = false;
+                    paintedStamp = null;
+                }
+            } else {
+                vulkan.draw(output, overlay, painter);
+            }
         }
     }
 
     /** Paint an RGB-only effect below Skija ink while keeping the original host alpha. */
     public void drawVulkanBackdrop(BorrowedFramePainter painter) {
+        invalidateRetainedInk();
         if (vulkan == null || blur == null) throw new IllegalStateException("No Vulkan replacement layer is reserved");
         if (blurOverlay == null) blurOverlay = vulkan.wrapOutput(blur);
         vulkan.draw(blur, blurOverlay, Objects.requireNonNull(painter), !drewBlur);
@@ -318,6 +498,8 @@ public final class GuiTextureLayer implements AutoCloseable {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         if (closed) return;
+        invalidateRetainedInk();
+        boundedCopy = null;
         if (vulkan != null) dropVulkanTextures();
         if (target != null) {
             MinecraftRenderBridge.releaseTargetIfOpen(target);
@@ -329,6 +511,7 @@ public final class GuiTextureLayer implements AutoCloseable {
 
     private void dropVulkanTextures() {
         replacementBaseHost = null;
+        invalidateRetainedInk();
         vulkan.drain();
         if (overlay != null) overlay.close();
         if (blurOverlay != null) blurOverlay.close();

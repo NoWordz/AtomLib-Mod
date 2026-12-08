@@ -70,6 +70,14 @@ SkijaRenderBridge 在创建线程使用；第一次 pass 才创建 DirectContext
 
 Canvas 为 Surface 所借出的对象，由 runtime RenderSession 负责 save/restore。消费者不得 close Canvas，也不得 restore 到 callback 入场 save count 以下。
 
+## Vulkan GUI 有界回写（26.2／26.3 Fabric 实验）
+
+`GuiTextureLayer.reserveVulkanReplacementRegion(state, left, top, right, bottom)` 接受左上原点的 GUI 坐标，右、下边界不含。调用方在 GUI 准备前给出能覆盖这一层全部墨迹与背景效果的矩形。层的画布、主颜色输入、顶点、UV、最近邻采样和不混合的 replacement 管线使用原来的全尺寸契约。原版 `BlitRenderState` 的 scissor 决定这一次实际回写的像素。
+
+矩形先裁到 GUI 视口。设裁出的物理左、上、右、下为 `l,t,r,b`。右、下边界截断到实际帧缓冲尺寸，即使最后一个 GUI 单位不足整数缩放。Skija 层使用顶端的 `v=0`，replacement 着色器对宿主颜色取 `(u, 1-v)`。所以在宿主绘制完成后，同尺寸输入纹理只做从 `(l, H-b)` 到同一坐标、尺寸为 `(r-l, b-t)` 的原始颜色复制。最近邻的片元中心落在所复制的 texel 内，不需要扩大范围。写回区域以外由宿主保留，宿主的零 Alpha RGB 仍参与区域内的原合成公式。
+
+在旧入口、OpenGL、空矩形或视口与主纹理不一致时，使用全屏 replacement。区域复制仅用于当次预约，且核对复制时的宿主纹理与提取视口。若此时不匹配，则沿用完整复制。若窗口大小在 GUI 提取后改变，调用方仍须跳过尺寸已经过期的已预约层，与原入口的生命周期相同。
+
 ## AC 合法 raw Skija 消费者的迁移
 
 提供以下显式借用 API，三端 MinecraftRenderBridge 和共享 SkijaRenderBridge 都有对应入口，后者多一个 FramebufferTarget 参数：
