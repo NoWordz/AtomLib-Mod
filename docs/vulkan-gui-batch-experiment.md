@@ -25,6 +25,8 @@ JFR 中启用 com.atomlib.VulkanGuiBatch。匹配两个普通 Surface 的事件�
 
 ## 整合候选
 
-`codex/r3-render-integrated` 同时提供原格式宿主颜色物化、模糊源限区、共享输入、Surface 复用、批量提交和留存 API。仅邀请消费者在普通 Vulkan replacement 图层上并用限区模糊与批处理。快捷提示限区或留存预约通过独立的颜色复制和已检查提交。后端在 Skija 成功提交后才归还该批占用的纹理。无法确认归还时，不再借出相关 GPU 资源。
+`codex/r3-render-integrated` 同时提供原格式宿主颜色物化、模糊源限区、共享输入、Surface 复用、批量提交和留存 API。配对消费者在普通 Vulkan replacement 图层上并用限区模糊与批处理。快捷提示限区或留存预约通过独立的颜色复制和已检查提交。后端在 Skija 成功提交后才归还该批占用的纹理。无法确认归还时，不再借出相关 GPU 资源。
 
 配对 AtomChat 分支仅在发现限区模糊入口时默认请求批处理。OpenGL 的索引绑定查询仍由 `-Datomlib.glscope.indexedTextureCapture=true` 控制，默认关闭。
+
+额外的模糊源 Surface 复用保留为实验开关 `-Datomlib.experimental.vulkanBackdropSurfaceReuse=true`。此前分支分别核对了合并提交和额外的源 Surface 复用。合并提交的原生对照关闭了该复用。
