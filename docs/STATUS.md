@@ -1,5 +1,12 @@
 # AtomLib status
 
+## 2026-12-10 · 0.9.0 界面动效与模态
+
+- `v0.9.0` 对应发布提交 `0bcd2d0`。GitHub 最新版提供八个安装 JAR、十二份桌面原生库离线 ZIP，以及 Maven 构建输入和校验文件。八个安装包与 Maven ZIP 内的对应主件逐一核对一致。 [GitHub 发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.9.0) · [Release](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48529459208)
+- CurseForge 项目 `1790947` 的八个正式版安装包均已公开，文件名、游戏版本、加载器和客户端标签已核对，匿名下载的 SHA-256 与 GitHub 安装包一致。 [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/all) · [上传工作流](https://github.com/NoWordz/AtomChat-Mod/actions/runs/48532845787)
+- 开发者可以用 `MotionTimeline` 编排属性轨道，用 `MotionGroup` 协调多属性过渡，并让样式动画经 Yoga 重排。居中弹窗和右侧模态支持中途反开，退场期间拦截背景输入，实际移除后触发关闭回调。 [接入示例](wiki/sessions.md#motion-and-preview) · [双语版本日志](../CHANGELOG.md#v090)
+- Windows 本地 464 项测试、八端打包和独立消费者通过，GitHub Build 12 项全部通过，包含跨平台桌面原生库探针。本轮新增的界面动效尚未在 Minecraft 窗口内实测。 [GitHub Build](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48529383208)
+
 ## 2026-12-08 · 0.8.4 跨平台原生库修复
 
 - Android 启动器可按系统版本和环境标记选择 Android 原生库。Skija 的显式目录缺少库文件时，Windows 回退到内置库，其余支持的平台继续使用缓存和下载流程。
