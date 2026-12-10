@@ -11,8 +11,9 @@ final class ModalLayout implements AutoCloseable {
     private LayoutTree tree(NodeId id,float width,List<LayoutNode> children,boolean scroll){
         return new LayoutTree(new LayoutNode(id,LayoutStyle.column().size(Length.points(width),Length.auto()).spacing(0,8).behavior(false,false,scroll,scroll),children,null,0));
     }
-    PresentationFrame layout(ModalDialog d,Viewport v){
-        float margin=Math.min(d.options.margin(),Math.min(v.width(),v.height())/4);
+    PresentationFrame layout(ModalDialog d,Viewport v,ModalPlacement placement){
+        boolean right = placement == ModalPlacement.RIGHT;
+        float margin = right ? 0 : Math.min(d.options.margin(), Math.min(v.width(), v.height()) / 4);
         float w=Math.max(1,Math.min(d.options.preferredWidth(),v.width()-2*margin));
         float padding=Math.min(16,w/8), inner=Math.max(1,w-2*padding);
         var title=d.context.skin().modalTitle(id(d,"title"),d.options.title(),d.context.text());
@@ -27,7 +28,9 @@ final class ModalLayout implements AutoCloseable {
         float available=Math.max(0,v.height()-2*margin-2*padding), gap=8;
         boolean allScroll=hh+fh+gap*2>available;
         float h=Math.min(v.height()-2*margin,2*padding+hh+fh+bh+gap*2);h=Math.max(1,h);
-        float x=(v.width()-w)/2,y=(v.height()-h)/2;
+        if (right) h = Math.max(1, v.height());
+        float x = right ? v.width() - w : (v.width() - w) / 2;
+        float y = right ? 0 : (v.height() - h) / 2;
         var surface=new LayoutTree(LayoutNode.leaf(d.id.value(),LayoutStyle.column().size(Length.points(w),Length.points(h)),null,0));
         var sf=PresentationFrame.create(surface,surfaceEngine.layout(surface,v),v,Map.of(),new PresentationFrame.Offset(x,y));
         if(allScroll){

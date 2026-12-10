@@ -24,6 +24,8 @@ public final class UiSession implements AutoCloseable {
     private CancelReason cancelling=CancelReason.CLOSED;
     private long lastFrame=Long.MIN_VALUE,lastNow=Long.MIN_VALUE;
     private boolean closed;
+    private boolean closingSession;
+    private boolean openingComposite;
     private boolean replacingControls;
     private ModalState modal;
     private Composite composite;
@@ -32,8 +34,42 @@ public final class UiSession implements AutoCloseable {
     private static final class Composite {
         final ModalDialog dialog; final java.util.function.Consumer<ModalCloseReason> callback; final NodeId savedFocus;
         final UiSession child; final ModalLayout layout=new ModalLayout();
-        boolean shown,closing,backdropPressed,initialFocusApplied; float opacity;
-        Composite(ModalDialog dialog,java.util.function.Consumer<ModalCloseReason> callback,NodeId savedFocus){this.dialog=dialog;this.callback=callback;this.savedFocus=savedFocus;child=new UiSession(List.of(),true);child.scrollViewport(layout.scroll);}
+        final ModalPlacement placement;
+        final boolean reversible;
+        boolean shown,backdropPressed,initialFocusApplied,forcedRemoval;
+        float opacity;
+        FrameTime sampled;
+        ModalCloseReason closeReason;
+        NodeId focusWhenVisible;
+
+        Composite(ModalDialog dialog, java.util.function.Consumer<ModalCloseReason> callback, NodeId savedFocus,
+                  ModalPlacement placement, boolean reversible) {
+            this.dialog = dialog;
+            this.callback = callback;
+            this.savedFocus = savedFocus;
+            this.placement = placement;
+            this.reversible = reversible;
+            focusWhenVisible = dialog.options.initialFocus();
+            child = new UiSession(List.of(), true);
+            child.scrollViewport(layout.scroll);
+        }
+
+        boolean closing() {
+            return closeReason != null;
+        }
+
+        void advance(FrameTime time, boolean motionEnabled) {
+            if (sampled != null) {
+                if (time.frameId() < sampled.frameId() || time.nowNanos() < sampled.nowNanos()) {
+                    throw new IllegalArgumentException("Nonmonotonic modal frame");
+                }
+                if (time.frameId() == sampled.frameId() && motionEnabled) return;
+            }
+            float target = closing() ? 0 : 1;
+            opacity = Control.approach(opacity, target, time.deltaSeconds(),
+                    dialog.context.skin().motion().modal(), motionEnabled);
+            sampled = time;
+        }
     }
     private ScrollViewport scroll;
     private boolean draggingScroll;
@@ -143,12 +179,16 @@ public final class UiSession implements AutoCloseable {
         if(swallowed)return InputResult.CONSUMED;
         if(composite!=null){
             var state=composite;
-            if(state.closing){swallowedButtons.addAll(buttonsDown);return InputResult.CONSUMED;}
+            if(state.closing()){swallowedButtons.addAll(buttonsDown);return InputResult.CONSUMED;}
             if(event.type()==PointerEvent.Type.CANCEL){cancel(CancelReason.FOCUS_LOST);return InputResult.CONSUMED;}
             if(!state.shown)return InputResult.CONSUMED;
             var card=displayed.box(state.dialog.id).border();
             if(event.type()==PointerEvent.Type.PRESS&&event.button()==0&&!card.contains(event.x(),event.y())){state.backdropPressed=true;return InputResult.CONSUMED;}
             if(state.backdropPressed){if(event.type()==PointerEvent.Type.RELEASE&&event.button()==0){state.backdropPressed=false;if(!card.contains(event.x(),event.y())&&state.dialog.options.dismissOnBackdrop())closeModal(ModalCloseReason.CANCELLED);}return InputResult.CONSUMED;}
+            if (state.reversible && event.type() == PointerEvent.Type.PRESS && event.button() == 0
+                    && state.child.topAt(event.x(), event.y()) != null) {
+                state.initialFocusApplied = true;
+            }
             state.child.pointer(event);return InputResult.CONSUMED;
         }
         if(modal!=null){
@@ -175,7 +215,22 @@ public final class UiSession implements AutoCloseable {
         requireOpen();Objects.requireNonNull(event);refreshFocus();
         boolean freshPress=event.pressed()&&keysDown.add(event.key());if(!event.pressed())keysDown.remove(event.key());
         if(swallowedKeys.contains(event.key())){if(!event.pressed())swallowedKeys.remove(event.key());return InputResult.CONSUMED;}
-        if(composite!=null){var state=composite;if(state.closing){swallowedKeys.addAll(keysDown);return InputResult.CONSUMED;}if(event.key()==KeyEvent.Key.ESCAPE&&event.pressed()){closeModal(ModalCloseReason.CANCELLED);return InputResult.CONSUMED;}if(state.shown)state.child.key(event);return InputResult.CONSUMED;}
+        if (composite != null) {
+            var state = composite;
+            if (state.closing()) {
+                swallowedKeys.addAll(keysDown);
+            } else if (event.key() == KeyEvent.Key.ESCAPE && event.pressed()) {
+                closeModal(ModalCloseReason.CANCELLED);
+            } else if (state.shown) {
+                if (event.pressed() && event.key() == KeyEvent.Key.TAB) state.initialFocusApplied = true;
+                boolean activating = event.key() == KeyEvent.Key.ENTER || event.key() == KeyEvent.Key.SPACE;
+                if (state.reversible && activating && !state.initialFocusApplied) swallowedKeys.addAll(keysDown);
+                else state.child.key(event);
+            } else {
+                swallowedKeys.addAll(keysDown);
+            }
+            return InputResult.CONSUMED;
+        }
         if(modal!=null){if(modal.phase==ModalState.Phase.CLOSING)swallowedKeys.addAll(keysDown);modalKey(event,freshPress);return InputResult.CONSUMED;}
         var editor=editingHost();
         if(editor!=null){
@@ -187,32 +242,32 @@ public final class UiSession implements AutoCloseable {
         if(event.key()==KeyEvent.Key.TAB){if(event.pressed()){var previous=focus.current();var id=focus.step(event.shift());if(!Objects.equals(previous,id)){textFocusToken=new Object();swallowedKeys.addAll(keysDown);var c=byId(previous);if(c!=null)cancelControl(c,CancelReason.FOCUS_LOST);}if(id!=null&&scroll!=null&&scroll.contains(id))scroll.ensureVisible(displayed.box(id).border());}return InputResult.CONSUMED;}
         var c=byId(focus.current());return c!=null&&c.available()&&c.key(event)?InputResult.CONSUMED:InputResult.PASS;
     }
-    public InputResult wheel(float x,float y,float dx,float dy){requireOpen();if(composite!=null){if(!composite.closing&&composite.shown)composite.child.wheel(x,y,dx,dy);return InputResult.CONSUMED;}if(modal!=null||editingHost()!=null)return InputResult.CONSUMED;if(scroll==null||!scroll.bounds().contains(x,y)||dy==0)return InputResult.PASS;cancel(CancelReason.COORDINATE_SPACE_CHANGED);scroll.wheelBy(-dy*40);return InputResult.CONSUMED;}
+    public InputResult wheel(float x,float y,float dx,float dy){requireOpen();if(composite!=null){if(!composite.closing()&&composite.shown)composite.child.wheel(x,y,dx,dy);return InputResult.CONSUMED;}if(modal!=null||editingHost()!=null)return InputResult.CONSUMED;if(scroll==null||!scroll.bounds().contains(x,y)||dy==0)return InputResult.PASS;cancel(CancelReason.COORDINATE_SPACE_CHANGED);scroll.wheelBy(-dy*40);return InputResult.CONSUMED;}
     private TextClipboard clipboard=TextClipboard.memory();
     public TextClipboard clipboard(){return clipboard;}
     public void clipboard(TextClipboard value){requireOpen();clipboard=Objects.requireNonNull(value);if(composite!=null)composite.child.clipboard(value);}
     public InputResult text(String text){
         requireOpen();Objects.requireNonNull(text);refreshFocus();
-        if(composite!=null){if(composite.shown&&!composite.closing)composite.child.text(text);return InputResult.CONSUMED;}
+        if(composite!=null){if(composite.shown&&!composite.closing())composite.child.text(text);return InputResult.CONSUMED;}
         if(modal!=null)return InputResult.CONSUMED;
         var c=byId(focus.current());return c!=null&&c.available()&&visible(c)&&c.text(text)?InputResult.CONSUMED:InputResult.PASS;
     }
     public InputResult character(int codePoint){
         requireOpen();refreshFocus();
-        if(composite!=null){if(composite.shown&&!composite.closing)composite.child.character(codePoint);return InputResult.CONSUMED;}
+        if(composite!=null){if(composite.shown&&!composite.closing())composite.child.character(codePoint);return InputResult.CONSUMED;}
         if(modal!=null)return InputResult.CONSUMED;
         if(!Character.isValidCodePoint(codePoint)||codePoint>=0xd800&&codePoint<=0xdfff||Character.isISOControl(codePoint))return InputResult.PASS;
         var c=byId(focus.current());return c!=null&&c.available()&&visible(c)&&c.character(codePoint)?InputResult.CONSUMED:InputResult.PASS;
     }
     Object textInputTarget(){
         requireOpen();refreshFocus();
-        if(composite!=null)return composite.shown&&!composite.closing?composite.child.textInputTarget():null;
+        if(composite!=null)return composite.shown&&!composite.closing()?composite.child.textInputTarget():null;
         if(modal!=null)return null;
         var c=byId(focus.current());
         if(c!=textFocusControl){textFocusControl=c;textFocusToken=new Object();}
         return c instanceof TextField&&c.available()&&visible(c)?textFocusToken:null;
     }
-    public void hover(float x,float y){requireOpen();if(composite!=null){if(composite.shown&&!composite.closing)composite.child.hover(x,y);return;}if(scroll!=null)scroll.hover(x,y);var id=topAt(x,y);for(var c:controls){c.hovered=c.id().equals(id);c.hoverPointer(x,y,displayed);}}
+    public void hover(float x,float y){requireOpen();if(composite!=null){if(composite.shown&&!composite.closing())composite.child.hover(x,y);return;}if(scroll!=null)scroll.hover(x,y);var id=topAt(x,y);for(var c:controls){c.hovered=c.id().equals(id);c.hoverPointer(x,y,displayed);}}
     public void paint(Canvas canvas,PresentationFrame frame,Viewport viewport,FrameTime time,boolean motionEnabled){
         paintInternal(canvas,frame,viewport,time,motionEnabled,Map.of(),Map.of(),false);
     }
@@ -247,6 +302,7 @@ public final class UiSession implements AutoCloseable {
         if(modal!=null)validate(modal.dialog,frame,viewport);
         prepare(viewport);
         boolean advance=time.frameId()!=lastFrame;
+        ModalState paintedConfirmation = null;
         // Animation is sampled once even when a painter later fails. Hit
         // geometry is still published only after the entire paint succeeds.
         lastFrame=time.frameId();lastNow=time.nowNanos();
@@ -288,15 +344,18 @@ public final class UiSession implements AutoCloseable {
             if(composite!=null){
                 var state=composite;
                 if(!frame.contains(state.dialog.id))throw new IllegalArgumentException("Visible composable modal missing from frame");
-                if(advance){float target=state.closing?0:1;state.opacity=Control.approach(state.opacity,target,time.deltaSeconds(),state.dialog.context.skin().motion().modal(),motionEnabled);}
+                if (advance) state.advance(time, motionEnabled);
                 int count=canvas.getSaveCount();canvas.saveLayerAlpha(io.github.humbleui.types.Rect.makeXYWH(0,0,viewport.width(),viewport.height()),Math.round(255*state.opacity));
                 try{
-                    try(var paint=new io.github.humbleui.skija.Paint().setColor(0xaa000000)){canvas.drawRect(io.github.humbleui.types.Rect.makeXYWH(0,0,viewport.width(),viewport.height()),paint);}
+                    var bounds = io.github.humbleui.types.Rect.makeXYWH(0, 0, viewport.width(), viewport.height());
+                    if (state.reversible) canvas.clipRect(bounds);
+                    try(var paint=new io.github.humbleui.skija.Paint().setColor(0xaa000000)){canvas.drawRect(bounds,paint);}
                     state.dialog.context.skin().paintModalSurface(canvas,frame,state.dialog.id,state.dialog.options.title(),state.dialog.context.text());
                     state.child.paint(canvas,frame,viewport,time,motionEnabled);
                 }finally{canvas.restoreToCount(count);}
             }
             if(modal!=null){
+                paintedConfirmation = modal;
                 if(!frame.contains(modal.dialog.id()))throw new IllegalArgumentException("Visible modal missing from frame");
                 if(advance){
                     var timing=modal.dialog.context.skin().motion();modal.advance(time.deltaSeconds(),timing.modal(),motionEnabled);
@@ -320,15 +379,28 @@ public final class UiSession implements AutoCloseable {
         displayed=frame;displayedViewport=viewport;lastFrame=time.frameId();lastNow=time.nowNanos();
         if(scroll!=null)scroll.publish(frame);
         displayedInstances=nextInstances;
-        if(composite!=null){var state=composite;state.shown=true;if(!state.initialFocusApplied){state.child.focus.restore(state.dialog.options.initialFocus());state.initialFocusApplied=true;}if(state.closing&&state.opacity==0)finishComposite();}
-        if(modal!=null)modal.shown=true;
-        if(modal!=null&&modal.phase==ModalState.Phase.CLOSING&&modal.opacity==0)finishModal();
+        if (composite != null) {
+            var state = composite;
+            state.shown = !state.reversible || state.opacity > 0;
+            if (state.shown && !state.closing() && !state.initialFocusApplied
+                    && (!state.reversible || state.focusWhenVisible == null || state.opacity == 1
+                    || state.child.focus.contains(state.focusWhenVisible))) {
+                state.child.focus.restore(state.focusWhenVisible);
+                state.initialFocusApplied = true;
+            }
+            if (state.closing() && state.opacity == 0) finishComposite();
+        }
+        if (paintedConfirmation != null && modal == paintedConfirmation) {
+            modal.shown = true;
+            if (modal.phase == ModalState.Phase.CLOSING && modal.opacity == 0) finishModal();
+        }
         refreshTargets();refreshFocus();
     }
     private void validate(Control c,PresentationFrame f,Viewport viewport){
         if(!f.contains(c.id()))return; // hidden controls have no active roles
         for(var id:c.slots()){
             var box=f.box(id);var clip=box.clip();
+            if (f.hasPresentationTransform(id) && (clip.width() == 0 || clip.height() == 0)) continue;
             if(clip.x()<0||clip.y()<0||clip.right()>viewport.width()+.01||clip.bottom()>viewport.height()+.01)throw new IllegalArgumentException("Clip outside viewport: "+id);
         }
         var root=f.unanimatedBorder(c.id());
@@ -344,24 +416,35 @@ public final class UiSession implements AutoCloseable {
     void resetPhysicalInputTracking(){keysDown.clear();swallowedKeys.clear();buttonsDown.clear();swallowedButtons.clear();}
     public void cancel(CancelReason reason){
         requireOpen();textFocusToken=new Object();if(draggingScroll)swallowedButtons.addAll(buttonsDown);draggingScroll=false;Throwable failure=null;
-        for(var c:List.copyOf(controls))try{cancelControl(c,reason);}catch(RuntimeException|Error e){if(failure==null)failure=e;else failure.addSuppressed(e);}
-        if(composite!=null&&reason!=CancelReason.MODAL_OPENED){
-            try{closeModal(switch(reason){case FOCUS_LOST->ModalCloseReason.FOCUS_LOST;case COORDINATE_SPACE_CHANGED->ModalCloseReason.COORDINATE_SPACE_CHANGED;case CLOSED,REMOVED->ModalCloseReason.HOST_CLOSED;default->ModalCloseReason.CANCELLED;});}
-            catch(RuntimeException|Error e){if(failure==null)failure=e;else if(failure!=e)failure.addSuppressed(e);}
-            finally{if(composite!=null&&(reason==CancelReason.FOCUS_LOST||reason==CancelReason.COORDINATE_SPACE_CHANGED||reason==CancelReason.CLOSED||reason==CancelReason.REMOVED))try{finishComposite();}catch(RuntimeException|Error e){if(failure==null)failure=e;else if(failure!=e)failure.addSuppressed(e);}}
+        var active = composite;
+        var activeConfirmation = modal;
+        boolean force = reason == CancelReason.FOCUS_LOST || reason == CancelReason.COORDINATE_SPACE_CHANGED
+                || reason == CancelReason.CLOSED || reason == CancelReason.REMOVED;
+        if (active != null && force) active.forcedRemoval = true;
+        for(var c:List.copyOf(controls))try{cancelControl(c,reason);}catch(RuntimeException|Error e){if(failure==null)failure=e;else if(failure!=e)failure.addSuppressed(e);}
+        if (active != null && composite == active && reason != CancelReason.MODAL_OPENED) {
+            try { closeModal(switch(reason){case FOCUS_LOST->ModalCloseReason.FOCUS_LOST;case COORDINATE_SPACE_CHANGED->ModalCloseReason.COORDINATE_SPACE_CHANGED;case CLOSED,REMOVED->ModalCloseReason.HOST_CLOSED;default->ModalCloseReason.CANCELLED;}); }
+            catch (RuntimeException | Error e) { if (failure == null) failure = e; else if (failure != e) failure.addSuppressed(e); }
+            finally {
+                if (force && composite == active) {
+                    try { finishComposite(); }
+                    catch (RuntimeException | Error e) { if (failure == null) failure = e; else if (failure != e) failure.addSuppressed(e); }
+                }
+            }
         }
-        if(modal!=null&&reason!=CancelReason.MODAL_OPENED)try{resolve(ConfirmationResult.CANCELLED);}catch(RuntimeException|Error e){if(failure==null)failure=e;else failure.addSuppressed(e);}
+        if(activeConfirmation!=null&&modal==activeConfirmation&&reason!=CancelReason.MODAL_OPENED)try{resolve(ConfirmationResult.CANCELLED);}catch(RuntimeException|Error e){if(failure==null)failure=e;else if(failure!=e)failure.addSuppressed(e);}
         if(failure instanceof RuntimeException e)throw e;if(failure instanceof Error e)throw e;
     }
     private void requireOpen(){if(closed)throw new IllegalStateException("UI session closed");}
     @Override public void close(){
-        if(closed)return;
+        if(closed||closingSession)return;
+        closingSession=true;
         try{cancel(CancelReason.CLOSED);}finally{if(composite!=null)finishComposite();if(legacyModalLayout!=null)legacyModalLayout.close();closed=true;displayed=null;if(modal!=null){modal.dialog.owner=null;modal=null;}modalTargets.clear();for(var c:controls)c.owner=null;controls=List.of();controlsById=Map.of();targets.clear();dispatcher.setTargets(Map.of());buttonsDown.clear();keysDown.clear();swallowedKeys.clear();swallowedButtons.clear();}
     }
     private NodeId slot(Control c,String role){return ControlSlots.slot(c.id(),role);}
     public void open(ConfirmationDialog dialog,java.util.function.Consumer<ConfirmationResult> onResult){
         requireOpen();Objects.requireNonNull(dialog);Objects.requireNonNull(onResult);
-        if(modalChild||modal!=null||composite!=null)throw new IllegalStateException("A modal is already visible or closing");
+        requireModalSlot();
         if(dialog.owner!=null)throw new IllegalArgumentException("Dialog already owned");
         var reserved=new HashSet<NodeId>();for(var c:controls)reserved.addAll(c.slots());
         for(var id:dialog.slots())if(reserved.contains(id))throw new IllegalArgumentException("Duplicate modal ID: "+id);
@@ -383,13 +466,45 @@ public final class UiSession implements AutoCloseable {
         return new LayoutNode(slot(modal.dialog,"overlay"),LayoutStyle.column().size(Length.points(viewport.width()),Length.points(viewport.height())).align(LayoutStyle.Align.CENTER).justify(LayoutStyle.Justify.CENTER),List.of(dialog),null,0);
     }
     public void open(ModalDialog dialog,java.util.function.Consumer<ModalCloseReason> onClosed){
-        requireOpen();Objects.requireNonNull(dialog);Objects.requireNonNull(onClosed);
-        if(modalChild||modal!=null||composite!=null)throw new IllegalStateException("A modal is already visible or closing");
+        openComposite(dialog, ModalPlacement.CENTER, onClosed, false);
+    }
+
+    /** The callback is delivered once after removal. Reopening an exiting modal abandons its pending close. */
+    public void openReversible(ModalDialog dialog, ModalPlacement placement,
+                               java.util.function.Consumer<ModalCloseReason> onRemoved) {
+        openComposite(dialog, placement, onRemoved, true);
+    }
+
+    private void openComposite(ModalDialog dialog, ModalPlacement placement,
+                               java.util.function.Consumer<ModalCloseReason> onClosed, boolean reversible) {
+        requireOpen();
+        Objects.requireNonNull(dialog);
+        Objects.requireNonNull(placement);
+        Objects.requireNonNull(onClosed);
+        requireModalSlot();
         if(dialog.owner!=null)throw new IllegalArgumentException("Dialog already owned");
-        var state=new Composite(dialog,onClosed,focus.current());
-        try{syncComposite(state);cancel(CancelReason.MODAL_OPENED);}
-        catch(RuntimeException|Error e){state.child.close();state.layout.close();throw e;}
-        composite=state;dialog.owner=this;swallowedButtons.addAll(buttonsDown);swallowedKeys.addAll(keysDown);dispatcher.cancel();
+        var state = new Composite(dialog, onClosed, focus.current(), placement, reversible);
+        openingComposite = true;
+        dialog.owner = this;
+        try {
+            syncComposite(state);
+            cancel(CancelReason.MODAL_OPENED);
+            requireOpen();
+        } catch (RuntimeException | Error failure) {
+            dialog.owner = null;
+            try (var layout = state.layout; var child = state.child) {
+                throw failure;
+            }
+        } finally {
+            openingComposite = false;
+        }
+        composite=state;swallowedButtons.addAll(buttonsDown);swallowedKeys.addAll(keysDown);dispatcher.cancel();
+    }
+
+    private void requireModalSlot() {
+        if (openingComposite || closingSession || modalChild || modal != null || composite != null) {
+            throw new IllegalStateException("A modal cannot be opened in this session now");
+        }
     }
     private Set<NodeId> compositeLayoutIds(ModalDialog dialog){
         var ids=new HashSet<NodeId>();ids.add(dialog.id);
@@ -407,21 +522,104 @@ public final class UiSession implements AutoCloseable {
         for(var id:compositeLayoutIds(state.dialog))if(ids.contains(id))throw new IllegalArgumentException("Modal ID collides with base control: "+id);
         state.child.clipboard(clipboard);state.child.setControls(state.dialog.controls());
     }
-    public void closeModal(ModalCloseReason reason){
-        requireOpen();Objects.requireNonNull(reason);var state=composite;if(state==null||state.closing)return;
-        state.closing=true;swallowedButtons.addAll(buttonsDown);swallowedKeys.addAll(keysDown);
-        Throwable failure=null;try{state.child.cancel(CancelReason.CLOSED);}catch(RuntimeException|Error e){failure=e;}
-        try{state.callback.accept(reason);}catch(RuntimeException|Error e){if(failure==null)failure=e;else if(failure!=e)failure.addSuppressed(e);}
-        if(failure!=null){try{finishComposite();}catch(RuntimeException|Error cleanup){if(cleanup!=failure)failure.addSuppressed(cleanup);}}
-        if(failure instanceof RuntimeException e)throw e;if(failure instanceof Error e)throw e;
+    public void closeModal(ModalCloseReason reason) {
+        requireOpen();
+        Objects.requireNonNull(reason);
+        var state = composite;
+        if (state == null || state.closing()) return;
+
+        state.closeReason = reason;
+        if (state.reversible && state.initialFocusApplied) state.focusWhenVisible = state.child.focus.current();
+        state.backdropPressed = false;
+        swallowedButtons.addAll(buttonsDown);
+        swallowedKeys.addAll(keysDown);
+        Throwable failure = null;
+        try { state.child.cancel(CancelReason.CLOSED); }
+        catch (RuntimeException | Error error) { failure = error; }
+        if (!state.reversible) {
+            try { state.callback.accept(reason); }
+            catch (RuntimeException | Error error) {
+                if (failure == null) failure = error;
+                else if (failure != error) failure.addSuppressed(error);
+            }
+        }
+        if (failure != null && composite == state && state.closing()) {
+            state.forcedRemoval = true;
+            try { finishComposite(); }
+            catch (RuntimeException | Error cleanup) { if (cleanup != failure) failure.addSuppressed(cleanup); }
+        }
+        if (failure instanceof RuntimeException error) throw error;
+        if (failure instanceof Error error) throw error;
     }
-    private void finishComposite(){
-        var state=composite;if(state==null)return;composite=null;state.dialog.owner=null;
-        try{state.child.close();}finally{state.layout.close();swallowedButtons.addAll(buttonsDown);swallowedKeys.addAll(keysDown);refreshFocus();focus.restore(state.savedFocus);}
+
+    /** Reverses the pending exit of this exact instance. The modal retains its own focus and scroll. */
+    public boolean reopenModal(ModalDialog dialog) {
+        requireOpen();
+        Objects.requireNonNull(dialog);
+        var state = composite;
+        if (closingSession || state == null || state.forcedRemoval || !state.reversible || state.dialog != dialog || !state.closing()) return false;
+        state.closeReason = null;
+        if (state.initialFocusApplied && !Objects.equals(state.child.focus.current(), state.focusWhenVisible)) {
+            if (state.focusWhenVisible == null || state.child.focus.contains(state.focusWhenVisible)) {
+                state.child.focus.restore(state.focusWhenVisible);
+            } else {
+                state.initialFocusApplied = false;
+            }
+        }
+        // The parent will swallow releases that were already in flight when close was requested.
+        // They cannot clear the child session's physical key and button tracking.
+        state.child.resetPhysicalInputTracking();
+        return true;
     }
-    public PresentationFrame modalFrame(Viewport viewport){
-        requireOpen();Objects.requireNonNull(viewport);
-        if(composite!=null){syncComposite(composite);return composite.layout.layout(composite.dialog,viewport);}
+
+    private void finishComposite() {
+        var state = composite;
+        if (state == null) return;
+        composite = null;
+        state.dialog.owner = null;
+        Throwable failure = null;
+        try (var layout = state.layout; var child = state.child) {
+            // Release control ownership before the removal callback.
+        } catch (RuntimeException | Error error) {
+            failure = error;
+        } finally {
+            swallowedButtons.addAll(buttonsDown);
+            swallowedKeys.addAll(keysDown);
+            refreshFocus();
+            focus.restore(state.savedFocus);
+        }
+        if (state.reversible && state.closeReason != null) {
+            try { state.callback.accept(state.closeReason); }
+            catch (RuntimeException | Error error) {
+                if (failure == null) failure = error;
+                else if (failure != error) failure.addSuppressed(error);
+            }
+        }
+        if (failure instanceof RuntimeException error) throw error;
+        if (failure instanceof Error error) throw error;
+    }
+
+    public PresentationFrame modalFrame(Viewport viewport) {
+        return modalFrame(viewport, appearanceTime, appearanceMotion == null || appearanceMotion.enabled());
+    }
+
+    /** For hosts that pass their own clock, sample before composing the frame that will be painted and hit-tested. */
+    public PresentationFrame modalFrame(Viewport viewport, FrameTime time, boolean motionEnabled) {
+        requireOpen();
+        Objects.requireNonNull(viewport);
+        if (composite != null) {
+            var state = composite;
+            syncComposite(state);
+            var frame = state.layout.layout(state.dialog, viewport, state.placement);
+            if (state.reversible && time != null) {
+                state.advance(time, motionEnabled);
+                if (state.placement == ModalPlacement.RIGHT && state.opacity < 1) {
+                    float offset = frame.box(state.dialog.id).border().width() * (1 - state.opacity);
+                    return frame.transformed(1, 0, 0, offset, 0).clipped(viewport.bounds());
+                }
+            }
+            return frame;
+        }
         var root=modalNode(viewport);if(root==null)return null;
         if(legacyModalLayout==null)legacyModalLayout=new com.atom.lib.layout.internal.YogaLayoutEngine();
         var tree=new LayoutTree(root);var snapshot=legacyModalLayout.layout(tree,viewport);var dialog=root.children().get(0);var bounds=snapshot.box(dialog.id()).border();

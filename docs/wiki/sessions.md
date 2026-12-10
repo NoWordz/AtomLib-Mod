@@ -33,6 +33,35 @@ New sessions never read or install `Design.host` / `Design.rippleSink`. Theme an
 
 `Transition` finishes at the requested duration and reverses from its current value. `RegionMotion` samples a rectangle for host remeasurement. `PageMotion` transforms an existing presentation frame for optional slide/zoom; it does not own navigation. Apply the transformed/clipped frame to painting and input together. `PageEntrance` also accepts a maximum stagger delay. These tools use `FrameTime`; repeated sampling of a frame does not advance it again, and `off` snaps to the final state.
 
+For a staged entrance or other choreography, build a `MotionTimeline`. Each track has explicit start and end values. Tracks for different properties can overlap, `label` and `at` place cues, and `then` appends after the current end. A track holds its last value in a gap. When two clips touch on the same track, the clip starting at that instant supplies the value. The player can play toward the end, reverse toward zero, pause or seek without remounting the screen. Use the same `FrameTime` and motion preference as the owning view.
+
+```java
+var entrance = MotionTimeline.<String>builder()
+    .label("appear", 0)
+    .at("panelWidth", "appear", 0, .22, 160, 280)
+    .at("opacity", "appear", .07, .18, 0, 1)
+    .build();
+var player = entrance.player();
+player.play(time, uiFrame.motion().enabled());
+// Render loop. Use a fresh clock tick when time advances.
+var pose = player.sample(time, uiFrame.motion().enabled());
+var movingTree = tree.withStyles(Map.of(panelId,
+    tree.node(panelId).style().size(Length.points(pose.get("panelWidth")), Length.auto())));
+var measured = layoutEngine.layout(movingTree, viewport);
+var shown = PresentationFrame.create(movingTree, measured, viewport, Map.of(),
+    new PresentationFrame.Offset(0, 0));
+```
+
+The width override participates in normal layout, including sibling reflow. Use the resulting presentation for both drawing and input. For geometry that only needs to move visually, sample `PageMotion` on the existing presentation so Yoga need not remeasure every frame. `MotionGroup` serves interactive states with moving targets. Supply all property targets together and reuse the same group when retargeting.
+
+```java
+var drawer = new MotionGroup<>(Map.of(
+    "offset", MotionGroup.Track.spring(0, 350, .85f, .05f, .5f),
+    "shade", MotionGroup.Track.tween(0)));
+drawer.target(Map.of("offset", 220f, "shade", .55f), time, uiFrame.motion());
+var values = drawer.sample(time, uiFrame.motion());
+```
+
 Safe-session controls have bounded hover/press scaling. `ScrollViewport` can use frame-driven smoothing and scrollbar fade; drag and keyboard positioning remain immediate. Low-level users opt in with `advance(time, motion)` and use `wheelBy(delta)`. `SmoothScroll` is also available for host-owned scrolling.
 
 `ui.preview()` creates independent state and borrows text services. Cancel by closing it. `AppearancePicker` builds real `ActionButton` choices for theme/motion; mount its controls in the desired view, paint using `picker.preview()` and apply explicitly with `applyTo(target)`. It never writes configuration. Theme and motion choices may be embedded separately with `themeControls()` / `motionControls()` and their corresponding layout nodes.

@@ -135,3 +135,11 @@ Slider 格式化函数必须纯且非 null；文字的实际内容、字重 gene
 ### ActionButton 图像槽
 
 `icon(ControlIcon, size)` 为同一控件增加非交互 `/icon` 槽位；null 与正尺寸预留，null 与 0 清除。同尺寸句柄更新不需重新量测，尺寸变化需布局。普通点击、焦点和可用性继续属于整行控件，图像由皮肤按本帧槽位裁剪；旧构造器和无图像槽的按钮宽度保持原合同。原版图标服务见 [item-icons.md](item-icons.md)。
+
+## 可反向模态
+
+用 `session.openReversible(dialog, ModalPlacement.RIGHT, onRemoved)` 启用退场反向。`RIGHT` 紧贴右边界并使用视口高度，`CENTER` 沿用居中布局。调用 `closeModal(reason)` 开始退场，`reopenModal(dialog)` 接收当前正在退出的同一对象。成功反向会保留子会话的焦点和滚动，放弃本次关闭结果。背景输入直到实际移除仍由模态拦住。
+
+`onRemoved` 在对话框解绑、控件释放且底页焦点恢复后触发一次。放弃的关闭请求不会触发回调。宿主移除、窗口失焦或坐标空间变化会立即完成移除，并沿用最先请求的关闭原因。旧 `open(ModalDialog, …)` 在请求关闭时回调。
+
+`AppearanceSession.beginFrame` 会把时钟送入 `modalFrame(viewport)`。手动驱动 `UiSession` 时用 `modalFrame(viewport, time, motionEnabled)`，与底页合成后用同一个时间和动效开关调用 `paint`。右侧滑动在布局阶段计算位置，绘制与命中消费同一份位置。

@@ -6,6 +6,7 @@ public final class FocusState {
     private List<NodeId> candidates=List.of();
     private NodeId current;
     public NodeId current(){return current;}
+    public boolean contains(NodeId id){return id!=null&&candidates.contains(id);}
     public void candidates(List<NodeId> next){
         candidates=List.copyOf(next);
         if(current!=null&&!candidates.contains(current))current=candidates.isEmpty()?null:candidates.get(0);

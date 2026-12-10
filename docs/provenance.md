@@ -252,3 +252,13 @@ git show e8cf67ca:LICENSE
 ### 0.8.0 Preview assets
 
 `PreviewThemes.java` adapts the ten color palettes in `shared/src/main/java/com/atom/chat/theme/ThemeService.java` at AtomChat `09b23f94ac6397c45915e9ba753e076812e59978`, with the 0.70 glass material opacity from that revision's `AtomChatConfig`. Its MIT notice is in `licenses/AtomChat-MIT.txt`. The data contains the semantic UI colors and glass setting; the host retains chat colors, theme persistence and geometry. `PreviewScrollFade` and `PreviewPageTransition` are independent implementations on Skija and the AtomLib presentation APIs, with Apache-2.0 source notices.
+
+## UI motion and modal composition
+
+These implementations were written for AtomLib. External projects served as references for behavior and lifecycle design.
+
+- Retargeting and backwards playback informed the distinction between motion groups and timelines. [owo-ui animation](https://github.com/wisp-forest/owo-lib/blob/1fb7971326ba945b5a2a9cf7985c451136dfdbbc/src/main/java/io/wispforest/owo/ui/core/Animation.java)
+- Animated layout constraints informed the style override before measurement. [Elementa](https://github.com/SparkUniverse/Elementa/tree/54bef9fc59648c44529ddd49d82d3216f2f437d6#animations)
+- Concurrent and sequential actions with named positions informed timeline composition. [ModernUI AnimatorSet](https://github.com/BloCamLimb/ModernUI/blob/89436d5171920901177522c6240b3697bb1d14ae/base/src/main/java/icyllis/modernui/animation/AnimatorSet.java) · [libGDX Actions](https://libgdx.com/wiki/graphics/2d/scene2d/scene2d#complex-actions) · [GSAP Timeline](https://gsap.com/docs/v3/GSAP/Timeline/#positioning-animations-in-a-timeline)
+- Coordinated state and per-property animation informed the group API. [Compose value-based animations](https://developer.android.com/develop/ui/compose/animation/value-based)
+- Focus ownership and a renderable exit state informed the reversible modal. [Radix Dialog](https://www.radix-ui.com/primitives/docs/components/dialog) · [Motion AnimatePresence](https://motion.dev/docs/react-animate-presence)

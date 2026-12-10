@@ -21,7 +21,7 @@ public final class Transition {
         if(!enabled){from=value=target;lastFrame=frame.frameId();lastNow=frame.nowNanos();return value;}
         if(frame.frameId()==lastFrame)return value;
         lastFrame=frame.frameId();lastNow=frame.nowNanos();
-        if(value!=target){double t=Math.max(0,Math.min(1,((double)frame.nowNanos()-started)/(duration*1e9)));double ease=t*t*(3-2*t);value=t>=1?target:(float)(from+(target-from)*ease);}
+        if(value!=target){double t=Math.max(0,Math.min(1,((double)frame.nowNanos()-started)/(duration*1e9)));double ease=t*t*(3-2*t);value=t>=1?target:(float)(from+((double)target-from)*ease);}
         return value;
     }
 }

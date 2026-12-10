@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.9.0
+
+**新增**
+
+- 新增 `MotionTimeline`，支持命名时间点、顺序和并行属性轨道，以及暂停、跳转和从当前位置反向播放。
+- 新增 `MotionGroup`，以同一时钟协调多属性过渡，支持分别使用补间和弹簧，并在重新设定弹簧目标时保留速度。
+- 新增 `LayoutTree.withStyles`，让样式动画参与 Yoga 重排，并将同帧布局用于绘制和命中检测。
+- 居中弹窗和右侧模态可在退场中原位反开，保持背景输入隔离，并在实际移除后触发关闭回调。
+
+**修复**
+
+- 修复 `Transition` 在相反的极端浮点端点间插值时溢出的问题。
+
+----
+
+**Added**
+
+- Added `MotionTimeline` with named positions, sequential and parallel property tracks, pause, seek, and reversal from the current position.
+- Added `MotionGroup` to coordinate tween and spring properties on one clock while retaining spring velocity on retargeting.
+- Added `LayoutTree.withStyles` so animated styles reflow through Yoga and use the same frame for painting and hit testing.
+- Centered dialogs and right-side modals can reverse their exit in place, keep background input blocked, and report closure after removal.
+
+**Fixed**
+
+- Fixed overflow in `Transition` interpolation between opposite extreme float values.
+
 ## v0.8.4
 
 - 识别启动器通过系统版本或环境变量报告的 Android，并按 JVM 架构下载对应的 Skija。

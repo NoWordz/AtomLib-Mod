@@ -1,5 +1,19 @@
 # Release Notes
 
+## v0.9.0
+
+- 模组可用时间轴编排界面动效，并从当前位置暂停、跳转或反向播放。
+- 多个界面属性可一起过渡，布局动画会同步更新绘制和点击区域。
+- 居中弹窗和右侧模态支持退场中反开，关闭过程继续拦截背景操作。
+- 修复动画在两个极端数值之间过渡时的溢出。
+
+----
+
+- Mods can sequence UI animations on a timeline, pause, seek, or reverse from the current position.
+- Multiple UI properties can transition together, and animated layouts keep drawing and click targets in sync.
+- Centered dialogs and right-side modals can reopen during exit while continuing to block background input.
+- Fixed overflow during transitions between extreme values.
+
 ## v0.8.4
 
 - 改进 Android 启动器的识别，避免下载桌面 Linux 的原生库。

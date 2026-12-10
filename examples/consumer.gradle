@@ -82,6 +82,7 @@ tasks.register('sessionConsumerProbe', JavaExec) {
     dependsOn tasks.named('paragraphProbeClasses')
     classpath = sourceSets.paragraphProbe.runtimeClasspath
     mainClass = 'com.atom.example.verification.SessionConsumerProbe'
+    args '--with-yoga'
 }
 
 if (atomlibExampleId == 'atomlib_example_a') {
