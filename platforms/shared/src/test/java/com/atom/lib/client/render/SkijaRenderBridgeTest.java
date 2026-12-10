@@ -14,12 +14,112 @@ import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.SurfaceOrigin;
 import io.github.humbleui.types.Rect;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL;
+import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.lwjgl.opengl.GL33C.*;
 
 final class SkijaRenderBridgeTest extends HiddenGlFixture {
+    @ParameterizedTest
+    @ValueSource(strings = {"glGetString", "glBindFramebuffer", "callback exception"})
+    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    void explicitResolverFailureRestoresStateAndReleasesOwnershipForRetry(String failureKind) {
+        var target = framebuffer(16, 16);
+        int hostProgram = program();
+        int hostVao = vao();
+        int hostUnpack = buffer();
+        glUseProgram(hostProgram);
+        glBindVertexArray(hostVao);
+        glBindBuffer(GL_PIXEL_UNPACK_BUFFER, hostUnpack);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 37);
+        glEnable(GL_BLEND);
+        glViewport(3, 4, 18, 20);
+        var capabilities = GL.getCapabilities();
+        var provider = GL.getFunctionProvider();
+        var resolverException = new IllegalStateException("Failure from the Java resolver");
+        try (var runtime = AtomLibRuntime.open("gl-explicit-resolver");
+             var failedBridge = new SkijaRenderBridge(runtime, name -> {
+                 if (failureKind.equals("callback exception") && name.equals("glBindFramebuffer")) throw resolverException;
+                 return name.equals(failureKind) ? 0 : provider.getFunctionAddress(name);
+             })) {
+            var failure = assertThrows(IllegalStateException.class, () ->
+                    failedBridge.draw(target, canvas -> fail("A rejected context must never paint")));
+            if (failureKind.equals("callback exception")) {
+                assertSame(resolverException, failure);
+            } else {
+                assertTrue(failure.getMessage().contains(failureKind), failure::toString);
+            }
+            assertEquals(target.framebuffer(), glGetInteger(GL_DRAW_FRAMEBUFFER_BINDING));
+            assertEquals(target.colorTexture(), glGetInteger(GL_TEXTURE_BINDING_2D));
+            assertEquals(hostProgram, glGetInteger(GL_CURRENT_PROGRAM));
+            assertEquals(hostVao, glGetInteger(GL_VERTEX_ARRAY_BINDING));
+            assertEquals(hostUnpack, glGetInteger(GL_PIXEL_UNPACK_BUFFER_BINDING));
+            assertEquals(37, glGetInteger(GL_UNPACK_ROW_LENGTH));
+            assertTrue(glIsEnabled(GL_BLEND));
+            int[] viewport = new int[4];
+            glGetIntegerv(GL_VIEWPORT, viewport);
+            assertArrayEquals(new int[]{3, 4, 18, 20}, viewport);
+
+            var resolved = new HashMap<String, Long>();
+            Thread renderThread = Thread.currentThread();
+            try (var bridge = new SkijaRenderBridge(runtime, name -> {
+                assertSame(renderThread, Thread.currentThread());
+                assertSame(capabilities, GL.getCapabilities());
+                long address = provider.getFunctionAddress(name);
+                resolved.put(name, address);
+                return address;
+            })) {
+                bridge.draw(target, canvas -> canvas.clear(0xff12a4e6));
+                assertEquals(capabilities.glGetString, resolved.get("glGetString"));
+                assertEquals(capabilities.glBindFramebuffer, resolved.get("glBindFramebuffer"));
+                resolved.clear();
+                bridge.draw(target, canvas -> canvas.clear(0xff123456));
+                assertTrue(resolved.isEmpty(), "Drawing after creation must not call the resolver");
+                assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));
+            }
+        }
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    void explicitBridgeRebindsAfterClosingThePreviousContextOwner() {
+        long originalWindow = GlContext.current();
+        var originalCapabilities = GL.getCapabilities();
+        try (var runtime = AtomLibRuntime.open("gl-context-recreation")) {
+            io.github.humbleui.skija.DirectContext original;
+            try (var bridge = new SkijaRenderBridge(runtime)) {
+                original = bridge.withContext(context -> context);
+            }
+            assertTrue(original.isClosed());
+
+            long replacement = GLFW.glfwCreateWindow(32, 32, "Replacement hidden GL context", 0, 0);
+            assertNotEquals(0, replacement);
+            assertNotEquals(originalWindow, replacement);
+            try {
+                GLFW.glfwMakeContextCurrent(replacement);
+                GL.createCapabilities();
+                assertNotSame(originalCapabilities, GL.getCapabilities());
+                try (var bridge = new SkijaRenderBridge(runtime)) {
+                    bridge.withContext(context -> {
+                        assertFalse(context.isClosed());
+                        assertNotSame(original, context);
+                        return null;
+                    });
+                }
+            } finally {
+                GLFW.glfwMakeContextCurrent(originalWindow);
+                GL.setCapabilities(originalCapabilities);
+                GLFW.glfwDestroyWindow(replacement);
+            }
+        }
+    }
+
     @Test void gpuSnapshotBypassesCpuDownsamplingAndRemainsDrawable() {
         var source=framebuffer(64,64);var target=framebuffer(16,16);
         try(var runtime=AtomLibRuntime.open("gpu-image-fallback");var bridge=new SkijaRenderBridge(runtime);var cache=new ImageDownsampler(4096,4,2)) {

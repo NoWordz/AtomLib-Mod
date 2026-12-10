@@ -1,0 +1,83 @@
+diff --git a/platform/cc/DirectContext.cc b/platform/cc/DirectContext.cc
+index 5178aa3..6564aca 100644
+--- a/platform/cc/DirectContext.cc
++++ b/platform/cc/DirectContext.cc
+@@ -4,0 +5 @@
++#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
+@@ -5,0 +7 @@
++#include "include/gpu/ganesh/gl/GrGLInterface.h"
+@@ -11,0 +14,41 @@ extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__
++extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver
++  (JNIEnv* env, jclass, jobject resolver) {
++    jclass resolverClass = env->GetObjectClass(resolver);
++    if (resolverClass == nullptr) {
++        return 0;
++    }
++    jmethodID apply = env->GetMethodID(resolverClass, "applyAsLong", "(Ljava/lang/Object;)J");
++    env->DeleteLocalRef(resolverClass);
++    if (apply == nullptr) {
++        return 0;
++    }
++
++    struct Lookup {
++        JNIEnv* env;
++        jobject resolver;
++        jmethodID apply;
++    } lookup{env, resolver, apply};
++
++    // Skia consumes the callback synchronously and retains only the GL function pointers.
++    auto interface = GrGLMakeAssembledGLInterface(&lookup, [](void* context, const char* name) -> GrGLFuncPtr {
++        auto& lookup = *static_cast<Lookup*>(context);
++        if (lookup.env->ExceptionCheck()) {
++            return nullptr;
++        }
++        jstring symbol = lookup.env->NewStringUTF(name);
++        if (symbol == nullptr) {
++            return nullptr;
++        }
++        jlong address = lookup.env->CallLongMethod(lookup.resolver, lookup.apply, symbol);
++        lookup.env->DeleteLocalRef(symbol);
++        if (lookup.env->ExceptionCheck()) {
++            return nullptr;
++        }
++        return reinterpret_cast<GrGLFuncPtr>(static_cast<uintptr_t>(address));
++    });
++    if (env->ExceptionCheck() || !interface) {
++        return 0;
++    }
++    return reinterpret_cast<jlong>(GrDirectContexts::MakeGL(std::move(interface)).release());
++}
++
+diff --git a/shared/java/DirectContext.java b/shared/java/DirectContext.java
+index 537d741..dae0783 100644
+--- a/shared/java/DirectContext.java
++++ b/shared/java/DirectContext.java
+@@ -4,0 +5,4 @@ import io.github.humbleui.skija.impl.*;
++import java.util.LinkedHashSet;
++import java.util.Objects;
++import java.util.Set;
++import java.util.function.ToLongFunction;
+@@ -14,0 +19,19 @@ public class DirectContext extends RefCnt {
++    /** Assemble desktop OpenGL for the current thread's context using the host's function addresses. */
++    @NotNull
++    public static DirectContext makeGLWithResolver(ToLongFunction<String> resolver) {
++        Objects.requireNonNull(resolver, "resolver");
++        Set<String> unresolved = new LinkedHashSet<>();
++        Stats.onNativeCall();
++        long ptr = _nMakeGLWithResolver(name -> {
++            long address = resolver.applyAsLong(name);
++            if (address == 0)
++                unresolved.add(name);
++            return address;
++        });
++        if (ptr == 0)
++            throw new IllegalStateException("Skija rejected the host GL interface; unresolved symbols: " + unresolved);
++        return new DirectContext(ptr);
++    }
++
++    private static native long _nMakeGLWithResolver(ToLongFunction<String> resolver);
++
+@@ -204 +227 @@ public class DirectContext extends RefCnt {
+-}
+\ No newline at end of file
++}

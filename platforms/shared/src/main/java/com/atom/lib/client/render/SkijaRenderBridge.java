@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.ToLongFunction;
 import java.util.concurrent.atomic.AtomicReference;
 import io.github.humbleui.skija.Image;
 import static org.lwjgl.opengl.GL33C.*;
@@ -65,6 +66,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
     /** Guard for library Raw GL services sharing this context. */
     public static void assertOutsideSkijaPass(){if(PAINTING.get())throw new IllegalStateException("Raw GL cannot run inside a Skija pass");}
     private final RuntimeHandle runtime;
+    private final ToLongFunction<String> glResolver;
     private final Thread thread = Thread.currentThread();
     private final Object textureOwnerIdentity = new Object();
     private DirectContext context;
@@ -77,7 +79,12 @@ public final class SkijaRenderBridge implements AutoCloseable {
     private boolean invalidated, closed;
 
     public SkijaRenderBridge(RuntimeHandle runtime) {
+        this(runtime, null);
+    }
+
+    SkijaRenderBridge(RuntimeHandle runtime, ToLongFunction<String> glResolver) {
         this.runtime=Objects.requireNonNull(runtime);
+        this.glResolver=glResolver;
         runtime.requireOpen();
     }
 
@@ -384,17 +391,27 @@ public final class SkijaRenderBridge implements AutoCloseable {
     private void ensureContext() {
         if(context!=null) return;
         long now=GlContext.current();
+        if (now == 0) throw new IllegalStateException("Bridge requires a current native OpenGL context");
+        GLCapabilities currentCapabilities = GL.getCapabilities();
         synchronized(OWNERS) {
             SkijaRenderBridge other=OWNERS.get(now);
             if(other!=null && other!=this) throw new IllegalStateException("This GL context already has an AtomLib bridge");
             OWNERS.put(now,this);
         }
         try {
-            context=DirectContext.makeGL();window=now;capabilities=GL.getCapabilities();
+            context = MinecraftGlResolver.ENABLED
+                    ? MinecraftGlResolver.makeContext(currentCapabilities, glResolver)
+                    : DirectContext.makeGL();
+            window = now;
+            capabilities = currentCapabilities;
         } catch(RuntimeException | Error e) {
             synchronized(OWNERS) { OWNERS.remove(now,this); }
+            if (MinecraftGlResolver.ENABLED) {
+                MinecraftGlResolver.LOGGER.log(System.Logger.Level.ERROR, "Skija Minecraft GL context creation failed", e);
+            }
             throw e;
         }
+        if (MinecraftGlResolver.ENABLED) MinecraftGlResolver.logCreatedContext(window);
     }
     private static boolean sameTarget(FramebufferTarget a,FramebufferTarget b) {
         return b!=null && a.identity()==b.identity() && a.framebuffer()==b.framebuffer() && a.colorTexture()==b.colorTexture() && a.width()==b.width() && a.height()==b.height();
@@ -454,6 +471,10 @@ public final class SkijaRenderBridge implements AutoCloseable {
                     finally {
                         context=null;closed=true;
                         synchronized(OWNERS) { OWNERS.remove(window,this); }
+                    }
+                    if (MinecraftGlResolver.ENABLED) {
+                        MinecraftGlResolver.LOGGER.log(System.Logger.Level.INFO,
+                                "Closed Skija Minecraft GL context (window={0})", Long.toHexString(window));
                     }
                 }
             }

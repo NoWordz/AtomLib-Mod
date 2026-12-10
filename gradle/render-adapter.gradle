@@ -39,7 +39,7 @@ dependencies {
     }
     if (atomlibTestNatives) {
         hiddenGlTestRuntimeOnly "org.lwjgl:lwjgl-yoga:${renderLwjgl}:${atomlibTestNatives.lwjgl}"
-        hiddenGlTestRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${rootProject.dependencyVersions.skija}"
+        hiddenGlTestRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${atomlibSkijaVersion(atomlibTestNatives.skija)}"
     }
     hiddenGlTestImplementation platform("org.junit:junit-bom:${rootProject.dependencyVersions.junit}")
     hiddenGlTestImplementation 'org.junit.jupiter:junit-jupiter'
@@ -54,6 +54,8 @@ tasks.register('hiddenGlTest', Test) {
     useJUnitPlatform { excludeTags 'broken-shader' }
     maxParallelForks = 1
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
+    systemProperty 'atomlib.skija.useMinecraftGl', providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')
+    if (providers.gradleProperty('atomlibSkijaExperimentRepo').present) jvmArgs '-Xlog:library=debug'
     def evidenceRoot = providers.gradleProperty('atomlibRenderEvidence').map { rootProject.file(it).absolutePath }
         .getOrElse(rootProject.file('../../docs/evidence/appearance-replication-and-backdrop/gl/'+rootProject.name).absolutePath)
     systemProperty 'atomlib.backdropEvidence', evidenceRoot

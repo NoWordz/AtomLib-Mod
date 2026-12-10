@@ -2,6 +2,7 @@ package com.atom.lib.probe.mixin;
 
 import com.atom.lib.probe.PresentedPixelProbe;
 import com.atom.lib.probe.PresentedItemProbe;
+import com.atom.lib.probe.SkijaGlExperimentProbe;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,6 +16,10 @@ abstract class WindowPresentationProbe {
             target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V"))
     private void atomlib$checkPresentedPixel(CallbackInfo callback) {
         Minecraft game = (Minecraft) (Object) this;
+        if (SkijaGlExperimentProbe.ENABLED) {
+            SkijaGlExperimentProbe.beforePresent(game);
+            return;
+        }
         PresentedItemProbe.verifyPresentation(game);
         PresentedPixelProbe.afterHostBlit(game);
     }

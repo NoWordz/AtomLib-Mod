@@ -14,6 +14,12 @@ dependencies {
 apply from: '../../gradle/module-layout.gradle'
 apply from: '../../gradle/render-adapter.gradle'
 
+if (providers.gradleProperty('atomlibSkijaExperimentRepo').present) {
+    tasks.named('distributionJar') {
+        archiveFileName = "atomlib-Fabric-${atomlibTarget.minecraft}-v${project.version}-win-skija-mc-gl.jar"
+    }
+}
+
 sourceSets {
     renderProbe {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
@@ -48,4 +54,16 @@ tasks.register('runRenderProbe', net.fabricmc.loom.task.prod.ClientProductionRun
     mods.from(tasks.named('distributionJar'), remappedRenderProbe, renderProbeFabricApi)
     runDir = layout.buildDirectory.dir('render-probe-run')
     programArgs.addAll('--width', '640', '--height', '360', '--disableMultiplayer')
+}
+
+tasks.register('runSkijaGlExperiment', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    def consumer = providers.gradleProperty('atomlibGlExperimentConsumer')
+    def library = providers.gradleProperty('atomlibGlExperimentLibrary')
+    def run = providers.gradleProperty('atomlibGlExperimentRun')
+    // Loom seeds this task with remapJar. Keep exactly the requested AtomLib distribution.
+    mods.setFrom(consumer.map { file(it) }, library.map { file(it) }, remappedRenderProbe, renderProbeFabricApi)
+    runDir = layout.dir(run.map { file(it) })
+    jvmArgs.addAll('-Xmx4G', '-Xlog:library=info:file=native-load.log', '-Datomlib.skija.glExperimentProbe=true',
+            "-Datomlib.skija.useMinecraftGl=${providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')}")
+    programArgs.addAll('--width', '1280', '--height', '720', '--username', 'AtomLibProbe', '--disableMultiplayer')
 }
