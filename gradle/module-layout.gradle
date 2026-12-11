@@ -255,6 +255,10 @@ if (!project.hasProperty('atomlibTargetKey')) {
             if (atomlibSkijaVersion('skija-windows-arm64') != dependencyVersions.skija) {
                 args '--skija-experiment-arm64'
             }
+            def bundled = providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim()
+            if (bundled) {
+                file(bundled).eachDir { platform -> args '--skija-bundled-platform', platform.name }
+            }
         }
     }
     tasks.named('check') { dependsOn 'verifyArtifact' }
