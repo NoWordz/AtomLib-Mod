@@ -5,6 +5,11 @@ def repoRoot = file('../../..').canonicalFile
 def target = new JsonSlurper().parse(new File(repoRoot, 'versions/targets.json')).targets[atomlibTargetKey]
 def identity = new Properties()
 new File(repoRoot, 'gradle.properties').withInputStream { identity.load(it) }
+def dependencyVersions = new Properties()
+new File(repoRoot, 'versions/dependencies.properties').withInputStream { dependencyVersions.load(it) }
+def patchedSkijaVersion = "${dependencyVersions.skija}-mcgl".toString()
+def patchedSkijaModules = ['skija-shared', 'skija-windows-x64', 'skija-windows-arm64']
+def patchedSkijaModulePattern = "(?:${patchedSkijaModules.join('|')})"
 group = 'com.atom.example'
 version = '1.0.0-local'
 base.archivesName = "${atomlibExampleId}-${atomlibTargetKey}"
@@ -21,12 +26,21 @@ repositories {
     // Exclusive repository prevents a remote or mavenLocal copy masking errors.
     exclusiveContent {
         forRepository { maven { name = 'AtomLibTest'; url = (findProperty('atomlibTestMavenRepo') ? file(property('atomlibTestMavenRepo')) : new File(repoRoot, 'build/test-maven')).toURI(); metadataSources { gradleMetadata(); mavenPom() } } }
-        filter { includeGroup 'com.atom.lib' }
+        filter {
+            includeGroup 'com.atom.lib'
+            patchedSkijaModules.each { includeVersion('io.github.humbleui', it, patchedSkijaVersion) }
+        }
     }
     mavenCentral()
     exclusiveContent {
         forRepository { maven { name = 'AtomLibUpstream'; url = 'https://repo.maven.apache.org/maven2/' } }
-        filter { includeGroup 'org.lwjgl'; includeGroup 'io.github.humbleui' }
+        filter {
+            includeGroup 'org.lwjgl'
+            // Keep the central exclusivity disjoint from the exact local Skija coordinates.
+            includeModuleByRegex('io[.]github[.]humbleui', "(?!${patchedSkijaModulePattern}\$).*")
+            includeVersionByRegex('io[.]github[.]humbleui', patchedSkijaModulePattern,
+                "(?!${java.util.regex.Pattern.quote(patchedSkijaVersion)}\$).*")
+        }
     }
 }
 dependencies {

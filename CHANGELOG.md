@@ -4,7 +4,7 @@
 
 **新增**
 
-- 为八个构建目标提供 Windows x64 实验包，可让 Skija 使用 Minecraft 当前 LWJGL 的 OpenGL 函数。
+- 八个构建目标均改用 Minecraft 当前 LWJGL 提供的 OpenGL 函数，覆盖 Windows、Linux、macOS 和 Android 的 x64 与 ARM64。
 
 **性能**
 
@@ -14,7 +14,7 @@
 
 **Added**
 
-- Added Windows x64 experimental packages for all eight targets so Skija can resolve OpenGL functions through Minecraft's current LWJGL context.
+- Skija now resolves OpenGL through Minecraft's active LWJGL provider across all eight targets on Windows, Linux, macOS, and Android x64 and ARM64.
 
 **Performance**
 

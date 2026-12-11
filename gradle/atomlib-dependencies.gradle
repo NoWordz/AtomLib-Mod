@@ -11,14 +11,28 @@ ext.atomlibDescription = identity.getProperty('atomlib_description')
 def platformMatrix = new JsonSlurper().parse(new File(atomlibRepoRoot, 'versions/targets.json'))
 ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")
-def skijaExperimentRepo = providers.gradleProperty('atomlibSkijaExperimentRepo').orNull?.trim()
+def hostGlDirectory = providers.environmentVariable('ATOMLIB_SKIJA_HOST_GL').orNull?.trim()
+def experimentDirectory = providers.gradleProperty('atomlibSkijaExperimentRepo').orNull?.trim()
+if (hostGlDirectory && experimentDirectory) {
+    throw new GradleException('Select the release Skija inputs or an experiment repository')
+}
+ext.atomlibSkijaHostGl = hostGlDirectory as boolean
+if (hostGlDirectory) {
+    def manifestName = hasProperty('atomlibNativeManifest') ? atomlibTargetKey : 'default'
+    ext.atomlibNativeManifest = file("${hostGlDirectory}/manifests/${manifestName}.json")
+    ext.atomlibAndroidNativeManifest = file("${hostGlDirectory}/manifests/android.json")
+}
+def skijaExperimentRepo = hostGlDirectory ? "${hostGlDirectory}/repo" : experimentDirectory
 ext.atomlibSkijaExperiment = skijaExperimentRepo as boolean
-ext.atomlibSkijaExperimentSuffix = !skijaExperimentRepo ? '' :
+ext.atomlibSkijaExperimentSuffix = !experimentDirectory ? '' :
         (providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim() ? '-mc-gl' : '-win-skija-mc-gl')
 def skijaExperimentVersion = "${locked.skija}-mcgl"
 def skijaExperimentModules = ['skija-shared', 'skija-windows-x64']
 if (skijaExperimentRepo && file("${skijaExperimentRepo}/io/github/humbleui/skija-windows-arm64/${skijaExperimentVersion}/skija-windows-arm64-${skijaExperimentVersion}.jar").isFile()) {
     skijaExperimentModules.add('skija-windows-arm64')
+}
+if (hostGlDirectory && !skijaExperimentModules.contains('skija-windows-arm64')) {
+    throw new GradleException('The release requires both patched Windows Skija libraries')
 }
 ext.atomlibSkijaVersion = { String name ->
     skijaExperimentRepo && name in skijaExperimentModules ? skijaExperimentVersion : locked.skija

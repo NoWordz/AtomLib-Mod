@@ -1,4 +1,10 @@
-# Skija 宿主 OpenGL 函数解析实验
+# Skija 宿主 OpenGL 函数解析
+
+从 v0.10.0 起，正式安装包默认用 Minecraft 当前 LWJGL 的 OpenGL 地址。Windows x64 和 ARM64 的 JNI 随 JAR 分发。Linux、macOS 和 Android 继续通过原生库准备流程下载对应的 JNI；桌面用户也可导入同版离线 ZIP。Android 启动器须提供 Minecraft 使用的桌面 OpenGL 接口。
+
+发布构建由 `skija-host-gl.yml` 生成原生库，`prepare_release.py` 将 JNI 配对写入构建输入，并为在线下载与离线包生成摘要。用这些输入构建标准成品时，将 `ATOMLIB_SKIJA_HOST_GL` 指向脚本的 `--output` 目录。发行工作流读取同一提交中通过 CI 的成品和原生库附件。
+
+## 实验构建与对照
 
 实验接入 `versions/targets.json` 的八个 Minecraft 构建目标。Windows、Linux、macOS 和 Android 的 x64 与 ARM64 需要各自的 Skija JNI。它们共用 Skija 0.143.18 源码和 SkiaBuild `m143-da51f0d60e-5` 的对应静态库。以下示例从 AtomLib 工作树根目录构建 Windows x64，使用 Java 21、CMake、Ninja、Clang 和兼容的 Microsoft x64 C++ 库。
 
@@ -26,7 +32,7 @@ $repo = "-PatomlibSkijaExperimentRepo=$base/maven"
     --tests com.atom.lib.client.render.GlStateScopeTest --no-daemon --console=plain
 ```
 
-实验成品文件名以 `-win-skija-mc-gl.jar` 结尾。在独立实例里，用它替换 AtomLib，再添加 JVM 参数 `-Datomlib.skija.useMinecraftGl=true`。移除参数会在同一个成品里选用 Skija 默认入口。Windows x64 DLL 按内容摘要使用独立的 Skija 解包目录。日志中的 `Created Skija Minecraft GL context via LWJGL` 表示显式入口已完成上下文创建。
+实验成品文件名以 `-win-skija-mc-gl.jar` 结尾。在独立实例里，用它替换 AtomLib，默认采用宿主 LWJGL 入口。做对照时可以添加 `-Datomlib.skija.useMinecraftGl=false` 使用 Skija 的默认入口。Windows x64 DLL 按内容摘要使用独立的 Skija 解包目录。日志中的 `Created Skija Minecraft GL context via LWJGL` 表示显式入口已完成上下文创建。
 
 八个目标都可用各自的 Gradle 包装器和对应的 Java 版本执行示例构建。实验包输出到各端的 `build/experiment-libs`，Maven artifactId 以 `-win-skija-mc-gl` 结尾。Fabric 26.2、26.3 的 Vulkan 后端继续使用 Minecraft 的 Vulkan 实例、设备和队列。显式 GL 参数仅在 OpenGL 桥创建上下文时生效。
 

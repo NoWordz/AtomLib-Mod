@@ -20,6 +20,7 @@ import static org.lwjgl.opengl.GL33C.*;
 /** Runs on the real driver of each native build host without starting Minecraft. */
 public final class SkijaGlSmoke {
     public static void main(String[] args) {
+        if (!SkijaGlEntrypoints.enabled()) throw new AssertionError("Host OpenGL must be enabled by default");
         if (Platform.get() == Platform.MACOSX) {
             drawOnMac();
             return;

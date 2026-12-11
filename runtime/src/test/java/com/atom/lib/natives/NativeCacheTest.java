@@ -95,6 +95,16 @@ class NativeCacheTest {
                 Duration.ofSeconds(8), ignored -> {}));
     }
 
+    @Test void releaseAssetRedirectIsLimitedToThisRepositoryAndTheGithubAssetHost() {
+        var release = URI.create("https://github.com/NoWordz/AtomLib-Mod/releases/download/v0.10.0/skija.jar");
+        var asset = URI.create("https://release-assets.githubusercontent.com/example?signature=1");
+        assertEquals(asset, NativeDownload.releaseAssetRedirect(release, asset.toString()));
+        assertNull(NativeDownload.releaseAssetRedirect(release, "http://release-assets.githubusercontent.com/example"));
+        assertNull(NativeDownload.releaseAssetRedirect(release, "https://release-assets.githubusercontent.com.evil.test/example"));
+        assertNull(NativeDownload.releaseAssetRedirect(release, "/relative"));
+        assertNull(NativeDownload.releaseAssetRedirect(URI.create("https://github.com/another/repo/releases/download/v1/skija.jar"), asset.toString()));
+    }
+
     @Test void concurrentPreparationsShareOneDownloadAndRedirectsAreNotFollowed() throws Exception {
         byte[] jar = archive(ENTRY, LIBRARY);
         var redirectedCalls = new AtomicInteger();

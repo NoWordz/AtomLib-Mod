@@ -12,6 +12,10 @@ import java.util.function.ToLongFunction;
 final class SkijaGlEntrypoints {
     private SkijaGlEntrypoints() {}
 
+    static boolean enabled() {
+        return Boolean.parseBoolean(System.getProperty("atomlib.skija.useMinecraftGl", "true"));
+    }
+
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
         try {
             if (resolver == null) {
@@ -36,7 +40,7 @@ final class SkijaGlEntrypoints {
             return DirectContext.makeGLWithResolver(name ->
                     name.startsWith("gl") && !name.startsWith("glX") ? hostGl.applyAsLong(name) : 0);
         } catch (LinkageError mismatch) {
-            throw new IllegalStateException("Skija Minecraft GL requires the experiment's matching Java and native libraries", mismatch);
+            throw new IllegalStateException("Minecraft OpenGL requires the matching AtomLib Skija Java and native libraries", mismatch);
         }
     }
 

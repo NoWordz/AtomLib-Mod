@@ -9,6 +9,10 @@ import java.util.function.ToLongFunction;
 final class SkijaGlEntrypoints {
     private SkijaGlEntrypoints() {}
 
+    static boolean enabled() {
+        return Boolean.parseBoolean(System.getProperty("atomlib.skija.useMinecraftGl", "false"));
+    }
+
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
         throw new IllegalStateException("Skija Minecraft GL requires the experiment's patched Java library");
     }

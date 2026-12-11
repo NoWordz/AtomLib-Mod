@@ -32,7 +32,7 @@ import static org.lwjgl.opengl.GL33C.*;
  */
 public final class SkijaRenderBridge implements AutoCloseable {
     private static final Map<Long,SkijaRenderBridge> OWNERS = new HashMap<>();
-    private static final boolean USE_MINECRAFT_GL = Boolean.getBoolean("atomlib.skija.useMinecraftGl");
+    private static final boolean USE_MINECRAFT_GL = SkijaGlEntrypoints.enabled();
     private static final ThreadLocal<Boolean> PAINTING = ThreadLocal.withInitial(() -> false);
     /**
      * P0-1: all 11 effective GL state bits of skija-shared 0.143.18

@@ -23,6 +23,7 @@ public final class PackagedNativeProbe {
         Path game = Path.of(args[0]);
         String platform = args[1];
         int javaVersion = Integer.parseInt(args[2]);
+        String mode = args[3];
         String source = System.getProperty("atomlib.natives.source");
         if (Runtime.version().feature() != javaVersion) {
             throw new AssertionError("Expected Java " + javaVersion + ", got " + Runtime.version());
@@ -33,13 +34,19 @@ public final class PackagedNativeProbe {
         ClientNatives.start(game, YogaNatives::hasConfiguredNative, YogaNatives::usePreparedNative,
                 YogaNatives::initializePreparedNative);
         NativePreparation.Status status = awaitPreparation();
-        if (args[3].equals("cold-offline")) {
+        if (mode.equals("cold-offline") || mode.equals("import")) {
             if (!platform.equals(status.platform()) || status.state() != NativePreparation.State.FAILED
                     || !status.detail().startsWith("Native cache missing or damaged.")) {
                 throw new AssertionError("Expected an offline cache miss for " + platform, status.failure());
             }
             System.out.println("PASS " + platform + " empty cache in offline mode");
-            return;
+            if (mode.equals("cold-offline")) return;
+            Path bundle = Path.of(args[4]);
+            if (!NativePreparation.importBundle(bundle)) {
+                throw new AssertionError("Offline bundle import did not start: " + bundle,
+                        NativePreparation.status().failure());
+            }
+            status = awaitPreparation();
         }
         if (!platform.equals(status.platform()) || status.state() != NativePreparation.State.AVAILABLE) {
             throw new AssertionError("Expected available " + platform + ", got " + status, status.failure());
@@ -49,7 +56,7 @@ public final class PackagedNativeProbe {
             probeRaster();
             probeLayout();
         }
-        System.out.println("PASS " + platform + " " + source + " Skija raster and Yoga layout");
+        System.out.println("PASS " + platform + " " + mode + " Skija raster and Yoga layout");
     }
 
     private static NativePreparation.Status awaitPreparation() throws InterruptedException {

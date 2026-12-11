@@ -14,7 +14,7 @@ import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.SurfaceOrigin;
 import io.github.humbleui.types.Rect;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,7 +32,7 @@ import static org.lwjgl.opengl.GL33C.*;
 final class SkijaRenderBridgeTest extends HiddenGlFixture {
     @ParameterizedTest
     @ValueSource(strings = {"glGetString", "glBindFramebuffer", "callback exception"})
-    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
     void explicitResolverFailureRestoresStateAndReleasesOwnershipForRetry(String failureKind) {
         var target = framebuffer(16, 16);
         int hostProgram = program();
@@ -93,7 +93,7 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
 
     @Test
     @EnabledOnOs(OS.WINDOWS)
-    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
     void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() throws ReflectiveOperationException {
         var provider = (SharedLibrary) GL.getFunctionProvider();
         var caps = GL.getCapabilities();
@@ -113,7 +113,7 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
     }
 
     @Test
-    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
     void explicitBridgeRebindsAfterClosingThePreviousContextOwner() {
         long originalWindow = GlContext.current();
         var originalCapabilities = GL.getCapabilities();

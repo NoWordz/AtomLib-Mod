@@ -1,6 +1,6 @@
 // The JSON lock also drives the offline packager. Generate a JDK-only runtime index.
 def nativeLock = rootProject.findProperty('atomlibNativeManifest') ?: file('../versions/native-artifacts.json')
-def androidLock = file('../versions/android-native-artifacts.json')
+def androidLock = rootProject.findProperty('atomlibAndroidNativeManifest') ?: file('../versions/android-native-artifacts.json')
 def targetYoga = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga :
         new groovy.json.JsonSlurper().parse(file('../versions/targets.json')).targets['1.20.1-forge'].yoga
 def experimentNatives = rootProject.providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim()
@@ -25,7 +25,10 @@ if (experimentNatives) {
 tasks.named('processResources') {
     inputs.files(nativeLock, androidLock)
     inputs.property('nativeYogaVersion', targetYoga)
-    from(nativeLock) { into 'META-INF/atomlib' }
+    from(nativeLock) {
+        into 'META-INF/atomlib'
+        rename { 'native-artifacts.json' }
+    }
     ['arm64', 'x64'].each { arch ->
         def library = file("../natives/android-yoga/${targetYoga}/${arch}/liblwjgl_yoga.so")
         inputs.file(library)

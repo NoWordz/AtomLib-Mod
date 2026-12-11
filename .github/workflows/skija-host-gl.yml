@@ -1,52 +1,81 @@
-name: Skija host OpenGL experiment
+name: Skija host OpenGL native libraries
 
 on:
   push:
     branches: [codex/atomlib-cross-platform-mc-gl]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  desktop:
+  native:
     name: ${{ matrix.os }}-${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {os: macos, arch: x64, runner: macos-15-intel}
-          - {os: macos, arch: arm64, runner: macos-15}
-          - {os: linux, arch: x64, runner: ubuntu-22.04}
-          - {os: linux, arch: arm64, runner: ubuntu-22.04-arm}
+          - {os: macos, arch: x64, runner: macos-15-intel, library: libskija.dylib}
+          - {os: macos, arch: arm64, runner: macos-15, library: libskija.dylib}
+          - {os: linux, arch: x64, runner: ubuntu-22.04, library: libskija.so}
+          - {os: linux, arch: arm64, runner: ubuntu-22.04-arm, library: libskija.so}
+          - {os: windows, arch: x64, runner: windows-2025-vs2026, library: skija.dll}
+          - {os: windows, arch: arm64, runner: windows-2025-vs2026, library: skija.dll}
+          - {os: android, arch: x64, runner: ubuntu-24.04, library: libskija.so}
+          - {os: android, arch: arm64, runner: ubuntu-24.04, library: libskija.so}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
+        if: matrix.os != 'android'
         with:
           distribution: temurin
           java-version: '21'
-          architecture: ${{ matrix.arch }}
+          architecture: ${{ matrix.os == 'windows' && 'x64' || matrix.arch }}
       - name: Install Linux build and display libraries
         if: matrix.os == 'linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends clang cmake ninja-build libgl-dev libegl-dev libfontconfig1-dev libfreetype6-dev xvfb xauth
-      - name: Build patched Skija for this host
+      - name: Install Android NDK and build tools
+        if: matrix.os == 'android'
+        env:
+          NDK_VERSION: '27.3.13750724'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
+          echo "SKIJA_ANDROID_NDK=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Fetch patched Skija and Skia libraries
         shell: bash
         env:
           ABI: ${{ matrix.arch }}
           SYSTEM: ${{ matrix.os }}
         run: |
           set -euo pipefail
-          git clone --quiet --depth 1 --branch 0.143.18 https://github.com/HumbleUI/Skija.git "$RUNNER_TEMP/skija"
+          if [ "$SYSTEM" = windows ]; then
+            RUNNER_TEMP="$(cygpath -u "$RUNNER_TEMP")"
+            GITHUB_WORKSPACE="$(cygpath -u "$GITHUB_WORKSPACE")"
+          fi
+          git clone -c core.autocrlf=false --quiet --depth 1 --branch 0.143.18 https://github.com/HumbleUI/Skija.git "$RUNNER_TEMP/skija"
           test "$(git -C "$RUNNER_TEMP/skija" rev-parse HEAD)" = 44c99d7a92fe68a29b3233f8ca55b0d29d8f6f68
           git -C "$RUNNER_TEMP/skija" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/skija-minecraft-gl/skija.patch"
           tag=m143-da51f0d60e-5
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/skia.zip" \
             "https://github.com/HumbleUI/SkiaBuild/releases/download/$tag/Skia-$tag-$SYSTEM-Release-$ABI.zip"
-          unzip -q "$RUNNER_TEMP/skia.zip" -d "$RUNNER_TEMP/skia"
+          if [ "$SYSTEM" != windows ]; then
+            unzip -q "$RUNNER_TEMP/skia.zip" -d "$RUNNER_TEMP/skia"
+          fi
+      - name: Build patched Skija for Linux or macOS
+        if: matrix.os == 'linux' || matrix.os == 'macos'
+        shell: bash
+        env:
+          ABI: ${{ matrix.arch }}
+          SYSTEM: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
           extra=()
           if [ "$SYSTEM" = macos ]; then
             machine="$ABI"
@@ -64,7 +93,27 @@ jobs:
           cp "$RUNNER_TEMP/native/$library" "artifacts/$SYSTEM-$ABI/"
           file "artifacts/$SYSTEM-$ABI/$library"
           shasum -a 256 "artifacts/$SYSTEM-$ABI/$library"
+      - name: Build and verify Windows DLL
+        if: matrix.os == 'windows'
+        shell: pwsh
+        env:
+          ABI: ${{ matrix.arch }}
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $component = if ($env:ABI -eq 'arm64') { 'Microsoft.VisualStudio.Component.VC.Tools.ARM64' } else { 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
+          $env:VS_ROOT = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires $component -property installationPath
+          if ($LASTEXITCODE -ne 0 -or !$env:VS_ROOT) { throw "Visual Studio 2026 C++ toolset unavailable for $env:ABI" }
+          Expand-Archive -LiteralPath "$env:RUNNER_TEMP/skia.zip" -DestinationPath "$env:RUNNER_TEMP/skia"
+          & "$env:GITHUB_WORKSPACE/tools/skija-minecraft-gl/build-windows.cmd"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify Android shared library
+        if: matrix.os == 'android'
+        shell: bash
+        env:
+          ABI: ${{ matrix.arch }}
+        run: bash tools/skija-minecraft-gl/build-android.sh
       - name: Draw and read pixels through the resolved GL interface
+        if: matrix.os == 'linux' || matrix.os == 'macos'
         shell: bash
         env:
           ABI: ${{ matrix.arch }}
@@ -101,8 +150,7 @@ jobs:
             -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke \
             | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: skija-mcgl-${{ matrix.os }}-${{ matrix.arch }}
-          path: artifacts/${{ matrix.os }}-${{ matrix.arch }}
-          if-no-files-found: warn
+          path: artifacts/${{ matrix.os }}-${{ matrix.arch }}/${{ matrix.library }}
+          if-no-files-found: error

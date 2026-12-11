@@ -1,9 +1,18 @@
 plugins { id 'java' }
 
+def dependencyVersions = new Properties()
+file('../../versions/dependencies.properties').withInputStream { dependencyVersions.load(it) }
+def patchedSkijaVersion = "${dependencyVersions.skija}-mcgl".toString()
+
 repositories {
     exclusiveContent {
         forRepository { maven { url = file(providers.gradleProperty('atomlibTestMavenRepo').get()).toURI() } }
-        filter { includeGroup 'com.atom.lib' }
+        filter {
+            includeGroup 'com.atom.lib'
+            ['skija-shared', 'skija-windows-x64', 'skija-windows-arm64'].each {
+                includeVersion('io.github.humbleui', it, patchedSkijaVersion)
+            }
+        }
     }
     mavenCentral()
 }

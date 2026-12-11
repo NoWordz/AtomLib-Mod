@@ -29,28 +29,55 @@ final class NativeDownload {
             .build();
 
     void fetch(URI uri, Path target, long size, long deadline) throws IOException, InterruptedException {
+        URI source = uri;
         var activity = new AtomicLong(System.nanoTime());
-        var request = HttpRequest.newBuilder(uri).GET().timeout(IDLE_TIMEOUT).build();
         try (var body = new BoundedFile(target, size, activity)) {
-            var transfer = client.sendAsync(request, response -> {
-                if (response.statusCode() != 200) {
-                    throw new UncheckedIOException(new IOException("HTTP " + response.statusCode()));
+            while (true) {
+                var request = HttpRequest.newBuilder(uri).GET().timeout(IDLE_TIMEOUT).build();
+                boolean releaseSource = uri.equals(source);
+                var transfer = client.sendAsync(request, response -> {
+                    if (response.statusCode() == 302 && releaseSource) {
+                        return HttpResponse.BodySubscribers.replacing(null);
+                    }
+                    if (response.statusCode() != 200) {
+                        throw new UncheckedIOException(new IOException("HTTP " + response.statusCode()));
+                    }
+                    if (response.headers().firstValueAsLong("Content-Length").orElse(size) != size) {
+                        throw new UncheckedIOException(new IOException("Unexpected download length"));
+                    }
+                    activity.set(System.nanoTime());
+                    return body;
+                });
+                HttpResponse<Void> response;
+                try {
+                    response = await(transfer, activity, deadline);
+                } finally {
+                    transfer.cancel(true);
                 }
-                if (response.headers().firstValueAsLong("Content-Length").orElse(size) != size) {
-                    throw new UncheckedIOException(new IOException("Unexpected download length"));
-                }
-                activity.set(System.nanoTime());
-                return body;
-            });
-            try {
-                await(transfer, activity, deadline);
-            } finally {
-                transfer.cancel(true);
+                if (response.statusCode() == 200) return;
+                uri = releaseAssetRedirect(source, response.headers().firstValue("Location").orElse(""));
+                if (uri == null) throw new IOException("HTTP 302 from native source");
             }
         }
     }
 
-    private static void await(CompletableFuture<?> transfer, AtomicLong activity, long deadline)
+    static URI releaseAssetRedirect(URI source, String location) {
+        if (!isHttpsHost(source, "github.com") ||
+                !source.getPath().startsWith("/NoWordz/AtomLib-Mod/releases/download/")) return null;
+        try {
+            URI target = URI.create(location);
+            return isHttpsHost(target, "release-assets.githubusercontent.com") ? target : null;
+        } catch (IllegalArgumentException invalidLocation) {
+            return null;
+        }
+    }
+
+    private static boolean isHttpsHost(URI uri, String host) {
+        return "https".equalsIgnoreCase(uri.getScheme()) && host.equalsIgnoreCase(uri.getHost())
+                && uri.getUserInfo() == null && uri.getPort() == -1 && uri.getFragment() == null;
+    }
+
+    private static <T> T await(CompletableFuture<T> transfer, AtomicLong activity, long deadline)
             throws IOException, InterruptedException {
         try {
             while (true) {
@@ -60,8 +87,7 @@ final class NativeDownload {
                 long idleLeft = activity.get() + IDLE_TIMEOUT.toNanos() - now;
                 if (idleLeft <= 0) throw new IOException("Native download stalled");
                 try {
-                    transfer.get(Math.min(timeLeft, idleLeft), TimeUnit.NANOSECONDS);
-                    return;
+                    return transfer.get(Math.min(timeLeft, idleLeft), TimeUnit.NANOSECONDS);
                 } catch (TimeoutException ignored) {
                     // Progress after get() began may have extended the idle deadline.
                 }

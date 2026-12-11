@@ -76,8 +76,8 @@ def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
             raise ValueError(f'native bundle index differs from the lock for {platform}')
 
 
-def verify_android_natives(jar, entries, version, skija, yoga):
-    expected = json.loads(_ANDROID_LOCK.read_text(encoding='utf-8'))
+def verify_android_natives(jar, entries, version, skija, yoga, android_native_manifest=None):
+    expected = json.loads((android_native_manifest or _ANDROID_LOCK).read_text(encoding='utf-8'))
     if version != expected['release'] and not (_ANDROID_YOGA.keys() & entries.keys()):
         return
     index = read_native_index(jar)
@@ -165,6 +165,18 @@ def expected_dependencies(skija, types, yoga, *, skija_experiment=None, skija_ex
 
 def verify_experimental_skija(jar, name, data):
     platform, filename = name.removeprefix(_EXPERIMENTAL_SKIJA_ROOT).split('/')
+    verify_experimental_native(data, platform, filename)
+    index = set(jar.read('META-INF/atomlib/native-artifacts.properties').decode('ascii').splitlines())
+    key = platform + '.experimentalSkija'
+    expected = {
+        f'{key}.path={name}', f'{key}.packPath=skija/experimental/{filename}',
+        f'{key}.file.size={len(data)}', f'{key}.file.sha256={hashlib.sha256(data).hexdigest()}',
+    }
+    if not expected <= index:
+        raise ValueError('bundled Skija experiment does not match the runtime native index')
+
+
+def verify_experimental_native(data, platform, filename):
     os_name, arch = platform.split('-')
     if os_name == 'macos':
         expected = {'x64': 0x01000007, 'arm64': 0x0100000C}[arch]
@@ -187,15 +199,7 @@ def verify_experimental_skija(jar, name, data):
                  for offset in range(table, table + stride * count, stride)
                  if struct.unpack_from('<I', data, offset)[0] == 1]
         if not loads or min(loads) < 16384:
-            raise ValueError('Android experiment native requires 16 KiB load alignment')
-    index = set(jar.read('META-INF/atomlib/native-artifacts.properties').decode('ascii').splitlines())
-    key = platform + '.experimentalSkija'
-    expected = {
-        f'{key}.path={name}', f'{key}.packPath=skija/experimental/{filename}',
-        f'{key}.file.size={len(data)}', f'{key}.file.sha256={hashlib.sha256(data).hexdigest()}',
-    }
-    if not expected <= index:
-        raise ValueError('bundled Skija experiment does not match the runtime native index')
+            raise ValueError('Android Skija native requires 16 KiB load alignment')
 
 
 def verify_experimental_inventory(jar, entries, expected_platforms):
@@ -251,7 +255,7 @@ def pe_export_names(data):
 
 def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1',
                     consumer=False, java=None, native_manifest=None, skija_experiment=None,
-                    skija_experiment_arm64=False, skija_bundled_platforms=None):
+                    skija_experiment_arm64=False, skija_bundled_platforms=None, android_native_manifest=None):
     errors, classes, nested, modules = [], {}, {}, {}
     path = Path(path)
     expected = expected_dependencies(skija, types, yoga, skija_experiment=skija_experiment,
@@ -351,8 +355,11 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
             if consumer:
                 return
             try:
-                verify_native_manifest(z, version, skija, yoga, native_manifest)
-                verify_android_natives(z, entries, version, skija, yoga)
+                verify_native_manifest(z, version, (skija_experiment or skija) if android_native_manifest else skija,
+                                       yoga, native_manifest)
+                verify_android_natives(z, entries, version,
+                                       (skija_experiment or skija) if android_native_manifest else skija,
+                                       yoga, android_native_manifest)
                 if skija_experiment:
                     verify_experimental_inventory(z, entries, skija_bundled_platforms)
             except (KeyError, TypeError, ValueError) as exc:
@@ -530,11 +537,13 @@ def main():
     parser.add_argument('--module', type=Path)
     parser.add_argument('--consumer', action='store_true')
     parser.add_argument('--native-manifest', type=Path)
+    parser.add_argument('--android-native-manifest', type=Path)
     args = parser.parse_args()
     errors = verify_artifact(args.jar, loader=args.loader, version=args.version, skija=args.skija, types=args.types,
                              yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest,
                              skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64,
-                             skija_bundled_platforms=args.skija_bundled_platform)
+                             skija_bundled_platforms=args.skija_bundled_platform,
+                             android_native_manifest=args.android_native_manifest)
     if args.pom:
         errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu,
                              skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64)

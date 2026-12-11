@@ -55,7 +55,8 @@ tasks.register('hiddenGlTest', Test) {
     useJUnitPlatform { excludeTags 'broken-shader' }
     maxParallelForks = 1
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
-    systemProperty 'atomlib.skija.useMinecraftGl', providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')
+    def resolverSetting = providers.systemProperty('atomlib.skija.useMinecraftGl').orNull
+    if (resolverSetting != null) systemProperty 'atomlib.skija.useMinecraftGl', resolverSetting
     systemProperty 'atomlib.skija.measureContextCreation',
         providers.systemProperty('atomlib.skija.measureContextCreation').getOrElse('false')
     if (atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'

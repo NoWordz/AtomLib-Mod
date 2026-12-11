@@ -12,6 +12,9 @@ permissions:
   contents: read
 
 jobs:
+  skija-natives:
+    uses: ./.github/workflows/skija-host-gl.yml
+
   source:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -156,7 +159,10 @@ jobs:
           if-no-files-found: error
 
   package:
+    needs: skija-natives
     runs-on: windows-latest
+    env:
+      ATOMLIB_SKIJA_HOST_GL: ${{ github.workspace }}/build/skija-host-gl
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -170,6 +176,15 @@ jobs:
         uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "25" }
       - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: skija-mcgl-*
+          path: build/skija-native-inputs
+      - name: Stage Skija and checksum-verified offline bundles
+        shell: pwsh
+        env:
+          JAVA_HOME: ${{ steps.java21.outputs.path }}
+        run: python tools/skija-minecraft-gl/prepare_release.py --inputs build/skija-native-inputs --output "$env:ATOMLIB_SKIJA_HOST_GL"
       - name: Build platforms and verify example consumers
         shell: pwsh
         run: |
@@ -208,6 +223,17 @@ jobs:
           path: platforms/*/build/libs/atomlib-*-v*.jar
           if-no-files-found: error
 
+      - uses: actions/upload-artifact@v7
+        with:
+          name: atomlib-native-bundles
+          path: build/skija-host-gl/bundles/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: atomlib-skija-downloads
+          path: build/skija-host-gl/downloads/*.jar
+          if-no-files-found: error
+
   desktop-natives:
     name: Desktop natives (${{ matrix.platform }})
     needs: package
@@ -243,6 +269,11 @@ jobs:
         with:
           name: atomlib-platform-jars
           path: build/desktop-native-jars
+      - uses: actions/download-artifact@v8
+        if: runner.os != 'Windows'
+        with:
+          name: atomlib-native-bundles
+          path: build/desktop-native-bundles
       - name: Install Skija shared-library dependencies
         if: runner.os == 'Linux'
         run: |
@@ -271,4 +302,4 @@ jobs:
           JAVA17_HOME: ${{ steps.java17.outputs.path }}
           JAVA21_HOME: ${{ steps.java21.outputs.path }}
           JAVA25_HOME: ${{ steps.java25.outputs.path }}
-        run: ${{ matrix.python }} tools/probe_desktop_natives.py build/desktop-native-jars ${{ matrix.platform }}
+        run: ${{ matrix.python }} tools/probe_desktop_natives.py build/desktop-native-jars ${{ matrix.platform }} --bundles build/desktop-native-bundles

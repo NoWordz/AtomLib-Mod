@@ -1,13 +1,14 @@
 """Check a genuinely independent Maven consumer's dependency graph and jar."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
 from verify_artifacts import verify_artifact
 
 
-def verify(project, target, jar, repo=None):
+def verify(project, target, jar, repo=None, *, skija='0.143.18'):
     repo = repo or Path(__file__).resolve().parents[1]
     config = json.loads((repo/'versions/targets.json').read_text())['targets'][target]
     report = json.loads((project/'build/reports/maven-consumer.json').read_text())
@@ -24,7 +25,7 @@ def verify(project, target, jar, repo=None):
         ours = [d for d in deps if d['group'] in allowed_groups]
         if len(ours) != 1 or ours[0]['name'] != 'atomlib-'+target:
             errors.append(f'{name}: merged module missing or leaked project modules: {ours}')
-        wanted = [('io.github.humbleui','skija-shared','0.143.18'),('io.github.humbleui','types','0.2.0'),('org.lwjgl','lwjgl-yoga',config['yoga'])]
+        wanted = [('io.github.humbleui','skija-shared',skija),('io.github.humbleui','types','0.2.0'),('org.lwjgl','lwjgl-yoga',config['yoga'])]
         for group, artifact, version in wanted:
             found = [d for d in deps if d['group'] == group and d['name'] == artifact and not d.get('classifier')]
             if len(found) != 1 or found[0]['version'] != version:
@@ -34,7 +35,8 @@ def verify(project, target, jar, repo=None):
             if len(icu) != 1 or icu[0]['version'] != config['icu']:
                 errors.append(f'{name}: missing/wrong icu4j runtime dependency: {icu}')
             for artifact, classifier in [('skija-windows-x64',None),('skija-windows-arm64',None),('lwjgl-yoga','natives-windows'),('lwjgl-yoga','natives-windows-arm64')]:
-                if not any(d['name'] == artifact and d.get('classifier') == classifier for d in deps):
+                if not any(d['name'] == artifact and d.get('classifier') == classifier
+                           and (not artifact.startswith('skija-') or d['version'] == skija) for d in deps):
                     errors.append(f'{name}: missing development native {artifact}:{classifier}')
     errors += verify_artifact(jar, loader=config['loader'], consumer=True)
     return errors
@@ -46,7 +48,11 @@ def main():
     parser.add_argument('--target',required=True)
     parser.add_argument('--jar',type=Path,required=True)
     args=parser.parse_args()
-    errors=verify(args.project,args.target,args.jar)
+    lock_path = Path(__file__).resolve().parents[1] / 'versions/dependencies.properties'
+    skija = next(line.split('=', 1)[1] for line in lock_path.read_text().splitlines() if line.startswith('skija='))
+    if os.environ.get('ATOMLIB_SKIJA_HOST_GL'):
+        skija += '-mcgl'
+    errors=verify(args.project,args.target,args.jar,skija=skija)
     if errors:
         print('\n'.join(errors),file=sys.stderr)
         return 1
