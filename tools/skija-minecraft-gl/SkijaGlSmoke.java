@@ -7,16 +7,23 @@ import io.github.humbleui.skija.ColorType;
 import io.github.humbleui.skija.Surface;
 import io.github.humbleui.skija.SurfaceOrigin;
 import org.lwjgl.opengl.GL;
+import org.lwjgl.system.MemoryStack;
+import org.lwjgl.system.Platform;
 
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.CGL.*;
 import static org.lwjgl.opengl.GL33C.*;
 
 /** Runs on the real driver of each native build host without starting Minecraft. */
 public final class SkijaGlSmoke {
     public static void main(String[] args) {
+        if (Platform.get() == Platform.MACOSX) {
+            drawOnMac();
+            return;
+        }
         if (!glfwInit()) throw new IllegalStateException("Cannot initialize GLFW");
         try {
             glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
@@ -28,10 +35,7 @@ public final class SkijaGlSmoke {
             if (window == 0) throw new IllegalStateException("Cannot create an OpenGL core context");
             try {
                 glfwMakeContextCurrent(window);
-                GL.createCapabilities();
-                System.out.printf("%s / %s / %s%n", glGetString(GL_VENDOR), glGetString(GL_RENDERER), glGetString(GL_VERSION));
-                draw(false);
-                draw(true);
+                drawCurrentContext();
             } finally {
                 GL.setCapabilities(null);
                 glfwDestroyWindow(window);
@@ -39,6 +43,45 @@ public final class SkijaGlSmoke {
         } finally {
             glfwTerminate();
         }
+    }
+
+    private static void drawOnMac() {
+        // Load the candidate before asking the VM's graphics stack for a desktop GL context.
+        io.github.humbleui.skija.impl.Library.load();
+        System.out.println("Loaded bundled Skija JNI");
+        try (var stack = MemoryStack.stackPush()) {
+            var handle = stack.mallocPointer(1);
+            var attributes = stack.ints(kCGLPFAOpenGLProfile, kCGLOGLPVersion_3_2_Core,
+                    kCGLPFAAllowOfflineRenderers, 0);
+            checkCgl(CGLChoosePixelFormat(attributes, handle, stack.mallocInt(1)), "CGLChoosePixelFormat");
+            long format = handle.get(0);
+            if (format == 0) throw new IllegalStateException("No core-profile pixel format on the macOS runner");
+            try {
+                checkCgl(CGLCreateContext(format, 0, handle), "CGLCreateContext");
+                long context = handle.get(0);
+                try {
+                    checkCgl(CGLSetCurrentContext(context), "CGLSetCurrentContext");
+                    drawCurrentContext();
+                } finally {
+                    GL.setCapabilities(null);
+                    CGLSetCurrentContext(0);
+                    CGLDestroyContext(context);
+                }
+            } finally {
+                CGLDestroyPixelFormat(format);
+            }
+        }
+    }
+
+    private static void checkCgl(int status, String operation) {
+        if (status != kCGLNoError) throw new IllegalStateException(operation + ": " + CGLErrorString(status));
+    }
+
+    private static void drawCurrentContext() {
+        GL.createCapabilities();
+        System.out.printf("%s / %s / %s%n", glGetString(GL_VENDOR), glGetString(GL_RENDERER), glGetString(GL_VERSION));
+        draw(false);
+        draw(true);
     }
 
     private static void draw(boolean countResolver) {
