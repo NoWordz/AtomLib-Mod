@@ -6,7 +6,6 @@ import io
 import json
 import os
 from pathlib import Path
-import struct
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -15,7 +14,6 @@ EXPERIMENT = UPSTREAM + "-mcgl"
 OFFICIAL_MOD_SHA256 = "f5af6edc0a4d5e77590f10319fd8b9ae905dfd7d229e01a26cc0f7bd3d93f4c6"
 SKIJA_COMMIT = "44c99d7a92fe68a29b3233f8ca55b0d29d8f6f68"
 JAVA_ENTRY = "io/github/humbleui/skija/DirectContext.class"
-NATIVE_ROOT = "io/github/humbleui/skija/windows/x64/"
 RESOLVER_EXPORT = b"Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver\x00"
 WGL_EXPORT = b"Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule\x00"
 
@@ -55,10 +53,28 @@ def publish(repo, module, stock, replacements):
     print(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target}")
 
 
+def package_windows(repo, arch, stock, path):
+    dll = path.read_bytes()
+    machine = {"x64": 0x8664, "arm64": 0xaa64}[arch]
+    pe = int.from_bytes(dll[0x3c:0x40], "little")
+    if (dll[:2] != b"MZ" or dll[pe:pe + 4] != b"PE\x00\x00"
+            or int.from_bytes(dll[pe + 4:pe + 6], "little") != machine
+            or RESOLVER_EXPORT not in dll or WGL_EXPORT not in dll):
+        raise ValueError(f"Expected a patched Windows {arch} Skija DLL")
+    dll_sha = hashlib.sha256(dll).hexdigest()
+    prefix = f"io/github/humbleui/skija/windows/{arch}/"
+    publish(repo, f"skija-windows-{arch}", stock, {
+        prefix + "skija.dll": dll,
+        prefix + "skija.version": (EXPERIMENT + "-" + dll_sha + "\n").encode("ascii"),
+    })
+    print(f"{dll_sha}  {path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skija-source", type=Path, required=True)
     parser.add_argument("--dll", type=Path, required=True)
+    parser.add_argument("--arm64-dll", type=Path)
     parser.add_argument("--stock-mod", type=Path, required=True)
     parser.add_argument("--annotations", type=Path, required=True)
     parser.add_argument("--repo", type=Path, required=True)
@@ -80,11 +96,6 @@ def main():
     with ZipFile(io.BytesIO(baseline)) as mod:
         shared = stock_jar(mod, "skija-shared")
         windows = stock_jar(mod, "skija-windows-x64")
-        dll = args.dll.read_bytes()
-        pe = struct.unpack_from("<I", dll, 0x3c)[0]
-        if (dll[:2] != b"MZ" or dll[pe:pe + 6] != b"PE\x00\x00\x64\x86"
-                or RESOLVER_EXPORT not in dll or WGL_EXPORT not in dll):
-            raise ValueError("Expected the patched Windows x64 Skija DLL with the JNI resolver entry")
 
         scratch = args.repo.parent / "skija-java"
         scratch.mkdir(parents=True, exist_ok=True)
@@ -96,12 +107,9 @@ def main():
             "-classpath", os.pathsep.join(map(str, (upstream_jar, types, args.annotations))),
             "-d", scratch, source / "shared/java/DirectContext.java")
         publish(args.repo, "skija-shared", shared, {JAVA_ENTRY: (scratch / JAVA_ENTRY).read_bytes()})
-        dll_sha = hashlib.sha256(dll).hexdigest()
-        publish(args.repo, "skija-windows-x64", windows, {
-            NATIVE_ROOT + "skija.dll": dll,
-            NATIVE_ROOT + "skija.version": (EXPERIMENT + "-" + dll_sha + "\n").encode("ascii"),
-        })
-        print(f"{dll_sha}  {args.dll}")
+        package_windows(args.repo, "x64", windows, args.dll)
+        if args.arm64_dll:
+            package_windows(args.repo, "arm64", stock_jar(mod, "skija-windows-arm64"), args.arm64_dll)
 
 
 if __name__ == "__main__":

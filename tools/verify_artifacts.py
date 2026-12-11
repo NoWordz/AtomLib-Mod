@@ -26,6 +26,9 @@ SHIPPED_SHADERS = {f'assets/atomlib/shaders/backdrop/{name}':(_SHADER_ROOT/name)
                    for name in ('fullscreen.vert','kawase.frag','composite.frag')}
 _NATIVE_LOCK = Path(__file__).resolve().parents[1] / 'versions/native-artifacts.json'
 _ANDROID_LOCK = _NATIVE_LOCK.with_name('android-native-artifacts.json')
+_EXPERIMENTAL_SKIJA_ROOT = 'META-INF/atomlib/experimental-skija/'
+_EXPERIMENTAL_SKIJA_SYMBOL = b'Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver'
+_WGL_SYMBOL = b'Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule'
 _ANDROID_YOGA = {f'META-INF/atomlib/android/{arch}/liblwjgl_yoga.so': machine
                  for arch, machine in (('arm64', 183), ('x64', 62))}
 _ANDROID_LICENSES = ('libcxx', 'libcxxabi', 'libunwind', 'compiler-rt')
@@ -144,7 +147,7 @@ def module_name(data):
     raise ValueError('module-info lacks Module attribute')
 
 
-def expected_dependencies(skija, types, yoga, *, skija_experiment=None):
+def expected_dependencies(skija, types, yoga, *, skija_experiment=None, skija_experiment_arm64=False):
     shared_skija = skija_experiment or skija
     result = {
         f'skija-shared-{shared_skija}.jar': ('io.github.humbleui', 'skija-shared', shared_skija),
@@ -152,7 +155,7 @@ def expected_dependencies(skija, types, yoga, *, skija_experiment=None):
         f'lwjgl-yoga-{yoga}.jar': ('org.lwjgl', 'lwjgl-yoga', yoga),
     }
     for arch, classifier in [('x64', 'natives-windows'), ('arm64', 'natives-windows-arm64')]:
-        native_skija = shared_skija if arch == 'x64' else skija
+        native_skija = shared_skija if arch == 'x64' or skija_experiment_arm64 else skija
         result[f'skija-windows-{arch}-{native_skija}.jar'] = ('io.github.humbleui', f'skija-windows-{arch}', native_skija)
         # JarJar identifiers have no classifier field. Include the classifier in
         # the selection identity, or the loader selects just one of these jars.
@@ -160,11 +163,99 @@ def expected_dependencies(skija, types, yoga, *, skija_experiment=None):
     return result
 
 
+def verify_experimental_skija(jar, name, data):
+    platform, filename = name.removeprefix(_EXPERIMENTAL_SKIJA_ROOT).split('/')
+    os_name, arch = platform.split('-')
+    if os_name == 'macos':
+        expected = {'x64': 0x01000007, 'arm64': 0x0100000C}[arch]
+        valid = filename == 'libskija.dylib' and data[:4] == b'\xcf\xfa\xed\xfe'
+        valid = valid and int.from_bytes(data[4:8], 'little') == expected
+    elif os_name in ('linux', 'android'):
+        expected = {'x64': 62, 'arm64': 183}[arch]
+        valid = filename == 'libskija.so' and data[:6] == b'\x7fELF\x02\x01'
+        valid = valid and int.from_bytes(data[18:20], 'little') == expected
+    else:
+        raise ValueError('unsupported Skija experiment platform')
+    if not valid or _EXPERIMENTAL_SKIJA_SYMBOL + b'\0' not in data:
+        raise ValueError('Skija experiment native has wrong architecture or JNI exports')
+    if os_name == 'android':
+        table, = struct.unpack_from('<Q', data, 32)
+        stride, count = struct.unpack_from('<HH', data, 54)
+        if stride != 56 or table + stride * count > len(data):
+            raise ValueError('invalid Android ELF program headers')
+        loads = [struct.unpack_from('<Q', data, offset + 48)[0]
+                 for offset in range(table, table + stride * count, stride)
+                 if struct.unpack_from('<I', data, offset)[0] == 1]
+        if not loads or min(loads) < 16384:
+            raise ValueError('Android experiment native requires 16 KiB load alignment')
+    index = set(jar.read('META-INF/atomlib/native-artifacts.properties').decode('ascii').splitlines())
+    key = platform + '.experimentalSkija'
+    expected = {
+        f'{key}.path={name}', f'{key}.packPath=skija/experimental/{filename}',
+        f'{key}.file.size={len(data)}', f'{key}.file.sha256={hashlib.sha256(data).hexdigest()}',
+    }
+    if not expected <= index:
+        raise ValueError('bundled Skija experiment does not match the runtime native index')
+
+
+def verify_experimental_inventory(jar, entries, expected_platforms):
+    index = jar.read('META-INF/atomlib/native-artifacts.properties').decode('ascii').splitlines()
+    declared = {}
+    for line in index:
+        key, _, path = line.partition('=')
+        if key.endswith('.experimentalSkija.path'):
+            platform = key.removesuffix('.experimentalSkija.path')
+            if platform in declared or not path.startswith(f'{_EXPERIMENTAL_SKIJA_ROOT}{platform}/'):
+                raise ValueError(f'invalid Skija experiment index entry: {key}')
+            declared[platform] = path
+    resources = {name for name in entries if name.startswith(_EXPERIMENTAL_SKIJA_ROOT) and not name.endswith('/')}
+    if resources != set(declared.values()):
+        raise ValueError('bundled Skija experiment resources and runtime index differ')
+    if expected_platforms is not None and set(declared) != set(expected_platforms):
+        raise ValueError('bundled Skija experiment platforms differ from the build inputs')
+
+
+def pe_export_names(data):
+    pe = struct.unpack_from('<I', data, 0x3c)[0]
+    count, = struct.unpack_from('<H', data, pe + 6)
+    optional_size, = struct.unpack_from('<H', data, pe + 20)
+    optional = pe + 24
+    if struct.unpack_from('<H', data, optional)[0] != 0x20b:
+        raise ValueError('expected a PE32+ DLL')
+    directory, size = struct.unpack_from('<II', data, optional + 112)
+    if not directory or size < 40:
+        raise ValueError('missing PE export directory')
+    sections = [struct.unpack_from('<IIII', data, pos + 8) for pos in
+                range(optional + optional_size, optional + optional_size + 40 * count, 40)]
+
+    def offset(rva):
+        for virtual_size, address, raw_size, start in sections:
+            if address <= rva < address + min(virtual_size or raw_size, raw_size):
+                result = start + rva - address
+                if result < len(data):
+                    return result
+        raise ValueError('invalid PE export address')
+
+    exports = offset(directory)
+    names_count, = struct.unpack_from('<I', data, exports + 24)
+    names_rva, = struct.unpack_from('<I', data, exports + 32)
+    names = offset(names_rva)
+    if names_count > (len(data) - names) // 4:
+        raise ValueError('truncated PE export name table')
+    result = set()
+    for (name_rva,) in struct.iter_unpack('<I', data[names:names + names_count * 4]):
+        start = offset(name_rva)
+        result.add(data[start:data.index(b'\0', start)])
+    return result
+
+
 def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1',
-                    consumer=False, java=None, native_manifest=None, skija_experiment=None):
+                    consumer=False, java=None, native_manifest=None, skija_experiment=None,
+                    skija_experiment_arm64=False, skija_bundled_platforms=None):
     errors, classes, nested, modules = [], {}, {}, {}
     path = Path(path)
-    expected = expected_dependencies(skija, types, yoga, skija_experiment=skija_experiment)
+    expected = expected_dependencies(skija, types, yoga, skija_experiment=skija_experiment,
+                                     skija_experiment_arm64=skija_experiment_arm64)
     platform_java = java if java is not None else (17 if loader == 'forge' else 21)
 
     def error(message):
@@ -236,7 +327,12 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                     if len(data) < 8 or data[:4] != b'\xca\xfe\xba\xbe' or struct.unpack('>H', data[6:8])[0] > limit:
                         error(f'bytecode exceeds Java {limit - 44}: {here}')
                 elif name.endswith(('.so', '.dylib')) or data.startswith((b'\x7fELF', b'\xcf\xfa\xed\xfe')):
-                    if depth or consumer or name not in _ANDROID_YOGA:
+                    if not depth and not consumer and skija_experiment and name.startswith(_EXPERIMENTAL_SKIJA_ROOT):
+                        try:
+                            verify_experimental_skija(z, name, data)
+                        except (KeyError, ValueError, struct.error) as exc:
+                            error(f'{here}: {exc}')
+                    elif depth or consumer or name not in _ANDROID_YOGA:
                         error(f'unsupported native: {here}')
                 elif name.lower().endswith('.dll'):
                     arch = 'arm64' if '/arm64/' in name else 'x64' if '/x64/' in name else None
@@ -257,6 +353,8 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
             try:
                 verify_native_manifest(z, version, skija, yoga, native_manifest)
                 verify_android_natives(z, entries, version, skija, yoga)
+                if skija_experiment:
+                    verify_experimental_inventory(z, entries, skija_bundled_platforms)
             except (KeyError, TypeError, ValueError) as exc:
                 error(f'missing/invalid native manifest: {exc}')
             for name in SHIPPED_FONTS:
@@ -322,8 +420,11 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                     native_version = expected[name][2]
                     if dll_name not in z.namelist():
                         error(f'native path mismatch: {n}')
-                    elif arch == 'x64' and skija_experiment:
-                        native_version += '-' + hashlib.sha256(z.read(dll_name)).hexdigest()
+                    elif native_version == skija_experiment:
+                        dll = z.read(dll_name)
+                        native_version += '-' + hashlib.sha256(dll).hexdigest()
+                        if not {_EXPERIMENTAL_SKIJA_SYMBOL, _WGL_SYMBOL} <= pe_export_names(dll):
+                            error(f'missing Skija experimental JNI exports: {n}')
                     if z.read(base + '.version').decode().strip() != native_version:
                         error(f'Skija native version mismatch: {n}')
                 if name.startswith('lwjgl-yoga-'):
@@ -341,7 +442,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                         dlls = [p for p in z.namelist() if p.endswith('.dll')]
                         if dlls != [wanted]:
                             error(f'Yoga native path mismatch: {n}')
-        except (KeyError, ValueError, zipfile.BadZipFile) as exc:
+        except (KeyError, ValueError, zipfile.BadZipFile, struct.error) as exc:
             error(f'missing dependency content/version: {n}: {exc}')
     for required in ('io/github/humbleui/skija/Canvas.class', 'io/github/humbleui/skija/Font.class', 'io/github/humbleui/types/Rect.class', 'org/lwjgl/util/yoga/Yoga.class'):
         if required not in classes:
@@ -349,7 +450,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
     return errors
 
 
-def verify_pom(path, *, skija, types, yoga, icu='71.1', skija_experiment=None):
+def verify_pom(path, *, skija, types, yoga, icu='71.1', skija_experiment=None, skija_experiment_arm64=False):
     errors = []
     try:
         root = ET.parse(path).getroot()
@@ -371,7 +472,8 @@ def verify_pom(path, *, skija, types, yoga, icu='71.1', skija_experiment=None):
         if deps.get((*key, None)) != (version, 'compile'):
             errors.append(f'POM missing compile API dependency or incorrect version: {key}: {deps.get((*key, None))}')
     if skija_experiment:
-        for arch, version in [('x64', skija_experiment), ('arm64', skija)]:
+        arm64 = skija_experiment if skija_experiment_arm64 else skija
+        for arch, version in [('x64', skija_experiment), ('arm64', arm64)]:
             key = ('io.github.humbleui', f'skija-windows-{arch}', None)
             if deps.get(key) != (version, 'runtime'):
                 errors.append(f'POM missing experimental Skija native dependency or incorrect version: {key}')
@@ -380,7 +482,7 @@ def verify_pom(path, *, skija, types, yoga, icu='71.1', skija_experiment=None):
     return errors
 
 
-def verify_module_metadata(path, *, icu, skija=None, skija_experiment=None, jar=None):
+def verify_module_metadata(path, *, icu, skija=None, skija_experiment=None, skija_experiment_arm64=False, jar=None):
     try:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         runtime = [v for v in data['variants'] if v.get('name') == 'runtimeElements']
@@ -397,7 +499,8 @@ def verify_module_metadata(path, *, icu, skija=None, skija_experiment=None, jar=
                 variant = variants[0]
                 expected = {'skija-shared': skija_experiment}
                 if variant_name == 'runtimeElements':
-                    expected.update({'skija-windows-x64': skija_experiment, 'skija-windows-arm64': skija})
+                    arm64 = skija_experiment if skija_experiment_arm64 else skija
+                    expected.update({'skija-windows-x64': skija_experiment, 'skija-windows-arm64': arm64})
                 found = [(d['module'], d['version']['requires']) for d in variant['dependencies']
                          if d.get('group') == 'io.github.humbleui' and d.get('module', '').startswith('skija-')]
                 if Counter(found) != Counter(expected.items()):
@@ -418,6 +521,8 @@ def main():
     parser.add_argument('--java', type=int)
     parser.add_argument('--skija', default='0.143.18')
     parser.add_argument('--skija-experiment')
+    parser.add_argument('--skija-experiment-arm64', action='store_true')
+    parser.add_argument('--skija-bundled-platform', action='append')
     parser.add_argument('--types', default='0.2.0')
     parser.add_argument('--icu', default='71.1')
     parser.add_argument('--yoga', required=True)
@@ -428,13 +533,15 @@ def main():
     args = parser.parse_args()
     errors = verify_artifact(args.jar, loader=args.loader, version=args.version, skija=args.skija, types=args.types,
                              yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest,
-                             skija_experiment=args.skija_experiment)
+                             skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64,
+                             skija_bundled_platforms=args.skija_bundled_platform)
     if args.pom:
         errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu,
-                             skija_experiment=args.skija_experiment)
+                             skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64)
     if args.module:
         errors += verify_module_metadata(args.module, icu=args.icu, skija=args.skija,
-                                         skija_experiment=args.skija_experiment, jar=args.jar)
+                                         skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64,
+                                         jar=args.jar)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

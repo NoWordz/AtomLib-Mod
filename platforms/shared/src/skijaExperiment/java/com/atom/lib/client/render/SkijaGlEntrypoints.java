@@ -13,14 +13,11 @@ final class SkijaGlEntrypoints {
     private SkijaGlEntrypoints() {}
 
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
-        if (Platform.get() != Platform.WINDOWS || Platform.getArchitecture() != Platform.Architecture.X64) {
-            throw new IllegalStateException("The Skija Minecraft GL experiment requires Windows x64");
-        }
         try {
             if (resolver == null) {
                 var provider = GL.getFunctionProvider();
                 // Only the stock LWJGL provider for opengl32 uses this native shortcut.
-                if (provider instanceof SharedLibrary library
+                if (Platform.get() == Platform.WINDOWS && provider instanceof SharedLibrary library
                         && provider.getClass().getName().equals("org.lwjgl.opengl.GL$1")) {
                     String name = library.getName();
                     if ("opengl32.dll".equalsIgnoreCase(name) || "opengl32".equalsIgnoreCase(name)) {
@@ -33,9 +30,13 @@ final class SkijaGlEntrypoints {
                 checkAddress("glBindFramebuffer", provider.getFunctionAddress("glBindFramebuffer"), capabilities.glBindFramebuffer);
                 resolver = provider::getFunctionAddress;
             }
-            return DirectContext.makeGLWithResolver(resolver);
+            var hostGl = resolver;
+            // A GLX provider can return non-callable stubs for EGL queries.
+            // The bridge borrows OpenGL from LWJGL, without borrowing an EGL display.
+            return DirectContext.makeGLWithResolver(name ->
+                    name.startsWith("gl") && !name.startsWith("glX") ? hostGl.applyAsLong(name) : 0);
         } catch (LinkageError mismatch) {
-            throw new IllegalStateException("Skija Minecraft GL requires the experiment's matching Java library and Windows x64 DLL", mismatch);
+            throw new IllegalStateException("Skija Minecraft GL requires the experiment's matching Java and native libraries", mismatch);
         }
     }
 

@@ -13,8 +13,13 @@ ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")
 def skijaExperimentRepo = providers.gradleProperty('atomlibSkijaExperimentRepo').orNull?.trim()
 ext.atomlibSkijaExperiment = skijaExperimentRepo as boolean
+ext.atomlibSkijaExperimentSuffix = !skijaExperimentRepo ? '' :
+        (providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim() ? '-mc-gl' : '-win-skija-mc-gl')
 def skijaExperimentVersion = "${locked.skija}-mcgl"
 def skijaExperimentModules = ['skija-shared', 'skija-windows-x64']
+if (skijaExperimentRepo && file("${skijaExperimentRepo}/io/github/humbleui/skija-windows-arm64/${skijaExperimentVersion}/skija-windows-arm64-${skijaExperimentVersion}.jar").isFile()) {
+    skijaExperimentModules.add('skija-windows-arm64')
+}
 ext.atomlibSkijaVersion = { String name ->
     skijaExperimentRepo && name in skijaExperimentModules ? skijaExperimentVersion : locked.skija
 }
@@ -59,7 +64,7 @@ ext.atomlibEmbedded = [
     [group: 'io.github.humbleui', name: 'skija-shared', version: atomlibSkijaVersion('skija-shared'), api: true],
     [group: 'io.github.humbleui', name: 'types', version: locked.types, api: true],
     [group: 'io.github.humbleui', name: 'skija-windows-x64', version: atomlibSkijaVersion('skija-windows-x64')],
-    [group: 'io.github.humbleui', name: 'skija-windows-arm64', version: locked.skija],
+    [group: 'io.github.humbleui', name: 'skija-windows-arm64', version: atomlibSkijaVersion('skija-windows-arm64')],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, api: true],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, classifier: 'natives-windows'],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, classifier: 'natives-windows-arm64']
