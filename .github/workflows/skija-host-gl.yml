@@ -91,15 +91,13 @@ jobs:
           javac -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
             platforms/shared/src/skijaExperiment/java/com/atom/lib/client/render/SkijaGlEntrypoints.java \
             tools/skija-minecraft-gl/SkijaGlSmoke.java
-          display=()
-          java_flags=()
           if [ "$SYSTEM" = macos ]; then
-            java_flags=(-XstartOnFirstThread)
+            launch=(java -XstartOnFirstThread)
           else
-            display=(xvfb-run -a)
+            launch=(xvfb-run -a java)
             export LIBGL_ALWAYS_SOFTWARE=1
           fi
-          "${display[@]}" java "${java_flags[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
+          "${launch[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
             -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke \
             | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
       - uses: actions/upload-artifact@v4
