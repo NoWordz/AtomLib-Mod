@@ -3,6 +3,25 @@ def nativeLock = rootProject.findProperty('atomlibNativeManifest') ?: file('../v
 def androidLock = file('../versions/android-native-artifacts.json')
 def targetYoga = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga :
         new groovy.json.JsonSlurper().parse(file('../versions/targets.json')).targets['1.20.1-forge'].yoga
+def experimentNatives = rootProject.providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim()
+def experimentalSkija = [:]
+if (experimentNatives) {
+    if (!rootProject.findProperty('atomlibSkijaExperiment')) {
+        throw new GradleException('atomlibSkijaExperimentNatives requires atomlibSkijaExperimentRepo')
+    }
+    def directory = rootProject.file(experimentNatives)
+    if (!directory.isDirectory()) throw new GradleException("Skija experiment native directory is missing: ${directory}")
+    directory.eachDir { platform ->
+        if (!(platform.name ==~ /(?:linux|macos|android)-(?:x64|arm64)/)) {
+            throw new GradleException("Unsupported bundled Skija experiment platform: ${platform.name}")
+        }
+        def name = platform.name.startsWith('macos-') ? 'libskija.dylib' : 'libskija.so'
+        def library = new File(platform, name)
+        if (!library.isFile()) throw new GradleException("Missing Skija experiment native: ${library}")
+        experimentalSkija[platform.name] = library
+    }
+    if (experimentalSkija.isEmpty()) throw new GradleException("No Skija experiment natives in ${directory}")
+}
 tasks.named('processResources') {
     inputs.files(nativeLock, androidLock)
     inputs.property('nativeYogaVersion', targetYoga)
@@ -11,6 +30,9 @@ tasks.named('processResources') {
         def library = file("../natives/android-yoga/${targetYoga}/${arch}/liblwjgl_yoga.so")
         inputs.file(library)
         from(library) { into "META-INF/atomlib/android/${arch}" }
+    }
+    experimentalSkija.each { platform, library ->
+        from(library) { into "META-INF/atomlib/experimental-skija/${platform}" }
     }
     doLast {
         def parser = new groovy.json.JsonSlurper()
@@ -40,6 +62,18 @@ tasks.named('processResources') {
         android.platforms.each { platform, plan ->
             writeArtifact("${platform}.skija", plan.skija)
             writeArtifact("${platform}.yoga.${targetYoga}", plan.yoga[targetYoga])
+        }
+        experimentalSkija.each { platform, library ->
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            library.withInputStream { input ->
+                byte[] buffer = new byte[65536]
+                for (int read = input.read(buffer); read != -1; read = input.read(buffer)) digest.update(buffer, 0, read)
+            }
+            def key = "${platform}.experimentalSkija"
+            index.add("${key}.path=META-INF/atomlib/experimental-skija/${platform}/${library.name}")
+            index.add("${key}.packPath=skija/experimental/${library.name}")
+            index.add("${key}.file.size=${library.length()}")
+            index.add("${key}.file.sha256=${digest.digest().encodeHex()}")
         }
         new File(destinationDir, 'META-INF/atomlib/native-artifacts.properties').setText(index.join('\n') + '\n', 'UTF-8')
     }

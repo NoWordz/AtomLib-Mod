@@ -15,6 +15,8 @@ import io.github.humbleui.skija.SurfaceOrigin;
 import io.github.humbleui.types.Rect;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.junit.jupiter.api.condition.EnabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.lwjgl.glfw.GLFW;
@@ -80,6 +82,7 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
                 bridge.draw(target, canvas -> canvas.clear(0xff12a4e6));
                 assertEquals(capabilities.glGetString, resolved.get("glGetString"));
                 assertEquals(capabilities.glBindFramebuffer, resolved.get("glBindFramebuffer"));
+                assertTrue(resolved.keySet().stream().noneMatch(name -> name.startsWith("egl")));
                 resolved.clear();
                 bridge.draw(target, canvas -> canvas.clear(0xff123456));
                 assertTrue(resolved.isEmpty(), "Drawing after creation must not call the resolver");
@@ -89,6 +92,7 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
     }
 
     @Test
+    @EnabledOnOs(OS.WINDOWS)
     @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
     void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() throws ReflectiveOperationException {
         var provider = (SharedLibrary) GL.getFunctionProvider();

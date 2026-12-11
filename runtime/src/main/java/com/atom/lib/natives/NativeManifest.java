@@ -39,12 +39,22 @@ final class NativeManifest {
     private final Properties properties = new Properties();
 
     static Plan load(NativePlatform platform, boolean skijaProvided, boolean yogaProvided) throws IOException {
+        return read().plan(platform, skijaProvided, yogaProvided);
+    }
+
+    static Entry bundledExperimentalSkija(NativePlatform platform) throws IOException {
+        var manifest = read();
+        String key = platform.id() + ".experimentalSkija";
+        return manifest.properties.containsKey(key + ".path") ? manifest.entry(key) : null;
+    }
+
+    private static NativeManifest read() throws IOException {
         var manifest = new NativeManifest();
         try (var input = NativeManifest.class.getResourceAsStream("/META-INF/atomlib/native-artifacts.properties")) {
             if (input == null) throw new IOException("AtomLib native manifest is missing");
             manifest.properties.load(input);
         }
-        return manifest.plan(platform, skijaProvided, yogaProvided);
+        return manifest;
     }
 
     private Plan plan(NativePlatform platform, boolean skijaProvided, boolean yogaProvided) throws IOException {

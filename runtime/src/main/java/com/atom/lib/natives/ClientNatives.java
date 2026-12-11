@@ -102,6 +102,14 @@ public final class ClientNatives {
                     System.getProperty("atomlib.natives.source", "auto").strip().toUpperCase(Locale.ROOT)) : selection;
             boolean skijaProvided = hasHostSkija();
             boolean yogaProvided = configuration.hostYoga().getAsBoolean();
+            var experimentalSkija = !skijaProvided && Boolean.getBoolean("atomlib.skija.useMinecraftGl")
+                    ? NativeManifest.bundledExperimentalSkija(platform) : null;
+            if (experimentalSkija != null) {
+                var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());
+                var library = cache.installBundled(experimentalSkija, Duration.ofSeconds(10));
+                System.setProperty(SKIJA_DIRECTORY_PROPERTY, library.getParent().toString());
+                skijaProvided = true;
+            }
             if (!skijaProvided || !yogaProvided || zip != null) {
                 var plan = NativeManifest.load(platform, skijaProvided, yogaProvided);
                 var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());

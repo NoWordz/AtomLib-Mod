@@ -1,0 +1,110 @@
+name: Skija host OpenGL experiment
+
+on:
+  push:
+    branches: [codex/atomlib-cross-platform-mc-gl]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.os }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos, arch: x64, runner: macos-15-intel}
+          - {os: macos, arch: arm64, runner: macos-15}
+          - {os: linux, arch: x64, runner: ubuntu-22.04}
+          - {os: linux, arch: arm64, runner: ubuntu-22.04-arm}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          architecture: ${{ matrix.arch }}
+      - name: Install Linux build and display libraries
+        if: matrix.os == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cmake ninja-build libgl-dev libegl-dev libfontconfig1-dev libfreetype6-dev xvfb xauth
+      - name: Build patched Skija for this host
+        shell: bash
+        env:
+          ABI: ${{ matrix.arch }}
+          SYSTEM: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch 0.143.18 https://github.com/HumbleUI/Skija.git "$RUNNER_TEMP/skija"
+          test "$(git -C "$RUNNER_TEMP/skija" rev-parse HEAD)" = 44c99d7a92fe68a29b3233f8ca55b0d29d8f6f68
+          git -C "$RUNNER_TEMP/skija" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/skija-minecraft-gl/skija.patch"
+          tag=m143-da51f0d60e-5
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/skia.zip" \
+            "https://github.com/HumbleUI/SkiaBuild/releases/download/$tag/Skia-$tag-$SYSTEM-Release-$ABI.zip"
+          unzip -q "$RUNNER_TEMP/skia.zip" -d "$RUNNER_TEMP/skia"
+          extra=()
+          if [ "$SYSTEM" = macos ]; then
+            machine="$ABI"
+            if [ "$ABI" = x64 ]; then machine=x86_64; fi
+            extra=(-DCMAKE_OSX_ARCHITECTURES="$machine" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
+            library=libskija.dylib
+          else
+            library=libskija.so
+          fi
+          cmake -G Ninja -S "$RUNNER_TEMP/skija/platform" -B "$RUNNER_TEMP/native" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
+            -DSKIA_DIR="$RUNNER_TEMP/skia" -DSKIA_ARCH="$ABI" "${extra[@]}"
+          cmake --build "$RUNNER_TEMP/native" --parallel 3
+          mkdir -p "artifacts/$SYSTEM-$ABI"
+          cp "$RUNNER_TEMP/native/$library" "artifacts/$SYSTEM-$ABI/"
+          file "artifacts/$SYSTEM-$ABI/$library"
+          shasum -a 256 "artifacts/$SYSTEM-$ABI/$library"
+      - name: Draw and read pixels through the resolved GL interface
+        shell: bash
+        env:
+          ABI: ${{ matrix.arch }}
+          SYSTEM: ${{ matrix.os }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/jars" "$RUNNER_TEMP/classes"
+          base=https://repo.maven.apache.org/maven2
+          fetch() {
+            curl --fail --location --retry 3 -o "$RUNNER_TEMP/jars/$2" "$base/$1/$2"
+          }
+          fetch io/github/humbleui/skija-shared/0.143.18 skija-shared-0.143.18.jar
+          fetch io/github/humbleui/types/0.2.0 types-0.2.0.jar
+          fetch org/jetbrains/annotations/24.0.1 annotations-24.0.1.jar
+          lwjgl=3.3.3
+          classifier="natives-$SYSTEM"
+          if [ "$ABI" = arm64 ]; then classifier="$classifier-arm64"; fi
+          for module in lwjgl lwjgl-glfw lwjgl-opengl; do
+            fetch "org/lwjgl/$module/$lwjgl" "$module-$lwjgl.jar"
+            fetch "org/lwjgl/$module/$lwjgl" "$module-$lwjgl-$classifier.jar"
+          done
+          javac --release 8 -cp "$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
+            "$RUNNER_TEMP/skija/shared/java/DirectContext.java"
+          javac -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
+            platforms/shared/src/skijaExperiment/java/com/atom/lib/client/render/SkijaGlEntrypoints.java \
+            tools/skija-minecraft-gl/SkijaGlSmoke.java
+          display=()
+          java_flags=()
+          if [ "$SYSTEM" = macos ]; then
+            java_flags=(-XstartOnFirstThread)
+          else
+            display=(xvfb-run -a)
+            export LIBGL_ALWAYS_SOFTWARE=1
+          fi
+          "${display[@]}" java "${java_flags[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
+            -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke \
+            | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skija-mcgl-${{ matrix.os }}-${{ matrix.arch }}
+          path: artifacts/${{ matrix.os }}-${{ matrix.arch }}
+          if-no-files-found: warn

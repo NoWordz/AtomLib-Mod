@@ -1,6 +1,6 @@
-# Windows x64 Skija 函数解析实验
+# Skija 宿主 OpenGL 函数解析实验
 
-实验覆盖 `versions/targets.json` 中的八个 Windows x64 OpenGL 目标。它们共用 Skija 0.143.18 和 SkiaBuild `m143-da51f0d60e-5` 的 Windows Release x64 静态库。示例从 AtomLib 工作树根目录运行，使用 Java 21、CMake、Ninja、Clang 和兼容的 Microsoft x64 C++ 库。
+实验接入 `versions/targets.json` 的八个 Minecraft 构建目标。Windows、Linux、macOS 和 Android 的 x64 与 ARM64 需要各自的 Skija JNI。它们共用 Skija 0.143.18 源码和 SkiaBuild `m143-da51f0d60e-5` 的对应静态库。以下示例从 AtomLib 工作树根目录构建 Windows x64，使用 Java 21、CMake、Ninja、Clang 和兼容的 Microsoft x64 C++ 库。
 
 ```powershell
 $base = (New-Item -ItemType Directory -Force build/skija-mc-gl).FullName
@@ -29,6 +29,14 @@ $repo = "-PatomlibSkijaExperimentRepo=$base/maven"
 实验成品文件名以 `-win-skija-mc-gl.jar` 结尾。在独立实例里，用它替换 AtomLib，再添加 JVM 参数 `-Datomlib.skija.useMinecraftGl=true`。移除参数会在同一个成品里选用 Skija 默认入口。Windows x64 DLL 按内容摘要使用独立的 Skija 解包目录。日志中的 `Created Skija Minecraft GL context via LWJGL` 表示显式入口已完成上下文创建。
 
 八个目标都可用各自的 Gradle 包装器和对应的 Java 版本执行示例构建。实验包输出到各端的 `build/experiment-libs`，Maven artifactId 以 `-win-skija-mc-gl` 结尾。Fabric 26.2、26.3 的 Vulkan 后端继续使用 Minecraft 的 Vulkan 实例、设备和队列。显式 GL 参数仅在 OpenGL 桥创建上下文时生效。
+
+## 跨系统原生库
+
+在固定的 Skija 源码上应用同一个补丁。Windows ARM64 用对应静态库生成 DLL，再向 `package.py` 加上 `--arm64-dll <DLL>`。构建发现仓库中的配对 ARM64 库后，将它替换到实验包中。Linux、macOS 和 Android 用对应 ABI 生成 `libskija.so` 或 macOS 的 `libskija.dylib`。GitHub Actions 的实验任务会构建 Linux 和 macOS JNI 并用宿主 LWJGL 绘制和回读像素。
+
+把非 Windows 的补丁库放进一个目录，每份位于 `linux-x64`、`linux-arm64`、`macos-x64`、`macos-arm64`、`android-x64` 或 `android-arm64` 子目录。构建时额外传 `-PatomlibSkijaExperimentNatives=<目录>`，候选文件及 Maven artifactId 使用 `-mc-gl` 后缀。Android ELF 的加载段需要 16 KiB 对齐。启用实验后，AtomLib 按平台选择并校验已打包的 JNI。启动器已显式配置 Skija 路径时，该路径需要指向同一版本的补丁 JNI。
+
+Windows 保留 WGL 快速路径，其他系统通过当前 LWJGL 的 OpenGL provider 解析函数地址。只向 provider 请求 OpenGL 函数，EGL 与 GLX 等窗口系统入口由宿主自己管理。
 
 对照稳态优化时可额外启用 `-Datomlib.glscope.batchSamplers=true` 和 `-Datomlib.glscope.indexedTextureCapture=true`。前者在 OpenGL 4.4 或支持 `GL_ARB_multi_bind` 的设备上批量恢复连续纹理单元的采样器。后者在支持桌面 DSA 的设备上使用索引查询。两项默认关闭，驱动不具备相应能力时使用逐单元路径。
 
