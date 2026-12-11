@@ -9,6 +9,7 @@ apply from: '../../gradle/test-natives.gradle'
 sourceSets {
     main {
         java.srcDir '../shared/src/main/java'
+        java.srcDir(atomlibSkijaExperiment ? '../shared/src/skijaExperiment/java' : '../shared/src/skijaPublished/java')
         if (renderVersions.loader != 'fabric') java.srcDir '../shared/src/mojmap/java'
         resources.srcDir '../shared/src/main/resources'
     }
@@ -55,7 +56,9 @@ tasks.register('hiddenGlTest', Test) {
     maxParallelForks = 1
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
     systemProperty 'atomlib.skija.useMinecraftGl', providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')
-    if (providers.gradleProperty('atomlibSkijaExperimentRepo').present) jvmArgs '-Xlog:library=debug'
+    systemProperty 'atomlib.skija.measureContextCreation',
+        providers.systemProperty('atomlib.skija.measureContextCreation').getOrElse('false')
+    if (atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'
     def evidenceRoot = providers.gradleProperty('atomlibRenderEvidence').map { rootProject.file(it).absolutePath }
         .getOrElse(rootProject.file('../../docs/evidence/appearance-replication-and-backdrop/gl/'+rootProject.name).absolutePath)
     systemProperty 'atomlib.backdropEvidence', evidenceRoot

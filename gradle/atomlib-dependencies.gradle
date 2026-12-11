@@ -11,8 +11,8 @@ ext.atomlibDescription = identity.getProperty('atomlib_description')
 def platformMatrix = new JsonSlurper().parse(new File(atomlibRepoRoot, 'versions/targets.json'))
 ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")
-def skijaExperimentRepo = atomlibTargetKey == '1.21.11-fabric' ?
-        providers.gradleProperty('atomlibSkijaExperimentRepo').orNull : null
+def skijaExperimentRepo = providers.gradleProperty('atomlibSkijaExperimentRepo').orNull?.trim()
+ext.atomlibSkijaExperiment = skijaExperimentRepo as boolean
 def skijaExperimentVersion = "${locked.skija}-mcgl"
 def skijaExperimentModules = ['skija-shared', 'skija-windows-x64']
 ext.atomlibSkijaVersion = { String name ->

@@ -14,12 +14,6 @@ dependencies {
 apply from: '../../gradle/module-layout.gradle'
 apply from: '../../gradle/render-adapter.gradle'
 
-if (providers.gradleProperty('atomlibSkijaExperimentRepo').present) {
-    tasks.named('distributionJar') {
-        archiveFileName = "atomlib-Fabric-${atomlibTarget.minecraft}-v${project.version}-win-skija-mc-gl.jar"
-    }
-}
-
 sourceSets {
     renderProbe {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
@@ -66,4 +60,16 @@ tasks.register('runSkijaGlExperiment', net.fabricmc.loom.task.prod.ClientProduct
     jvmArgs.addAll('-Xmx4G', '-Xlog:library=info:file=native-load.log', '-Datomlib.skija.glExperimentProbe=true',
             "-Datomlib.skija.useMinecraftGl=${providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')}")
     programArgs.addAll('--width', '1280', '--height', '720', '--username', 'AtomLibProbe', '--disableMultiplayer')
+}
+
+tasks.register('writeSkijaContextBenchmarkClasspath') {
+    dependsOn tasks.named('hiddenGlTestClasses')
+    inputs.files(sourceSets.hiddenGlTest.runtimeClasspath)
+    def output = layout.buildDirectory.file('skija-context-benchmark/classpath.txt')
+    outputs.file(output)
+    doLast {
+        def target = output.get().asFile
+        target.parentFile.mkdirs()
+        target.setText(sourceSets.hiddenGlTest.runtimeClasspath.asPath, 'UTF-8')
+    }
 }

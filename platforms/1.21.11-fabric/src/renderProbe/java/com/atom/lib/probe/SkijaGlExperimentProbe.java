@@ -5,6 +5,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.InactivityFpsLimit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ChatComponent;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.tutorial.TutorialSteps;
@@ -61,7 +62,18 @@ public final class SkijaGlExperimentProbe {
         if (frame > 7500 && stage != Stage.DONE) throw new IllegalStateException("Timed out in probe stage " + stage);
         switch (stage) {
             case TITLE -> {
-                if (!(game.screen instanceof TitleScreen) || game.getOverlay() != null) return;
+                if (game.getOverlay() != null) return;
+                var localServer = game.getSingleplayerServer();
+                boolean alreadyJoined = localServer != null && game.player != null && game.level != null
+                        && WORLD.equals(localServer.getWorldData().getLevelName());
+                if (!(game.screen instanceof TitleScreen) && !alreadyJoined) return;
+                if (alreadyJoined) {
+                    System.out.println("SKIJA_GL_PROBE fixture already joined; use this run for steady-state samples");
+                    game.setScreen(null);
+                }
+                if (game.getWindow().isFullscreen()) {
+                    game.getWindow().setWindowed(1280, 720);
+                }
                 game.options.enableVsync().set(false);
                 game.options.framerateLimit().set(260);
                 game.options.inactivityFpsLimit().set(InactivityFpsLimit.MINIMIZED);
@@ -82,6 +94,7 @@ public final class SkijaGlExperimentProbe {
                 var settings = new LevelSettings(WORLD, GameType.CREATIVE, false, Difficulty.PEACEFUL, false,
                         new GameRules(data.enabledFeatures()), data);
                 next(Stage.JOINING);
+                if (alreadyJoined) return;
                 if (Files.isRegularFile(Path.of("saves", WORLD, "level.dat"))) {
                     openWorld(game);
                 } else {
@@ -127,7 +140,16 @@ public final class SkijaGlExperimentProbe {
                 next(Stage.HUD);
             }
             case HUD -> {
-                if (!inWorld(game)) throw new IllegalStateException("Lost world during HUD sample");
+                if (!inWorld(game)) {
+                    if (game.level != null && game.screen instanceof PauseScreen) {
+                        System.out.println("SKIJA_GL_PROBE HUD sample restarted after the pause screen");
+                        game.setScreen(null);
+                        next(Stage.HUD);
+                        return;
+                    }
+                    throw new IllegalStateException("Lost world during HUD sample (screen=" + game.screen
+                            + ", overlay=" + game.getOverlay() + ")");
+                }
                 if (frame <= WARMUP) return;
                 hud[frame - WARMUP - 1] = interval;
                 if (frame != WARMUP + SAMPLES) return;
@@ -162,8 +184,7 @@ public final class SkijaGlExperimentProbe {
                 next(Stage.CLOSED);
             }
             case CLOSED -> {
-                if (frame < 40) return;
-                if (!inWorld(game)) throw new IllegalStateException("Closing the panel did not restore the world");
+                if (frame < 40 || !inWorld(game)) return;
                 capture(game, "closed");
                 next(Stage.DISCONNECTING);
                 // Leave through the same entry as the pause menu, outside the presentation callback.

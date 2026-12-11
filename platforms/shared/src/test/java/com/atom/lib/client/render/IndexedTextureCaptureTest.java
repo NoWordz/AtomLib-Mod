@@ -118,6 +118,104 @@ final class IndexedTextureCaptureTest extends HiddenGlFixture {
         }
     }
 
+    @Test void samplerBatchRestoresEveryCoveredBindingAndPreservesRenderedPixels() {
+        var caps = GL.getCapabilities();
+        Assumptions.assumeTrue((caps.OpenGL44 || caps.GL_ARB_multi_bind) && caps.glBindSamplers != 0);
+        var target = framebuffer(48, 48);
+        var state = hostState();
+        boolean oldBatch = GlStateScope.batchSamplersEnabled();
+        boolean oldIndexed = GlStateScope.indexedTextureCaptureEnabled();
+        try (var runtime = AtomLibRuntime.open("sampler-batch");
+             var bridge = new SkijaRenderBridge(runtime)) {
+            GlStateScope.setBatchSamplers(false);
+            byte[] legacy = drawAndRead(bridge, target, state, false);
+            int legacyCalls = GlStateScope.lastRestoreCalls();
+
+            GlStateScope.setBatchSamplers(true);
+            byte[] batched = drawAndRead(bridge, target, state, false);
+            assertArrayEquals(legacy, batched);
+            assertEquals(state.scratchUnit(), legacyCalls - GlStateScope.lastRestoreCalls());
+
+            state.install();
+            int transientSampler = sampler();
+            try (var scope = GlStateScope.captureSkia()) {
+                glBindSampler(0, transientSampler);
+                glBindSampler(state.scratchUnit(), 0);
+            }
+            assertEquals(0, glGetIntegeri(GL_SAMPLER_BINDING, 0));
+            state.assertRestored();
+            assertEquals(GL_NO_ERROR, glGetError());
+        } finally {
+            GlStateScope.setBatchSamplers(oldBatch);
+            GlStateScope.setIndexedTextureCapture(oldIndexed);
+        }
+    }
+
+    @Test void samplerBatchFallsBackForSparseUnitsAndMissingCapabilities() throws Exception {
+        var state = hostState();
+        int gap = 3;
+        Assumptions.assumeTrue(state.scratchUnit() > gap);
+        var original = GL.getCapabilities();
+        boolean oldBatch = GlStateScope.batchSamplersEnabled();
+        boolean oldSlim = GlStateScope.slimSnapshot();
+        boolean oldVerify = GlStateScope.verifySlimEnabled();
+        int oldUnits = GlStateScope.slimTextureUnits();
+        try {
+            GlStateScope.setSlimSnapshot(true);
+            GlStateScope.setVerifySlim(false);
+            GlStateScope.setBatchSamplers(true);
+            GlStateScope.setSlimTextureUnits(2);
+            state.install();
+            int outside = sampler();
+            glBindSampler(gap, outside);
+            int sparseCalls;
+            try (var scope = GlStateScope.captureSkia()) {
+                assertEquals(3, scope.capturedTextureUnits());
+                glBindSampler(state.scratchUnit(), 0);
+            }
+            sparseCalls = GlStateScope.lastRestoreCalls();
+            assertEquals(outside, glGetIntegeri(GL_SAMPLER_BINDING, gap));
+            state.assertRestored();
+            GlStateScope.setBatchSamplers(false);
+            try (var scope = GlStateScope.captureSkia()) {}
+            assertEquals(sparseCalls, GlStateScope.lastRestoreCalls());
+
+            GlStateScope.setVerifySlim(true);
+            GlStateScope.setBatchSamplers(true);
+            try (var scope = GlStateScope.captureSkia()) {
+                assertEquals(state.scratchUnit() + 1, scope.capturedTextureUnits());
+                glBindSampler(gap, 0);
+            }
+            assertTrue(GlStateScope.lastSlimViolation().contains("sampler[" + gap + "]"));
+            assertEquals(outside, glGetIntegeri(GL_SAMPLER_BINDING, gap));
+            try (var scope = GlStateScope.captureSkia()) {}
+            assertNull(GlStateScope.lastSlimViolation());
+            GlStateScope.setVerifySlim(false);
+
+            GlStateScope.setSlimTextureUnits(0);
+            GlStateScope.setBatchSamplers(false);
+            GL.setCapabilities(withoutDsa());
+            assertFalse(GL.getCapabilities().OpenGL44);
+            assertFalse(GL.getCapabilities().GL_ARB_multi_bind);
+            try (var scope = GlStateScope.captureSkia()) {}
+            int legacyCalls = GlStateScope.lastRestoreCalls();
+            GlStateScope.setBatchSamplers(true);
+            try (var scope = GlStateScope.captureSkia()) {
+                glBindSampler(state.scratchUnit(), 0);
+            }
+            assertEquals(legacyCalls, GlStateScope.lastRestoreCalls());
+            assertEquals(outside, glGetIntegeri(GL_SAMPLER_BINDING, gap));
+            state.assertRestored();
+            assertEquals(GL_NO_ERROR, glGetError());
+        } finally {
+            GL.setCapabilities(original);
+            GlStateScope.setBatchSamplers(oldBatch);
+            GlStateScope.setSlimSnapshot(oldSlim);
+            GlStateScope.setVerifySlim(oldVerify);
+            GlStateScope.setSlimTextureUnits(oldUnits);
+        }
+    }
+
     private byte[] drawAndRead(SkijaRenderBridge bridge, FramebufferTarget target, HostState state, boolean indexed) {
         GlStateScope.setIndexedTextureCapture(indexed);
         state.install();
@@ -198,6 +296,7 @@ final class IndexedTextureCaptureTest extends HiddenGlFixture {
     private static GLCapabilities withoutDsa() throws ReflectiveOperationException {
         Set<String> extensions = currentExtensions();
         extensions.remove("GL_ARB_direct_state_access");
+        extensions.remove("GL_ARB_multi_bind");
         extensions.addAll(List.of("OpenGL11", "OpenGL12", "OpenGL13", "OpenGL14", "OpenGL15",
                 "OpenGL20", "OpenGL21", "OpenGL30", "OpenGL31", "OpenGL32", "OpenGL33"));
         var constructor = GLCapabilities.class.getDeclaredConstructor(

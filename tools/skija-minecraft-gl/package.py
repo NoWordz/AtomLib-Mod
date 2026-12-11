@@ -17,6 +17,7 @@ SKIJA_COMMIT = "44c99d7a92fe68a29b3233f8ca55b0d29d8f6f68"
 JAVA_ENTRY = "io/github/humbleui/skija/DirectContext.class"
 NATIVE_ROOT = "io/github/humbleui/skija/windows/x64/"
 RESOLVER_EXPORT = b"Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver\x00"
+WGL_EXPORT = b"Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule\x00"
 
 
 def run(*args, **kwargs):
@@ -81,7 +82,8 @@ def main():
         windows = stock_jar(mod, "skija-windows-x64")
         dll = args.dll.read_bytes()
         pe = struct.unpack_from("<I", dll, 0x3c)[0]
-        if dll[:2] != b"MZ" or dll[pe:pe + 6] != b"PE\x00\x00\x64\x86" or RESOLVER_EXPORT not in dll:
+        if (dll[:2] != b"MZ" or dll[pe:pe + 6] != b"PE\x00\x00\x64\x86"
+                or RESOLVER_EXPORT not in dll or WGL_EXPORT not in dll):
             raise ValueError("Expected the patched Windows x64 Skija DLL with the JNI resolver entry")
 
         scratch = args.repo.parent / "skija-java"

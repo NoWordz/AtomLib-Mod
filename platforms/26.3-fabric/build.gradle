@@ -14,10 +14,6 @@ dependencies {
 apply from: '../../gradle/module-layout.gradle'
 apply from: '../../gradle/render-adapter.gradle'
 
-tasks.named('distributionJar', Jar) {
-    archiveFileName = "AtomLib-Fabric-${atomlibTarget.minecraft}-v${project.version}.jar"
-}
-
 sourceSets {
     renderProbe {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath

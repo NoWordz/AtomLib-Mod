@@ -32,6 +32,7 @@ import static org.lwjgl.opengl.GL33C.*;
  */
 public final class SkijaRenderBridge implements AutoCloseable {
     private static final Map<Long,SkijaRenderBridge> OWNERS = new HashMap<>();
+    private static final boolean USE_MINECRAFT_GL = Boolean.getBoolean("atomlib.skija.useMinecraftGl");
     private static final ThreadLocal<Boolean> PAINTING = ThreadLocal.withInitial(() -> false);
     /**
      * P0-1: all 11 effective GL state bits of skija-shared 0.143.18
@@ -399,19 +400,23 @@ public final class SkijaRenderBridge implements AutoCloseable {
             OWNERS.put(now,this);
         }
         try {
-            context = MinecraftGlResolver.ENABLED
-                    ? MinecraftGlResolver.makeContext(currentCapabilities, glResolver)
+            context = USE_MINECRAFT_GL
+                    ? SkijaGlEntrypoints.makeContext(currentCapabilities, glResolver)
                     : DirectContext.makeGL();
             window = now;
             capabilities = currentCapabilities;
         } catch(RuntimeException | Error e) {
             synchronized(OWNERS) { OWNERS.remove(now,this); }
-            if (MinecraftGlResolver.ENABLED) {
-                MinecraftGlResolver.LOGGER.log(System.Logger.Level.ERROR, "Skija Minecraft GL context creation failed", e);
+            if (USE_MINECRAFT_GL) {
+                System.getLogger("AtomLib").log(System.Logger.Level.ERROR, "Skija Minecraft GL context creation failed", e);
             }
             throw e;
         }
-        if (MinecraftGlResolver.ENABLED) MinecraftGlResolver.logCreatedContext(window);
+        if (USE_MINECRAFT_GL) {
+            System.getLogger("AtomLib").log(System.Logger.Level.INFO,
+                    "Created Skija Minecraft GL context via LWJGL (window={0}, renderer={1}, vendor={2}, version={3})",
+                    Long.toHexString(window), glGetString(GL_RENDERER), glGetString(GL_VENDOR), glGetString(GL_VERSION));
+        }
     }
     private static boolean sameTarget(FramebufferTarget a,FramebufferTarget b) {
         return b!=null && a.identity()==b.identity() && a.framebuffer()==b.framebuffer() && a.colorTexture()==b.colorTexture() && a.width()==b.width() && a.height()==b.height();
@@ -472,8 +477,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
                         context=null;closed=true;
                         synchronized(OWNERS) { OWNERS.remove(window,this); }
                     }
-                    if (MinecraftGlResolver.ENABLED) {
-                        MinecraftGlResolver.LOGGER.log(System.Logger.Level.INFO,
+                    if (USE_MINECRAFT_GL) {
+                        System.getLogger("AtomLib").log(System.Logger.Level.INFO,
                                 "Closed Skija Minecraft GL context (window={0})", Long.toHexString(window));
                     }
                 }

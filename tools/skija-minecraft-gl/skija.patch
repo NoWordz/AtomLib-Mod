@@ -1,12 +1,59 @@
 diff --git a/platform/cc/DirectContext.cc b/platform/cc/DirectContext.cc
-index 5178aa3..6564aca 100644
+index 5178aa3..6f30157 100644
 --- a/platform/cc/DirectContext.cc
 +++ b/platform/cc/DirectContext.cc
-@@ -4,0 +5 @@
+@@ -2,0 +3,2 @@
++#include <cstdio>
++#include <cstring>
+@@ -4,0 +7 @@
 +#include "include/gpu/ganesh/gl/GrGLAssembleInterface.h"
-@@ -5,0 +7 @@
+@@ -5,0 +9,45 @@
 +#include "include/gpu/ganesh/gl/GrGLInterface.h"
-@@ -11,0 +14,41 @@ extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__
++
++#if defined(SK_BUILD_FOR_WIN32)
++#include <windows.h>
++#endif
++
++struct MissingSymbols {
++    char names[512] = {};
++    size_t used = 0;
++    bool truncated = false;
++
++    void add(const char* name) {
++        size_t count = std::strlen(name);
++        if (count >= sizeof(names) - used - 1) {
++            truncated = true;
++            return;
++        }
++        names[used++] = ' ';
++        std::memcpy(names + used, name, count);
++        used += count;
++        names[used] = '\0';
++    }
++};
++
++static jlong rejectHostGL(JNIEnv* env, const char* reason) {
++    jclass exception = env->FindClass("java/lang/IllegalStateException");
++    if (exception != nullptr) {
++        env->ThrowNew(exception, reason);
++    }
++    return 0;
++}
++
++static jlong makeHostGL(JNIEnv* env, sk_sp<const GrGLInterface> interface, const MissingSymbols& unresolved) {
++    auto instance = interface ? GrDirectContexts::MakeGL(std::move(interface)) : nullptr;
++    if (instance) {
++        return reinterpret_cast<jlong>(instance.release());
++    }
++    if (unresolved.used == 0 && !unresolved.truncated) {
++        return rejectHostGL(env, "Skija rejected the host GL interface");
++    }
++    char reason[640];
++    std::snprintf(reason, sizeof(reason), "Skija rejected the host GL interface; unresolved symbols:%s%s",
++                  unresolved.names, unresolved.truncated ? " (truncated)" : "");
++    return rejectHostGL(env, reason);
++}
+@@ -11,0 +60,87 @@ extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__
 +extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver
 +  (JNIEnv* env, jclass, jobject resolver) {
 +    jclass resolverClass = env->GetObjectClass(resolver);
@@ -23,7 +70,8 @@ index 5178aa3..6564aca 100644
 +        JNIEnv* env;
 +        jobject resolver;
 +        jmethodID apply;
-+    } lookup{env, resolver, apply};
++        MissingSymbols unresolved;
++    } lookup{env, resolver, apply, {}};
 +
 +    // Skia consumes the callback synchronously and retains only the GL function pointers.
 +    auto interface = GrGLMakeAssembledGLInterface(&lookup, [](void* context, const char* name) -> GrGLFuncPtr {
@@ -40,44 +88,91 @@ index 5178aa3..6564aca 100644
 +        if (lookup.env->ExceptionCheck()) {
 +            return nullptr;
 +        }
++        if (address == 0) {
++            lookup.unresolved.add(name);
++        }
 +        return reinterpret_cast<GrGLFuncPtr>(static_cast<uintptr_t>(address));
 +    });
-+    if (env->ExceptionCheck() || !interface) {
++    if (env->ExceptionCheck()) {
 +        return 0;
 +    }
-+    return reinterpret_cast<jlong>(GrDirectContexts::MakeGL(std::move(interface)).release());
++    return makeHostGL(env, std::move(interface), lookup.unresolved);
 +}
 +
++#if defined(SK_BUILD_FOR_WIN32)
++extern "C" JNIEXPORT jlong JNICALL Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule
++  (JNIEnv* env, jclass, jlong module, jlong getString, jlong bindFramebuffer) {
++    using WglGetProcAddress = PROC (WINAPI *)(LPCSTR);
++    HMODULE hostModule = reinterpret_cast<HMODULE>(module);
++    if (hostModule == nullptr) {
++        return 0;
++    }
++    auto proc = reinterpret_cast<WglGetProcAddress>(GetProcAddress(hostModule, "wglGetProcAddress"));
++    if (proc == nullptr) {
++        return 0;
++    }
++    struct HostLookup {
++        HMODULE module;
++        WglGetProcAddress getProcAddress;
++        MissingSymbols unresolved;
++    } lookup{hostModule, proc, {}};
++
++    // Match LWJGL's Windows provider, consulting the same module for exported GL 1.1 symbols.
++    auto resolve = [](void* context, const char* name) -> GrGLFuncPtr {
++        auto& host = *static_cast<HostLookup*>(context);
++        PROC address = host.getProcAddress(name);
++        uintptr_t value = reinterpret_cast<uintptr_t>(address);
++        if (value <= 3 || value == static_cast<uintptr_t>(-1)) {
++            address = reinterpret_cast<PROC>(GetProcAddress(host.module, name));
++        }
++        if (address == nullptr) {
++            host.unresolved.add(name);
++        }
++        return reinterpret_cast<GrGLFuncPtr>(address);
++    };
++    if (getString == 0 || reinterpret_cast<jlong>(resolve(&lookup, "glGetString")) != getString) {
++        return rejectHostGL(env, "glGetString did not match the current LWJGL capabilities");
++    }
++    if (bindFramebuffer == 0 || reinterpret_cast<jlong>(resolve(&lookup, "glBindFramebuffer")) != bindFramebuffer) {
++        return rejectHostGL(env, "glBindFramebuffer did not match the current LWJGL capabilities");
++    }
++    auto interface = GrGLMakeAssembledGLInterface(&lookup, resolve);
++    return makeHostGL(env, std::move(interface), lookup.unresolved);
++}
++#endif
++
 diff --git a/shared/java/DirectContext.java b/shared/java/DirectContext.java
-index 537d741..dae0783 100644
+index 537d741..7e9735a 100644
 --- a/shared/java/DirectContext.java
 +++ b/shared/java/DirectContext.java
-@@ -4,0 +5,4 @@ import io.github.humbleui.skija.impl.*;
-+import java.util.LinkedHashSet;
+@@ -4,0 +5,2 @@ import io.github.humbleui.skija.impl.*;
 +import java.util.Objects;
-+import java.util.Set;
 +import java.util.function.ToLongFunction;
-@@ -14,0 +19,19 @@ public class DirectContext extends RefCnt {
+@@ -14,0 +17,23 @@ public class DirectContext extends RefCnt {
 +    /** Assemble desktop OpenGL for the current thread's context using the host's function addresses. */
 +    @NotNull
 +    public static DirectContext makeGLWithResolver(ToLongFunction<String> resolver) {
 +        Objects.requireNonNull(resolver, "resolver");
-+        Set<String> unresolved = new LinkedHashSet<>();
 +        Stats.onNativeCall();
-+        long ptr = _nMakeGLWithResolver(name -> {
-+            long address = resolver.applyAsLong(name);
-+            if (address == 0)
-+                unresolved.add(name);
-+            return address;
-+        });
++        long ptr = _nMakeGLWithResolver(resolver);
 +        if (ptr == 0)
-+            throw new IllegalStateException("Skija rejected the host GL interface; unresolved symbols: " + unresolved);
++            throw new IllegalStateException("Skija rejected the host GL interface");
 +        return new DirectContext(ptr);
 +    }
 +
 +    private static native long _nMakeGLWithResolver(ToLongFunction<String> resolver);
 +
-@@ -204 +227 @@ public class DirectContext extends RefCnt {
++    /** Assemble desktop OpenGL using addresses supplied by the active LWJGL Windows provider. */
++    @Nullable
++    public static DirectContext makeGLWithWglResolver(long module, long getString, long bindFramebuffer) {
++        Stats.onNativeCall();
++        long ptr = _nMakeGLWithWindowsModule(module, getString, bindFramebuffer);
++        return ptr == 0 ? null : new DirectContext(ptr);
++    }
++
++    private static native long _nMakeGLWithWindowsModule(long module, long getString, long bindFramebuffer);
++
+@@ -204 +229 @@ public class DirectContext extends RefCnt {
 -}
 \ No newline at end of file
 +}

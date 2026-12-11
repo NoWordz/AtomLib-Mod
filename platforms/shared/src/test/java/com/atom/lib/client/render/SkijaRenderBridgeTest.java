@@ -19,6 +19,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL;
+import org.lwjgl.system.SharedLibrary;
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -81,6 +83,26 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
                 resolved.clear();
                 bridge.draw(target, canvas -> canvas.clear(0xff123456));
                 assertTrue(resolved.isEmpty(), "Drawing after creation must not call the resolver");
+                assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));
+            }
+        }
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "atomlib.skija.useMinecraftGl", matches = "true")
+    void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() throws ReflectiveOperationException {
+        var provider = (SharedLibrary) GL.getFunctionProvider();
+        var caps = GL.getCapabilities();
+        var target = framebuffer(16, 16);
+        try (var runtime = AtomLibRuntime.open("wgl-address-mismatch")) {
+            var entry = io.github.humbleui.skija.DirectContext.class.getMethod(
+                    "makeGLWithWglResolver", long.class, long.class, long.class);
+            var failure = assertThrows(InvocationTargetException.class, () ->
+                    entry.invoke(null, provider.address(), caps.glGetString, caps.glBindFramebuffer + 1));
+            var cause = assertInstanceOf(IllegalStateException.class, failure.getCause());
+            assertTrue(cause.getMessage().contains("glBindFramebuffer"), cause::toString);
+            try (var bridge = new SkijaRenderBridge(runtime)) {
+                bridge.draw(target, canvas -> canvas.clear(0xff123456));
                 assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));
             }
         }
