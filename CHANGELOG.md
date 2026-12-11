@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.10.0-hotfix
+
+**修复**
+
+- 恢复共享 Skija 的上游依赖坐标和版本，修复与 AtomSound 等内嵌 Skija 0.143.18 的模组同时安装时的依赖冲突。
+- 由 AtomLib 管理 Minecraft LWJGL 接入所需的原生入口，已加载的上游 Skija 可继续使用其默认 OpenGL 接口。
+
+----
+
+**Fixed**
+
+- Restored the upstream Skija coordinates and version to resolve dependency conflicts with AtomSound and other mods bundling Skija 0.143.18.
+- Moved the Minecraft LWJGL resolver bindings into AtomLib and preserved default OpenGL loading when upstream Skija is already loaded.
+
 ## v0.10.0
 
 **新增**

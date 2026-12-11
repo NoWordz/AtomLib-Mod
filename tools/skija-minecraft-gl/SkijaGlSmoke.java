@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.atom.lib.client.render;
 
+import com.atom.lib.natives.ClientNatives;
 import io.github.humbleui.skija.BackendRenderTarget;
 import io.github.humbleui.skija.Bitmap;
 import io.github.humbleui.skija.ColorType;
@@ -21,6 +22,8 @@ import static org.lwjgl.opengl.GL33C.*;
 public final class SkijaGlSmoke {
     public static void main(String[] args) {
         if (!SkijaGlEntrypoints.enabled()) throw new AssertionError("Host OpenGL must be enabled by default");
+        ClientNatives.loadSkija();
+        if (ClientNatives.skijaLibrary() == null) throw new AssertionError("Expected the staged Skija JNI");
         if (Platform.get() == Platform.MACOSX) {
             drawOnMac();
             return;
@@ -47,9 +50,6 @@ public final class SkijaGlSmoke {
     }
 
     private static void drawOnMac() {
-        // Load the candidate before asking the VM's graphics stack for a desktop GL context.
-        io.github.humbleui.skija.impl.Library.load();
-        System.out.println("Loaded bundled Skija JNI");
         try (var stack = MemoryStack.stackPush()) {
             var handle = stack.mallocPointer(1);
             var attributes = stack.ints(kCGLPFAOpenGLProfile, kCGLOGLPVersion_3_2_Core,

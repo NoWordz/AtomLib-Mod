@@ -16,4 +16,8 @@ final class SkijaGlEntrypoints {
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
         throw new IllegalStateException("Skija Minecraft GL requires the experiment's patched Java library");
     }
+    static DirectContext makeWindowsContext(long module, long getString, long bindFramebuffer) {
+        throw new IllegalStateException("Skija Minecraft GL requires a native library with the LWJGL resolver");
+    }
+
 }

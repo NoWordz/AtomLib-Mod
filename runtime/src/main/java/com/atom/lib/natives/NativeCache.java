@@ -50,15 +50,32 @@ final class NativeCache {
     }
 
     Path installBundled(Entry entry, Duration timeout) throws IOException {
+        return installBundled(entry, entry.cachePath(root), timeout);
+    }
+
+    static Path installWindowsSkija(NativeManifest.WindowsSkija skija, Duration timeout) throws IOException {
+        // Skija's Windows loader uses the temporary directory to stay within
+        // Windows DLL path limits even when the game is installed deeply.
+        Path directory = Path.of(System.getProperty("java.io.tmpdir"), "atomlib-skija-" + skija.library().blob().sha256())
+                .toAbsolutePath();
+        installBundled(skija.icu(), directory.resolve(skija.icu().library()), timeout);
+        return installBundled(skija.library(), directory.resolve(skija.library().library()), timeout);
+    }
+
+    private static Path installBundled(Entry entry, Path target, Duration timeout) throws IOException {
         long deadline = System.nanoTime() + timeout.toNanos();
-        Path target = entry.cachePath(root);
         if (verified(target, entry.blob(), deadline)) return target;
         Files.createDirectories(target.getParent());
         Path staged = Files.createTempFile(target.getParent(), ".bundled-", ".part");
         try (InputStream input = NativeCache.class.getResourceAsStream("/" + entry.jarPath())) {
             if (input == null) throw new IOException("Bundled AtomLib native is missing: " + entry.jarPath());
             verifyStream(input, staged, entry.blob(), deadline);
-            Files.move(staged, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            try {
+                Files.move(staged, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException moveFailure) {
+                // Another JVM can finish installing and map the same Windows DLL first.
+                if (!verified(target, entry.blob(), deadline)) throw moveFailure;
+            }
             return target;
         } finally {
             Files.deleteIfExists(staged);

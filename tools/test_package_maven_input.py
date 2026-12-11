@@ -125,23 +125,18 @@ class MavenArchiveTests(unittest.TestCase):
                     self.assertIn(Path(entry).name, result.stderr)
                     self.assertFalse((temp/'input.zip').exists())
 
-    def test_host_gl_environment_requires_workflow_to_stage_the_pair_in_maven_input(self):
+    def test_host_gl_release_does_not_publish_patched_skija_maven_dependencies(self):
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
             source = temp/'maven'
             staging = temp/'host-gl'
             self.fixture(source)
-            self.put_patched_pair(staging/'repo')
-            output = temp/'input.zip'
-            result = self.run_packager(source, output, staging=staging)
-            self.assertNotEqual(0, result.returncode)
-            self.assertIn(PATCHED_VERSION, result.stderr)
-            self.assertFalse(output.exists())
             self.put_patched_pair(source)
+            output = temp/'input.zip'
             result = self.run_packager(source, output, staging=staging)
             self.assertEqual(0, result.returncode, result.stderr)
             with ZipFile(output) as archive:
-                self.assertEqual(release_entries(MODULES) | patched_entries(), set(archive.namelist()))
+                self.assertEqual(release_entries(MODULES), set(archive.namelist()))
 
 
 if __name__ == '__main__':

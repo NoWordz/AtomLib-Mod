@@ -2,7 +2,6 @@
 package com.atom.lib;
 
 import com.atom.lib.natives.ClientNatives;
-import io.github.humbleui.skija.impl.Library;
 import java.util.UUID;
 
 /** No native work occurs until a host explicitly opens the runtime. */
@@ -13,7 +12,7 @@ public final class AtomLibRuntime {
         if (namespace == null || namespace.isBlank()) throw new IllegalArgumentException("Empty namespace");
         ClientNatives.requireAvailable();
         try {
-            Library.load();
+            ClientNatives.loadSkija();
         } catch (LinkageError failure) {
             ClientNatives.reportLoadFailure(failure);
             throw failure;

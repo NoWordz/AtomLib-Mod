@@ -1,9 +1,9 @@
 # Skija 宿主 OpenGL 函数解析
 
 从 v0.10.0 起，正式安装包默认用 Minecraft 当前 LWJGL 的 OpenGL 地址。Windows x64 和 ARM64 的 JNI 随 JAR 分发。Linux、macOS 和 Android 继续通过原生库准备流程下载对应的 JNI；桌面用户也可导入同版离线 ZIP。Android 启动器须提供 Minecraft 使用的桌面 OpenGL 接口。
-如果启动器已经指定或加载了没有显式入口的旧 Skija，AtomLib 会保留该宿主库的默认入口，并记录兼容日志。
+正式包使用上游 Skija 0.143.18 Java API。Windows 的补丁 JNI 和 ICU 数据是 AtomLib 的私有资源，Linux、macOS 和 Android 的补丁 JNI 按原生清单获取。AtomLib 从已加载的 JNI 绑定 LWJGL 解析入口。启动器或其他模组先加载了没有该入口的 Skija 时，AtomLib 使用该库的默认 OpenGL 接口，并记录兼容日志。
 
-发布构建由 `skija-host-gl.yml` 生成原生库，`prepare_release.py` 将 JNI 配对写入构建输入，并为在线下载与离线包生成摘要。用这些输入构建标准成品时，将 `ATOMLIB_SKIJA_HOST_GL` 指向脚本的 `--output` 目录。发行工作流读取同一提交中通过 CI 的成品和原生库附件。
+发布构建由 `skija-host-gl.yml` 生成原生库，`prepare_release.py` 在构建输入里暂存 Windows JNI，并为在线下载与离线包生成摘要。用这些输入构建标准成品时，将 `ATOMLIB_SKIJA_HOST_GL` 指向脚本的 `--output` 目录。发行工作流读取同一提交中通过 CI 的成品和原生库附件。
 
 ## 实验构建与对照
 

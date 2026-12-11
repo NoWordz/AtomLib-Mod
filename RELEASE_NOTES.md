@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.10.0-hotfix
+
+- 修复 AtomLib 与 AtomSound 等使用 Skija 0.143.18 的模组同装时的启动冲突。
+- 直接替换原 AtomLib 安装包即可，原有原生库下载和桌面离线包继续可用。
+
+----
+
+- Fixed a startup conflict when AtomLib is installed alongside AtomSound or other mods using Skija 0.143.18.
+- Replace the existing AtomLib JAR. Existing native downloads and desktop offline bundles remain compatible.
+
 ## v0.10.0
 
 - 减少 Skija 每次绘制保存 GL 状态时的临时分配，并为兼容驱动提供可选的索引查询和批量采样器恢复。

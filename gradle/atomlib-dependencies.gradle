@@ -21,8 +21,9 @@ if (hostGlDirectory) {
     def manifestName = hasProperty('atomlibNativeManifest') ? atomlibTargetKey : 'default'
     ext.atomlibNativeManifest = file("${hostGlDirectory}/manifests/${manifestName}.json")
     ext.atomlibAndroidNativeManifest = file("${hostGlDirectory}/manifests/android.json")
+    ext.atomlibWindowsSkija = file("${hostGlDirectory}/windows")
 }
-def skijaExperimentRepo = hostGlDirectory ? "${hostGlDirectory}/repo" : experimentDirectory
+def skijaExperimentRepo = experimentDirectory
 ext.atomlibSkijaExperiment = skijaExperimentRepo as boolean
 ext.atomlibSkijaExperimentSuffix = !experimentDirectory ? '' :
         (providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim() ? '-mc-gl' : '-win-skija-mc-gl')
@@ -30,9 +31,6 @@ def skijaExperimentVersion = "${locked.skija}-mcgl"
 def skijaExperimentModules = ['skija-shared', 'skija-windows-x64']
 if (skijaExperimentRepo && file("${skijaExperimentRepo}/io/github/humbleui/skija-windows-arm64/${skijaExperimentVersion}/skija-windows-arm64-${skijaExperimentVersion}.jar").isFile()) {
     skijaExperimentModules.add('skija-windows-arm64')
-}
-if (hostGlDirectory && !skijaExperimentModules.contains('skija-windows-arm64')) {
-    throw new GradleException('The release requires both patched Windows Skija libraries')
 }
 ext.atomlibSkijaVersion = { String name ->
     skijaExperimentRepo && name in skijaExperimentModules ? skijaExperimentVersion : locked.skija
@@ -74,7 +72,7 @@ allprojects {
     }
 }
 
-ext.atomlibEmbedded = [
+ext.atomlibRuntimeLibraries = [
     [group: 'io.github.humbleui', name: 'skija-shared', version: atomlibSkijaVersion('skija-shared'), api: true],
     [group: 'io.github.humbleui', name: 'types', version: locked.types, api: true],
     [group: 'io.github.humbleui', name: 'skija-windows-x64', version: atomlibSkijaVersion('skija-windows-x64')],
@@ -83,16 +81,21 @@ ext.atomlibEmbedded = [
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, classifier: 'natives-windows'],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, classifier: 'natives-windows-arm64']
 ]
+// The release keeps one private Windows JNI payload per architecture. The
+// upstream Windows artifacts remain available to standalone Maven consumers.
+ext.atomlibEmbedded = atomlibRuntimeLibraries.findAll { !atomlibSkijaHostGl || !it.name.startsWith('skija-windows-') }
 ext.atomlibCoordinate = { d, boolean range = false ->
     "${d.group}:${d.name}:${range ? '[' + d.version + ']' : d.version}${d.classifier ? ':' + d.classifier : ''}"
 }
 
 // Java API versions and production native versions are the same locked tuple.
 // MC supplies lwjgl-core. Never pull it into either the mod jar or the POM.
-atomlibEmbedded.each { d ->
-    def dep = dependencies.add(d.api ? 'api' : 'runtimeOnly', atomlibCoordinate(d)) {
+atomlibRuntimeLibraries.each { d ->
+    dependencies.add(d.api ? 'api' : 'runtimeOnly', atomlibCoordinate(d)) {
         transitive = false
     }
+}
+atomlibEmbedded.each { d ->
     if (atomlibTarget.loader == 'fabric') {
         dependencies.add('include', atomlibCoordinate(d)) { transitive = false }
     } else {

@@ -22,7 +22,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.system.SharedLibrary;
-import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -94,17 +93,15 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
     @Test
     @EnabledOnOs(OS.WINDOWS)
     @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
-    void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() throws ReflectiveOperationException {
+    void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() {
         var provider = (SharedLibrary) GL.getFunctionProvider();
         var caps = GL.getCapabilities();
         var target = framebuffer(16, 16);
         try (var runtime = AtomLibRuntime.open("wgl-address-mismatch")) {
-            var entry = io.github.humbleui.skija.DirectContext.class.getMethod(
-                    "makeGLWithWglResolver", long.class, long.class, long.class);
-            var failure = assertThrows(InvocationTargetException.class, () ->
-                    entry.invoke(null, provider.address(), caps.glGetString, caps.glBindFramebuffer + 1));
-            var cause = assertInstanceOf(IllegalStateException.class, failure.getCause());
-            assertTrue(cause.getMessage().contains("glBindFramebuffer"), cause::toString);
+            var failure = assertThrows(IllegalStateException.class, () ->
+                    SkijaGlEntrypoints.makeWindowsContext(provider.address(), caps.glGetString,
+                            caps.glBindFramebuffer + 1));
+            assertTrue(failure.getMessage().contains("glBindFramebuffer"), failure::toString);
             try (var bridge = new SkijaRenderBridge(runtime)) {
                 bridge.draw(target, canvas -> canvas.clear(0xff123456));
                 assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));

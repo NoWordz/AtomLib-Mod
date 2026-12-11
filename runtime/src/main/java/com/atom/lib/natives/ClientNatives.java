@@ -23,6 +23,7 @@ public final class ClientNatives {
     private static final String SKIJA_DIRECTORY_PROPERTY = "skija.library.path";
     private static Client client;
     private static volatile boolean hostSkija;
+    private static volatile Path skijaLibrary;
     private static volatile Status status = new Status(State.NOT_STARTED, "", "", null);
 
     private ClientNatives() {}
@@ -36,16 +37,13 @@ public final class ClientNatives {
         try {
             NativePlatform platform = NativePlatform.detect();
             if (platform.os().equals("windows")) {
-                if (System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null && !hasHostSkija()) {
-                    System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
-                }
-                hostSkija = hasHostSkija();
+                prepareWindowsSkija(platform);
                 status = new Status(State.AVAILABLE, platform.id(), "", null);
                 return;
             }
             schedule(platform, null, null);
-        } catch (IOException | RuntimeException failure) {
-            failed("", failure, true);
+        } catch (IOException | RuntimeException | LinkageError failure) {
+            failed("", failure, false);
         }
     }
 
@@ -53,6 +51,9 @@ public final class ClientNatives {
 
     /** Whether native preparation left Skija loading to a launcher or another host. */
     public static boolean usesHostSkija() { return hostSkija; }
+
+    /** Exact JNI library loaded by the client, when it was selected from an explicit path. */
+    public static Path skijaLibrary() { return skijaLibrary; }
 
     public static synchronized void reportLoadFailure(LinkageError failure) {
         if (status.state() == State.AVAILABLE) failed(status.platform(), failure, false);
@@ -88,6 +89,23 @@ public final class ClientNatives {
         } catch (IOException | RuntimeException failure) {
             failed("", failure, true);
             return false;
+        }
+    }
+
+    private static void prepareWindowsSkija(NativePlatform platform) throws IOException {
+        synchronized (Library.class) {
+            if (System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null && !hasHostSkija()) {
+                System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
+            }
+            hostSkija = hasHostSkija();
+            var bundled = NativeManifest.bundledWindowsSkija(platform);
+            if (bundled == null) return; // Source and experiment builds use Skija's upstream resource loader.
+            if (hostSkija) {
+                loadSkija();
+            } else {
+                Path library = NativeCache.installWindowsSkija(bundled, Duration.ofSeconds(10));
+                loadSkijaFile(library);
+            }
         }
     }
 
@@ -137,12 +155,45 @@ public final class ClientNatives {
             }
             status = new Status(State.PREPARING, platform.id(), "Loading Skija and Yoga", null);
             initializing = true;
-            Library.load();
+            loadSkija();
             configuration.loadYoga().run();
             status = new Status(State.AVAILABLE, platform.id(), "", null);
             LOGGER.log(System.Logger.Level.INFO, "AtomLib native libraries ready for {0}", platform.id());
         } catch (IOException | RuntimeException | LinkageError failure) {
             failed(platform.id(), failure, !initializing);
+        }
+    }
+
+    /** Load Skija and remember the selected file without guessing about a preloaded host library. */
+    public static void loadSkija() {
+        synchronized (Library.class) {
+            if (Library._loaded) {
+                if (skijaLibrary == null) hostSkija = true;
+                return;
+            }
+            String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
+            if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) {
+                Library._loadFromLibraryPath();
+                hostSkija = true;
+            } else if (directory != null) {
+                loadSkijaFile(Path.of(directory, System.mapLibraryName("skija")));
+            } else {
+                Library.load();
+                hostSkija = true;
+            }
+        }
+    }
+
+    private static void loadSkijaFile(Path library) {
+        try {
+            // Use the same real file for loading and symbol binding.
+            Path selected = library.toRealPath();
+            Library._loadFromFile(selected.toFile());
+            skijaLibrary = selected;
+        } catch (IOException failure) {
+            var linkage = new UnsatisfiedLinkError("Cannot resolve Skija native: " + library);
+            linkage.initCause(failure);
+            throw linkage;
         }
     }
 

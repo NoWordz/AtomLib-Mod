@@ -3,6 +3,7 @@ def nativeLock = rootProject.findProperty('atomlibNativeManifest') ?: file('../v
 def androidLock = rootProject.findProperty('atomlibAndroidNativeManifest') ?: file('../versions/android-native-artifacts.json')
 def targetYoga = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga :
         new groovy.json.JsonSlurper().parse(file('../versions/targets.json')).targets['1.20.1-forge'].yoga
+def hostWindows = rootProject.findProperty('atomlibWindowsSkija')
 def experimentNatives = rootProject.providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim()
 def experimentalSkija = [:]
 if (experimentNatives) {
@@ -33,6 +34,16 @@ tasks.named('processResources') {
         def library = file("../natives/android-yoga/${targetYoga}/${arch}/liblwjgl_yoga.so")
         inputs.file(library)
         from(library) { into "META-INF/atomlib/android/${arch}" }
+    }
+    if (hostWindows != null) {
+        inputs.file(new File(hostWindows, 'index.json'))
+        ['windows-x64', 'windows-arm64'].each { platform ->
+            ['skija.dll', 'icudtl.dat'].each { name ->
+                def file = new File(hostWindows, "${platform}/${name}")
+                inputs.file(file)
+                from(file) { into "META-INF/atomlib/skija-host-gl/${platform}" }
+            }
+        }
     }
     experimentalSkija.each { platform, library ->
         from(library) { into "META-INF/atomlib/experimental-skija/${platform}" }
@@ -77,6 +88,9 @@ tasks.named('processResources') {
             index.add("${key}.packPath=skija/experimental/${library.name}")
             index.add("${key}.file.size=${library.length()}")
             index.add("${key}.file.sha256=${digest.digest().encodeHex()}")
+        }
+        if (hostWindows != null) {
+            parser.parse(new File(hostWindows, 'index.json')).each { key, item -> writeArtifact(key, item) }
         }
         new File(destinationDir, 'META-INF/atomlib/native-artifacts.properties').setText(index.join('\n') + '\n', 'UTF-8')
     }

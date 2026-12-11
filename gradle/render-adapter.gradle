@@ -9,7 +9,8 @@ apply from: '../../gradle/test-natives.gradle'
 sourceSets {
     main {
         java.srcDir '../shared/src/main/java'
-        java.srcDir(atomlibSkijaExperiment ? '../shared/src/skijaExperiment/java' : '../shared/src/skijaPublished/java')
+        def skijaSources = atomlibSkijaHostGl ? 'skijaHostGl' : atomlibSkijaExperiment ? 'skijaExperiment' : 'skijaPublished'
+        java.srcDir "../shared/src/${skijaSources}/java"
         if (renderVersions.loader != 'fabric') java.srcDir '../shared/src/mojmap/java'
         resources.srcDir '../shared/src/main/resources'
     }
@@ -59,7 +60,12 @@ tasks.register('hiddenGlTest', Test) {
     if (resolverSetting != null) systemProperty 'atomlib.skija.useMinecraftGl', resolverSetting
     systemProperty 'atomlib.skija.measureContextCreation',
         providers.systemProperty('atomlib.skija.measureContextCreation').getOrElse('false')
-    if (atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'
+    if (atomlibSkijaHostGl || atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'
+    def skijaPath = providers.systemProperty('skija.library.path').orNull
+    if (skijaPath == null && atomlibSkijaHostGl && atomlibTestNatives?.skija?.startsWith('skija-windows-')) {
+        skijaPath = new File(atomlibWindowsSkija, atomlibTestNatives.skija.substring('skija-'.length())).absolutePath
+    }
+    if (skijaPath != null) systemProperty 'skija.library.path', skijaPath
     def evidenceRoot = providers.gradleProperty('atomlibRenderEvidence').map { rootProject.file(it).absolutePath }
         .getOrElse(rootProject.file('../../docs/evidence/appearance-replication-and-backdrop/gl/'+rootProject.name).absolutePath)
     systemProperty 'atomlib.backdropEvidence', evidenceRoot

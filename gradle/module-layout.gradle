@@ -201,7 +201,7 @@ if (!project.hasProperty('atomlibTargetKey')) {
                         def root = asNode()
                         root.children().findAll { it instanceof Node && (it.name().toString() == 'dependencies' || it.name().toString().endsWith('}dependencies')) }.each { root.remove(it) }
                         def deps = root.appendNode('dependencies')
-                        atomlibEmbedded.each { d ->
+                        atomlibRuntimeLibraries.each { d ->
                             def node = deps.appendNode('dependency')
                             node.appendNode('groupId', d.group)
                             node.appendNode('artifactId', d.name)
@@ -251,7 +251,7 @@ if (!project.hasProperty('atomlibTargetKey')) {
             args '--native-manifest', atomlibNativeManifest
         }
         if (atomlibSkijaHostGl) {
-            args '--android-native-manifest', atomlibAndroidNativeManifest
+            args '--android-native-manifest', atomlibAndroidNativeManifest, '--skija-host-gl'
         }
         if (atomlibSkijaExperiment) {
             args '--skija-experiment', atomlibSkijaVersion('skija-shared')

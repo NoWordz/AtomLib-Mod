@@ -25,7 +25,7 @@ final class SkijaGlEntrypoints {
                         && provider.getClass().getName().equals("org.lwjgl.opengl.GL$1")) {
                     String name = library.getName();
                     if ("opengl32.dll".equalsIgnoreCase(name) || "opengl32".equalsIgnoreCase(name)) {
-                        var context = DirectContext.makeGLWithWglResolver(
+                        var context = makeWindowsContext(
                                 library.address(), capabilities.glGetString, capabilities.glBindFramebuffer);
                         if (context != null) return context;
                     }
@@ -42,6 +42,10 @@ final class SkijaGlEntrypoints {
         } catch (LinkageError mismatch) {
             throw new IllegalStateException("Minecraft OpenGL requires the matching AtomLib Skija Java and native libraries", mismatch);
         }
+    }
+
+    static DirectContext makeWindowsContext(long module, long getString, long bindFramebuffer) {
+        return DirectContext.makeGLWithWglResolver(module, getString, bindFramebuffer);
     }
 
     private static void checkAddress(String name, long resolved, long current) {

@@ -1,7 +1,6 @@
 """Check a genuinely independent Maven consumer's dependency graph and jar."""
 import argparse
 import json
-import os
 from pathlib import Path
 import sys
 
@@ -56,8 +55,6 @@ def main():
     args=parser.parse_args()
     lock_path = Path(__file__).resolve().parents[1] / 'versions/dependencies.properties'
     skija = next(line.split('=', 1)[1] for line in lock_path.read_text().splitlines() if line.startswith('skija='))
-    if os.environ.get('ATOMLIB_SKIJA_HOST_GL'):
-        skija += '-mcgl'
     errors=verify(args.project,args.target,args.jar,skija=skija)
     if errors:
         print('\n'.join(errors),file=sys.stderr)

@@ -409,7 +409,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
                 } catch (IllegalStateException failure) {
                     if (!missingHostResolver(failure)) throw failure;
                     System.getLogger("AtomLib").log(System.Logger.Level.WARNING,
-                            "The launcher supplied a Skija native without the LWJGL resolver; using its default OpenGL interface");
+                            "The host supplied a Skija native without the LWJGL resolver; using its default OpenGL interface");
                     context = DirectContext.makeGL();
                 }
             } else {
@@ -435,7 +435,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
             return false;
         }
         String symbol = String.valueOf(missing.getMessage());
-        return symbol.contains("DirectContext._nMakeGLWithResolver")
+        return symbol.startsWith("Skija host supplied no ") || symbol.contains("DirectContext._nMakeGLWithResolver")
                 || symbol.contains("DirectContext._nMakeGLWithWindowsModule");
     }
 

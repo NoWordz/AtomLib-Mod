@@ -35,6 +35,7 @@ final class NativeManifest {
     }
 
     record Plan(List<Archive> artifacts, Archive bundle, Entry bundledYoga) {}
+    record WindowsSkija(Entry library, Entry icu) {}
 
     private final Properties properties = new Properties();
 
@@ -46,6 +47,14 @@ final class NativeManifest {
         var manifest = read();
         String key = platform.id() + ".experimentalSkija";
         return manifest.properties.containsKey(key + ".path") ? manifest.entry(key) : null;
+    }
+
+    static WindowsSkija bundledWindowsSkija(NativePlatform platform) throws IOException {
+        var manifest = read();
+        String key = platform.id() + ".hostSkija";
+        return manifest.properties.containsKey(key + ".path")
+                ? new WindowsSkija(manifest.entry(key), manifest.entry(platform.id() + ".hostSkijaIcu"))
+                : null;
     }
 
     private static NativeManifest read() throws IOException {

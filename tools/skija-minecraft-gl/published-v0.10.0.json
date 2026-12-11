@@ -1,0 +1,20 @@
+{
+  "atomlib-natives-0.10.0-26.1.2-fabric-linux-arm64.zip": {"sha256": "d6ad67c6fb2667285556eeb5f2e766def9c3a5f96ea45434e60738c2039945a1", "size": 27698141},
+  "atomlib-natives-0.10.0-26.1.2-fabric-linux-x64.zip": {"sha256": "d2dfad620b39a583d3802159c9b06182f7001b9b464e1c46a4a55017e2ef9e60", "size": 28412451},
+  "atomlib-natives-0.10.0-26.1.2-fabric-macos-arm64.zip": {"sha256": "c78cee4ceb199de6604217c777a25ae525f578c6a5e3ebc42bf48d46b4256fac", "size": 25938361},
+  "atomlib-natives-0.10.0-26.1.2-fabric-macos-x64.zip": {"sha256": "f5fa47a2a9ae9766d64383736d41f9ef1762b04ca5b22f27b032d4f46260b68b", "size": 27259639},
+  "atomlib-natives-0.10.0-26.3-fabric-linux-arm64.zip": {"sha256": "88744b2e195083fd7004be0b1ef262e29c8bd7d77ea5bcfc9d6ab12397bdc392", "size": 27698141},
+  "atomlib-natives-0.10.0-26.3-fabric-linux-x64.zip": {"sha256": "e76dd13a4222e20c539af9ed7a14b1cddf10498079b8ba2c2294570307571554", "size": 28412451},
+  "atomlib-natives-0.10.0-26.3-fabric-macos-arm64.zip": {"sha256": "cc63937c2b92be8257c4cd7f0a5091c25178c16090dd9bd83782c909efa0e96e", "size": 25938345},
+  "atomlib-natives-0.10.0-26.3-fabric-macos-x64.zip": {"sha256": "ca3c50f0cb4e9c50cf2940508a366d81e81d8501611d237a01eba8ff110b35eb", "size": 27255647},
+  "atomlib-natives-0.10.0-linux-arm64.zip": {"sha256": "d9d479b86a4870168afdc2cf5240ef1178a65ab18ed167d907b34d5638cb6848", "size": 27770338},
+  "atomlib-natives-0.10.0-linux-x64.zip": {"sha256": "2291bb7857ac6cc7bf567f43c4c286a44bfd0f846cb7b1267f81bc39d676e0b1", "size": 28521786},
+  "atomlib-natives-0.10.0-macos-arm64.zip": {"sha256": "39b6b5c5affa035f6f912fd0d512a7833608361f34734b54857e08d78f361fda", "size": 26085028},
+  "atomlib-natives-0.10.0-macos-x64.zip": {"sha256": "6f33eef283e3ec67350201aac5f71c3c859cc6b24c12cf77dde0e54366430433", "size": 27389212},
+  "skija-android-arm64-0.143.18-mcgl.jar": {"sha256": "03bb8ece90a957c44d3a61f817903dfd7a2951b77bd93983ab528a6b1adfff18", "size": 11281219},
+  "skija-android-x64-0.143.18-mcgl.jar": {"sha256": "02a9b9e37c15fb9456fc4f648d01733c5ef222cf2f58e148dc768025f2d1687b", "size": 11448397},
+  "skija-linux-arm64-0.143.18-mcgl.jar": {"sha256": "85aae2fecf5105169565e882b01077ad73f5a54ecc7396dd588f736c14ebf9f7", "size": 11377972},
+  "skija-linux-x64-0.143.18-mcgl.jar": {"sha256": "3cfc66def35db9ff046086a4b42261a250b74cb0b3ee5f16ce106668bc639240", "size": 11728746},
+  "skija-macos-arm64-0.143.18-mcgl.jar": {"sha256": "87c04b7f95f36a3a528d2e006eb7afe21b9db5a065aad81ba1acede2f36d31e1", "size": 10721456},
+  "skija-macos-x64-0.143.18-mcgl.jar": {"sha256": "461179baf1d76c80713340f532899b6fe61589d16e361df5cde9e7cc55156ac1", "size": 11258859}
+}

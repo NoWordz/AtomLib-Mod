@@ -2,7 +2,7 @@
 """Build a deterministic AtomLib test-Maven archive for AC CI."""
 from __future__ import annotations
 
-import argparse, hashlib, json, os, zipfile
+import argparse, hashlib, json, zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -56,9 +56,8 @@ def references_patched_skija(path):
                for dependency in pom.findall('./{*}dependencies/{*}dependency'))
 
 
-# The workflow copies the staged dependencies into the selected Maven input.
-# The published POMs also identify patched inputs when packaging without staging.
-if os.environ.get('ATOMLIB_SKIJA_HOST_GL', '').strip() or any(map(references_patched_skija, platform_poms)):
+# Only experimental POMs refer to the patched Maven dependencies.
+if any(map(references_patched_skija, platform_poms)):
     for artifact in patched_modules:
         directory = source/'io/github/humbleui'/artifact/patched_version
         for extension in ('jar', 'pom'):

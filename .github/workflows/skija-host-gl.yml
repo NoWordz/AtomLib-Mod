@@ -150,10 +150,10 @@ jobs:
             fetch "org/lwjgl/$module/$lwjgl" "$module-$lwjgl.jar"
             fetch "org/lwjgl/$module/$lwjgl" "$module-$lwjgl-$classifier.jar"
           done
-          javac --release 8 -cp "$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
-            "$RUNNER_TEMP/skija/shared/java/DirectContext.java"
-          javac -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
-            platforms/shared/src/skijaExperiment/java/com/atom/lib/client/render/SkijaGlEntrypoints.java \
+          javac -cp "$RUNNER_TEMP/jars/*" -d "$RUNNER_TEMP/classes" \
+            runtime/src/main/java/com/atom/lib/NativePreparation.java \
+            runtime/src/main/java/com/atom/lib/natives/*.java \
+            platforms/shared/src/skijaHostGl/java/com/atom/lib/client/render/SkijaGlEntrypoints.java \
             tools/skija-minecraft-gl/SkijaGlSmoke.java
           if [ "$SYSTEM" = macos ]; then
             launch=(java -XstartOnFirstThread)
