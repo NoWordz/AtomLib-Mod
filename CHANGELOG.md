@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.10.0
+
+**新增**
+
+- 为八个构建目标提供 Windows x64 实验包，可让 Skija 使用 Minecraft 当前 LWJGL 的 OpenGL 函数。
+
+**性能**
+
+- 减少 Skija 保存纹理绑定时的临时分配，并为兼容驱动提供可选的索引查询和批量采样器恢复。
+
+----
+
+**Added**
+
+- Added Windows x64 experimental packages for all eight targets so Skija can resolve OpenGL functions through Minecraft's current LWJGL context.
+
+**Performance**
+
+- Reduced temporary allocations when Skija saves texture bindings and added optional indexed queries and batched sampler restoration on supported drivers.
+
 ## v0.9.0
 
 **新增**
