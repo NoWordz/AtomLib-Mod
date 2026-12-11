@@ -1,12 +1,13 @@
 apply from: '../gradle/test-natives.gradle'
 apply from: '../gradle/native-manifest.gradle'
 
+def skijaVersion = rootProject.findProperty('atomlibSkijaVersion') ?: { String name -> rootProject.dependencyVersions.skija }
 dependencies {
     api project(':core')
-    api "io.github.humbleui:skija-shared:${rootProject.dependencyVersions.skija}"
+    api "io.github.humbleui:skija-shared:${skijaVersion('skija-shared')}"
     api "io.github.humbleui:types:${rootProject.dependencyVersions.types}"
     implementation "com.ibm.icu:icu4j:${rootProject.dependencyVersions.icu4j}"
-    if (atomlibTestNatives) testRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${rootProject.dependencyVersions.skija}"
+    if (atomlibTestNatives) testRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${skijaVersion(atomlibTestNatives.skija)}"
 }
 
 tasks.register('imageDownsamplerBenchmark', JavaExec) {

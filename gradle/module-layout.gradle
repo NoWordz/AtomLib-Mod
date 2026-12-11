@@ -153,7 +153,10 @@ if (!project.hasProperty('atomlibTargetKey')) {
         dependsOn production
         if (atomlibTarget.loader == 'forge') dependsOn 'reobfJarJar'
         def loaderLabel = [forge: 'Forge', fabric: 'Fabric', neoforge: 'NeoForge'][atomlibTarget.loader]
-        archiveFileName = "atomlib-${loaderLabel}-${atomlibTarget.minecraft}-v${project.version}.jar"
+        def baseName = atomlibTarget.remap == false ? 'AtomLib' : 'atomlib'
+        def experimentSuffix = atomlibSkijaExperiment ? '-win-skija-mc-gl' : ''
+        archiveFileName = "${baseName}-${loaderLabel}-${atomlibTarget.minecraft}-v${project.version}${experimentSuffix}.jar"
+        if (atomlibSkijaExperiment) destinationDirectory = layout.buildDirectory.dir('experiment-libs')
         archiveClassifier = ''
         from({ zipTree(production.get().archiveFile.get().asFile) }) {
             exclude 'META-INF/MANIFEST.MF'
@@ -190,6 +193,7 @@ if (!project.hasProperty('atomlibTargetKey')) {
         publications {
             mavenJava(MavenPublication) {
                 artifactId = "atomlib-${atomlibTargetKey}"
+                if (atomlibSkijaExperiment) artifactId += '-win-skija-mc-gl'
                 from components.java
                 pom {
                     name = "AtomLib ${atomlibTargetKey}"
@@ -247,6 +251,9 @@ if (!project.hasProperty('atomlibTargetKey')) {
             '--module', layout.buildDirectory.file('publications/mavenJava/module.json').get().asFile.absolutePath)
         if (project.hasProperty('atomlibNativeManifest')) {
             args '--native-manifest', atomlibNativeManifest
+        }
+        if (atomlibSkijaExperiment) {
+            args '--skija-experiment', atomlibSkijaVersion('skija-shared')
         }
     }
     tasks.named('check') { dependsOn 'verifyArtifact' }

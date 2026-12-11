@@ -144,14 +144,16 @@ def module_name(data):
     raise ValueError('module-info lacks Module attribute')
 
 
-def expected_dependencies(skija, types, yoga):
+def expected_dependencies(skija, types, yoga, *, skija_experiment=None):
+    shared_skija = skija_experiment or skija
     result = {
-        f'skija-shared-{skija}.jar': ('io.github.humbleui', 'skija-shared', skija),
+        f'skija-shared-{shared_skija}.jar': ('io.github.humbleui', 'skija-shared', shared_skija),
         f'types-{types}.jar': ('io.github.humbleui', 'types', types),
         f'lwjgl-yoga-{yoga}.jar': ('org.lwjgl', 'lwjgl-yoga', yoga),
     }
     for arch, classifier in [('x64', 'natives-windows'), ('arm64', 'natives-windows-arm64')]:
-        result[f'skija-windows-{arch}-{skija}.jar'] = ('io.github.humbleui', f'skija-windows-{arch}', skija)
+        native_skija = shared_skija if arch == 'x64' else skija
+        result[f'skija-windows-{arch}-{native_skija}.jar'] = ('io.github.humbleui', f'skija-windows-{arch}', native_skija)
         # JarJar identifiers have no classifier field. Include the classifier in
         # the selection identity, or the loader selects just one of these jars.
         result[f'lwjgl-yoga-{yoga}-{classifier}.jar'] = ('org.lwjgl', f'lwjgl-yoga-{classifier}', yoga)
@@ -159,10 +161,10 @@ def expected_dependencies(skija, types, yoga):
 
 
 def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1',
-                    consumer=False, java=None, native_manifest=None):
+                    consumer=False, java=None, native_manifest=None, skija_experiment=None):
     errors, classes, nested, modules = [], {}, {}, {}
     path = Path(path)
-    expected = expected_dependencies(skija, types, yoga)
+    expected = expected_dependencies(skija, types, yoga, skija_experiment=skija_experiment)
     platform_java = java if java is not None else (17 if loader == 'forge' else 21)
 
     def error(message):
@@ -316,9 +318,13 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                 if name.startswith('skija-windows-'):
                     arch = 'arm64' if '-arm64-' in name else 'x64'
                     base = f'io/github/humbleui/skija/windows/{arch}/skija'
-                    if base + '.dll' not in z.namelist():
+                    dll_name = base + '.dll'
+                    native_version = expected[name][2]
+                    if dll_name not in z.namelist():
                         error(f'native path mismatch: {n}')
-                    if z.read(base + '.version').decode().strip() != skija:
+                    elif arch == 'x64' and skija_experiment:
+                        native_version += '-' + hashlib.sha256(z.read(dll_name)).hexdigest()
+                    if z.read(base + '.version').decode().strip() != native_version:
                         error(f'Skija native version mismatch: {n}')
                 if name.startswith('lwjgl-yoga-'):
                     manifest = z.read('META-INF/MANIFEST.MF').decode()
@@ -343,7 +349,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
     return errors
 
 
-def verify_pom(path, *, skija, types, yoga, icu='71.1'):
+def verify_pom(path, *, skija, types, yoga, icu='71.1', skija_experiment=None):
     errors = []
     try:
         root = ET.parse(path).getroot()
@@ -361,15 +367,20 @@ def verify_pom(path, *, skija, types, yoga, icu='71.1'):
             errors.append('POM ICU dependency must not be optional')
         if key[0] == 'com.atom.lib' or key[:2] == ('org.lwjgl', 'lwjgl'):
             errors.append(f'POM exposes merged module or MC LWJGL core: {key}')
-    for key, version in [(('io.github.humbleui','skija-shared'),skija), (('io.github.humbleui','types'),types), (('org.lwjgl','lwjgl-yoga'),yoga)]:
+    for key, version in [(('io.github.humbleui','skija-shared'),skija_experiment or skija), (('io.github.humbleui','types'),types), (('org.lwjgl','lwjgl-yoga'),yoga)]:
         if deps.get((*key, None)) != (version, 'compile'):
             errors.append(f'POM missing compile API dependency or incorrect version: {key}: {deps.get((*key, None))}')
+    if skija_experiment:
+        for arch, version in [('x64', skija_experiment), ('arm64', skija)]:
+            key = ('io.github.humbleui', f'skija-windows-{arch}', None)
+            if deps.get(key) != (version, 'runtime'):
+                errors.append(f'POM missing experimental Skija native dependency or incorrect version: {key}')
     if deps.get(('com.ibm.icu', 'icu4j', None)) != (icu, 'runtime'):
         errors.append(f'POM missing ICU runtime dependency or incorrect version: {deps.get(("com.ibm.icu", "icu4j", None))}')
     return errors
 
 
-def verify_module_metadata(path, *, icu):
+def verify_module_metadata(path, *, icu, skija=None, skija_experiment=None, jar=None):
     try:
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         runtime = [v for v in data['variants'] if v.get('name') == 'runtimeElements']
@@ -377,6 +388,23 @@ def verify_module_metadata(path, *, icu):
                         if d.get('group') == 'com.ibm.icu' and d.get('module') == 'icu4j']
         if len(runtime) != 1 or len(dependencies) != 1 or dependencies[0].get('version', {}).get('requires') != icu:
             return [f'Gradle metadata missing/wrong ICU runtime dependency: {dependencies}']
+        if skija_experiment:
+            jar_sha256 = hashlib.sha256(Path(jar).read_bytes()).hexdigest()
+            for variant_name in ('apiElements', 'runtimeElements'):
+                variants = [v for v in data['variants'] if v.get('name') == variant_name]
+                if len(variants) != 1:
+                    return [f'Gradle metadata missing/duplicate {variant_name}']
+                variant = variants[0]
+                expected = {'skija-shared': skija_experiment}
+                if variant_name == 'runtimeElements':
+                    expected.update({'skija-windows-x64': skija_experiment, 'skija-windows-arm64': skija})
+                found = [(d['module'], d['version']['requires']) for d in variant['dependencies']
+                         if d.get('group') == 'io.github.humbleui' and d.get('module', '').startswith('skija-')]
+                if Counter(found) != Counter(expected.items()):
+                    return [f'Gradle metadata has wrong Skija dependencies in {variant_name}: {found}']
+                files = variant['files']
+                if len(files) != 1 or files[0].get('sha256') != jar_sha256:
+                    return [f'Gradle metadata has wrong experiment JAR digest in {variant_name}']
     except (OSError, ValueError, TypeError, KeyError) as exc:
         return [f'Gradle metadata: {exc}']
     return []
@@ -389,6 +417,7 @@ def main():
     parser.add_argument('--version', default='0.3.0')
     parser.add_argument('--java', type=int)
     parser.add_argument('--skija', default='0.143.18')
+    parser.add_argument('--skija-experiment')
     parser.add_argument('--types', default='0.2.0')
     parser.add_argument('--icu', default='71.1')
     parser.add_argument('--yoga', required=True)
@@ -398,11 +427,14 @@ def main():
     parser.add_argument('--native-manifest', type=Path)
     args = parser.parse_args()
     errors = verify_artifact(args.jar, loader=args.loader, version=args.version, skija=args.skija, types=args.types,
-                             yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest)
+                             yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest,
+                             skija_experiment=args.skija_experiment)
     if args.pom:
-        errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu)
+        errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu,
+                             skija_experiment=args.skija_experiment)
     if args.module:
-        errors += verify_module_metadata(args.module, icu=args.icu)
+        errors += verify_module_metadata(args.module, icu=args.icu, skija=args.skija,
+                                         skija_experiment=args.skija_experiment, jar=args.jar)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

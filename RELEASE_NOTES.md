@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.10.0
+
+- 减少 Skija 每次绘制保存 GL 状态时的临时分配，并为兼容驱动提供可选的索引查询和批量采样器恢复。
+- 八个目标均可构建 Windows x64 实验包，让 Skija 使用 Minecraft 当前 LWJGL 的 OpenGL 函数。
+
+----
+
+- Reduced temporary allocations when Skija saves GL state for each draw and added optional indexed queries and batched sampler restoration on supported drivers.
+- All eight targets can build a Windows x64 experimental package that lets Skija resolve OpenGL functions through Minecraft's current LWJGL context.
+
 ## v0.9.0
 
 - 模组可用时间轴编排界面动效，并从当前位置暂停、跳转或反向播放。

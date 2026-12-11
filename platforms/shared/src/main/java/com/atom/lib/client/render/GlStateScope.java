@@ -2,6 +2,7 @@
 package com.atom.lib.client.render;
 
 import org.lwjgl.opengl.GL;
+import org.lwjgl.opengl.GL44C;
 import org.lwjgl.opengl.GLCapabilities;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -63,6 +64,7 @@ public final class GlStateScope implements AutoCloseable {
     private static volatile int SLIM_TEXTURE_UNITS = Integer.getInteger("atomlib.glscope.units", 0);
     private static volatile boolean indexedTextureCapture =
             Boolean.getBoolean("atomlib.glscope.indexedTextureCapture");
+    private static volatile boolean batchSamplers = Boolean.getBoolean("atomlib.glscope.batchSamplers");
     private static final AtomicLong TOTAL_CAPTURE_CALLS = new AtomicLong();
     private static final AtomicLong TOTAL_RESTORE_CALLS = new AtomicLong();
     private static volatile int lastCaptureCalls, lastRestoreCalls;
@@ -101,8 +103,11 @@ public final class GlStateScope implements AutoCloseable {
     static boolean verifySlimEnabled() { return VERIFY_SLIM; }
     static void setLogCalls(boolean value) { logCalls = value; }
     static void setSlimTextureUnits(int value) { SLIM_TEXTURE_UNITS = value; }
+    static int slimTextureUnits() { return SLIM_TEXTURE_UNITS; }
     static boolean indexedTextureCaptureEnabled() { return indexedTextureCapture; }
     static void setIndexedTextureCapture(boolean value) { indexedTextureCapture = value; }
+    static boolean batchSamplersEnabled() { return batchSamplers; }
+    static void setBatchSamplers(boolean value) { batchSamplers = value; }
     static int lastCaptureCalls() { return lastCaptureCalls; }
     static int lastRestoreCalls() { return lastRestoreCalls; }
     static long totalCaptureCalls() { return TOTAL_CAPTURE_CALLS.get(); }
@@ -184,7 +189,8 @@ public final class GlStateScope implements AutoCloseable {
     private final int[][] drawColorMasks, drawBlendFunctions;
     /** True when every draw buffer carries the same values as the global state. */
     private final boolean indexedUniform;
-    private final int[][] textures;
+    /** Snapshot in texture-unit order, with one slot per target in each unit. */
+    private final int[] textures;
     private final int[] textureTargets;
     /** Binding enums matching {@link #textureTargets}, in the same order. */
     private final int[] textureBindingNames;
@@ -194,6 +200,7 @@ public final class GlStateScope implements AutoCloseable {
     private final int[] unwatchedUnits;
     private final int[] samplers;
     private final boolean hasSamplers, hasPipeline, hasIndexedBlend;
+    private final boolean restoreSamplersInBatch;
     private final boolean usedIndexedTextureCapture;
     private final int pipeline;
     private final float[] blendColor, clearColor;
@@ -381,7 +388,14 @@ public final class GlStateScope implements AutoCloseable {
         // then reports the ones the configured tier would have missed.
         textureUnits=verifySlim ? allUnits(unitCount) : tierUnits;
         unwatchedUnits=verifySlim ? complement(unitCount,tierUnits) : new int[0];
-        textures=new int[textureUnits.length][textureBindingNames.length];samplers=new int[textureUnits.length];
+        textures = new int[textureUnits.length * textureBindingNames.length];
+        samplers = new int[textureUnits.length];
+        // A complete Skia snapshot covers 0..unitCount-1. A sparse tier must
+        // restore each captured unit individually so it leaves the gap alone.
+        restoreSamplersInBatch = skia && batchSamplers && hasSamplers
+                && textureUnits.length > 1 && textureUnits.length == unitCount
+                && (capabilities.OpenGL44 || capabilities.GL_ARB_multi_bind)
+                && capabilities.glBindSamplers != 0;
         // ARB DSA adds indexed queries for the desktop binding enums. Keep the
         // external target and the separately controlled reduced-unit tier on the legacy path.
         usedIndexedTextureCapture = skia && indexedTextureCapture && !profile.external
@@ -398,8 +412,9 @@ public final class GlStateScope implements AutoCloseable {
     private void captureIndexedTextureBindings() {
         for (int pos = 0; pos < textureUnits.length; pos++) {
             int unit = textureUnits[pos];
+            int offset = pos * textureBindingNames.length;
             for (int i = 0; i < textureBindingNames.length; i++) {
-                textures[pos][i] = glGetIntegeri(textureBindingNames[i], unit);
+                textures[offset + i] = glGetIntegeri(textureBindingNames[i], unit);
             }
             if (hasSamplers) samplers[pos] = glGetIntegeri(GL_SAMPLER_BINDING, unit);
             spend(textureBindingNames.length + (hasSamplers ? 1 : 0));
@@ -410,9 +425,10 @@ public final class GlStateScope implements AutoCloseable {
         try {
             for (int pos = 0; pos < textureUnits.length; pos++) {
                 int unit = textureUnits[pos];
+                int offset = pos * textureBindingNames.length;
                 glActiveTexture(GL_TEXTURE0 + unit);
                 for (int i = 0; i < textureBindingNames.length; i++) {
-                    textures[pos][i] = glGetInteger(textureBindingNames[i]);
+                    textures[offset + i] = glGetInteger(textureBindingNames[i]);
                 }
                 if (hasSamplers) samplers[pos] = glGetIntegeri(GL_SAMPLER_BINDING, unit);
                 spend(1 + textureBindingNames.length + (hasSamplers ? 1 : 0));
@@ -465,7 +481,7 @@ public final class GlStateScope implements AutoCloseable {
         event.startedAtNanos=System.nanoTime();
         try {
             GlStateScope scope=new GlStateScope(boundary, itemTextureUnits, itemUniformBindings);
-            event.textureUnits=scope.textures.length;
+            event.textureUnits=scope.textureUnits.length;
             event.textureTargets=scope.textureTargets.length;
             event.nativeCalls=scope.captureCalls;
             event.indexedTextureCapture=scope.usedIndexedTextureCapture;
@@ -608,14 +624,21 @@ public final class GlStateScope implements AutoCloseable {
         }
         for(int i=0;i<buffers.length;i++) glBindBuffer(BUFFER_TARGETS[i],buffers[i]);spend(buffers.length);
         for(int i=0;i<pixelStores.length;i++) glPixelStorei(PIXEL_STORES[i],pixelStores[i]);spend(pixelStores.length);
+        boolean restorePerUnitSampler = hasSamplers && !restoreSamplersInBatch;
         for(int pos=0;pos<textureUnits.length;pos++) {
             glActiveTexture(GL_TEXTURE0+textureUnits[pos]);
-            for(int i=0;i<textureTargets.length;i++) glBindTexture(textureTargets[i],textures[pos][i]);
-            if(hasSamplers) glBindSampler(textureUnits[pos],samplers[pos]);
-            spend(1+textureTargets.length+(hasSamplers?1:0));
+            int offset = pos * textureTargets.length;
+            for(int i=0;i<textureTargets.length;i++) glBindTexture(textureTargets[i],textures[offset + i]);
+            if(restorePerUnitSampler) glBindSampler(textureUnits[pos],samplers[pos]);
+            spend(1+textureTargets.length+(restorePerUnitSampler?1:0));
+        }
+        if (restoreSamplersInBatch) {
+            GL44C.glBindSamplers(0, samplers);
+            spend(1);
         }
         glActiveTexture(activeTexture);spend(1);
-        closed=true;stack.pop();if(stack.isEmpty()) SCOPES.remove();
+        closed=true;
+        stack.pop(); // Keep the empty deque for the next pass on this thread.
         restoreCalls=calls;calls=0;
         lastRestoreCalls=restoreCalls;TOTAL_RESTORE_CALLS.addAndGet(restoreCalls);
         if(logCalls) System.out.println("[AtomLib] GlStateScope restore slim="+slim+" calls="+restoreCalls);
@@ -655,9 +678,10 @@ public final class GlStateScope implements AutoCloseable {
             // restore puts them back — a real leak is reported, not hidden.
             for(int unit:unwatchedUnits) {
                 glActiveTexture(GL_TEXTURE0+unit);
+                int offset = unit * textureBindingNames.length;
                 for(int i=0;i<textureBindingNames.length;i++) {
                     int value=glGetInteger(textureBindingNames[i]);
-                    if(value!=textures[unit][i]) bad.append("texture[").append(unit).append("][").append(i).append("]=").append(value).append(' ');
+                    if(value!=textures[offset + i]) bad.append("texture[").append(unit).append("][").append(i).append("]=").append(value).append(' ');
                 }
                 if(hasSamplers) {
                     int value=glGetIntegeri(GL_SAMPLER_BINDING,unit);

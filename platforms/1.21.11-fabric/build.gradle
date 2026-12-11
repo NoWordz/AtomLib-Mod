@@ -49,3 +49,27 @@ tasks.register('runRenderProbe', net.fabricmc.loom.task.prod.ClientProductionRun
     runDir = layout.buildDirectory.dir('render-probe-run')
     programArgs.addAll('--width', '640', '--height', '360', '--disableMultiplayer')
 }
+
+tasks.register('runSkijaGlExperiment', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    def consumer = providers.gradleProperty('atomlibGlExperimentConsumer')
+    def library = providers.gradleProperty('atomlibGlExperimentLibrary')
+    def run = providers.gradleProperty('atomlibGlExperimentRun')
+    // Loom seeds this task with remapJar. Keep exactly the requested AtomLib distribution.
+    mods.setFrom(consumer.map { file(it) }, library.map { file(it) }, remappedRenderProbe, renderProbeFabricApi)
+    runDir = layout.dir(run.map { file(it) })
+    jvmArgs.addAll('-Xmx4G', '-Xlog:library=info:file=native-load.log', '-Datomlib.skija.glExperimentProbe=true',
+            "-Datomlib.skija.useMinecraftGl=${providers.systemProperty('atomlib.skija.useMinecraftGl').getOrElse('false')}")
+    programArgs.addAll('--width', '1280', '--height', '720', '--username', 'AtomLibProbe', '--disableMultiplayer')
+}
+
+tasks.register('writeSkijaContextBenchmarkClasspath') {
+    dependsOn tasks.named('hiddenGlTestClasses')
+    inputs.files(sourceSets.hiddenGlTest.runtimeClasspath)
+    def output = layout.buildDirectory.file('skija-context-benchmark/classpath.txt')
+    outputs.file(output)
+    doLast {
+        def target = output.get().asFile
+        target.parentFile.mkdirs()
+        target.setText(sourceSets.hiddenGlTest.runtimeClasspath.asPath, 'UTF-8')
+    }
+}

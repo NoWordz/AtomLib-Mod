@@ -11,11 +11,28 @@ ext.atomlibDescription = identity.getProperty('atomlib_description')
 def platformMatrix = new JsonSlurper().parse(new File(atomlibRepoRoot, 'versions/targets.json'))
 ext.atomlibTarget = platformMatrix.targets[atomlibTargetKey]
 if (atomlibTarget == null) throw new GradleException("Unknown target ${atomlibTargetKey}")
+def skijaExperimentRepo = providers.gradleProperty('atomlibSkijaExperimentRepo').orNull?.trim()
+ext.atomlibSkijaExperiment = skijaExperimentRepo as boolean
+def skijaExperimentVersion = "${locked.skija}-mcgl"
+def skijaExperimentModules = ['skija-shared', 'skija-windows-x64']
+ext.atomlibSkijaVersion = { String name ->
+    skijaExperimentRepo && name in skijaExperimentModules ? skijaExperimentVersion : locked.skija
+}
 allprojects {
     group = 'com.atom.lib'
     version = identity.getProperty('atomlib_version')
     repositories {
         mavenCentral()
+        if (skijaExperimentRepo) {
+            exclusiveContent {
+                forRepository {
+                    maven { name = 'AtomLibSkijaExperiment'; url = rootProject.file(skijaExperimentRepo).toURI() }
+                }
+                filter {
+                    skijaExperimentModules.each { includeVersion('io.github.humbleui', it, skijaExperimentVersion) }
+                }
+            }
+        }
         // MDG adds loader repositories. Do not query them for Maven Central
         // libraries (a stalled HEAD otherwise hides an available Yoga release).
         exclusiveContent {
@@ -27,16 +44,21 @@ allprojects {
                 } else {
                     includeGroup 'org.lwjgl'
                 }
-                includeGroup 'io.github.humbleui'
+                if (skijaExperimentRepo) {
+                    def upstream = "(?!${java.util.regex.Pattern.quote(skijaExperimentVersion)}\$).*"
+                    includeVersionByRegex('io[.]github[.]humbleui', '.*', upstream)
+                } else {
+                    includeGroup 'io.github.humbleui'
+                }
             }
         }
     }
 }
 
 ext.atomlibEmbedded = [
-    [group: 'io.github.humbleui', name: 'skija-shared', version: locked.skija, api: true],
+    [group: 'io.github.humbleui', name: 'skija-shared', version: atomlibSkijaVersion('skija-shared'), api: true],
     [group: 'io.github.humbleui', name: 'types', version: locked.types, api: true],
-    [group: 'io.github.humbleui', name: 'skija-windows-x64', version: locked.skija],
+    [group: 'io.github.humbleui', name: 'skija-windows-x64', version: atomlibSkijaVersion('skija-windows-x64')],
     [group: 'io.github.humbleui', name: 'skija-windows-arm64', version: locked.skija],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, api: true],
     [group: 'org.lwjgl', name: 'lwjgl-yoga', version: atomlibTarget.yoga, classifier: 'natives-windows'],
