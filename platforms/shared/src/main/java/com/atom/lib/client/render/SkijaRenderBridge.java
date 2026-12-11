@@ -2,6 +2,7 @@
 package com.atom.lib.client.render;
 
 import com.atom.lib.RuntimeHandle;
+import com.atom.lib.natives.ClientNatives;
 import com.atom.lib.render.CustomPainter;
 import com.atom.lib.render.RenderSession;
 import io.github.humbleui.skija.BackendRenderTarget;
@@ -71,6 +72,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
     private final Thread thread = Thread.currentThread();
     private final Object textureOwnerIdentity = new Object();
     private DirectContext context;
+    private boolean minecraftGlContext;
     private GLCapabilities capabilities;
     private long window;
     private BackendRenderTarget backend;
@@ -400,9 +402,19 @@ public final class SkijaRenderBridge implements AutoCloseable {
             OWNERS.put(now,this);
         }
         try {
-            context = USE_MINECRAFT_GL
-                    ? SkijaGlEntrypoints.makeContext(currentCapabilities, glResolver)
-                    : DirectContext.makeGL();
+            if (USE_MINECRAFT_GL) {
+                try {
+                    context = SkijaGlEntrypoints.makeContext(currentCapabilities, glResolver);
+                    minecraftGlContext = true;
+                } catch (IllegalStateException failure) {
+                    if (!missingHostResolver(failure)) throw failure;
+                    System.getLogger("AtomLib").log(System.Logger.Level.WARNING,
+                            "The launcher supplied a Skija native without the LWJGL resolver; using its default OpenGL interface");
+                    context = DirectContext.makeGL();
+                }
+            } else {
+                context = DirectContext.makeGL();
+            }
             window = now;
             capabilities = currentCapabilities;
         } catch(RuntimeException | Error e) {
@@ -412,12 +424,21 @@ public final class SkijaRenderBridge implements AutoCloseable {
             }
             throw e;
         }
-        if (USE_MINECRAFT_GL) {
+        if (minecraftGlContext) {
             System.getLogger("AtomLib").log(System.Logger.Level.INFO,
                     "Created Skija Minecraft GL context via LWJGL (window={0}, renderer={1}, vendor={2}, version={3})",
                     Long.toHexString(window), glGetString(GL_RENDERER), glGetString(GL_VENDOR), glGetString(GL_VERSION));
         }
     }
+    private static boolean missingHostResolver(IllegalStateException failure) {
+        if (!ClientNatives.usesHostSkija() || !(failure.getCause() instanceof UnsatisfiedLinkError missing)) {
+            return false;
+        }
+        String symbol = String.valueOf(missing.getMessage());
+        return symbol.contains("DirectContext._nMakeGLWithResolver")
+                || symbol.contains("DirectContext._nMakeGLWithWindowsModule");
+    }
+
     private static boolean sameTarget(FramebufferTarget a,FramebufferTarget b) {
         return b!=null && a.identity()==b.identity() && a.framebuffer()==b.framebuffer() && a.colorTexture()==b.colorTexture() && a.width()==b.width() && a.height()==b.height();
     }
@@ -477,7 +498,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
                         context=null;closed=true;
                         synchronized(OWNERS) { OWNERS.remove(window,this); }
                     }
-                    if (USE_MINECRAFT_GL) {
+                    if (minecraftGlContext) {
                         System.getLogger("AtomLib").log(System.Logger.Level.INFO,
                                 "Closed Skija Minecraft GL context (window={0})", Long.toHexString(window));
                     }

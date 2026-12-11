@@ -22,6 +22,7 @@ public final class ClientNatives {
     private static final System.Logger LOGGER = System.getLogger("AtomLib");
     private static final String SKIJA_DIRECTORY_PROPERTY = "skija.library.path";
     private static Client client;
+    private static volatile boolean hostSkija;
     private static volatile Status status = new Status(State.NOT_STARTED, "", "", null);
 
     private ClientNatives() {}
@@ -38,6 +39,7 @@ public final class ClientNatives {
                 if (System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null && !hasHostSkija()) {
                     System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
                 }
+                hostSkija = hasHostSkija();
                 status = new Status(State.AVAILABLE, platform.id(), "", null);
                 return;
             }
@@ -48,6 +50,9 @@ public final class ClientNatives {
     }
 
     public static Status status() { return status; }
+
+    /** Whether native preparation left Skija loading to a launcher or another host. */
+    public static boolean usesHostSkija() { return hostSkija; }
 
     public static synchronized void reportLoadFailure(LinkageError failure) {
         if (status.state() == State.AVAILABLE) failed(status.platform(), failure, false);
@@ -101,6 +106,7 @@ public final class ClientNatives {
             Source source = selection == null ? Source.valueOf(
                     System.getProperty("atomlib.natives.source", "auto").strip().toUpperCase(Locale.ROOT)) : selection;
             boolean skijaProvided = hasHostSkija();
+            hostSkija = skijaProvided;
             boolean yogaProvided = configuration.hostYoga().getAsBoolean();
             var experimentalSkija = !skijaProvided && Boolean.getBoolean("atomlib.skija.useMinecraftGl")
                     ? NativeManifest.bundledExperimentalSkija(platform) : null;
