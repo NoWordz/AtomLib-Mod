@@ -19,7 +19,7 @@ if not defined VS_ROOT (
 )
 call "%VS_ROOT%\VC\Auxiliary\Build\vcvarsall.bat" %VCVARS_ARCH%
 if errorlevel 1 exit /b 1
-clang-cl --version || exit /b 1
+"%SKIJA_CLANG_CL%" --version || exit /b 1
 echo MSVC toolset: %VCToolsVersion%, Windows SDK: %WindowsSDKVersion%, target: %VSCMD_ARG_TGT_ARCH%
 set "MSVC_LINKER=%VCToolsInstallDir%bin\Hostx64\x64\link.exe"
 
@@ -29,7 +29,7 @@ set "NATIVE_DIR=%RUNNER_TEMP%\native"
 if /i "%ABI%"=="arm64" (
     rem Keep a host x64 toolchain and link ARM64 objects against the ARM64 CRT and SDK.
     cmake -G Ninja -S "%SKIJA_SOURCE%" -B "%NATIVE_DIR%" ^
-        -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang-cl "-DCMAKE_LINKER=%MSVC_LINKER%" ^
+        -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_COMPILER=%SKIJA_CLANG_CL%" "-DCMAKE_LINKER=%MSVC_LINKER%" ^
         -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=ARM64 ^
         -DCMAKE_TRY_COMPILE_CONFIGURATION=Release -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY ^
         -DCMAKE_CXX_COMPILER_TARGET=aarch64-pc-windows-msvc ^
@@ -38,7 +38,7 @@ if /i "%ABI%"=="arm64" (
         "-DSKIA_DIR=%SKIA_DIR%" -DSKIA_ARCH=arm64
 ) else (
     cmake -G Ninja -S "%SKIJA_SOURCE%" -B "%NATIVE_DIR%" ^
-        -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang-cl "-DCMAKE_LINKER=%MSVC_LINKER%" ^
+        -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_COMPILER=%SKIJA_CLANG_CL%" "-DCMAKE_LINKER=%MSVC_LINKER%" ^
         "-DSKIA_DIR=%SKIA_DIR%" -DSKIA_ARCH=x64
 )
 if errorlevel 1 exit /b 1

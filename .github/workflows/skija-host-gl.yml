@@ -103,6 +103,21 @@ jobs:
           $component = if ($env:ABI -eq 'arm64') { 'Microsoft.VisualStudio.Component.VC.Tools.ARM64' } else { 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
           $env:VS_ROOT = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires $component -property installationPath
           if ($LASTEXITCODE -ne 0 -or !$env:VS_ROOT) { throw "Visual Studio 2026 C++ toolset unavailable for $env:ABI" }
+          # The current MSVC STL requires Clang 22; the runner's global LLVM is older.
+          $llvmName = 'clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz'
+          $llvmArchive = Join-Path $env:RUNNER_TEMP $llvmName
+          $llvmDir = Join-Path $env:RUNNER_TEMP 'skija-llvm'
+          $llvmUrl = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/$llvmName"
+          curl.exe --fail --location --retry 3 --output $llvmArchive $llvmUrl
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $llvmArchive).Hash -ne 'd96c2cc1736f4eb7fa43cb9bbdf56d93551a9ae0a9aadb9c99c3c3b2b712a234') {
+            throw 'LLVM 22.1.8 archive SHA-256 mismatch'
+          }
+          New-Item -ItemType Directory -Path $llvmDir | Out-Null
+          tar.exe -xf $llvmArchive -C $llvmDir --strip-components 1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:SKIJA_CLANG_CL = Join-Path $llvmDir 'bin/clang-cl.exe'
+          if (!(Test-Path -LiteralPath $env:SKIJA_CLANG_CL -PathType Leaf)) { throw 'Pinned clang-cl is missing from the archive' }
           Expand-Archive -LiteralPath "$env:RUNNER_TEMP/skia.zip" -DestinationPath "$env:RUNNER_TEMP/skia"
           & "$env:GITHUB_WORKSPACE/tools/skija-minecraft-gl/build-windows.cmd"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

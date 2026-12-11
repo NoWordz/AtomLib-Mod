@@ -15,10 +15,13 @@ def verify(project, target, jar, repo=None, *, skija='0.143.18'):
     errors = []
     declared = report['declared']
     allowed_groups = {'com.atom.lib'}
+    remapped_skija_group = None
     if config['loader'] == 'fabric':
         # Loom 1.7.4 rewrites coordinates for the pinned Yarn mapping namespace.
         # Match that actual identity, not arbitrary suffixes or source projects.
-        allowed_groups.add('net_fabricmc_yarn_1_21_1_1_21_1_build_3_v2.com.atom.lib')
+        remapped_prefix = 'net_fabricmc_yarn_1_21_1_1_21_1_build_3_v2.'
+        allowed_groups.add(remapped_prefix + 'com.atom.lib')
+        remapped_skija_group = remapped_prefix + 'io.github.humbleui'
     if len(declared) != 1 or declared[0]['group'] != 'com.atom.lib' or declared[0]['name'] != 'atomlib-'+target:
         errors.append(f'consumer must declare only one AtomLib coordinate, got {declared}')
     for name, deps in report['configurations'].items():
@@ -27,7 +30,10 @@ def verify(project, target, jar, repo=None, *, skija='0.143.18'):
             errors.append(f'{name}: merged module missing or leaked project modules: {ours}')
         wanted = [('io.github.humbleui','skija-shared',skija),('io.github.humbleui','types','0.2.0'),('org.lwjgl','lwjgl-yoga',config['yoga'])]
         for group, artifact, version in wanted:
-            found = [d for d in deps if d['group'] == group and d['name'] == artifact and not d.get('classifier')]
+            groups = {group}
+            if artifact == 'skija-shared' and skija.endswith('-mcgl') and remapped_skija_group:
+                groups.add(remapped_skija_group)
+            found = [d for d in deps if d['group'] in groups and d['name'] == artifact and not d.get('classifier')]
             if len(found) != 1 or found[0]['version'] != version:
                 errors.append(f'{name}: missing/wrong transitive API {artifact}: {found}')
         if name == 'runtimeClasspath':
