@@ -1,0 +1,12 @@
+{
+  "key.categories.atomlibstarter": "Orbit",
+  "key.atomlibstarter.open": "Open orbit viewer",
+  "atomlibstarter.title": "Orbital Flight",
+  "atomlibstarter.satellite": "Satellite 01",
+  "atomlibstarter.pause": "Pause",
+  "atomlibstarter.resume": "Resume",
+  "atomlibstarter.space": "Space",
+  "atomlibstarter.close": "Esc   Close",
+  "atomlibstarter.preparing": "AtomLib is preparing. Press the open key again when ready.",
+  "atomlibstarter.unavailable": "AtomLib unavailable (%s)"
+}

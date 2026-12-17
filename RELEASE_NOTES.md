@@ -1,5 +1,23 @@
 # Release Notes
 
+## v0.11.0
+
+- 开发期性能面板可分项查看缓存、重画、纹理借用和合成。八端独立模板演示持续动画，示例按键仅随模板提供。
+- 新页面可以复用未变化的区域，同时保留模组自己的绘制方式。开发者可在构建前查看接入指南。
+- 模组可通过共享渲染桥使用独立离屏目标，并在 GPU 上复用不变的界面内容。
+- 支持在 Skija 画布或局部 GLSL 合成中使用缓存图层。已有模组可继续使用原绘制接口。
+- 开发者可以在启动前检查共享桥接入，并按宿主查看绘制耗时。控件族群新增滑块和分段选择。
+- 新增宿主独立的 UI 与动效族群、响应式布局、材质原语和按输入复用的前景缓存。
+
+----
+
+- The offline development panel breaks down cache preparation, redraw, texture borrowing and composition. Optional starters for all eight targets demonstrate continuous motion and own their demo key.
+- Pages can reuse unchanged regions alongside custom drawing. Developers can read the integration guide before building.
+- Mods can share the rendering bridge, draw to separate offscreen targets and reuse unchanged interface content on the GPU.
+- Cached layers support both Skija drawing and local GLSL composition. Existing mods can keep using the previous drawing API.
+- Developers can check bridge usage before launch and inspect drawing time by host. Control families now support sliders and segmented choices.
+- Added host-scoped UI and motion families, responsive layouts, surface materials and foreground caching by input value.
+
 ## v0.10.0-hotfix
 
 - 修复 AtomLib 与 AtomSound 等使用 Skija 0.143.18 的模组同装时的启动冲突。

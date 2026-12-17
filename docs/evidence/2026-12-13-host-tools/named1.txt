@@ -1,0 +1,5 @@
+GL wall ms per pass (p50/p95) and sums. Includes cold and failed passes. Painter includes nested library work. caller~ is a stack hint. No GPU timings.
+atomlib_example_a#3e438513 main passes=166 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=166 submitAttempts=166 p50=0.997 p95=2.057 total=190.950 painter=64.325 state=88.083 rebuild=0.000 submit=35.468
+atomlib_example_a#5af2021f main passes=293 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=293 submitAttempts=293 p50=1.515 p95=4.113 total=777.288 painter=302.174 state=366.957 rebuild=0.000 submit=92.979
+atomlib_example_a#640677e4 main passes=155 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=155 submitAttempts=155 p50=1.154 p95=1.913 total=202.952 painter=78.262 state=82.700 rebuild=0.000 submit=36.973
+legacy#0 legacy caller~com.atom.chat.AtomChatClient.warmupGl passes=1 failed=0 contextAttempts=1 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=128.655 p95=128.655 total=128.655 painter=0.013 state=22.819 rebuild=64.052 submit=0.094

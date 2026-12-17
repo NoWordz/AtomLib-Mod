@@ -1,0 +1,29 @@
+{
+  "bezier": {
+    "exit": 1,
+    "diagnosis": "Invalid bezier"
+  },
+  "time": {
+    "exit": 1,
+    "diagnosis": "increasing nonnegative"
+  },
+  "origin": {
+    "exit": 1,
+    "diagnosis": "Expected toggleBox"
+  },
+  "stack": {
+    "exit": 1,
+    "diagnosis": "Unmatched gallery"
+  },
+  "stops": {
+    "exit": 1,
+    "diagnosis": "Invalid edgeStops"
+  },
+  "wrong-op": {
+    "exit": 1,
+    "diagnosis": "Unknown op screenshot"
+  },
+  "repeat": {
+    "identical_files": 68
+  }
+}

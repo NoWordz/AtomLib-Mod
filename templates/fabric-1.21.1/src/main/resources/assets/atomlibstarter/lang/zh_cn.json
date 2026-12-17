@@ -1,0 +1,12 @@
+{
+  "key.categories.atomlibstarter": "轨道观测",
+  "key.atomlibstarter.open": "打开轨道观测",
+  "atomlibstarter.title": "环星飞行",
+  "atomlibstarter.satellite": "卫星 01",
+  "atomlibstarter.pause": "暂停",
+  "atomlibstarter.resume": "继续",
+  "atomlibstarter.space": "空格",
+  "atomlibstarter.close": "Esc   关闭",
+  "atomlibstarter.preparing": "AtomLib 正在准备，请稍后再按打开键。",
+  "atomlibstarter.unavailable": "AtomLib 不可用（%s）"
+}

@@ -1,0 +1,9 @@
+settled [] 渲染性能 4
+耗时中位数0.114 ms按单次事件统计第 95 百分位0.299 ms峰值 44.918 ms动态回调3,776 绘制耗时 145.363 ms失败事件0 准备与呈现分别计次 宿主回调范围184.345 ms34.3%AtomLib 布局与几何25.373 ms4.7%缓存准备82.345 ms15.3%图层重画与提交22.187 ms4.1%借用纹理89.344 ms16.6%区域合成与回退82.700 ms15.4%未归属51.463 ms9.6%
+width 375
+settled-en [] Render performance 4
+Median time0.114 msPer event95th percentile0.299 msPeak 44.918 msDynamic callbacks3,776 Painting 145.363 msFailed events0 Prepare and draw counted separately Host callback scope184.345 ms34.3%AtomLib layout and geometry25.373 ms4.7%Cache preparation82.345 ms15.3%Layer redraw and submit22.187 ms4.1%Texture borrowing89.344 ms16.6%Composition and fallback82.700 ms15.4%Unassigned51.463 ms9.6%
+width 375
+old [] 渲染性能 4
+耗时中位数0.072 ms按单次事件统计第 95 百分位0.178 ms峰值 88.734 ms动态回调2,430 绘制耗时 59.266 ms失败事件0 准备与呈现分别计次 宿主回调范围79.442 ms26.9%AtomLib 布局与几何9.475 ms3.2%未归属206.310 ms69.9%
+width 375

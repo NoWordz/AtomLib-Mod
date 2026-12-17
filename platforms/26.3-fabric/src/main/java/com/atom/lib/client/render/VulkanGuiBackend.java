@@ -36,7 +36,7 @@ import org.lwjgl.vulkan.VkImageMemoryBarrier;
 import static org.lwjgl.vulkan.VK12.*;
 
 /** Shared-queue Skija rendering between Minecraft GUI draw ranges. */
-final class VulkanGuiBackend implements AutoCloseable {
+final class VulkanGuiBackend implements AutoCloseable, VulkanLayerDevice {
     private static final int COPY_AND_SAMPLE = GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_COPY_DST
             | GpuTexture.USAGE_TEXTURE_BINDING;
     private static final int OUTPUT = COPY_AND_SAMPLE | GpuTexture.USAGE_RENDER_ATTACHMENT;
@@ -87,7 +87,7 @@ final class VulkanGuiBackend implements AutoCloseable {
         return hostWorkRevision;
     }
 
-    void beforeHostWork() {
+    @Override public void beforeHostWork() {
         assertIdle();
         if (batch != null) batch.finish();
         hostWorkRevision++;
@@ -194,10 +194,36 @@ final class VulkanGuiBackend implements AutoCloseable {
         }
     }
 
-    Surface newSurface(int width, int height) {
-        return Objects.requireNonNull(Surface.makeRenderTarget(context, false,
+    @Override public void checkLayerDevice() {
+        requireKnownOwnership();
+        if (closed || batchUnavailable || RenderSystem.tryGetDevice() != device)
+            throw new IllegalStateException("Vulkan layer device lost");
+    }
+
+    @Override public DirectContext layerContext() {
+        checkLayerDevice();
+        return context;
+    }
+
+    @Override public void paintLayer(Surface surface, java.util.function.Consumer<io.github.humbleui.skija.Canvas> painter) {
+        assertIdle();
+        // Private surface on this queue. Never publish from a GUI painter or a detached recording.
+        paint(surface, (canvas, frame) -> {
+            canvas.clear(0);
+            painter.accept(canvas);
+        });
+        context.flush(surface);
+        if (!context.submit(false)) throw new IllegalStateException("Vulkan layer submission failed");
+    }
+
+    @Override public Surface allocateLayerSurface(int width, int height) {
+        return Surface.makeRenderTarget(context, false,
                 new ImageInfo(width, height, ColorType.RGBA_8888, ColorAlphaType.PREMUL),
-                1, SurfaceOrigin.TOP_LEFT, null), "Skija Vulkan render target unavailable");
+                1, SurfaceOrigin.TOP_LEFT, null);
+    }
+
+    Surface newSurface(int width, int height) {
+        return Objects.requireNonNull(allocateLayerSurface(width, height), "Skija Vulkan render target unavailable");
     }
 
     <T> T withContext(Function<DirectContext, T> action) {
@@ -220,15 +246,19 @@ final class VulkanGuiBackend implements AutoCloseable {
 
     private void paint(Surface surface, BorrowedFramePainter painter) {
         var frame = new BorrowedFrame(context, null, surface, () -> !closed && RenderSystem.getDevice() == device);
+        frame.setDestination(0, surface == recording);
         var canvas = surface.getCanvas();
         int saves = canvas.getSaveCount();
-        canvas.save();
+        SkijaRenderBridge.enterDevicePass();
         painting = true;
         try {
+            canvas.save();
             painter.paint(canvas, frame);
+            if (canvas.getSaveCount() <= saves) throw new IllegalStateException("Painter over-restored Canvas");
         } finally {
             frame.invalidate();
             painting = false;
+            SkijaRenderBridge.exitDevicePass();
             canvas.restoreToCount(saves);
         }
     }

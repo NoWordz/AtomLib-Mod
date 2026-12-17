@@ -1,5 +1,9 @@
 # Getting started
 
+[Choose your rendering path](choosing-atomlib-en.md) · [Standard page and regional redraw](page-pipeline-en.md) · Run `./gradlew atomlibRenderGuide -PatomlibGuideLanguage=en` after applying RenderCheckPlugin.
+
+**0.11.0 candidate** — [Check host bytecode before runClient](render-check-en.md). Use the matching candidate Maven input for the checker. The older released inputs below do not include this plugin.
+
 Download the JAR that matches your Minecraft version and loader. Add it to the host's `mods/` folder. [Compatibility and installation](../../README_EN.md#compatibility) · [Releases](https://github.com/NoWordz/AtomLib-Mod/releases)
 
 For development, use the matching local Maven archive:
@@ -66,10 +70,18 @@ node's children or measurement callback updates only the affected native
 subtree. `PresentationFrame` is immutable and supplies border, content and hit
 rectangles plus clipping for painting and hit testing.
 
-For Minecraft rendering, call `MinecraftRenderBridge.get()` from the render
-thread. Flush pending `GuiGraphics`/`DrawContext` work before `drawFrame`, and
-run vanilla content in `vanillaPass` between Skija passes. In CPU previews use
-`RenderSession` and `Surface.makeRasterN32Premul` directly.
+For 0.11.0 use the matching 0.11.0 Maven input or local build. The older
+archives above predate this API. Open a [render host](gpu-layers.md) on the
+render thread through `MinecraftRenderBridge.openHost(modId, maxLayerBytes)`.
+Close your lease when the feature ends. Never create a second SkijaRenderBridge
+on the game context or close the shared Minecraft bridge. Keep offscreen
+targets and content revisions local to the feature.
+
+On 1.20.1 and 1.21.1, flush pending vanilla batches before drawing to the main
+target. On newer GUI pipelines reserve a GuiTextureLayer at the correct
+stratum. Existing `MinecraftRenderBridge.get()` callers remain supported.
+Keep raw GL outside Skija callbacks. For CPU previews use `RenderSession`
+and `Surface.makeRasterN32Premul` directly.
 
 The two integration examples in `examples/a` and `examples/b` show the two
 supported paths. Example A uses the optional design package (`UiTokens`,

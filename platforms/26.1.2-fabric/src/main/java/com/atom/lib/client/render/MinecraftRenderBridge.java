@@ -22,6 +22,8 @@ public final class MinecraftRenderBridge implements AutoCloseable {
     public static void invalidateIfOpen(){RenderSystem.assertOnRenderThread();if(instance!=null)instance.invalidate();}
     private MinecraftItemIcons itemIcons;
     private BackdropRenderer backdrop;
+    // Per-screen counters can restart or interleave. Every convenience capture gets a device-local sequence.
+    private long backdropSequence;
 
     public MinecraftItemIcons itemIcons() {
         RenderSystem.assertOnRenderThread();
@@ -39,12 +41,23 @@ public final class MinecraftRenderBridge implements AutoCloseable {
         float x=(float)Math.floor(bounds.x()*pixelsPerUnit),y=(float)Math.floor(bounds.y()*pixelsPerUnit);
         var physical=new Rect(x,y,(float)Math.ceil(bounds.right()*pixelsPerUnit)-x,(float)Math.ceil(bounds.bottom()*pixelsPerUnit)-y);
         var scaled=new BackdropStyle(style.blurRadius()*pixelsPerUnit,style.cornerRadius()*pixelsPerUnit,style.opacity(),style.fallbackColor());
-        var target=target();return backdrop().render(target,target,physical,scaled,frameId,maxLuminance);
+        var target=target();return backdrop().render(target,target,physical,scaled,++backdropSequence,maxLuminance);
     }
     /** Explicit source and destination supports a host's own HUD/cache stage. */
-    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId);}
-    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId,float maxLuminance){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId,maxLuminance);}
+    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,++backdropSequence);}
+    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId,float maxLuminance){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,++backdropSequence,maxLuminance);}
     private MinecraftRenderBridge() { }
+
+    /** Share the platform device. Close only the returned lease when the screen or client feature ends. */
+    public static RenderHost openHost(String modId, long maxLayerBytes) {
+        var owner = get();
+        com.atom.lib.client.render.item.MinecraftItemIcons.ensureReloadHook();
+        return owner.bridge.openHost(modId, maxLayerBytes, MinecraftRenderBridge::capabilities, null);
+    }
+
+    private static RenderCapabilities capabilities() {
+        return GlContext.current() == 0 ? RenderCapabilities.NONE : RenderCapabilities.GUI_GL;
+    }
 
     public static MinecraftRenderBridge get() {
         RenderSystem.assertOnRenderThread();
@@ -124,7 +137,8 @@ public final class MinecraftRenderBridge implements AutoCloseable {
         itemIcons = null;
         try {
             try {
-                if (icons != null) icons.close();
+                try { bridge.closeHosts(); }
+                finally { if (icons != null) icons.close(); }
             } finally {
                 closeBackdropAndBridge();
             }

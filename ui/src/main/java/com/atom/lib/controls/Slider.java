@@ -25,9 +25,16 @@ public final class Slider extends Control {
         else if(active&&!next.enabled())terminate(CancelReason.DISABLED);
         if(!active&&!wasActive)preview=next.value();
     }
-    @Override public LayoutNode node(LayoutStyle style){return context.skin().sliderNode(id(),model,valueText(),style,context.text(),presentation());}
+    @Override public LayoutNode node(LayoutStyle style) {
+        if (family != null) return family.sliderNode(id(), style, model, valueText());
+        return context.skin().sliderNode(id(),model,valueText(),style,context.text(),presentation());
+    }
     private String valueText(){return Objects.requireNonNull(format.apply(preview),"Null slider value text");}
-    Set<NodeId> slots(){return Set.of(id(),slot("title"),slot("body"),slot("value"),slot("track"));}
+    Set<NodeId> slots() {
+        if (family != null) return Set.of(id(), slot("header"), slot("labels"), slot("title"),
+                slot("body"), slot("value"), slot("track"));
+        return Set.of(id(),slot("title"),slot("body"),slot("value"),slot("track"));
+    }
     private NodeId slot(String role){return ControlSlots.slot(id(),role);}
     boolean enabled(){return model.enabled();}
     boolean interacting(){return active;}
@@ -71,5 +78,11 @@ public final class Slider extends Control {
         };publish(next);return true;
     }
     private boolean equal(float a,float b){return a==b||Math.abs((double)a-b)<=Math.min(Math.ulp(a),Math.ulp(b))*.25;}
-    void paint(Canvas canvas,PresentationFrame frame,ControlVisual visual){context.skin().paintSlider(canvas,frame,id(),model,preview,valueText(),visual,context.text(),presentation());}
+    void paint(Canvas canvas, PresentationFrame frame, ControlVisual visual) {
+        if (family != null) {
+            family.paintSlider(canvas, frame, this, visual, model, valueText());
+            return;
+        }
+        context.skin().paintSlider(canvas,frame,id(),model,preview,valueText(),visual,context.text(),presentation());
+    }
 }

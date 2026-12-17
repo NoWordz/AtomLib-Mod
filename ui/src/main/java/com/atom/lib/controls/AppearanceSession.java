@@ -2,6 +2,8 @@
 package com.atom.lib.controls;
 
 import com.atom.lib.design.atomchat.*;
+import com.atom.lib.design.DesignSystem;
+import com.atom.lib.design.HostDesign;
 import com.atom.lib.design.atomdefault.*;
 import com.atom.lib.geometry.*;
 import com.atom.lib.layout.*;
@@ -23,6 +25,8 @@ public final class AppearanceSession implements AutoCloseable {
     private float radius=20,tint=1;private boolean halfScreen,closed;
     private long revision=1,lastFrame=Long.MIN_VALUE,lastNow=Long.MIN_VALUE;
     private Frame active;
+    private HostDesign hostDesign=new HostDesign(DesignSystem.empty());
+    private HostDesign.Snapshot sampledDesign;
     private ThemeSnapshot sampledTheme;
     private MotionSpec sampledMotion;
     private Design.RippleSink feedback=(x,y,w,h,r,s)->{};
@@ -47,13 +51,53 @@ public final class AppearanceSession implements AutoCloseable {
     public void selectMotion(String id){requireOpen();if(!motions.containsKey(id))throw new IllegalArgumentException("Unknown motion: "+id);if(!motion.equals(id)){motion=id;revision++;}}
     public void geometry(float radius,boolean halfScreen,float tint){requireOpen();new ThemeSnapshot(revision,themes.get(theme),radius,halfScreen,tint);this.radius=radius;this.halfScreen=halfScreen;this.tint=tint;revision++;}
     public void feedback(Design.RippleSink sink){requireOpen();feedback=Objects.requireNonNull(sink);}
+    /** Share an explicit design scope across windows of one host. Already sampled frames remain unchanged. */
+    public void design(HostDesign design){requireOpen();hostDesign=Objects.requireNonNull(design);}
+    DesignSystem frameDesign(){
+        requireOpen();
+        // Opening a modal may validate its slots between frames.
+        return (active==null ? hostDesign.snapshot() : active.design()).system();
+    }
+    /** A family action uses the normal ActionButton focus, capture and activation transaction. */
+    public ActionButton action(String family,String role,NodeId id,ActionModel model,Runnable action){
+        requireOpen();
+        ActionButton.checkFamilyModel(Objects.requireNonNull(model));
+        var button=new ActionButton(id,context,model,action);
+        button.family=new FamilyBinding(this,family,role,FamilyBinding.Kind.ACTION,false);
+        return button;
+    }
+    public Toggle toggle(String family,String role,NodeId id,ToggleModel model,java.util.function.Consumer<Boolean> change){
+        requireOpen();
+        var toggle=new Toggle(id,context,model,change);
+        toggle.family=new FamilyBinding(this,family,role,FamilyBinding.Kind.TOGGLE,model.checked());
+        return toggle;
+    }
+    /** Family track geometry drives both pointer travel and painting. */
+    public Slider slider(String family, String role, NodeId id, SliderModel model,
+                         java.util.function.DoubleFunction<String> formatValue, SliderEvents events) {
+        requireOpen();
+        var slider = new Slider(id, context, model, formatValue, events);
+        slider.family = new FamilyBinding(this, family, role, FamilyBinding.Kind.SLIDER, false);
+        return slider;
+    }
+
+    /** Register the returned controls together, in option order, for a single row in Frame.render. */
+    public SegmentedChoice segmentedChoice(String family, String role, NodeId id, ChoiceModel model,
+                                           java.util.function.Consumer<String> change) {
+        requireOpen();
+        var choice = new SegmentedChoice(id, context, model, change);
+        for (var button : choice.controls())
+            button.family = new FamilyBinding(this, family, role, choice);
+        return choice;
+    }
+
     /** Independent preview; cancellation is just close(). The host explicitly applies a confirmed choice. */
-    public AppearanceSession preview(){requireOpen();var p=new AppearanceSession(context.text());p.themes.clear();p.themes.putAll(themes);p.motions.clear();p.motions.putAll(motions);p.theme=theme;p.motion=motion;p.radius=radius;p.halfScreen=halfScreen;p.tint=tint;return p;}
+    public AppearanceSession preview(){requireOpen();var p=new AppearanceSession(context.text());p.themes.clear();p.themes.putAll(themes);p.motions.clear();p.motions.putAll(motions);p.theme=theme;p.motion=motion;p.radius=radius;p.halfScreen=halfScreen;p.tint=tint;p.hostDesign=new HostDesign(hostDesign.snapshot().system());return p;}
     public Frame beginFrame(FrameTime time,Viewport viewport){
         requireOpen();Objects.requireNonNull(time);Objects.requireNonNull(viewport);
         if(active!=null)throw new IllegalStateException("Frame already open");
         if(time.frameId()<lastFrame||time.nowNanos()<lastNow)throw new IllegalArgumentException("Nonmonotonic frame");
-        if(time.frameId()!=lastFrame||sampledTheme==null){sampledTheme=new ThemeSnapshot(revision,themes.get(theme),radius,halfScreen,tint);sampledMotion=motions.get(motion);}
+        if(time.frameId()!=lastFrame||sampledTheme==null){sampledTheme=new ThemeSnapshot(revision,themes.get(theme),radius,halfScreen,tint);sampledMotion=motions.get(motion);sampledDesign=hostDesign.snapshot();}
         lastFrame=time.frameId();lastNow=time.nowNanos();
         var snapshot=sampledTheme;var policy=sampledMotion;
         skin.beginAppearance(snapshot,policy);
@@ -70,14 +114,51 @@ public final class AppearanceSession implements AutoCloseable {
         private boolean ended;
         private Frame(FrameTime time,Viewport viewport,ThemeSnapshot snapshot,MotionSpec policy,Design.RippleSink sink){this.time=time;this.viewport=viewport;this.snapshot=snapshot;this.policy=policy;this.sink=sink;}
         private void check(){requireOpen();if(ended||active!=this)throw new IllegalStateException("Frame ended");}
+        public HostDesign.Snapshot design(){check();return sampledDesign;}
+        /** Resolve this UI family's container against both viewport axes, then measure its children. */
+        public LayoutNode group(String family,NodeId id,List<LayoutNode> children){
+            var ui=design().system().family(family);
+            return new LayoutNode(id,ui.layout().resolve(viewport),children,null,0);
+        }
+        /** A convenience path for a single surface with already registered controls. */
+        public PresentationFrame render(Canvas canvas,String family,NodeId root,LayoutEngine engine){
+            check();
+            var system=design().system();
+            var ui=system.family(family);
+            var children = new ArrayList<LayoutNode>();
+            var controls = input.controls();
+            for (int i = 0; i < controls.size();) {
+                var control = controls.get(i);
+                var choice = control.family == null ? null : control.family.choice;
+                if (choice == null) {
+                    children.add(control.node(LayoutStyle.column()));
+                    i++;
+                } else {
+                    int end = i + choice.controls().size();
+                    if (end > controls.size() || !controls.subList(i, end).equals(choice.controls()))
+                        throw new IllegalArgumentException("Register all segmented options together in model order");
+                    children.add(choice.node(LayoutStyle.row()));
+                    i = end;
+                }
+            }
+            var tree=new LayoutTree(group(family,root,children));
+            var shown=PresentationFrame.create(tree,engine.layout(tree,viewport),viewport,Map.of(),new PresentationFrame.Offset(0,0));
+            var modal=input.modalFrame(viewport,time,policy.enabled());
+            if(modal!=null)shown=PresentationFrame.compose(List.of(shown,modal));
+            system.surface(ui.surface()).paint(canvas,shown.box(root).border());
+            return paintAndReturn(canvas,shown);
+        }
         public ThemeSnapshot theme(){check();return snapshot;}
         public MotionSpec motion(){check();return policy;}
         public FrameTime time(){check();return time;}
-        public void paint(Canvas canvas,PresentationFrame displayed){
+        public void paint(Canvas canvas,PresentationFrame displayed){paintAndReturn(canvas,displayed);}
+        private PresentationFrame paintAndReturn(Canvas canvas,PresentationFrame displayed){
             check();var factors=new HashMap<NodeId,Float>();
             for(var control:input.controls())if(displayed.contains(control.id())){var r=displayed.box(control.id()).border();float scale=policy.scale(control.hover,control.press,Math.max(r.width(),r.height()),2);if(scale!=1)factors.put(control.id(),scale);}
-            input.paint(canvas,displayed.feedback(factors),viewport,time,policy.enabled());
+            var shown=displayed.feedback(factors);
+            input.paint(canvas,shown,viewport,time,policy.enabled());
             ripples.paint(canvas,time,policy);
+            return shown;
         }
         public void card(Canvas canvas,Rect bounds,float radius,float hover){check();UiCards.drawCard(canvas,bounds.x(),bounds.y(),bounds.width(),bounds.height(),radius,hover,snapshot.controls(),sink);}
         /** Host supplies a real backdrop operation; false uses the readable solid fallback. */

@@ -1,0 +1,17 @@
+2026-12-13T15:52:38.208522800+08:00 JDK 21.0.8+9-LTS NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 3.3.0 NVIDIA 617.42 JNI=<repo>\build\html-native\final4\atomlib-skija-e9087d1d228a3b3fe63b6d38b4de3dd04395c2b716994ef0637708f88de9c169\skija.dll
+Dec 13, 2026 3:52:38 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=22ca63747c0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+settings-1187-off.png 767x420 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-1187-on.png 767x420 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-1440-off.png 768x420 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-1440-on.png 768x420 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-375-off.png 351x358 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-375-on.png 351x358 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-513-off.png 489x358 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-513-on.png 489x358 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-667-off.png 631x265 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-667-on.png 631x265 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-800-off.png 764x359 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+settings-800-on.png 764x359 ops=24 REDRAWN/REUSED compositeGl=DRAWN x2 RGBA identical
+Dec 13, 2026 3:52:38 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=22ca63747c0)

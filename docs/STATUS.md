@@ -1,8 +1,22 @@
 # AtomLib status
 
+## 2026-12-17 · 0.11.0 RC 验收准备
+
+当前主线进入候选验收，冻结新增功能。最近正式版本仍为 v0.10.0-hotfix（14c5c0a）。本次推送不发布版本。后续按[三阶段验收清单](superpowers/plans/2026-12-17-atomlib-011-rc.md)推进。
+
+- 已实现共享桥与宿主隔离、GPU 图层与局部重绘、设计族群、开发期诊断及[八端模板](../templates/README.md)。单装本体不增加快捷键或页面。
+- 12 月 17 日八端本地候选通过 470 项公共测试、1,291 项隐藏窗口 GL 测试，跳过 8 项可选微基准。单页模板动画页面中位耗时降低 12.9%。关闭录制时动画帧间隔中位数降低 9.3%，P99 增加 8.1%。首次分配未证实加速。[实机复核与限制](evidence/2026-12-17-layer-view/README.md) · [合批验证](evidence/2026-12-17-bridge-batch/README.md)
+- 尚待现役 AC、FF 复杂场景对照、八端游戏兼容性和最终发布审查。既有模板成绩不能外推至所有宿主。
+
+## 2026-12-11 · v0.10.0 跨平台 OpenGL 正式版
+
+- `main` 和 `v0.10.0` 发布提交为 `f3aea99`。在 Windows、Linux、macOS 和 Android 上，OpenGL 默认由 Minecraft 正在使用的 LWJGL 向 Skija 提供函数地址，无需 JVM 参数。Windows 双架构随原安装 JAR 分发，Linux、macOS 和 Android 通过原生库准备流程获取对应架构的文件。八个游戏与加载器安装包各约 28 MB。[GitHub 发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.10.0) · [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/all)
+- 构建 CI 20/20 通过，GitHub 发布工作流成功，CurseForge 八包均已公开。Windows x64 与 Linux x64 正式包通过离屏像素验证，Android x64 通过模拟器原生加载检查，26.2 和 26.3 成品通过离屏 Vulkan 像素验证。Windows 离屏测试的 OpenGL 上下文初始化中位数由 1.715 ms 降到 0.662 ms。Android 真机渲染和整合包稳态帧时间待验。[构建 CI](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48742500108) · [GitHub 发布](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48746108595) · [CurseForge 提交](https://github.com/NoWordz/AtomChat-Mod/actions/runs/48746832516)
+- 最新 Android 崩溃日志实际加载的是 AtomLib 0.9.0。Fabric 1.21.11 进入世界后在 Krypton Wrapper 的 `libng_gl4es.so+0x316f00` 崩溃，旧版 0.8.4 有同一偏移的崩溃记录。确切调用方待查，需保持同一渲染器用正式 v0.10.0 复测。本机八个 PCL2 实例仍使用先前部署的 Windows 实验包。[Fabric 1.21.11 正式包](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/10212575)
+
 ## 2026-12-10 · 0.9.0 界面动效与模态
 
-- `v0.9.0` 对应发布提交 `0bcd2d0`。GitHub 最新版提供八个安装 JAR、十二份桌面原生库离线 ZIP，以及 Maven 构建输入和校验文件。八个安装包与 Maven ZIP 内的对应主件逐一核对一致。 [GitHub 发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.9.0) · [Release](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48529459208)
+- `v0.9.0` 对应发布提交 `0bcd2d0`。该版在 GitHub 提供八个安装 JAR、十二份桌面原生库离线 ZIP，以及 Maven 构建输入和校验文件。八个安装包与 Maven ZIP 内的对应主件逐一核对一致。 [GitHub 发行页](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.9.0) · [Release](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48529459208)
 - CurseForge 项目 `1790947` 的八个正式版安装包均已公开，文件名、游戏版本、加载器和客户端标签已核对，匿名下载的 SHA-256 与 GitHub 安装包一致。 [CurseForge 文件](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/all) · [上传工作流](https://github.com/NoWordz/AtomChat-Mod/actions/runs/48532845787)
 - 开发者可以用 `MotionTimeline` 编排属性轨道，用 `MotionGroup` 协调多属性过渡，并让样式动画经 Yoga 重排。居中弹窗和右侧模态支持中途反开，退场期间拦截背景输入，实际移除后触发关闭回调。 [接入示例](wiki/sessions.md#motion-and-preview) · [双语版本日志](../CHANGELOG.md#v090)
 - Windows 本地 464 项测试、八端打包和独立消费者通过，GitHub Build 12 项全部通过，包含跨平台桌面原生库探针。本轮新增的界面动效尚未在 Minecraft 窗口内实测。 [GitHub Build](https://github.com/NoWordz/AtomLib-Mod/actions/runs/48529383208)

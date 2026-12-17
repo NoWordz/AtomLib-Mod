@@ -12,6 +12,27 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.lwjgl.opengl.GL33C.*;
 
 final class BackdropPerformanceTest extends HiddenGlFixture {
+    @Test void onlyTheSameCaptureAndRadiusCanReuseFilteredPixels() throws Exception {
+        var source=framebuffer(33,23);
+        var destination=framebuffer(33,23);
+        var all=new Rect(0,0,33,23);
+        var style=new BackdropStyle(4,0,1,0);
+        try(var renderer=new BackdropRenderer()) {
+            var ticket=renderer.capture(source,all,1);
+            var count=BackdropRenderer.class.getDeclaredField("filterPasses");
+            count.setAccessible(true);
+            assertTrue(renderer.draw(ticket,destination,new Rect(1,1,12,12),style).drawn());
+            assertTrue(renderer.draw(ticket,destination,new Rect(9,2,12,12),style).drawn());
+            assertEquals(4,count.getLong(renderer));
+            assertTrue(renderer.draw(ticket,destination,all,new BackdropStyle(6,0,1,0)).drawn());
+            assertEquals(8,count.getLong(renderer));
+            var next=renderer.capture(source,all,1);
+            assertThrows(IllegalStateException.class, () -> renderer.draw(ticket,destination,all,style));
+            assertTrue(renderer.draw(next,destination,all,style).drawn());
+            assertEquals(12,count.getLong(renderer));
+        }
+    }
+
     @Test void resizeKeepsObjectNamesWhileStorageHasExactRequestedDimensions() {
         try(var buffers=new BackdropBuffers()) {
             buffers.ensure(32,24);int[] textures=buffers.textures.clone(),fbos=buffers.fbos.clone();

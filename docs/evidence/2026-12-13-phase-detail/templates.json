@@ -1,0 +1,66 @@
+[
+  {
+    "target": "1.20.1-forge",
+    "zip": "atomlibstarter-1.20.1-forge.zip",
+    "zipSha256": "f75587ca5592fc5a97ddc62458d46dcfb4c933aa89280cc58fda5727cbddb970",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "47b6e6b3ca155a812d2a445d11e4b527db239d697e61a9290bc4cfd35ddf6711",
+    "check": "AtomLib render check: classes=8 entries=[PageRenderer.drawMain, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "1.21.11-fabric",
+    "zip": "atomlibstarter-1.21.11-fabric.zip",
+    "zipSha256": "8bca3a82a3053c7cb812411cc6ec607da1ced8c60490e0f68384c0f118c231c6",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "c21c1c42cfcefc229e2c10c53902bd3751fdce2f019981e8b53cad9b5f2151f0",
+    "check": "AtomLib render check: classes=8 entries=[GuiTextureLayer.<init>, GuiTextureLayer.draw, GuiTextureLayer.reserve, PageRenderer.drawInto, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "26.3-fabric",
+    "zip": "atomlibstarter-26.3-fabric.zip",
+    "zipSha256": "991660be26aca0c6fb9e220761b3993cccd3b1aa92cc16ab3945f3b6b8f98401",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "3a8e38873538f31785553abca441673f25c57086d219762a40d655b5d0d7d373",
+    "check": "AtomLib render check: classes=7 entries=[GuiTextureLayer.<init>, GuiTextureLayer.draw, GuiTextureLayer.reserve, PageRenderer.drawInto, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "1.21.1-neoforge",
+    "zip": "atomlibstarter-1.21.1-neoforge.zip",
+    "zipSha256": "8f13a5bb7a3fc26f0521019f69c59e486339ed5010b187c688a21b100b55c9ad",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "1056378ae049597bbe1604ca4623b248790221f4e4ff05bedfa4e151368f9bc3",
+    "check": "AtomLib render check: classes=8 entries=[PageRenderer.drawMain, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "26.1.2-fabric",
+    "zip": "atomlibstarter-26.1.2-fabric.zip",
+    "zipSha256": "b918964607a8b3fd1332b09bea0879c104e9543c9745fb8fa08376d0fb1204f9",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "8954285e9c11ba1ce982164b36defd00b9e8ec53f4d3b3afaf23fc2d0dbb39bd",
+    "check": "AtomLib render check: classes=7 entries=[GuiTextureLayer.<init>, GuiTextureLayer.draw, GuiTextureLayer.reserve, PageRenderer.drawInto, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "26.2-fabric",
+    "zip": "atomlibstarter-26.2-fabric.zip",
+    "zipSha256": "62f84d9543582e2d24299848d0875de37f698d9829014711829e31972c76249a",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "f767f401fb212367c88a503202b3cebbad8864c2cc8a57a5108e2855c0be9893",
+    "check": "AtomLib render check: classes=7 entries=[GuiTextureLayer.<init>, GuiTextureLayer.draw, GuiTextureLayer.reserve, PageRenderer.drawInto, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "1.20.1-fabric",
+    "zip": "atomlibstarter-1.20.1-fabric.zip",
+    "zipSha256": "e86343cc542d4f6a23d673e085edae0e3250fd9b622a4f4ae2805063fe5e350c",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "43152493849e37494591d63b54773203fa818d9d2b59bd56a28c590fca715ee1",
+    "check": "AtomLib render check: classes=7 entries=[PageRenderer.drawMain, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  },
+  {
+    "target": "1.21.1-fabric",
+    "zip": "atomlibstarter-1.21.1-fabric.zip",
+    "zipSha256": "0901f18136c9d5aaf2e194d84807341e2c8454797f44d6a2f87167b21c34f502",
+    "jar": "build\\libs\\atomlibstarter-1.0.0.jar",
+    "sha256": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+    "check": "AtomLib render check: classes=7 entries=[PageRenderer.drawMain, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+  }
+]

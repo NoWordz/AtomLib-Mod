@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[@FML_VERSION@,)"
+license="Apache-2.0"
+
+[[mods]]
+modId="atomlibstarter"
+version="${version}"
+displayName="Orbit • AtomLib Starter"
+description="A client-side animated orbit viewer for AtomLib."
+@DISPLAY_TEST@
+[[dependencies.atomlibstarter]]
+modId="@LOADER@"
+@REQUIRED@
+versionRange="[@VERSION@,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.atomlibstarter]]
+modId="minecraft"
+@REQUIRED@
+versionRange="[@MINECRAFT@]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.atomlibstarter]]
+modId="atomlib"
+@REQUIRED@
+versionRange="[${atomlib}]"
+ordering="AFTER"
+side="CLIENT"

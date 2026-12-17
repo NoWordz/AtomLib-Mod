@@ -1,0 +1,9 @@
+regression	AtomChat opens before album	PASS
+regression	AtomChat opens after album	PASS
+regression	second photo requested	PASS
+regression	old project unchanged in memory	PASS
+regression	second photo opened	PASS
+regression	old project unchanged on disk	PASS
+regression	sort by name	PASS
+regression	search after name sort	PASS
+regression	active unsent field	PASS

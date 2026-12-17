@@ -10,23 +10,101 @@ public final class PresentedPixelProbe {
     }
 
     public static final int EXPECTED = 0xff6afbbc;
+    private static final String WORLD_HELP = "OpenGL item probe requires an isolated world. "
+            + "Place it in build/render-probe-run/saves/<folder> for runRenderProbe, then enter it "
+            + "or pass --quickPlaySingleplayer <folder> to the client.";
+    private static final long STARTED = System.nanoTime();
+    private static boolean waiting;
     private static int frames;
     private static int originalWidth;
     private static int originalHeight;
 
-    public static boolean drawEnabled() {
-        return frames > 0;
+    private record Geometry(int width, int height, int scale) {}
+    private static Geometry submitted, previous;
+    private static boolean paired;
+    private static String lastMismatch;
+
+    /** Use the same geometry for extraction, both item columns and physical backbuffer sampling. */
+    private static Geometry geometry(Minecraft game) {
+        var window = game.getWindow();
+        var view = game.gameRenderer.gameRenderState().windowRenderState;
+        var main = game.gameRenderer.mainRenderTarget();
+        int width = window.getWidth(), height = window.getHeight(), scale = window.getGuiScale();
+        if (width <= 0 || height <= 0 || scale <= 0 || view.isMinimized
+                || view.width != width || view.height != height || view.guiScale != scale
+                || window.getGuiScaledWidth() != Math.ceilDiv(width, scale)
+                || window.getGuiScaledHeight() != Math.ceilDiv(height, scale)
+                || main.width != width || main.height != height) return null;
+        var color = main.getColorTexture();
+        if (color == null || color.getWidth(0) != width || color.getHeight(0) != height) return null;
+        return new Geometry(width, height, scale);
+    }
+
+    private static void reportMismatch(Minecraft game, Geometry gui, int[] viewport) {
+        var window = game.getWindow();
+        var view = game.gameRenderer.gameRenderState().windowRenderState;
+        var main = game.gameRenderer.mainRenderTarget();
+        var color = main.getColorTexture();
+        var detail = "submitted=" + gui + " window=" + window.getWidth() + "x" + window.getHeight()
+                + " GUI=" + window.getGuiScaledWidth() + "x" + window.getGuiScaledHeight() + "@" + window.getGuiScale()
+                + " extracted=" + view.width + "x" + view.height + "@" + view.guiScale
+                + " target=" + main.width + "x" + main.height
+                + " texture=" + (color == null ? "missing" : color.getWidth(0) + "x" + color.getHeight(0))
+                + " viewport=" + java.util.Arrays.toString(viewport);
+        if (!detail.equals(lastMismatch)) System.out.println("AtomLib waiting for aligned frame: " + detail);
+        lastMismatch = detail;
+    }
+
+    public static boolean beginGui(Minecraft game) {
+        submitted = PresentedItemProbe.ready(game) ? geometry(game) : null;
+        paired = submitted != null && submitted.equals(previous) && originalWidth != 0
+                && !(originalWidth < 0 && submitted.width() == -originalWidth && submitted.height() == originalHeight);
+        return paired;
     }
 
     public static void afterHostBlit(Minecraft minecraft) {
-        if (minecraft.gui.screen() == null || minecraft.gui.overlay() != null) return;
-        var window = minecraft.getWindow();
-        int width = window.getWidth();
-        int height = window.getHeight();
+        var gui = submitted;
+        submitted = null;
+        if (!PresentedItemProbe.ready(minecraft)) {
+            previous = null;
+            if (!waiting) {
+                System.out.println(WORLD_HELP);
+                waiting = true;
+            }
+            if (System.nanoTime() - STARTED >= 120_000_000_000L) {
+                throw new IllegalStateException("Timed out after 120 s waiting for player, world, item components "
+                        + "and native preparation. " + WORLD_HELP);
+            }
+            return;
+        }
         if (++frames > 600) throw new IllegalStateException("Timed out waiting for presented AtomLib pixels");
+        var frame = geometry(minecraft);
+        int[] viewport = new int[4];
+        GL11.glGetIntegerv(GL11.GL_VIEWPORT, viewport);
+        if (frame == null || !frame.equals(gui) || viewport[0] != 0 || viewport[1] != 0
+                || viewport[2] != frame.width() || viewport[3] != frame.height()) {
+            reportMismatch(minecraft, gui, viewport);
+            previous = null;
+            return;
+        }
+        lastMismatch = null;
+        // The first presentation at a new size establishes the geometry for the next complete GUI frame.
+        // This decision uses dimensions only, before reading either item or marker pixels.
+        if (!frame.equals(previous)) {
+            previous = frame;
+            System.out.printf("AtomLib aligned viewport, GUI and target %dx%d scale=%d%n",
+                    frame.width(), frame.height(), frame.scale());
+            return;
+        }
+        var window = minecraft.getWindow();
+        int width = frame.width(), height = frame.height();
+        if (originalWidth != 0) {
+            if (!paired) return;
+            PresentedItemProbe.verifyPresentation(width, height, frame.scale());
+        }
 
         int pixel = readBackbufferPixel(36, height - 1 - 36);
-        if (frames == 1) {
+        if (originalWidth == 0) {
             if (pixel == EXPECTED) throw new IllegalStateException("The unmodified frame already has the probe color");
             originalWidth = width;
             originalHeight = height;
@@ -35,12 +113,14 @@ public final class PresentedPixelProbe {
         }
         if (pixel != EXPECTED) return;
         if (originalWidth > 0) {
+            PresentedItemProbe.requireCapture(1, width, height);
             System.out.printf("AtomLib first presented frame %dx%d ARGB=%08x%n", width, height, pixel);
             window.setWindowed(width + 96, height + 64);
             originalWidth = -originalWidth;
             return;
         }
         if (width == -originalWidth && height == originalHeight) return;
+        PresentedItemProbe.requireCapture(2, width, height);
         System.out.printf("PASS AtomLib presented frame after resize %dx%d ARGB=%08x%n", width, height, pixel);
         minecraft.stop();
     }

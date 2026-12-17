@@ -1,0 +1,40 @@
+[
+  {
+    "name": "button.nav-button.active",
+    "cssSize": [
+      "50px",
+      "45px"
+    ],
+    "parts": {
+      "fill": "new Solid(0xfffffdf5)",
+      "corners": "new Corners(8f,8f,0f,0f)",
+      "border": null,
+      "shadows": "java.util.List.of(new Shadow(0f,2f,0f,0f,0xfffffdf5,false),new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true))"
+    },
+    "warnings": [
+      "border: different sides"
+    ],
+    "transitions": [
+      {
+        "property": "color",
+        "duration": "0.08s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.23,1,0.32,1)"
+      },
+      {
+        "property": "background-color",
+        "duration": "0.08s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.25,0.1,0.25,1)"
+      },
+      {
+        "property": "opacity",
+        "duration": "0.08s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.25,0.1,0.25,1)"
+      }
+    ],
+    "surface": null
+  }
+]
+PASS {'button.nav-button.active': [[210, 40, 50, 45]]}

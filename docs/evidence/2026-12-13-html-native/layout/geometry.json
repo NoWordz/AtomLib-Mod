@@ -1,0 +1,950 @@
+{
+  "375:gallery": {
+    "album": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 760
+    },
+    "chrome": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 85,
+      "width": 351,
+      "height": 45
+    }
+  },
+  "375:maker": {
+    "album": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 760
+    },
+    "chrome": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 85,
+      "width": 351,
+      "height": 45
+    },
+    "header": {
+      "x": 12,
+      "y": 130,
+      "width": 351,
+      "height": 51
+    },
+    "dock": {
+      "x": 12,
+      "y": 638.5,
+      "width": 351,
+      "height": 147.5
+    }
+  },
+  "375:templates": {
+    "album": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 760
+    },
+    "chrome": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 85,
+      "width": 351,
+      "height": 45
+    }
+  },
+  "375:settings": {
+    "album": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 760
+    },
+    "chrome": {
+      "x": 12,
+      "y": 26,
+      "width": 351,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 85,
+      "width": 351,
+      "height": 45
+    },
+    "card": {
+      "x": 27,
+      "y": 140,
+      "width": 321,
+      "height": 316
+    },
+    "row0": {
+      "x": 40,
+      "y": 143,
+      "width": 295,
+      "height": 62
+    },
+    "control0": {
+      "x": 297,
+      "y": 162.5,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 40,
+      "y": 205,
+      "width": 295,
+      "height": 62
+    },
+    "control1": {
+      "x": 205,
+      "y": 216.5,
+      "width": 130,
+      "height": 38
+    },
+    "row2": {
+      "x": 40,
+      "y": 267,
+      "width": 295,
+      "height": 62
+    },
+    "control2": {
+      "x": 205,
+      "y": 278.5,
+      "width": 130,
+      "height": 38
+    },
+    "row3": {
+      "x": 40,
+      "y": 329,
+      "width": 295,
+      "height": 62
+    },
+    "control3": {
+      "x": 297,
+      "y": 348.5,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 40,
+      "y": 391,
+      "width": 295,
+      "height": 62
+    },
+    "control4": {
+      "x": 300.203125,
+      "y": 407.5,
+      "width": 34.796875,
+      "height": 29
+    }
+  },
+  "1440:gallery": {
+    "album": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 760
+    },
+    "chrome": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 74
+    },
+    "title": {
+      "x": 110,
+      "y": 144,
+      "width": 1220,
+      "height": 56
+    }
+  },
+  "1440:maker": {
+    "album": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 760
+    },
+    "chrome": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 74
+    },
+    "title": {
+      "x": 110,
+      "y": 144,
+      "width": 1220,
+      "height": 48
+    },
+    "header": {
+      "x": 110,
+      "y": 192,
+      "width": 1220,
+      "height": 48
+    },
+    "dock": {
+      "x": 110,
+      "y": 686.5,
+      "width": 1220,
+      "height": 143.5
+    }
+  },
+  "1440:templates": {
+    "album": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 760
+    },
+    "chrome": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 74
+    },
+    "title": {
+      "x": 110,
+      "y": 144,
+      "width": 1220,
+      "height": 56
+    }
+  },
+  "1440:settings": {
+    "album": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 760
+    },
+    "chrome": {
+      "x": 110,
+      "y": 70,
+      "width": 1220,
+      "height": 74
+    },
+    "title": {
+      "x": 110,
+      "y": 144,
+      "width": 1220,
+      "height": 56
+    },
+    "card": {
+      "x": 360,
+      "y": 224,
+      "width": 720,
+      "height": 364
+    },
+    "row0": {
+      "x": 387,
+      "y": 231,
+      "width": 666,
+      "height": 70
+    },
+    "control0": {
+      "x": 1015,
+      "y": 254.5,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 387,
+      "y": 301,
+      "width": 666,
+      "height": 70
+    },
+    "control1": {
+      "x": 873,
+      "y": 316.5,
+      "width": 180,
+      "height": 38
+    },
+    "row2": {
+      "x": 387,
+      "y": 371,
+      "width": 666,
+      "height": 70
+    },
+    "control2": {
+      "x": 873,
+      "y": 386.5,
+      "width": 180,
+      "height": 38
+    },
+    "row3": {
+      "x": 387,
+      "y": 441,
+      "width": 666,
+      "height": 70
+    },
+    "control3": {
+      "x": 1015,
+      "y": 464.5,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 387,
+      "y": 511,
+      "width": 666,
+      "height": 70
+    },
+    "control4": {
+      "x": 1018.203125,
+      "y": 531.5,
+      "width": 34.796875,
+      "height": 29
+    }
+  },
+  "800:gallery": {
+    "album": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 556
+    },
+    "chrome": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 60
+    },
+    "title": {
+      "x": 18,
+      "y": 82,
+      "width": 764,
+      "height": 44
+    }
+  },
+  "800:maker": {
+    "album": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 556
+    },
+    "chrome": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 60
+    },
+    "title": {
+      "x": 18,
+      "y": 82,
+      "width": 764,
+      "height": 44
+    },
+    "header": {
+      "x": 18,
+      "y": 126,
+      "width": 764,
+      "height": 48
+    },
+    "dock": {
+      "x": 18,
+      "y": 450.5,
+      "width": 764,
+      "height": 127.5
+    }
+  },
+  "800:templates": {
+    "album": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 556
+    },
+    "chrome": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 60
+    },
+    "title": {
+      "x": 18,
+      "y": 82,
+      "width": 764,
+      "height": 44
+    }
+  },
+  "800:settings": {
+    "album": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 556
+    },
+    "chrome": {
+      "x": 18,
+      "y": 22,
+      "width": 764,
+      "height": 60
+    },
+    "title": {
+      "x": 18,
+      "y": 82,
+      "width": 764,
+      "height": 44
+    },
+    "card": {
+      "x": 40,
+      "y": 134,
+      "width": 720,
+      "height": 319
+    },
+    "row0": {
+      "x": 67,
+      "y": 141,
+      "width": 666,
+      "height": 61
+    },
+    "control0": {
+      "x": 695,
+      "y": 160,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 67,
+      "y": 202,
+      "width": 666,
+      "height": 61
+    },
+    "control1": {
+      "x": 553,
+      "y": 213,
+      "width": 180,
+      "height": 38
+    },
+    "row2": {
+      "x": 67,
+      "y": 263,
+      "width": 666,
+      "height": 61
+    },
+    "control2": {
+      "x": 553,
+      "y": 274,
+      "width": 180,
+      "height": 38
+    },
+    "row3": {
+      "x": 67,
+      "y": 324,
+      "width": 666,
+      "height": 61
+    },
+    "control3": {
+      "x": 695,
+      "y": 343,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 67,
+      "y": 385,
+      "width": 666,
+      "height": 61
+    },
+    "control4": {
+      "x": 698.203125,
+      "y": 401,
+      "width": 34.796875,
+      "height": 29
+    }
+  },
+  "667:gallery": {
+    "album": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 347
+    },
+    "chrome": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 46
+    },
+    "title": {
+      "x": 18,
+      "y": 60,
+      "width": 631,
+      "height": 36
+    }
+  },
+  "667:maker": {
+    "album": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 347
+    },
+    "chrome": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 46
+    },
+    "title": {
+      "x": 18,
+      "y": 60,
+      "width": 631,
+      "height": 36
+    },
+    "header": {
+      "x": 18,
+      "y": 96,
+      "width": 631,
+      "height": 44
+    },
+    "dock": {
+      "x": 18,
+      "y": 253.5,
+      "width": 631,
+      "height": 107.5
+    }
+  },
+  "667:templates": {
+    "album": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 347
+    },
+    "chrome": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 46
+    },
+    "title": {
+      "x": 18,
+      "y": 60,
+      "width": 631,
+      "height": 36
+    }
+  },
+  "667:settings": {
+    "album": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 347
+    },
+    "chrome": {
+      "x": 18,
+      "y": 14,
+      "width": 631,
+      "height": 46
+    },
+    "title": {
+      "x": 18,
+      "y": 60,
+      "width": 631,
+      "height": 36
+    },
+    "card": {
+      "x": 37,
+      "y": 104,
+      "width": 593,
+      "height": 319
+    },
+    "row0": {
+      "x": 64,
+      "y": 111,
+      "width": 539,
+      "height": 61
+    },
+    "control0": {
+      "x": 565,
+      "y": 130,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 64,
+      "y": 172,
+      "width": 539,
+      "height": 61
+    },
+    "control1": {
+      "x": 423,
+      "y": 183,
+      "width": 180,
+      "height": 38
+    },
+    "row2": {
+      "x": 64,
+      "y": 233,
+      "width": 539,
+      "height": 61
+    },
+    "control2": {
+      "x": 423,
+      "y": 244,
+      "width": 180,
+      "height": 38
+    },
+    "row3": {
+      "x": 64,
+      "y": 294,
+      "width": 539,
+      "height": 61
+    },
+    "control3": {
+      "x": 565,
+      "y": 313,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 64,
+      "y": 355,
+      "width": 539,
+      "height": 61
+    },
+    "control4": {
+      "x": 568.203125,
+      "y": 371,
+      "width": 34.796875,
+      "height": 29
+    }
+  },
+  "513:gallery": {
+    "album": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 679
+    },
+    "chrome": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 79,
+      "width": 489,
+      "height": 45
+    }
+  },
+  "513:maker": {
+    "album": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 679
+    },
+    "chrome": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 79,
+      "width": 489,
+      "height": 45
+    },
+    "header": {
+      "x": 12,
+      "y": 124,
+      "width": 489,
+      "height": 48
+    },
+    "dock": {
+      "x": 12,
+      "y": 564.5,
+      "width": 489,
+      "height": 134.5
+    }
+  },
+  "513:templates": {
+    "album": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 679
+    },
+    "chrome": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 79,
+      "width": 489,
+      "height": 45
+    }
+  },
+  "513:settings": {
+    "album": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 679
+    },
+    "chrome": {
+      "x": 12,
+      "y": 20,
+      "width": 489,
+      "height": 59
+    },
+    "title": {
+      "x": 12,
+      "y": 79,
+      "width": 489,
+      "height": 45
+    },
+    "card": {
+      "x": 27,
+      "y": 134,
+      "width": 459,
+      "height": 316
+    },
+    "row0": {
+      "x": 40,
+      "y": 137,
+      "width": 433,
+      "height": 62
+    },
+    "control0": {
+      "x": 435,
+      "y": 156.5,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 40,
+      "y": 199,
+      "width": 433,
+      "height": 62
+    },
+    "control1": {
+      "x": 343,
+      "y": 210.5,
+      "width": 130,
+      "height": 38
+    },
+    "row2": {
+      "x": 40,
+      "y": 261,
+      "width": 433,
+      "height": 62
+    },
+    "control2": {
+      "x": 343,
+      "y": 272.5,
+      "width": 130,
+      "height": 38
+    },
+    "row3": {
+      "x": 40,
+      "y": 323,
+      "width": 433,
+      "height": 62
+    },
+    "control3": {
+      "x": 435,
+      "y": 342.5,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 40,
+      "y": 385,
+      "width": 433,
+      "height": 62
+    },
+    "control4": {
+      "x": 438.203125,
+      "y": 401.5,
+      "width": 34.796875,
+      "height": 29
+    }
+  },
+  "1187:gallery": {
+    "album": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 735
+    },
+    "chrome": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 74
+    },
+    "title": {
+      "x": 42,
+      "y": 110,
+      "width": 1103,
+      "height": 56
+    }
+  },
+  "1187:maker": {
+    "album": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 735
+    },
+    "chrome": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 74
+    },
+    "title": {
+      "x": 42,
+      "y": 110,
+      "width": 1103,
+      "height": 48
+    },
+    "header": {
+      "x": 42,
+      "y": 158,
+      "width": 1103,
+      "height": 48
+    },
+    "dock": {
+      "x": 42,
+      "y": 627.5,
+      "width": 1103,
+      "height": 143.5
+    }
+  },
+  "1187:templates": {
+    "album": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 735
+    },
+    "chrome": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 74
+    },
+    "title": {
+      "x": 42,
+      "y": 110,
+      "width": 1103,
+      "height": 56
+    }
+  },
+  "1187:settings": {
+    "album": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 735
+    },
+    "chrome": {
+      "x": 42,
+      "y": 36,
+      "width": 1103,
+      "height": 74
+    },
+    "title": {
+      "x": 42,
+      "y": 110,
+      "width": 1103,
+      "height": 56
+    },
+    "card": {
+      "x": 233.5,
+      "y": 190,
+      "width": 720,
+      "height": 364
+    },
+    "row0": {
+      "x": 260.5,
+      "y": 197,
+      "width": 666,
+      "height": 70
+    },
+    "control0": {
+      "x": 888.5,
+      "y": 220.5,
+      "width": 38,
+      "height": 22
+    },
+    "row1": {
+      "x": 260.5,
+      "y": 267,
+      "width": 666,
+      "height": 70
+    },
+    "control1": {
+      "x": 746.5,
+      "y": 282.5,
+      "width": 180,
+      "height": 38
+    },
+    "row2": {
+      "x": 260.5,
+      "y": 337,
+      "width": 666,
+      "height": 70
+    },
+    "control2": {
+      "x": 746.5,
+      "y": 352.5,
+      "width": 180,
+      "height": 38
+    },
+    "row3": {
+      "x": 260.5,
+      "y": 407,
+      "width": 666,
+      "height": 70
+    },
+    "control3": {
+      "x": 888.5,
+      "y": 430.5,
+      "width": 38,
+      "height": 22
+    },
+    "row4": {
+      "x": 260.5,
+      "y": 477,
+      "width": 666,
+      "height": 70
+    },
+    "control4": {
+      "x": 891.703125,
+      "y": 497.5,
+      "width": 34.796875,
+      "height": 29
+    }
+  }
+}

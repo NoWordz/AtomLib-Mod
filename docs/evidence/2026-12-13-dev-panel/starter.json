@@ -1,0 +1,44 @@
+{
+  "archive": "0901f18136c9d5aaf2e194d84807341e2c8454797f44d6a2f87167b21c34f502",
+  "jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+  "mod": {
+    "schemaVersion": 1,
+    "id": "atomlibstarter",
+    "version": "1.0.0",
+    "name": "Orbit \u2022 AtomLib Starter",
+    "environment": "client",
+    "entrypoints": {
+      "client": [
+        "com.niuqu.atomlibstarter.StarterClient"
+      ]
+    },
+    "depends": {
+      "fabricloader": ">=0.16.9",
+      "minecraft": "1.21.1",
+      "java": ">=21",
+      "fabric-api": "*",
+      "atomlib": "0.11.0"
+    }
+  },
+  "files": {
+    ".gitignore": "a0c2aee5587a9a7f33aa5db97217e41b8e4c9702258a60484bbcd28f3ca16175",
+    "build.gradle": "b85d6d6890b842059eaa0d74c72151c411d4a2cfb3aa2a5d766356c5922b16c2",
+    "gradle/wrapper/gradle-wrapper.jar": "ed2c26eba7cfb93cc2b7785d05e534f07b5b48b5e7fc941921cd098628abca58",
+    "gradle/wrapper/gradle-wrapper.properties": "246040bc0d3abd3e8f529789fe1160374192d058223c271057e10976aed2e3c7",
+    "gradle/WRAPPER-NOTICE.txt": "37c0e334f396f9c90b5d473815327d89c9a3a6e249af01c121dcdd9c2a85419e",
+    "gradle.properties": "f769fd8754af0dafbf759e8496f182937ab7953901f1b36e3c8ee814e661febc",
+    "gradlew": "8c553d7aafe402e216c95c70cba392f16347e720cbdf43b66cb04e255ca8229b",
+    "gradlew.bat": "8e327fcb99d29ce0fe3ee2fec6e6a25de815a2df83a6a44a553dea89ffc92955",
+    "README.md": "33377ad5a6483d2a56eb70e469f4b71eb5693410b2c5000afdda86a001245ec2",
+    "README_EN.md": "ec8b808f0d73794fab6457e13dfc4d70e747f396df351ff912c851489c8917a4",
+    "settings.gradle": "c991b33998ed135120a9151f502c54092ea47f384e5af08abf3d42c601c141d3",
+    "src/main/java/com/niuqu/atomlibstarter/OrbitArt.java": "aff3fe40511e78737bad10d07c1d3d8ed8d9182c2ce86c9efa9234dfb05061cb",
+    "src/main/java/com/niuqu/atomlibstarter/OrbitClock.java": "6b017fefaf6b6f0ecbe227851a3f3dc1551952726d8b93409d3953e66a7a45ee",
+    "src/main/java/com/niuqu/atomlibstarter/OrbitScreen.java": "298159fe8360f071da9ae562dcaf6a5dc5f3316d17f81f7e4b751b59b7f0d9ab",
+    "src/main/java/com/niuqu/atomlibstarter/StarterClient.java": "9f2a353708f004e178bb4790b603a0cce21ec4e508b6a20d9d6421069bcbcdd9",
+    "src/main/resources/assets/atomlibstarter/lang/en_us.json": "ce6dfc0af1d64e51da2476105c5814dc870f2f60f7335f4e9c42ee30aa288e15",
+    "src/main/resources/assets/atomlibstarter/lang/zh_cn.json": "c6eece00fd560cafbe5b4c69a0d4949c522f81cc01d83b92a3ece7773d3df531",
+    "src/main/resources/fabric.mod.json": "d2a2ac72cd645afdbe1539c77d066a997ba8a303e15c2d594704d93739842048"
+  },
+  "scan": "AtomLib render check: classes=7 entries=[PageRenderer.drawMain, PageRenderer.prepare, PageRenderer.region, RenderHost.createPageRenderer, openHost] risks=0 notes=0"
+}

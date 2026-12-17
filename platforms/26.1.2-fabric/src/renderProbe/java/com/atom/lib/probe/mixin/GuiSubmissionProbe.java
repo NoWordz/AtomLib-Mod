@@ -3,41 +3,29 @@ package com.atom.lib.probe.mixin;
 import com.atom.lib.probe.PresentedPixelProbe;
 import com.atom.lib.probe.PresentedItemProbe;
 
-import com.atom.lib.NativePreparation;
-import com.atom.lib.client.render.MinecraftRenderBridge;
-import io.github.humbleui.skija.Paint;
-import io.github.humbleui.types.Rect;
+import com.atom.lib.probe.ReservedMarker;
+import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(GameRenderer.class)
 abstract class GuiSubmissionProbe {
-    @Inject(method = "render", at = @At(value = "INVOKE",
+    @Redirect(method = "render(Lnet/minecraft/client/DeltaTracker;Z)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"))
-    private void atomlib$submitItemReference(CallbackInfo callback) {
+    private void atomlib$renderGui(GuiRenderer renderer, GpuBufferSlice projection) {
         Minecraft game = Minecraft.getInstance();
         var gui = game.gameRenderer.getGameRenderState().guiRenderState;
-        PresentedItemProbe.submitVanillaItems(game, new GuiGraphicsExtractor(game, gui, 0, 0));
-    }
-
-    @Inject(method = "render", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V",
-            shift = At.Shift.AFTER))
-    private void atomlib$drawAfterGuiSubmission(CallbackInfo callback) {
-        Minecraft game = Minecraft.getInstance();
-        if (game.screen == null || game.getOverlay() != null
-                || NativePreparation.status().state() != NativePreparation.State.AVAILABLE) return;
-        if (!PresentedPixelProbe.drawEnabled()) return;
-        PresentedItemProbe.drawSkijaItems(game);
-        MinecraftRenderBridge.get().draw(canvas -> {
-            try (Paint paint = new Paint().setColor(PresentedPixelProbe.EXPECTED)) {
-                canvas.drawRect(Rect.makeXYWH(20, 20, 48, 48), paint);
-            }
-        });
+        if (!PresentedPixelProbe.beginGui(game)) {
+            renderer.render(projection);
+            return;
+        }
+        ReservedMarker.submit(layer -> layer.reserve(gui) != null);
+        PresentedItemProbe.renderPair(game, new GuiGraphicsExtractor(game, gui, 0, 0),
+                () -> renderer.render(projection));
     }
 }

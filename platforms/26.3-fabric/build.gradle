@@ -16,6 +16,7 @@ apply from: '../../gradle/render-adapter.gradle'
 
 sourceSets {
     renderProbe {
+        java.srcDir '../shared/src/renderProbe/java'
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }

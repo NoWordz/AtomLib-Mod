@@ -18,6 +18,7 @@ public final class ControlsRecipe extends Screen {
     private final Painter painter;
     private final Runnable dispose;
     private long frameId,lastNanos;
+    private com.atom.lib.client.render.RenderHost host;
     public ControlsRecipe(UiSession session,Painter painter,Runnable dispose){
         super(Text.literal("AtomLib controls"));this.session=session;input=new ControlScreenAdapter(session);this.painter=painter;this.dispose=dispose;
         input.clipboard(new TextClipboard(){
@@ -26,12 +27,15 @@ public final class ControlsRecipe extends Screen {
         });
     }
     @Override public void render(DrawContext graphics,int x,int y,float partial){
-        var window=client.getWindow();float ratio=(float)window.getFramebufferWidth()/window.getScaledWidth();
+        var window=client.getWindow();
+        if (window.getFramebufferWidth() <= 0 || window.getFramebufferHeight() <= 0) return;
+        if (host == null) host = MinecraftRenderBridge.openHost("atomlib_example_a", 0);
+        float ratio=(float)window.getFramebufferWidth()/window.getScaledWidth();
         input.windowFocused(client.isWindowFocused());input.hover(x,y);
         var viewport=new Viewport(width,height,ratio);long now=System.nanoTime();var time=new FrameTime(++frameId,now,lastNanos==0?0:(now-lastNanos)/1e9);lastNanos=now;
         session.prepare(viewport);
         graphics.draw();
-        MinecraftRenderBridge.get().drawFrame((canvas,borrowed)->{
+        host.drawMain((canvas,borrowed)->{
             int saved=canvas.getSaveCount();canvas.save();
             try{canvas.scale(ratio,ratio);painter.paint(canvas,viewport,time);}finally{canvas.restoreToCount(saved);}
         });
@@ -46,7 +50,14 @@ public final class ControlsRecipe extends Screen {
     }
     @Override public boolean keyPressed(int key,int scan,int modifiers){return input.key(event(key,true,modifiers))||super.keyPressed(key,scan,modifiers);}
     @Override public boolean keyReleased(int key,int scan,int modifiers){return input.key(event(key,false,modifiers))||super.keyReleased(key,scan,modifiers);}
-    @Override public void removed(){try{input.removed();}finally{try{session.close();}finally{dispose.run();}}super.removed();}
+    @Override public void removed() {
+        try (var lease = host; session) {
+            input.removed();
+        } finally {
+            try { dispose.run(); }
+            finally { super.removed(); }
+        }
+    }
     private KeyEvent event(int key,boolean down,int modifiers){
         var mapped=switch(key){case GLFW.GLFW_KEY_TAB->KeyEvent.Key.TAB;case GLFW.GLFW_KEY_ESCAPE->KeyEvent.Key.ESCAPE;
             case GLFW.GLFW_KEY_LEFT->KeyEvent.Key.LEFT;case GLFW.GLFW_KEY_RIGHT->KeyEvent.Key.RIGHT;case GLFW.GLFW_KEY_UP->KeyEvent.Key.UP;case GLFW.GLFW_KEY_DOWN->KeyEvent.Key.DOWN;

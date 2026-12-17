@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtomLib · 局部像素对照</title>
+<style>
+body{background:#121a23;color:#f3f7ff;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1260px;padding:20px;margin:auto}small{letter-spacing:.12em;color:#8ae6bb}h1{font-size:26px;margin:4px 0 12px}
+header,section{display:flex;gap:12px;align-items:center;flex-wrap:wrap}select{max-width:100%;padding:8px 12px;border-radius:6px;font:inherit;color:inherit;background:#223245;border:1px solid #466076}
+summary,p{color:#bfccdc}output{font-family:Consolas,monospace;color:#99f3ca}section{align-items:flex-start}figure{margin:0;flex:1;min-width:260px}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:repeating-conic-gradient(#334151 0 25%,#3f5062 0 50%) 0/14px 14px}
+figcaption{margin-bottom:6px}#pixel{margin-top:12px;display:block}#gain{accent-color:#8ae6bb}aside{margin:16px 0}
+</style>
+<main><small>ATOMLIB &nbsp; / &nbsp; PIXEL REVIEW</small><h1>局部像素对照</h1>
+<header><select id="area" aria-label="对照区域"></select><label>差值倍率 <input type="range" id="gain" min="1" max="32" value="5"></label><output id="amount"></output></header>
+<aside><output id="numbers"></output></aside>
+<section><figure><figcaption>参考</figcaption><canvas></canvas></figure><figure><figcaption>实际</figcaption><canvas></canvas></figure><figure><figcaption>绝对差值 · 越亮偏差越大</figcaption><canvas></canvas></figure></section>
+<output id="pixel"></output><p>选择控件、边缘或自动排名区域，移动指针检查原始坐标。全图和各区独立计分。少于 7 像素的边不计算 SSIM。差值图为每通道绝对差与透明度差取较大值，仅作定位。</p></main>
+<script>
+const [rows,urls]=/*REPORT*/;
+const area=document.querySelector('#area'),gain=document.querySelector('#gain'),canvases=[...document.querySelectorAll('canvas')];
+const images=urls.map(src=>{const img=new Image();img.src=src;return img});
+let crop,frame;
+function paint(){
+ const [,rect,s]=rows[+area.value], [x,y,w,h]=rect;
+ crop=rect;
+ const score=s.rgb_ssim==null?'—':(s.rgb_ssim*100).toFixed(5)+'%';
+ document.querySelector('#amount').value=gain.value+'×';
+ document.querySelector('#numbers').value='('+x+', '+y+')　'+w+' × '+h+'　RGB SSIM '+score+'　MAE '+s.rgb_mae.toFixed(3)+'　峰值 '+s.peak_rgba+'　差异像素 '+s.changed+' / '+s.pixels;
+ const ctx=canvases.map(c=>{c.width=w;c.height=h;return c.getContext('2d',{willReadFrequently:true})});
+ frame=images.map((img,i)=>{ctx[i].drawImage(img,x,y,w,h,0,0,w,h);return ctx[i].getImageData(0,0,w,h).data});
+ const diff=ctx[2].createImageData(w,h);
+ for(let i=0;i<diff.data.length;i+=4){
+  const alpha=Math.abs(frame[0][i+3]-frame[1][i+3]);
+  for(let j=i;j<i+3;j++)diff.data[j]=gain.value*Math.max(alpha,Math.abs(frame[0][j]-frame[1][j]));
+  diff.data[i+3]=255;
+ }
+ ctx[2].putImageData(diff,0,0);document.querySelector('#pixel').value='';
+}
+Promise.all(images.map(i=>i.decode())).then(()=>{
+ rows.forEach(([name],i)=>area.add(new Option(name,i)));
+ if(rows.length>1)area.value=1;
+ area.onchange=paint;gain.oninput=paint;paint();
+ for(const c of canvases)c.onpointermove=e=>{
+   const [x,y,w,h]=crop;
+   const a=Math.min(w-1,Math.floor(e.offsetX*w/c.clientWidth)),b=Math.min(h-1,Math.floor(e.offsetY*h/c.clientHeight));
+   const start=(b*w+a)*4;
+   document.querySelector('#pixel').value='('+(a+x)+', '+(b+y)+')　RGBA　'+frame.map(f=>f.slice(start,start+4).join(', ')).join('　→　');
+ };
+});
+</script></html>

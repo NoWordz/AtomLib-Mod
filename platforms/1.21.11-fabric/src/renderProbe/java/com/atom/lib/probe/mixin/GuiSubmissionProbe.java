@@ -5,8 +5,7 @@ import com.atom.lib.probe.PresentedItemProbe;
 
 import com.atom.lib.NativePreparation;
 import com.atom.lib.client.render.MinecraftRenderBridge;
-import io.github.humbleui.skija.Paint;
-import io.github.humbleui.types.Rect;
+import com.atom.lib.probe.ReservedMarker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.render.state.GuiRenderState;
@@ -26,6 +25,10 @@ abstract class GuiSubmissionProbe {
             target = "Lnet/minecraft/client/gui/render/GuiRenderer;render(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;)V"))
     private void atomlib$submitItemReference(CallbackInfo callback) {
         Minecraft game = Minecraft.getInstance();
+        if (game.screen == null || game.getOverlay() != null
+                || NativePreparation.status().state() != NativePreparation.State.AVAILABLE) return;
+        if (!PresentedPixelProbe.drawEnabled()) return;
+        ReservedMarker.submit(layer -> layer.reserve(guiRenderState) != null);
         PresentedItemProbe.submitVanillaItems(game, new GuiGraphics(game, guiRenderState, 0, 0));
     }
 
@@ -38,10 +41,5 @@ abstract class GuiSubmissionProbe {
                 || NativePreparation.status().state() != NativePreparation.State.AVAILABLE) return;
         if (!PresentedPixelProbe.drawEnabled()) return;
         PresentedItemProbe.drawSkijaItems(game);
-        MinecraftRenderBridge.get().draw(canvas -> {
-            try (Paint paint = new Paint().setColor(PresentedPixelProbe.EXPECTED)) {
-                canvas.drawRect(Rect.makeXYWH(20, 20, 48, 48), paint);
-            }
-        });
     }
 }

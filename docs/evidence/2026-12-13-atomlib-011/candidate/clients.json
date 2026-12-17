@@ -1,0 +1,320 @@
+{
+  "1.21.11-opengl": {
+    "mods": {
+      "atomlib-Fabric-1.21.11-v0.11.0.jar": "996c64a9539b407763a189d3e626bc42ba2056077ec8b9ed5fb67f882734f401",
+      "atomlib-1.21.11-fabric-0.11.0-render-probe.jar": "0ffe67d3299f52c045e67a34b56a6e7ba772cd32f8d93ae231094c8cb34bc372",
+      "fabric-api-0.139.4+1.21.11.jar": "3d379228d2b966956b227781c5db2ac8ad89428d4e1f98787baca332a97e9c5e"
+    },
+    "backend": "opengl",
+    "start": 1797142504.9894328,
+    "exit": 0,
+    "end": 1797142537.334619,
+    "markers": [
+      "PASS AtomLib item pixels capture=1 640x360 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib item pixels capture=2 736x424 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib presented frame after resize 736x424 ARGB=ff6afbbc",
+      "PASS AtomLib presented frame after resize 736x424 ARGB=ff6afbbc"
+    ]
+  },
+  "26.1.2-opengl": {
+    "mods": {
+      "atomlib-Fabric-26.1.2-v0.11.0.jar": "e4dc9c9bf0a084c3f76ce79934e929862af67452e7bf902a59a5aa1ad404008b",
+      "atomlib-26.1.2-fabric-0.11.0-render-probe.jar": "2b1f51b299b7c854f6388c74cde3f99604833f11f5cf4be37e27ac5af02fa183",
+      "fabric-api-0.145.4+26.1.2.jar": "f76f8a520ae752eddf2de4dd1704cdbd9e83711e0cb417f96e5b5e3a07fe7cbc"
+    },
+    "backend": "opengl",
+    "start": 1797143730.836978,
+    "exit": 0,
+    "end": 1797143744.7095098,
+    "markers": [
+      "PASS AtomLib item pixels capture=1 640x360 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib item pixels capture=2 736x424 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib presented frame after resize 736x424 ARGB=ff6afbbc"
+    ]
+  },
+  "26.2-opengl": {
+    "mods": {
+      "atomlib-Fabric-26.2-v0.11.0.jar": "2151885cf698b2df92c5a13dc2b903c8a7f7bd1d41e5c99588507d50bb0c76c5",
+      "atomlib-26.2-fabric-0.11.0-render-probe.jar": "34637ad7cb67bd3f2b2036d3dda16fe15e916df852ea11541cfd52e1fad53908",
+      "fabric-api-0.152.1+26.2.jar": "1083ce79231f9d358d7b172dd43553234e2f3834993a3ae42a1ec976af5ce418"
+    },
+    "backend": "opengl",
+    "start": 1797143656.4937396,
+    "exit": 0,
+    "end": 1797143669.1717372,
+    "markers": [
+      "PASS AtomLib item pixels capture=1 640x360 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib item pixels capture=2 736x424 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib presented frame after resize 736x424 ARGB=ff6afbbc"
+    ]
+  },
+  "26.2-vulkan": {
+    "mods": {
+      "atomlib-Fabric-26.2-v0.11.0.jar": "2151885cf698b2df92c5a13dc2b903c8a7f7bd1d41e5c99588507d50bb0c76c5",
+      "atomlib-26.2-fabric-0.11.0-render-probe.jar": "34637ad7cb67bd3f2b2036d3dda16fe15e916df852ea11541cfd52e1fad53908",
+      "fabric-api-0.152.1+26.2.jar": "1083ce79231f9d358d7b172dd43553234e2f3834993a3ae42a1ec976af5ce418"
+    },
+    "backend": "vulkan",
+    "start": 1797143686.255652,
+    "exit": 0,
+    "end": 1797143700.480579,
+    "markers": [
+      "[14:35:00] [Render thread/INFO]: [STDOUT]: AtomLib Vulkan GUI marker reused and submitted; presented pixels not measured",
+      "[14:35:00] [Render thread/INFO]: [STDOUT]: AtomLib Vulkan GUI marker reused and submitted; presented pixels not measured"
+    ]
+  },
+  "26.3-opengl": {
+    "mods": {
+      "atomlib-Fabric-26.3-v0.11.0.jar": "8246e8573666a84d0972f30d181ad027db4c7dc4b11b96068107c66fc269481b",
+      "atomlib-26.3-fabric-0.11.0-render-probe.jar": "6b6ac04694df42f0d53f67eb7d6ffc89e817b6d7e45e835a52350457fc854985",
+      "fabric-api-0.160.5+26.3.jar": "5096e9774d629850338fc1c73b5571b527171374b11ac231691fb93731ee0ae6"
+    },
+    "backend": "opengl",
+    "start": 1797143669.793327,
+    "exit": 0,
+    "end": 1797143685.8511896,
+    "markers": [
+      "PASS AtomLib item pixels capture=1 640x360 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib item pixels capture=2 736x424 scale=1 (diamond, grass block, glint, empty)",
+      "PASS AtomLib presented frame after resize 736x424 ARGB=ff6afbbc"
+    ]
+  },
+  "26.3-vulkan": {
+    "mods": {
+      "atomlib-Fabric-26.3-v0.11.0.jar": "8246e8573666a84d0972f30d181ad027db4c7dc4b11b96068107c66fc269481b",
+      "atomlib-26.3-fabric-0.11.0-render-probe.jar": "6b6ac04694df42f0d53f67eb7d6ffc89e817b6d7e45e835a52350457fc854985",
+      "fabric-api-0.160.5+26.3.jar": "5096e9774d629850338fc1c73b5571b527171374b11ac231691fb93731ee0ae6"
+    },
+    "backend": "vulkan",
+    "start": 1797143700.9130085,
+    "exit": 0,
+    "end": 1797143715.1310935,
+    "markers": [
+      "[14:35:14] [Render thread/INFO]: [STDOUT]: AtomLib Vulkan GUI marker reused and submitted; presented pixels not measured",
+      "[14:35:14] [Render thread/INFO]: [STDOUT]: AtomLib Vulkan GUI marker reused and submitted; presented pixels not measured"
+    ]
+  },
+  "baseline2": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.10.0-hotfix.jar": "e070142faf9e332c56e7a29d5aee858cc22320cd8507d20b00c09864ba0bd5ea",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "698d8de26bb11062ffea3539b4827e8ddc2a0fed61f07f0e78ceded1712918a7",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "start": 1797141446.2641387,
+    "exit": 0,
+    "end": 1797141515.270638,
+    "checks": [
+      "regression\tAtomChat opens before album\tPASS",
+      "regression\tAtomChat opens after album\tPASS",
+      "regression\tsecond photo requested\tPASS",
+      "regression\told project unchanged in memory\tPASS",
+      "regression\tsecond photo opened\tPASS",
+      "regression\told project unchanged on disk\tPASS",
+      "regression\tsort by name\tPASS",
+      "regression\tsearch after name sort\tPASS",
+      "regression\tactive unsent field\tPASS"
+    ],
+    "persisted": true
+  },
+  "samples-reverse2": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "19ebc59a217849036f36f6e9be8d498fd0ae70e6621d5458622be99b5aff7a2f",
+      "atomlib_example_a-1.21.1-fabric-1.0.0-local.jar": "f06e8e0ce667e859a3aec04c8e9d96ab2926e4991476347a4c94ba76708b84d7",
+      "atomlib_example_b-1.21.1-fabric-1.0.0-local.jar": "6242e8748d426a917649de4486debce88a409dd64ff5abc879c592a2aa6a7014",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "277d6496ae387306d80947b0735fcc55fbbd1603f3af48b5b52de54f6f0f13aa",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "start": 1797143183.8390455,
+    "exit": 0,
+    "end": 1797143236.1809459,
+    "checks": [
+      "regression\tSample A rendered\tPASS",
+      "regression\tSample B rendered\tPASS",
+      "regression\tSample B direct rendered\tPASS",
+      "regression\tFramefolio opened first\tPASS",
+      "regression\tAtomChat opens before album\tPASS",
+      "regression\tAtomChat opens after album\tPASS",
+      "regression\tsecond photo requested\tPASS",
+      "regression\told project unchanged in memory\tPASS",
+      "regression\tsecond photo opened\tPASS",
+      "regression\told project unchanged on disk\tPASS",
+      "regression\tsort by name\tPASS",
+      "regression\tsearch after name sort\tPASS",
+      "regression\tactive unsent field\tPASS"
+    ],
+    "persisted": true
+  },
+  "final-measure": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "19ebc59a217849036f36f6e9be8d498fd0ae70e6621d5458622be99b5aff7a2f",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "c545eecde4c4f9122acc4b21976a32b8cc1ff54f9aeab1d7408a84ac7e99c2dc",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "start": 1797142847.9121828,
+    "exit": 0,
+    "end": 1797142895.8292112,
+    "checks": [
+      "regression\tAtomChat opens before album\tPASS",
+      "regression\tAtomChat opens after album\tPASS",
+      "regression\tsecond photo requested\tPASS",
+      "regression\told project unchanged in memory\tPASS",
+      "regression\tsecond photo opened\tPASS",
+      "regression\told project unchanged on disk\tPASS",
+      "regression\tsort by name\tPASS",
+      "regression\tsearch after name sort\tPASS",
+      "regression\tactive unsent field\tPASS"
+    ],
+    "persisted": true
+  },
+  "iris-measure": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "19ebc59a217849036f36f6e9be8d498fd0ae70e6621d5458622be99b5aff7a2f",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "c545eecde4c4f9122acc4b21976a32b8cc1ff54f9aeab1d7408a84ac7e99c2dc",
+      "iris-fabric-1.8.0+mc1.21.1.jar": "09ddff07b810692a556e932299a271d7ba4efc4648dcef13c6aa931ee50695aa",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3",
+      "[钠] sodium-fabric-0.6.0+mc1.21.1.jar": "21b3371f52ab2b2d9abd05e28a4eba3675fb2dbd174614719569d0c365bbf01e"
+    },
+    "start": 1797143395.837131,
+    "exit": 0,
+    "end": 1797143469.3463335,
+    "checks": [
+      "regression\tAtomChat opens before album\tPASS",
+      "regression\tAtomChat opens after album\tPASS",
+      "regression\tsecond photo requested\tPASS",
+      "regression\told project unchanged in memory\tPASS",
+      "regression\tsecond photo opened\tPASS",
+      "regression\told project unchanged on disk\tPASS",
+      "regression\tsort by name\tPASS",
+      "regression\tsearch after name sort\tPASS",
+      "regression\tactive unsent field\tPASS"
+    ],
+    "persisted": true
+  },
+  "packaged-regression": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "c3405eb0cd7944d48f4526556dcac21325fe7a6f126ba5bdea5528bd2e62733a",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "698d8de26bb11062ffea3539b4827e8ddc2a0fed61f07f0e78ceded1712918a7",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "start": 1797144306.8372402,
+    "exit": 0,
+    "end": 1797144367.4560652,
+    "checks": [
+      "regression\tAtomChat opens before album\tPASS",
+      "regression\tAtomChat opens after album\tPASS",
+      "regression\tsecond photo requested\tPASS",
+      "regression\told project unchanged in memory\tPASS",
+      "regression\tsecond photo opened\tPASS",
+      "regression\told project unchanged on disk\tPASS",
+      "regression\tsort by name\tPASS",
+      "regression\tsearch after name sort\tPASS",
+      "regression\tactive unsent field\tPASS"
+    ]
+  },
+  "packaged-flow": {
+    "mods": {
+      "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "c3405eb0cd7944d48f4526556dcac21325fe7a6f126ba5bdea5528bd2e62733a",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+      "framefolio-test-only.jar": "f7c68d90313e122e269feec34d3526a2cbbc432500e4a3e1f230141c496bd692",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "start": 1797144390.2859745,
+    "exit": 0,
+    "end": 1797144454.8536592,
+    "checks": [
+      "F2\tdefault disabled\tPASS",
+      "F2\tvanilla original\tPASS",
+      "gallery\topen by binding\tPASS",
+      "gallery\tbinding does not close\tPASS",
+      "gallery\tlive search\tPASS",
+      "gallery\tclear search\tPASS",
+      "gallery\tsort choices\tPASS",
+      "gallery\toldest first\tPASS",
+      "gallery\tarrow enter\tPASS",
+      "maker\tinline Chinese title\tPASS",
+      "maker\tdate hidden\tPASS",
+      "maker\tstyle section\tPASS",
+      "maker\tscroll\tPASS",
+      "maker\tdrag margin\tPASS",
+      "maker\treset style\tPASS",
+      "maker\ttray select\tPASS",
+      "maker\tright changes layout\tPASS",
+      "maker\tleft changes layout\tPASS",
+      "maker\tsave modal\tPASS",
+      "maker\tcancel modal\tPASS",
+      "maker\tcustom template\tPASS",
+      "maker\texport modal\tPASS",
+      "maker\texport exact PNG\tPASS",
+      "templates\topen\tPASS",
+      "templates\tleft wraps to last\tPASS",
+      "templates\tright wraps to first\tPASS",
+      "templates\tenter applies\tPASS",
+      "templates\tclick applies\tPASS",
+      "maker\treturn to gallery\tPASS",
+      "maker\tsaved project reopens\tPASS",
+      "templates\tcustom selection differs from underlying style\tPASS",
+      "settings\topen\tPASS",
+      "settings\trequire template\tPASS",
+      "settings\ttemplate choices\tPASS",
+      "settings\tset current without enabling\tPASS",
+      "settings\tcard only\tPASS",
+      "settings\toriginal and card\tPASS",
+      "settings\treduce motion\tPASS",
+      "settings\tenable F2\tPASS",
+      "settings\tdifferent selection before restore\tPASS",
+      "settings\tprojects dialog\tPASS",
+      "maker\trestore project\tPASS",
+      "maker\trestored template matches\tPASS",
+      "drawer\topen\tPASS",
+      "drawer\ttray and right\tPASS",
+      "drawer\tEsc focus\tPASS",
+      "drawer\tEnter reopen\tPASS",
+      "drawer\tclose button\tPASS",
+      "maker\tJPEG export\tPASS",
+      "maker\tfont chooser\tPASS",
+      "maker\tapply Minecraft font\tPASS",
+      "templates\trename saved\tPASS",
+      "templates\tcopy saved\tPASS",
+      "templates\tupdate saved\tPASS",
+      "templates\tsaved applies\tPASS",
+      "maker\tset F2 from maker\tPASS",
+      "gallery\tJPEG import\tPASS",
+      "gallery\tPNG import\tPASS",
+      "gallery\twindow close\tPASS",
+      "F2\tautomatic card and original\tPASS",
+      "settings\treopen reduced\tPASS",
+      "settings\treduced cancels transfer\tPASS",
+      "settings\trestore motion\tPASS",
+      "settings\tEsc closes\tPASS"
+    ]
+  }
+}

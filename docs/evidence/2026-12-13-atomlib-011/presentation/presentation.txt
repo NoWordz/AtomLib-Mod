@@ -1,0 +1,19 @@
+21.0.8+9-LTS NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 3.3.0 NVIDIA 617.42
+Dec 13, 2026 1:36:31 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2180040f800, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+1279x719 tiles=8 PASS 12 RGBA comparisons + 6 retained
+completed all five rotations
+Dec 13, 2026 1:36:33 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2180040f800)
+Dec 13, 2026 1:36:33 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2180040f800, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+1920x1080 tiles=192 PASS 12 RGBA comparisons + 6 retained
+completed all five rotations
+Dec 13, 2026 1:36:36 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2180040f800)
+Dec 13, 2026 1:36:37 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2180040f800, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+1920x1080 tiles=8 PASS 12 RGBA comparisons + 6 retained
+completed all five rotations
+Dec 13, 2026 1:36:38 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2180040f800)

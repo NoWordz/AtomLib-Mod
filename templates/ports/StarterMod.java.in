@@ -1,0 +1,12 @@
+package com.niuqu.atomlibstarter;
+
+import @FML@.common.Mod;
+import @FML@.loading.FMLEnvironment;
+import @BUS@;
+
+@Mod("atomlibstarter")
+public final class StarterMod {
+    public StarterMod(@ARGS@) {
+        if (FMLEnvironment.dist.isClient()) StarterClient.init(@MOD_BUS@);
+    }
+}

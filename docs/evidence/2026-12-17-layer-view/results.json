@@ -1,0 +1,218 @@
+{
+  "A6": {
+    "start": 1797506507.4844718,
+    "mods": {
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "6ce40f0ae2224dd3c9956e7da76a81b6daa827d73a566b9494af9ae42f1e9abb",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "0e62a9b87f7ffe910716b3839dff09e0ce90a78f598eda1eb15657a3e1394ff5",
+      "starter.jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "first": [
+      491.8164,
+      93.6384,
+      3.5425,
+      0.8582
+    ],
+    "animation": [
+      [
+        3.0293,
+        4.6185
+      ],
+      [
+        0.0569,
+        0.1227
+      ],
+      [
+        0.1295,
+        0.2779
+      ],
+      [
+        0.0291,
+        0.0582
+      ]
+    ],
+    "paused": [
+      [
+        2.7195,
+        3.7221
+      ],
+      [
+        0.0313,
+        0.0631
+      ],
+      [
+        0.0867,
+        0.1472
+      ],
+      [
+        0.0193,
+        0.0312
+      ]
+    ]
+  },
+  "B6": {
+    "start": 1797506552.086207,
+    "mods": {
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "822b862621479c3314ecf43c56581b0791a7e5ec92a5324ffec558665d0169ba",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "e1b2803f3c953f91d173b1e0b9e5e62171fd5b149edf8cdb1eb1ad21100851c9",
+      "starter.jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "first": [
+      430.171,
+      70.9157,
+      4.6349,
+      1.1018
+    ],
+    "animation": [
+      [
+        3.3505,
+        4.6366
+      ],
+      [
+        0.0529,
+        0.121
+      ],
+      [
+        0.1014,
+        0.2319
+      ],
+      [
+        0.0032,
+        0.0054
+      ]
+    ],
+    "paused": [
+      [
+        2.8938,
+        3.8947
+      ],
+      [
+        0.0288,
+        0.0512
+      ],
+      [
+        0.0665,
+        0.1053
+      ],
+      [
+        0.001,
+        0.0016
+      ]
+    ]
+  },
+  "A7": {
+    "start": 1797506597.6967974,
+    "mods": {
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "6ce40f0ae2224dd3c9956e7da76a81b6daa827d73a566b9494af9ae42f1e9abb",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "36f31f834734b2a1f6b458502e2cb16a474042f4ddd3548c762cd7d21a95e93f",
+      "starter.jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "first": [
+      409.4556,
+      66.6851,
+      3.685,
+      0.8761
+    ],
+    "animation": [
+      [
+        2.4143,
+        3.8605
+      ],
+      [
+        0.0402,
+        0.1022
+      ],
+      [
+        0.1015,
+        0.2432
+      ],
+      [
+        0.0209,
+        0.0456
+      ]
+    ],
+    "paused": [
+      [
+        2.3315,
+        3.9572
+      ],
+      [
+        0.0295,
+        0.0634
+      ],
+      [
+        0.0773,
+        0.1628
+      ],
+      [
+        0.0166,
+        0.0345
+      ]
+    ]
+  },
+  "B7": {
+    "start": 1797506644.302353,
+    "mods": {
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "822b862621479c3314ecf43c56581b0791a7e5ec92a5324ffec558665d0169ba",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "ef429e9f8e0ca9867c6f2a81d8eb3c8699e66eb3c2813cb7f03f50ce0f70482b",
+      "starter.jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "first": [
+      340.0758,
+      56.2857,
+      2.9091,
+      0.6627
+    ],
+    "animation": [
+      [
+        2.072,
+        3.1992
+      ],
+      [
+        0.0375,
+        0.0819
+      ],
+      [
+        0.0686,
+        0.1483
+      ],
+      [
+        0.0022,
+        0.004
+      ]
+    ],
+    "paused": [
+      [
+        1.7729,
+        2.3951
+      ],
+      [
+        0.0187,
+        0.0336
+      ],
+      [
+        0.0416,
+        0.0668
+      ],
+      [
+        0.0007,
+        0.001
+      ]
+    ]
+  }
+}

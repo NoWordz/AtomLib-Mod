@@ -1,0 +1,74 @@
+{
+  "1.20.1-fabric": {
+    "jar": "atomlib-Fabric-1.20.1-v0.11.0.jar",
+    "sha256": "5a11a0d78a6612747d7483f84492db1cc36f818489ce6c80fd4e65984874c5c7",
+    "ended": "2026-12-17T19:25:59.275793",
+    "passed": 161,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "1.20.1-forge": {
+    "jar": "atomlib-Forge-1.20.1-v0.11.0.jar",
+    "sha256": "63d64fa40b9bd8eadd7bed79830d52abf1b1f54b8640fb4117d3f23664c5dcc8",
+    "ended": "2026-12-17T19:26:21.461605",
+    "passed": 161,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "1.21.1-fabric": {
+    "jar": "atomlib-Fabric-1.21.1-v0.11.0.jar",
+    "sha256": "ad83cfccae656d545ec6b9a9be214585ca090e8f9d2b067d39b0ecdaedd8e813",
+    "ended": "2026-12-17T19:27:00.657191",
+    "passed": 161,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "1.21.1-neoforge": {
+    "jar": "atomlib-NeoForge-1.21.1-v0.11.0.jar",
+    "sha256": "c48b245592e95b75254c376b6728c8886a776bfa8f1fac29f88bacbf6de4353b",
+    "ended": "2026-12-17T19:27:18.859783",
+    "passed": 161,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "26.1.2-fabric": {
+    "jar": "AtomLib-Fabric-26.1.2-v0.11.0.jar",
+    "sha256": "bd124563e0a83e06cedd4373235d715ec610548e7bdb83283c59177f722e080b",
+    "ended": "2026-12-17T19:28:03.118589",
+    "passed": 162,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "26.2-fabric": {
+    "jar": "AtomLib-Fabric-26.2-v0.11.0.jar",
+    "sha256": "e396ee41b0890c29f774a7f211e2854087182d0312d7d0e37fd0cad97086853b",
+    "ended": "2026-12-17T19:28:23.475443",
+    "passed": 162,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "26.3-fabric": {
+    "jar": "AtomLib-Fabric-26.3-v0.11.0.jar",
+    "sha256": "d5a5808a612e12874d0d4e117585d4749062e757e72f9a7fdf8b59a7ff6fb28d",
+    "ended": "2026-12-17T19:29:03.838992",
+    "passed": 162,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  },
+  "1.21.11-fabric": {
+    "jar": "atomlib-Fabric-1.21.11-v0.11.0.jar",
+    "sha256": "3988f556203aa0224b606c49ec5eb43abf0e30a8b956df5ff4d4b18748d8829e",
+    "ended": "2026-12-17T19:29:17.646513",
+    "passed": 161,
+    "skipped": [
+      "SkijaContextCreationTest > alternateContextCreationOnTheSameHostContext() SKIPPED"
+    ]
+  }
+}

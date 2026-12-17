@@ -31,29 +31,36 @@ public final class PresentedItemProbe {
     private static int captures;
     private static int captureWidth;
     private static int captureHeight;
-    private static boolean drewItems;
-    private static double previousGlintSpeed;
+    private static final double FROZEN_SPEED = 0.0;
 
     private PresentedItemProbe() {
     }
 
-    public static void submitVanillaItems(Minecraft game, GuiGraphicsExtractor graphics) {
-        if (!enabled(game)) return;
-        // Both independent native renders must see the same wall-clock glint phase.
-        previousGlintSpeed = game.options.glintSpeed().get();
-        game.options.glintSpeed().set(0.0);
-        graphics.fill(X, Y, SECOND_COLUMN + ITEM_SIZE, Y + 4 * GAP, BACKGROUND);
+    /** One scope for vanilla GUI and the independent native atlas, including exceptional exits. */
+    public static void renderPair(Minecraft game, GuiGraphicsExtractor graphics, Runnable vanilla) {
         var items = items();
-        for (int i = 0; i < items.size(); i++) {
-            graphics.item(items.get(i), X, Y + i * GAP);
+        var option = game.options.glintSpeed();
+        var extracted = game.gameRenderer.gameRenderState().optionsRenderState;
+        double previousOption = option.get();
+        double previousExtracted = extracted.glintSpeed;
+        try {
+            // TextureTransform reads the extracted double, not the live option. Leave glint strength intact.
+            option.set(FROZEN_SPEED);
+            extracted.glintSpeed = FROZEN_SPEED;
+            graphics.fill(X, Y, SECOND_COLUMN + ITEM_SIZE, Y + 4 * GAP, BACKGROUND);
+            for (int i = 0; i < items.size(); i++) {
+                graphics.item(items.get(i), X, Y + i * GAP);
+            }
+            vanilla.run();
+            drawItems(game, items);
+        } finally {
+            try { option.set(previousOption); }
+            finally { extracted.glintSpeed = previousExtracted; }
         }
     }
 
-    public static void drawSkijaItems(Minecraft game) {
-        drewItems = false;
-        if (!enabled(game)) return;
+    private static void drawItems(Minecraft game, List<ItemStack> items) {
         int scale = game.getWindow().getGuiScale();
-        var items = items();
         List<ItemIconRequest> requests = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
             requests.add(ItemIconRequest.fromNativeStack(Integer.toString(i), items.get(i), ITEM_SIZE * scale));
@@ -66,23 +73,16 @@ public final class PresentedItemProbe {
                             (Y + i * GAP) * scale, ITEM_SIZE * scale, ITEM_SIZE * scale), 1);
                 }
             });
-        } finally {
-            game.options.glintSpeed().set(previousGlintSpeed);
         }
-        drewItems = true;
     }
 
-    public static void verifyPresentation(Minecraft game) {
-        if (!drewItems || captures == 2) return;
-        var window = game.getWindow();
-        if (window.getWidth() == captureWidth && window.getHeight() == captureHeight) return;
-        captureWidth = window.getWidth();
-        captureHeight = window.getHeight();
-        int scale = window.getGuiScale();
+    static void verifyPresentation(int framebufferWidth, int framebufferHeight, int scale) {
+        if (captures == 2 || (framebufferWidth == captureWidth && framebufferHeight == captureHeight)) return;
+        captureWidth = framebufferWidth;
+        captureHeight = framebufferHeight;
         int width = (SECOND_COLUMN + ITEM_SIZE - X) * scale;
         int height = 4 * GAP * scale;
         int top = Y * scale;
-        int framebufferHeight = captureHeight;
         var image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         int priorFramebuffer = GL11.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
         GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, 0);
@@ -133,9 +133,21 @@ public final class PresentedItemProbe {
                 capture, captureWidth, captureHeight, scale);
     }
 
-    private static boolean enabled(Minecraft game) {
-        return PresentedPixelProbe.drawEnabled() && game.gui.screen() != null && game.gui.overlay() == null
-                && NativePreparation.status().state() == NativePreparation.State.AVAILABLE;
+    // RegistryDataCollector binds item components during connection. A title screen is too early,
+    // and a running world normally has no Screen at all.
+    public static boolean ready(Minecraft game) {
+        return game.level != null && game.player != null && game.gui.overlay() == null
+                && NativePreparation.status().state() == NativePreparation.State.AVAILABLE
+                && Items.DIAMOND.builtInRegistryHolder().areComponentsBound()
+                && Items.GRASS_BLOCK.builtInRegistryHolder().areComponentsBound()
+                && Items.DIAMOND_SWORD.builtInRegistryHolder().areComponentsBound();
+    }
+
+    static void requireCapture(int expected, int width, int height) {
+        if (captures != expected || captureWidth != width || captureHeight != height) {
+            throw new IllegalStateException("Missing four-row item comparison " + expected
+                    + " at " + width + "x" + height + " (completed " + captures + ")");
+        }
     }
 
     private static List<ItemStack> items() {

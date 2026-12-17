@@ -1,0 +1,429 @@
+{
+  "width": 351,
+  "height": 358,
+  "ops": [
+    {
+      "type": "box",
+      "x": 0,
+      "y": -45,
+      "w": 351,
+      "h": 701,
+      "fill": "#fffdf5ff",
+      "grain": true,
+      "radius": 0,
+      "border": 0,
+      "stroke": "#293e34ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": -3,
+          "blur": 0,
+          "spread": 0,
+          "color": "#d6cbb5ff",
+          "inset": true
+        },
+        {
+          "dx": 0,
+          "dy": -5,
+          "blur": 0,
+          "spread": 0,
+          "color": "#f5eddeff",
+          "inset": true
+        },
+        {
+          "dx": 0,
+          "dy": 3,
+          "blur": 6,
+          "spread": 0,
+          "color": "#3d312036",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "x": 15,
+      "y": 10,
+      "w": 321,
+      "h": 316,
+      "fill": "#f7f2e5ff",
+      "grain": true,
+      "radius": 4,
+      "border": 1,
+      "stroke": "#c1b59dff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 14,
+          "blur": 22,
+          "spread": -8,
+          "color": "#49391f4a",
+          "inset": false
+        },
+        {
+          "dx": 0,
+          "dy": 3,
+          "blur": 5,
+          "spread": 0,
+          "color": "#49391f26",
+          "inset": false
+        },
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 1,
+          "spread": 0,
+          "color": "#59472b33",
+          "inset": false
+        },
+        {
+          "dx": 0,
+          "dy": 0,
+          "blur": 0,
+          "spread": 4,
+          "color": "#ffffff66",
+          "inset": true
+        }
+      ]
+    },
+    {
+      "type": "line",
+      "x": 28,
+      "y": 74,
+      "w": 295,
+      "h": 1,
+      "color": "#c7bca7ff",
+      "dashed": true
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 34.75,
+      "w": 17.828125,
+      "h": 17,
+      "text": "F2 ",
+      "family": "Segoe UI",
+      "size": 13,
+      "weight": 700,
+      "baseline": 49,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "text",
+      "x": 45.8125,
+      "y": 34.75,
+      "w": 78.015625,
+      "h": 17,
+      "text": "自动制作卡片",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 700,
+      "baseline": 49,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "box",
+      "x": 285,
+      "y": 33,
+      "w": 38,
+      "h": 22,
+      "fill": "#d5cebfff",
+      "grain": false,
+      "radius": 14,
+      "border": 0,
+      "stroke": "#293e34ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 3,
+          "spread": 0,
+          "color": "#392e1952",
+          "inset": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "x": 288,
+      "y": 36,
+      "w": 16,
+      "h": 16,
+      "fill": "#fffef9ff",
+      "grain": false,
+      "radius": 8,
+      "border": 0,
+      "stroke": "#293e34ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 3,
+          "spread": 0,
+          "color": "#40392980",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "line",
+      "x": 28,
+      "y": 136,
+      "w": 295,
+      "h": 1,
+      "color": "#c7bca7ff",
+      "dashed": true
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 96.75,
+      "w": 52,
+      "h": 17,
+      "text": "当前模板",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 700,
+      "baseline": 111,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "box",
+      "x": 193,
+      "y": 87,
+      "w": 130,
+      "h": 38,
+      "fill": "#eee8d9ff",
+      "grain": false,
+      "radius": 7,
+      "border": 1,
+      "stroke": "#bcb199ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 2,
+          "blur": 4,
+          "spread": 0,
+          "color": "#5d482912",
+          "inset": true
+        },
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 0,
+          "spread": 0,
+          "color": "#ffffffd9",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 204,
+      "y": 86.5,
+      "w": 65,
+      "h": 38,
+      "text": "请选择模板",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 400,
+      "baseline": 111,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "arrow",
+      "x": 298,
+      "y": 102,
+      "w": 12,
+      "h": 8,
+      "color": "#536b51ff"
+    },
+    {
+      "type": "line",
+      "x": 28,
+      "y": 198,
+      "w": 295,
+      "h": 1,
+      "color": "#c7bca7ff",
+      "dashed": true
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 158.75,
+      "w": 52,
+      "h": 17,
+      "text": "保存方式",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 700,
+      "baseline": 173,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "box",
+      "x": 193,
+      "y": 149,
+      "w": 130,
+      "h": 38,
+      "fill": "#eee8d9ff",
+      "grain": false,
+      "radius": 7,
+      "border": 1,
+      "stroke": "#bcb199ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 2,
+          "blur": 4,
+          "spread": 0,
+          "color": "#5d482912",
+          "inset": true
+        },
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 0,
+          "spread": 0,
+          "color": "#ffffffd9",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 204,
+      "y": 148.5,
+      "w": 39,
+      "h": 38,
+      "text": "仅卡片",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 400,
+      "baseline": 173,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "arrow",
+      "x": 298,
+      "y": 164,
+      "w": 12,
+      "h": 8,
+      "color": "#536b51ff"
+    },
+    {
+      "type": "line",
+      "x": 28,
+      "y": 260,
+      "w": 295,
+      "h": 1,
+      "color": "#c7bca7ff",
+      "dashed": true
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 220.75,
+      "w": 78,
+      "h": 17,
+      "text": "减少动态效果",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 700,
+      "baseline": 235,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "box",
+      "x": 285,
+      "y": 219,
+      "w": 38,
+      "h": 22,
+      "fill": "#86aa79ff",
+      "grain": false,
+      "radius": 14,
+      "border": 0,
+      "stroke": "#293e34ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 3,
+          "spread": 0,
+          "color": "#392e1952",
+          "inset": true
+        }
+      ]
+    },
+    {
+      "type": "box",
+      "x": 304,
+      "y": 222,
+      "w": 16,
+      "h": 16,
+      "fill": "#fffef9ff",
+      "grain": false,
+      "radius": 8,
+      "border": 0,
+      "stroke": "#293e34ff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 1,
+          "blur": 3,
+          "spread": 0,
+          "color": "#40392980",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 283.25,
+      "w": 52,
+      "h": 17,
+      "text": "打开界面",
+      "family": "Microsoft YaHei",
+      "size": 13,
+      "weight": 700,
+      "baseline": 297,
+      "color": "#293e34ff"
+    },
+    {
+      "type": "box",
+      "x": 288,
+      "y": 278,
+      "w": 35,
+      "h": 29,
+      "fill": "#fffdf4ff",
+      "grain": false,
+      "radius": 5,
+      "border": 1,
+      "stroke": "#b2a88fff",
+      "shadows": [
+        {
+          "dx": 0,
+          "dy": 2,
+          "blur": 0,
+          "spread": 0,
+          "color": "#aca089ff",
+          "inset": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 301.203125,
+      "y": 277.5,
+      "w": 8.796875,
+      "h": 29,
+      "text": "\\",
+      "family": "Consolas",
+      "size": 16,
+      "weight": 400,
+      "baseline": 298,
+      "color": "#293e34ff"
+    }
+  ]
+}

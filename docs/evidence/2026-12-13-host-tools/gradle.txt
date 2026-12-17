@@ -1,0 +1,22 @@
+bad
+AtomLib render check: classes=4 entries=[] risks=1 notes=0
+com.atom.lib.client.render.Screen.draw:4 AL001 private bridge on MC context: use MinecraftRenderBridge.openHost or get, including for offscreen targets
+> Review AtomLib render risks above before starting Minecraft
+BUILD FAILED in 1s
+good
+AtomLib render check: classes=4 entries=[get] risks=0 notes=0
+STARTED
+BUILD SUCCESSFUL in 1s
+warn
+AtomLib render check: classes=4 entries=[] risks=1 notes=0
+com.atom.lib.client.render.Screen.draw:4 AL001 private bridge on MC context: use MinecraftRenderBridge.openHost or get, including for offscreen targets
+STARTED
+BUILD SUCCESSFUL in 1s
+missing-True
+> AtomLib: missing render check input <repo>\build\host-tools\fixture2\missing-host.jar
+BUILD FAILED in 1s
+missing-False
+AtomLib: missing render check input <repo>\build\host-tools\fixture2\missing-host.jar
+AtomLib render check: classes=4 entries=[get] risks=0 notes=0
+STARTED
+BUILD SUCCESSFUL in 1s

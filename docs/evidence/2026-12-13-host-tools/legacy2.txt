@@ -1,0 +1,5 @@
+GL wall ms per pass (p50/p95) and sums. Includes cold and failed passes. Painter includes nested library work. caller~ is a stack hint. No GPU timings.
+legacy#0 legacy caller~com.atom.chat.AtomChatClient.warmupGl passes=1 failed=0 contextAttempts=1 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=122.808 p95=122.808 total=122.808 painter=0.011 state=28.617 rebuild=53.673 submit=0.117
+legacy#0 legacy caller~com.atom.chat.render.SkiaGraphics$$Lambda+0x000001b2ca501da0.1390920865.get passes=2 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=2 submitAttempts=2 p50=0.716 p95=19.267 total=19.983 painter=0.105 state=2.938 rebuild=0.000 submit=16.843
+legacy#0 legacy caller~com.atom.chat.render.SkiaGraphics.draw passes=448 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=448 submitAttempts=448 p50=2.930 p95=6.074 total=1737.223 painter=982.505 state=285.914 rebuild=0.000 submit=452.996
+legacy#0 legacy caller~framefolio.fabric.ui.WorkspacePainter.draw passes=632 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=632 submitAttempts=632 p50=3.778 p95=8.225 total=2851.467 painter=2351.859 state=465.836 rebuild=0.000 submit=20.570

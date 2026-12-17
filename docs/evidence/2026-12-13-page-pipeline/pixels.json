@@ -1,0 +1,63 @@
+{
+  "cached-off vs partial-off": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-on vs partial-on": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-off vs direct-off": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-on vs direct-on": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-off vs cached-off-again": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-off vs reopened": {
+    "total": 0,
+    "maximum": 0,
+    "bbox": null,
+    "card": 0,
+    "map": 0,
+    "switch": 0
+  },
+  "cached-off vs cached-on": {
+    "total": 5606,
+    "maximum": 207,
+    "bbox": [
+      472,
+      368,
+      991,
+      627
+    ],
+    "card": 5606,
+    "map": 2446,
+    "switch": 3160
+  }
+}

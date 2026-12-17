@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.11.0
+
+**新增**
+
+- 开发期性能面板可分项查看缓存、重画、纹理借用和合成。八端独立模板演示持续动画，示例按键仅随模板提供。
+- 可选 PageRenderer 复用 Yoga 布局，按声明输入局部重绘，并允许宿主插入自定义绘制。开发者可在编译前查看接入指南。
+- 通过 RenderHost 共享 Minecraft 渲染桥，分别管理各宿主的离屏目标和图层预算。
+- 新增 GpuLayer，可在 Skija 画布中绘制已缓存的前景，或通过 GLSL 按原尺寸局部合成。
+- 构建时可检查宿主私建渲染桥、关闭平台单例等风险，JFR 可分开查看绘制回调和目标重建耗时。
+- 新增按宿主区分的 JFR 诊断，记录图层复用、资源分配和提交状态。
+- 可按宿主定义 UI 族群、按钮、开关、滑块、分段选择与动效，使用独立圆角、渐变、内外阴影、贝塞尔曲线和响应式布局。
+- PaintCache 可按不可变输入复用前景，并在图层逐出时回放已录制的指令。
+
+**性能**
+
+- 内容版本未变化时复用 GPU 图层，省去重复绘制。同一背景快照在采样半径相同时可复用滤波结果。
+
+----
+
+**Added**
+
+- The offline development panel breaks down cache preparation, redraw, texture borrowing and composition. Optional starters for all eight targets demonstrate continuous motion and own their demo key.
+- The optional PageRenderer reuses Yoga layout, redraws regions from declared inputs and accepts custom drawing. A Gradle guide is available before compilation.
+- Share Minecraft’s rendering bridge through RenderHost with separate offscreen targets and layer budgets for each host.
+- Use GpuLayer to draw cached foregrounds on a Skija canvas or composite them at their original size with a local GLSL pass.
+- Check host builds for private bridges and shared bridge shutdowns. JFR separates drawing callbacks from target rebuilds.
+- Inspect layer reuse, allocations and submission status by host with JFR.
+- Define host-scoped UI families, actions, toggles, sliders, segmented choices and motion with independent corners, gradients, inner and outer shadows, Bézier easing and responsive layouts.
+- PaintCache reuses foregrounds from immutable inputs and can replay pending commands after eviction.
+
+**Performance**
+
+- Reuse GPU layers while content revisions are unchanged. Repeated draws of the same backdrop snapshot can also reuse filtering at the same radius.
+
 ## v0.10.0-hotfix
 
 **修复**

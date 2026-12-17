@@ -1,0 +1,50 @@
+{
+  "1.20.1-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "1.20.1-forge": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "1.21.1-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "1.21.1-neoforge": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "1.21.11-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "26.1.2-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "26.2-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ],
+  "26.3-fabric": [
+    "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+    "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+    "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+    "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+  ]
+}

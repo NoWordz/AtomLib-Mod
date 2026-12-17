@@ -1,6 +1,21 @@
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
+// Same production-bytecode check as an external host. No checker code in the mod.
+buildscript {
+    def metadata = new Properties()
+    file('../../../gradle.properties').withInputStream { metadata.load(it) }
+    repositories {
+        maven { url = (project.findProperty('atomlibTestMavenRepo') ? file(project.property('atomlibTestMavenRepo')) : file('../../../build/test-maven')).toURI() }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.atom.lib:atomlib-frontend-checker:${metadata.atomlib_version}"
+        classpath 'org.ow2.asm:asm:9.9'
+    }
+}
+apply plugin: com.atom.lib.frontend.checker.RenderCheckPlugin
+
 def repoRoot = file('../../..').canonicalFile
 def target = new JsonSlurper().parse(new File(repoRoot, 'versions/targets.json')).targets[atomlibTargetKey]
 def identity = new Properties()

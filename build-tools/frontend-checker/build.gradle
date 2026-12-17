@@ -1,9 +1,19 @@
 // Build-time only. Platform distributions merge core/runtime/ui explicitly.
 dependencies {
     implementation project(':core')
+    // Optional render check only. Existing offline contract consumers require core alone.
+    compileOnly 'org.ow2.asm:asm:9.9'
+    testImplementation 'org.ow2.asm:asm:9.9'
     compileOnly gradleApi()
     testImplementation gradleApi()
     testImplementation project(':ui')
+}
+// Also available before any host classes exist. Keep the repository and plugin guide identical.
+tasks.named('processResources') {
+    from(rootProject.file('docs/wiki')) {
+        include 'choosing-atomlib.md', 'choosing-atomlib-en.md'
+        into 'com/atom/lib/frontend/checker'
+    }
 }
 tasks.named('jar') {
     manifest { attributes('Main-Class': 'com.atom.lib.frontend.checker.CheckerMain', 'FCL-Scope': 'CANDIDATE_SOURCE_AND_CONTRACT', 'FCL-Protocol': '1,2') }

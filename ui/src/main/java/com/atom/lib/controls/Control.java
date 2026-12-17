@@ -9,6 +9,7 @@ public abstract sealed class Control permits Slider, Toggle, ConfirmationDialog,
     private final NodeId id;
     final ControlContext context;
     UiSession owner;
+    FamilyBinding family;
     boolean hovered,pressed;
     float hover,press,position;
     private ControlPresentation presentation=ControlPresentation.CARD;
@@ -42,6 +43,7 @@ public abstract sealed class Control permits Slider, Toggle, ConfirmationDialog,
     void terminate(CancelReason reason){if(owner!=null)owner.cancelControl(this,reason);else cancel(reason);}
     void abort(Throwable original){try{terminate(CancelReason.CLOSED);}catch(RuntimeException|Error cleanup){if(original!=cleanup)original.addSuppressed(cleanup);}}
     void advance(FrameTime frame,boolean motion){
+        if(family!=null){family.advance(this,frame,motion);return;}
         double delta=frame.deltaSeconds();
         var timing=context.skin().motion();
         hover=approach(hover,hovered?1:0,delta,hovered?timing.hover():timing.hoverExit(),motion);

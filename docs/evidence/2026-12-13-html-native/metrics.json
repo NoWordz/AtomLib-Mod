@@ -1,0 +1,3382 @@
+{
+  "settings-1187-off": {
+    "xyxy": [
+      0,
+      0,
+      767,
+      420
+    ],
+    "ssim": 0.999567194345453,
+    "mae": 0.04409987376089071,
+    "max_channel": 116,
+    "different_pixels": 8205,
+    "pixels": 322140,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          767,
+          420
+        ],
+        "ssim": 0.999567194345453,
+        "mae": 0.04409987376089071,
+        "max_channel": 116,
+        "different_pixels": 8205,
+        "pixels": 322140
+      },
+      "card": {
+        "xyxy": [
+          24,
+          24,
+          744,
+          388
+        ],
+        "ssim": 0.9994879953338142,
+        "mae": 0.049264855514855516,
+        "max_channel": 116,
+        "different_pixels": 4412,
+        "pixels": 262080
+      },
+      "row0": {
+        "xyxy": [
+          50,
+          31,
+          716,
+          101
+        ],
+        "ssim": 0.9998731754771422,
+        "mae": 0.04949234949234949,
+        "max_channel": 17,
+        "different_pixels": 958,
+        "pixels": 46620
+      },
+      "label0": {
+        "xyxy": [
+          50,
+          56,
+          153,
+          75
+        ],
+        "ssim": 0.9998393382226419,
+        "mae": 0.4215636177823199,
+        "max_channel": 5,
+        "different_pixels": 335,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          678,
+          54,
+          716,
+          76
+        ],
+        "ssim": 0.9951196848491909,
+        "mae": 0.7679425837320574,
+        "max_channel": 17,
+        "different_pixels": 339,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          50,
+          101,
+          716,
+          171
+        ],
+        "ssim": 0.9990150536043232,
+        "mae": 0.07992277992277992,
+        "max_channel": 116,
+        "different_pixels": 1155,
+        "pixels": 46620
+      },
+      "label1": {
+        "xyxy": [
+          50,
+          126,
+          106,
+          145
+        ],
+        "ssim": 0.9998072040000813,
+        "mae": 0.5695488721804511,
+        "max_channel": 5,
+        "different_pixels": 233,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          536,
+          116,
+          716,
+          154
+        ],
+        "ssim": 0.992888831536671,
+        "mae": 0.3351364522417154,
+        "max_channel": 116,
+        "different_pixels": 651,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          536,
+          116,
+          716,
+          154
+        ],
+        "ssim": 0.992888831536671,
+        "mae": 0.3351364522417154,
+        "max_channel": 116,
+        "different_pixels": 651,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          50,
+          171,
+          716,
+          241
+        ],
+        "ssim": 0.9990136822002142,
+        "mae": 0.07032032032032032,
+        "max_channel": 116,
+        "different_pixels": 952,
+        "pixels": 46620
+      },
+      "label2": {
+        "xyxy": [
+          50,
+          196,
+          106,
+          215
+        ],
+        "ssim": 0.9998574498178515,
+        "mae": 0.4552005012531328,
+        "max_channel": 5,
+        "different_pixels": 182,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          536,
+          186,
+          716,
+          224
+        ],
+        "ssim": 0.9928741971130232,
+        "mae": 0.2855263157894737,
+        "max_channel": 116,
+        "different_pixels": 497,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          536,
+          186,
+          716,
+          224
+        ],
+        "ssim": 0.9928741971130232,
+        "mae": 0.2855263157894737,
+        "max_channel": 116,
+        "different_pixels": 497,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          50,
+          241,
+          716,
+          311
+        ],
+        "ssim": 0.999871445959983,
+        "mae": 0.053703703703703705,
+        "max_channel": 17,
+        "different_pixels": 991,
+        "pixels": 46620
+      },
+      "label3": {
+        "xyxy": [
+          50,
+          266,
+          134,
+          285
+        ],
+        "ssim": 0.9997834358908825,
+        "mae": 0.6368003341687553,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          678,
+          264,
+          716,
+          286
+        ],
+        "ssim": 0.9951021056141728,
+        "mae": 0.7715311004784688,
+        "max_channel": 17,
+        "different_pixels": 339,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          50,
+          311,
+          716,
+          381
+        ],
+        "ssim": 0.9999386475419404,
+        "mae": 0.01758901758901759,
+        "max_channel": 37,
+        "different_pixels": 282,
+        "pixels": 46620
+      },
+      "label4": {
+        "xyxy": [
+          50,
+          336,
+          106,
+          355
+        ],
+        "ssim": 0.9998670064350005,
+        "mae": 0.3991228070175439,
+        "max_channel": 5,
+        "different_pixels": 199,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993779573016792,
+        "mae": 0.43579638752052546,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993779573016792,
+        "mae": 0.43579638752052546,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "95f7f7baa2064a405d7ac264a977150b441c840e200e14ea752b70ea5b0eac38",
+    "native_sha256": "0143da57cbdfee71036c2bcbbedc9529a73b053dc9a25140e38b5a3a59e83e20"
+  },
+  "settings-1187-on": {
+    "xyxy": [
+      0,
+      0,
+      767,
+      420
+    ],
+    "ssim": 0.9995760663224615,
+    "mae": 0.04366217586556569,
+    "max_channel": 116,
+    "different_pixels": 8200,
+    "pixels": 322140,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          767,
+          420
+        ],
+        "ssim": 0.9995760663224615,
+        "mae": 0.04366217586556569,
+        "max_channel": 116,
+        "different_pixels": 8200,
+        "pixels": 322140
+      },
+      "card": {
+        "xyxy": [
+          24,
+          24,
+          744,
+          388
+        ],
+        "ssim": 0.9994989304692711,
+        "mae": 0.048726851851851855,
+        "max_channel": 116,
+        "different_pixels": 4407,
+        "pixels": 262080
+      },
+      "row0": {
+        "xyxy": [
+          50,
+          31,
+          716,
+          101
+        ],
+        "ssim": 0.9998731754771422,
+        "mae": 0.04949234949234949,
+        "max_channel": 17,
+        "different_pixels": 958,
+        "pixels": 46620
+      },
+      "label0": {
+        "xyxy": [
+          50,
+          56,
+          153,
+          75
+        ],
+        "ssim": 0.9998393382226419,
+        "mae": 0.4215636177823199,
+        "max_channel": 5,
+        "different_pixels": 335,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          678,
+          54,
+          716,
+          76
+        ],
+        "ssim": 0.9951196848491909,
+        "mae": 0.7679425837320574,
+        "max_channel": 17,
+        "different_pixels": 339,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          50,
+          101,
+          716,
+          171
+        ],
+        "ssim": 0.9990150536043232,
+        "mae": 0.07992277992277992,
+        "max_channel": 116,
+        "different_pixels": 1155,
+        "pixels": 46620
+      },
+      "label1": {
+        "xyxy": [
+          50,
+          126,
+          106,
+          145
+        ],
+        "ssim": 0.9998072040000813,
+        "mae": 0.5695488721804511,
+        "max_channel": 5,
+        "different_pixels": 233,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          536,
+          116,
+          716,
+          154
+        ],
+        "ssim": 0.992888831536671,
+        "mae": 0.3351364522417154,
+        "max_channel": 116,
+        "different_pixels": 651,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          536,
+          116,
+          716,
+          154
+        ],
+        "ssim": 0.992888831536671,
+        "mae": 0.3351364522417154,
+        "max_channel": 116,
+        "different_pixels": 651,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          50,
+          171,
+          716,
+          241
+        ],
+        "ssim": 0.9990136822002142,
+        "mae": 0.07032032032032032,
+        "max_channel": 116,
+        "different_pixels": 952,
+        "pixels": 46620
+      },
+      "label2": {
+        "xyxy": [
+          50,
+          196,
+          106,
+          215
+        ],
+        "ssim": 0.9998574498178515,
+        "mae": 0.4552005012531328,
+        "max_channel": 5,
+        "different_pixels": 182,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          536,
+          186,
+          716,
+          224
+        ],
+        "ssim": 0.9928741971130232,
+        "mae": 0.2855263157894737,
+        "max_channel": 116,
+        "different_pixels": 497,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          536,
+          186,
+          716,
+          224
+        ],
+        "ssim": 0.9928741971130232,
+        "mae": 0.2855263157894737,
+        "max_channel": 116,
+        "different_pixels": 497,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          50,
+          241,
+          716,
+          311
+        ],
+        "ssim": 0.9999303565052716,
+        "mae": 0.050664950664950664,
+        "max_channel": 15,
+        "different_pixels": 985,
+        "pixels": 46620
+      },
+      "label3": {
+        "xyxy": [
+          50,
+          266,
+          134,
+          285
+        ],
+        "ssim": 0.9997834358908825,
+        "mae": 0.6368003341687553,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          678,
+          264,
+          716,
+          286
+        ],
+        "ssim": 0.9980887777305828,
+        "mae": 0.6108452950558214,
+        "max_channel": 15,
+        "different_pixels": 333,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          50,
+          311,
+          716,
+          381
+        ],
+        "ssim": 0.9999386475419404,
+        "mae": 0.01758901758901759,
+        "max_channel": 37,
+        "different_pixels": 282,
+        "pixels": 46620
+      },
+      "label4": {
+        "xyxy": [
+          50,
+          336,
+          106,
+          355
+        ],
+        "ssim": 0.9998670064350005,
+        "mae": 0.3991228070175439,
+        "max_channel": 5,
+        "different_pixels": 199,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993779573016792,
+        "mae": 0.43579638752052546,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993779573016792,
+        "mae": 0.43579638752052546,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "c55b63477268d20c0a371329e39829b2f5d4540bf2506b8761dce8f12c585e17",
+    "native_sha256": "3924db63b8133b74dd340c688b5e0fe991e8b9d0e3991fd8995c6d117cd81321"
+  },
+  "settings-1440-off": {
+    "xyxy": [
+      0,
+      0,
+      768,
+      420
+    ],
+    "ssim": 0.9998131552882552,
+    "mae": 0.03557064318783069,
+    "max_channel": 37,
+    "different_pixels": 8145,
+    "pixels": 322560,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          768,
+          420
+        ],
+        "ssim": 0.9998131552882552,
+        "mae": 0.03557064318783069,
+        "max_channel": 37,
+        "different_pixels": 8145,
+        "pixels": 322560
+      },
+      "card": {
+        "xyxy": [
+          24,
+          24,
+          744,
+          388
+        ],
+        "ssim": 0.9997910007798673,
+        "mae": 0.038839285714285715,
+        "max_channel": 37,
+        "different_pixels": 4355,
+        "pixels": 262080
+      },
+      "row0": {
+        "xyxy": [
+          51,
+          31,
+          717,
+          101
+        ],
+        "ssim": 0.9998695379476169,
+        "mae": 0.05185900185900186,
+        "max_channel": 17,
+        "different_pixels": 974,
+        "pixels": 46620
+      },
+      "label0": {
+        "xyxy": [
+          51,
+          56,
+          154,
+          75
+        ],
+        "ssim": 0.9998234567484999,
+        "mae": 0.47164026571282575,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          679,
+          54,
+          717,
+          76
+        ],
+        "ssim": 0.995116051103158,
+        "mae": 0.784688995215311,
+        "max_channel": 17,
+        "different_pixels": 346,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          51,
+          101,
+          717,
+          171
+        ],
+        "ssim": 0.9999292479446534,
+        "mae": 0.04957814957814958,
+        "max_channel": 13,
+        "different_pixels": 1144,
+        "pixels": 46620
+      },
+      "label1": {
+        "xyxy": [
+          51,
+          126,
+          107,
+          145
+        ],
+        "ssim": 0.9997813810001198,
+        "mae": 0.6240601503759399,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          537,
+          116,
+          717,
+          154
+        ],
+        "ssim": 0.9998368061261561,
+        "mae": 0.11983430799220272,
+        "max_channel": 13,
+        "different_pixels": 636,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          537,
+          116,
+          717,
+          154
+        ],
+        "ssim": 0.9998368061261561,
+        "mae": 0.11983430799220272,
+        "max_channel": 13,
+        "different_pixels": 636,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          51,
+          171,
+          717,
+          241
+        ],
+        "ssim": 0.9999320935091878,
+        "mae": 0.03761618761618762,
+        "max_channel": 12,
+        "different_pixels": 911,
+        "pixels": 46620
+      },
+      "label2": {
+        "xyxy": [
+          51,
+          196,
+          107,
+          215
+        ],
+        "ssim": 0.9998523895389099,
+        "mae": 0.42951127819548873,
+        "max_channel": 5,
+        "different_pixels": 179,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          537,
+          186,
+          717,
+          224
+        ],
+        "ssim": 0.9998506745889806,
+        "mae": 0.06661793372319688,
+        "max_channel": 12,
+        "different_pixels": 459,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          537,
+          186,
+          717,
+          224
+        ],
+        "ssim": 0.9998506745889806,
+        "mae": 0.06661793372319688,
+        "max_channel": 12,
+        "different_pixels": 459,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          51,
+          241,
+          717,
+          311
+        ],
+        "ssim": 0.9998687729067283,
+        "mae": 0.0532032032032032,
+        "max_channel": 17,
+        "different_pixels": 992,
+        "pixels": 46620
+      },
+      "label3": {
+        "xyxy": [
+          51,
+          266,
+          135,
+          285
+        ],
+        "ssim": 0.9997887337490697,
+        "mae": 0.6131996658312447,
+        "max_channel": 5,
+        "different_pixels": 361,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          679,
+          264,
+          717,
+          286
+        ],
+        "ssim": 0.9950774439542386,
+        "mae": 0.7886762360446571,
+        "max_channel": 17,
+        "different_pixels": 346,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          51,
+          311,
+          717,
+          381
+        ],
+        "ssim": 0.9999328093045395,
+        "mae": 0.022686972686972687,
+        "max_channel": 37,
+        "different_pixels": 296,
+        "pixels": 46620
+      },
+      "label4": {
+        "xyxy": [
+          51,
+          336,
+          107,
+          355
+        ],
+        "ssim": 0.9998072049523454,
+        "mae": 0.5711152882205514,
+        "max_channel": 5,
+        "different_pixels": 205,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993880600014492,
+        "mae": 0.4315270935960591,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993880600014492,
+        "mae": 0.4315270935960591,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "ded5f9a53bfeec71d886aecd4133f1a9063946e618ebafd8886a7cafd0307cfa",
+    "native_sha256": "a0b316d345aa115e367bdf01998e28b711458d7c70019eb44b3f9d53b22a26cb",
+    "identical_reference": false,
+    "reference_drift": {
+      "xyxy": [
+        0,
+        0,
+        768,
+        420
+      ],
+      "ssim": 0.9999914926641095,
+      "mae": 0.0013506531084656085,
+      "max_channel": 7,
+      "different_pixels": 280,
+      "pixels": 322560
+    },
+    "native_against_historical_web": {
+      "xyxy": [
+        0,
+        0,
+        768,
+        420
+      ],
+      "ssim": 0.99982035627629,
+      "mae": 0.034765625,
+      "max_channel": 37,
+      "different_pixels": 8135,
+      "pixels": 322560
+    },
+    "historical_same_region": {
+      "xyxy": [
+        0,
+        0,
+        768,
+        420
+      ],
+      "ssim": 0.9477272217260939,
+      "mae": 2.1107669890873018,
+      "max_channel": 210,
+      "different_pixels": 67736,
+      "pixels": 322560
+    }
+  },
+  "settings-1440-on": {
+    "xyxy": [
+      0,
+      0,
+      768,
+      420
+    ],
+    "ssim": 0.9998220328196519,
+    "mae": 0.03513454861111111,
+    "max_channel": 37,
+    "different_pixels": 8140,
+    "pixels": 322560,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          768,
+          420
+        ],
+        "ssim": 0.9998220328196519,
+        "mae": 0.03513454861111111,
+        "max_channel": 37,
+        "different_pixels": 8140,
+        "pixels": 322560
+      },
+      "card": {
+        "xyxy": [
+          24,
+          24,
+          744,
+          388
+        ],
+        "ssim": 0.9998019571397984,
+        "mae": 0.038302553927553926,
+        "max_channel": 37,
+        "different_pixels": 4350,
+        "pixels": 262080
+      },
+      "row0": {
+        "xyxy": [
+          51,
+          31,
+          717,
+          101
+        ],
+        "ssim": 0.9998695379476169,
+        "mae": 0.05185900185900186,
+        "max_channel": 17,
+        "different_pixels": 974,
+        "pixels": 46620
+      },
+      "label0": {
+        "xyxy": [
+          51,
+          56,
+          154,
+          75
+        ],
+        "ssim": 0.9998234567484999,
+        "mae": 0.47164026571282575,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          679,
+          54,
+          717,
+          76
+        ],
+        "ssim": 0.995116051103158,
+        "mae": 0.784688995215311,
+        "max_channel": 17,
+        "different_pixels": 346,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          51,
+          101,
+          717,
+          171
+        ],
+        "ssim": 0.9999292479446534,
+        "mae": 0.04957814957814958,
+        "max_channel": 13,
+        "different_pixels": 1144,
+        "pixels": 46620
+      },
+      "label1": {
+        "xyxy": [
+          51,
+          126,
+          107,
+          145
+        ],
+        "ssim": 0.9997813810001198,
+        "mae": 0.6240601503759399,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          537,
+          116,
+          717,
+          154
+        ],
+        "ssim": 0.9998368061261561,
+        "mae": 0.11983430799220272,
+        "max_channel": 13,
+        "different_pixels": 636,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          537,
+          116,
+          717,
+          154
+        ],
+        "ssim": 0.9998368061261561,
+        "mae": 0.11983430799220272,
+        "max_channel": 13,
+        "different_pixels": 636,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          51,
+          171,
+          717,
+          241
+        ],
+        "ssim": 0.9999320935091878,
+        "mae": 0.03761618761618762,
+        "max_channel": 12,
+        "different_pixels": 911,
+        "pixels": 46620
+      },
+      "label2": {
+        "xyxy": [
+          51,
+          196,
+          107,
+          215
+        ],
+        "ssim": 0.9998523895389099,
+        "mae": 0.42951127819548873,
+        "max_channel": 5,
+        "different_pixels": 179,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          537,
+          186,
+          717,
+          224
+        ],
+        "ssim": 0.9998506745889806,
+        "mae": 0.06661793372319688,
+        "max_channel": 12,
+        "different_pixels": 459,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          537,
+          186,
+          717,
+          224
+        ],
+        "ssim": 0.9998506745889806,
+        "mae": 0.06661793372319688,
+        "max_channel": 12,
+        "different_pixels": 459,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          51,
+          241,
+          717,
+          311
+        ],
+        "ssim": 0.9999296926513631,
+        "mae": 0.05018590018590018,
+        "max_channel": 15,
+        "different_pixels": 987,
+        "pixels": 46620
+      },
+      "label3": {
+        "xyxy": [
+          51,
+          266,
+          135,
+          285
+        ],
+        "ssim": 0.9997887337490697,
+        "mae": 0.6131996658312447,
+        "max_channel": 5,
+        "different_pixels": 361,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          679,
+          264,
+          717,
+          286
+        ],
+        "ssim": 0.9980502045405796,
+        "mae": 0.6291866028708134,
+        "max_channel": 15,
+        "different_pixels": 341,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          51,
+          311,
+          717,
+          381
+        ],
+        "ssim": 0.9999328093045395,
+        "mae": 0.022686972686972687,
+        "max_channel": 37,
+        "different_pixels": 296,
+        "pixels": 46620
+      },
+      "label4": {
+        "xyxy": [
+          51,
+          336,
+          107,
+          355
+        ],
+        "ssim": 0.9998072049523454,
+        "mae": 0.5711152882205514,
+        "max_channel": 5,
+        "different_pixels": 205,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993880600014492,
+        "mae": 0.4315270935960591,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          682,
+          332,
+          717,
+          361
+        ],
+        "ssim": 0.9993880600014492,
+        "mae": 0.4315270935960591,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "1f00748f803799ba1849a8119189c1e5c60aaa414c9aaebdfcc359fe3e90f225",
+    "native_sha256": "7da9d4253f6726813740aafdea6e6385e855b1b3e4f492516b106fecf2cc3d18"
+  },
+  "settings-375-off": {
+    "xyxy": [
+      0,
+      0,
+      351,
+      358
+    ],
+    "ssim": 0.99969684292011,
+    "mae": 0.07134179014998382,
+    "max_channel": 37,
+    "different_pixels": 5721,
+    "pixels": 125658,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          351,
+          358
+        ],
+        "ssim": 0.99969684292011,
+        "mae": 0.07134179014998382,
+        "max_channel": 37,
+        "different_pixels": 5721,
+        "pixels": 125658
+      },
+      "card": {
+        "xyxy": [
+          15,
+          10,
+          336,
+          326
+        ],
+        "ssim": 0.9996638086359212,
+        "mae": 0.08124005941348897,
+        "max_channel": 37,
+        "different_pixels": 3640,
+        "pixels": 101436
+      },
+      "row0": {
+        "xyxy": [
+          28,
+          13,
+          323,
+          75
+        ],
+        "ssim": 0.9996990457096482,
+        "mae": 0.10900309823218517,
+        "max_channel": 17,
+        "different_pixels": 829,
+        "pixels": 18290
+      },
+      "label0": {
+        "xyxy": [
+          28,
+          35,
+          124,
+          52
+        ],
+        "ssim": 0.9998000041933478,
+        "mae": 0.5839460784313726,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1632
+      },
+      "control0": {
+        "xyxy": [
+          285,
+          32,
+          323,
+          54
+        ],
+        "ssim": 0.9950449811231303,
+        "mae": 0.7954545454545454,
+        "max_channel": 17,
+        "different_pixels": 349,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          28,
+          75,
+          323,
+          137
+        ],
+        "ssim": 0.999859301887577,
+        "mae": 0.0967377437579734,
+        "max_channel": 12,
+        "different_pixels": 914,
+        "pixels": 18290
+      },
+      "label1": {
+        "xyxy": [
+          28,
+          97,
+          80,
+          114
+        ],
+        "ssim": 0.9997667437558876,
+        "mae": 0.7164404223227753,
+        "max_channel": 5,
+        "different_pixels": 238,
+        "pixels": 884
+      },
+      "control1": {
+        "xyxy": [
+          193,
+          86,
+          323,
+          124
+        ],
+        "ssim": 0.9997591677413641,
+        "mae": 0.15553306342780027,
+        "max_channel": 12,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "value1": {
+        "xyxy": [
+          193,
+          86,
+          323,
+          124
+        ],
+        "ssim": 0.9997591677413641,
+        "mae": 0.15553306342780027,
+        "max_channel": 12,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "row2": {
+        "xyxy": [
+          28,
+          137,
+          323,
+          199
+        ],
+        "ssim": 0.9998778078260764,
+        "mae": 0.07025697102241663,
+        "max_channel": 12,
+        "different_pixels": 710,
+        "pixels": 18290
+      },
+      "label2": {
+        "xyxy": [
+          28,
+          159,
+          80,
+          176
+        ],
+        "ssim": 0.9998277091610387,
+        "mae": 0.5659879336349924,
+        "max_channel": 5,
+        "different_pixels": 175,
+        "pixels": 884
+      },
+      "control2": {
+        "xyxy": [
+          193,
+          148,
+          323,
+          186
+        ],
+        "ssim": 0.9998296221796856,
+        "mae": 0.08346828609986505,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "value2": {
+        "xyxy": [
+          193,
+          148,
+          323,
+          186
+        ],
+        "ssim": 0.9998296221796856,
+        "mae": 0.08346828609986505,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "row3": {
+        "xyxy": [
+          28,
+          199,
+          323,
+          261
+        ],
+        "ssim": 0.9997006041237917,
+        "mae": 0.10754510661563696,
+        "max_channel": 17,
+        "different_pixels": 852,
+        "pixels": 18290
+      },
+      "label3": {
+        "xyxy": [
+          28,
+          221,
+          106,
+          238
+        ],
+        "ssim": 0.9997772797919945,
+        "mae": 0.698340874811463,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1326
+      },
+      "control3": {
+        "xyxy": [
+          285,
+          218,
+          323,
+          240
+        ],
+        "ssim": 0.9950151939253239,
+        "mae": 0.7946570972886763,
+        "max_channel": 17,
+        "different_pixels": 351,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          28,
+          261,
+          323,
+          323
+        ],
+        "ssim": 0.9998249672857247,
+        "mae": 0.05850191361399672,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 18290
+      },
+      "label4": {
+        "xyxy": [
+          28,
+          283,
+          80,
+          300
+        ],
+        "ssim": 0.9997676032891262,
+        "mae": 0.7002262443438914,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 884
+      },
+      "control4": {
+        "xyxy": [
+          288,
+          278,
+          323,
+          307
+        ],
+        "ssim": 0.9993869139760907,
+        "mae": 0.432512315270936,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          288,
+          278,
+          323,
+          307
+        ],
+        "ssim": 0.9993869139760907,
+        "mae": 0.432512315270936,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "ef1304a9cbd32f6aafead6e9217c666da335f29ee5ddbbc1c0fe7f5dd15f2c66",
+    "native_sha256": "aa6721c036c024b95c6f0ba0a1b659361e1cf4a2f1a7c5763390b377212382ca",
+    "identical_reference": false,
+    "reference_drift": {
+      "xyxy": [
+        0,
+        0,
+        351,
+        358
+      ],
+      "ssim": 0.9999772440280873,
+      "mae": 0.0034697353133107322,
+      "max_channel": 7,
+      "different_pixels": 275,
+      "pixels": 125658
+    },
+    "native_against_historical_web": {
+      "xyxy": [
+        0,
+        0,
+        351,
+        358
+      ],
+      "ssim": 0.9997163517384685,
+      "mae": 0.06919310085045653,
+      "max_channel": 37,
+      "different_pixels": 5702,
+      "pixels": 125658
+    },
+    "historical_same_region": {
+      "xyxy": [
+        0,
+        0,
+        351,
+        358
+      ],
+      "ssim": 0.8718398781845277,
+      "mae": 5.755036156339695,
+      "max_channel": 210,
+      "different_pixels": 40310,
+      "pixels": 125658
+    }
+  },
+  "settings-375-on": {
+    "xyxy": [
+      0,
+      0,
+      351,
+      358
+    ],
+    "ssim": 0.9997207048726913,
+    "mae": 0.07014807387246866,
+    "max_channel": 37,
+    "different_pixels": 5715,
+    "pixels": 125658,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          351,
+          358
+        ],
+        "ssim": 0.9997207048726913,
+        "mae": 0.07014807387246866,
+        "max_channel": 37,
+        "different_pixels": 5715,
+        "pixels": 125658
+      },
+      "card": {
+        "xyxy": [
+          15,
+          10,
+          336,
+          326
+        ],
+        "ssim": 0.9996934839612815,
+        "mae": 0.07976129447796311,
+        "max_channel": 37,
+        "different_pixels": 3634,
+        "pixels": 101436
+      },
+      "row0": {
+        "xyxy": [
+          28,
+          13,
+          323,
+          75
+        ],
+        "ssim": 0.9996990457096482,
+        "mae": 0.10900309823218517,
+        "max_channel": 17,
+        "different_pixels": 829,
+        "pixels": 18290
+      },
+      "label0": {
+        "xyxy": [
+          28,
+          35,
+          124,
+          52
+        ],
+        "ssim": 0.9998000041933478,
+        "mae": 0.5839460784313726,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1632
+      },
+      "control0": {
+        "xyxy": [
+          285,
+          32,
+          323,
+          54
+        ],
+        "ssim": 0.9950449811231303,
+        "mae": 0.7954545454545454,
+        "max_channel": 17,
+        "different_pixels": 349,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          28,
+          75,
+          323,
+          137
+        ],
+        "ssim": 0.999859301887577,
+        "mae": 0.0967377437579734,
+        "max_channel": 12,
+        "different_pixels": 914,
+        "pixels": 18290
+      },
+      "label1": {
+        "xyxy": [
+          28,
+          97,
+          80,
+          114
+        ],
+        "ssim": 0.9997667437558876,
+        "mae": 0.7164404223227753,
+        "max_channel": 5,
+        "different_pixels": 238,
+        "pixels": 884
+      },
+      "control1": {
+        "xyxy": [
+          193,
+          86,
+          323,
+          124
+        ],
+        "ssim": 0.9997591677413641,
+        "mae": 0.15553306342780027,
+        "max_channel": 12,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "value1": {
+        "xyxy": [
+          193,
+          86,
+          323,
+          124
+        ],
+        "ssim": 0.9997591677413641,
+        "mae": 0.15553306342780027,
+        "max_channel": 12,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "row2": {
+        "xyxy": [
+          28,
+          137,
+          323,
+          199
+        ],
+        "ssim": 0.9998778078260764,
+        "mae": 0.07025697102241663,
+        "max_channel": 12,
+        "different_pixels": 710,
+        "pixels": 18290
+      },
+      "label2": {
+        "xyxy": [
+          28,
+          159,
+          80,
+          176
+        ],
+        "ssim": 0.9998277091610387,
+        "mae": 0.5659879336349924,
+        "max_channel": 5,
+        "different_pixels": 175,
+        "pixels": 884
+      },
+      "control2": {
+        "xyxy": [
+          193,
+          148,
+          323,
+          186
+        ],
+        "ssim": 0.9998296221796856,
+        "mae": 0.08346828609986505,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "value2": {
+        "xyxy": [
+          193,
+          148,
+          323,
+          186
+        ],
+        "ssim": 0.9998296221796856,
+        "mae": 0.08346828609986505,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "row3": {
+        "xyxy": [
+          28,
+          199,
+          323,
+          261
+        ],
+        "ssim": 0.9998638945466497,
+        "mae": 0.09934390377255331,
+        "max_channel": 15,
+        "different_pixels": 846,
+        "pixels": 18290
+      },
+      "label3": {
+        "xyxy": [
+          28,
+          221,
+          106,
+          238
+        ],
+        "ssim": 0.9997772797919945,
+        "mae": 0.698340874811463,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1326
+      },
+      "control3": {
+        "xyxy": [
+          285,
+          218,
+          323,
+          240
+        ],
+        "ssim": 0.9980502512677759,
+        "mae": 0.6240031897926634,
+        "max_channel": 15,
+        "different_pixels": 346,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          28,
+          261,
+          323,
+          323
+        ],
+        "ssim": 0.9998249672857247,
+        "mae": 0.05850191361399672,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 18290
+      },
+      "label4": {
+        "xyxy": [
+          28,
+          283,
+          80,
+          300
+        ],
+        "ssim": 0.9997676032891262,
+        "mae": 0.7002262443438914,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 884
+      },
+      "control4": {
+        "xyxy": [
+          288,
+          278,
+          323,
+          307
+        ],
+        "ssim": 0.9993869139760907,
+        "mae": 0.432512315270936,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          288,
+          278,
+          323,
+          307
+        ],
+        "ssim": 0.9993869139760907,
+        "mae": 0.432512315270936,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "fa2ef831cacfc44c0ca8f5e1b99664db287207714c1651fda49d12dc97d37534",
+    "native_sha256": "316267ea93e1077d49a1db634e5ff804aeccc89ca2c968500c04e68055cf13f3"
+  },
+  "settings-513-off": {
+    "xyxy": [
+      0,
+      0,
+      489,
+      358
+    ],
+    "ssim": 0.9998285899133933,
+    "mae": 0.05507001329052945,
+    "max_channel": 37,
+    "different_pixels": 8093,
+    "pixels": 175062,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          489,
+          358
+        ],
+        "ssim": 0.9998285899133933,
+        "mae": 0.05507001329052945,
+        "max_channel": 37,
+        "different_pixels": 8093,
+        "pixels": 175062
+      },
+      "card": {
+        "xyxy": [
+          15,
+          10,
+          474,
+          326
+        ],
+        "ssim": 0.9998711157293374,
+        "mae": 0.0474913359624206,
+        "max_channel": 37,
+        "different_pixels": 3213,
+        "pixels": 145044
+      },
+      "row0": {
+        "xyxy": [
+          28,
+          13,
+          461,
+          75
+        ],
+        "ssim": 0.999817422521073,
+        "mae": 0.06152375276267104,
+        "max_channel": 17,
+        "different_pixels": 721,
+        "pixels": 26846
+      },
+      "label0": {
+        "xyxy": [
+          28,
+          35,
+          124,
+          52
+        ],
+        "ssim": 0.9998000041933478,
+        "mae": 0.5839460784313726,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1632
+      },
+      "control0": {
+        "xyxy": [
+          423,
+          32,
+          461,
+          54
+        ],
+        "ssim": 0.9950411486545283,
+        "mae": 0.7934609250398724,
+        "max_channel": 17,
+        "different_pixels": 350,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          28,
+          75,
+          461,
+          137
+        ],
+        "ssim": 0.999926855565139,
+        "mae": 0.053453028384116814,
+        "max_channel": 13,
+        "different_pixels": 807,
+        "pixels": 26846
+      },
+      "label1": {
+        "xyxy": [
+          28,
+          97,
+          80,
+          114
+        ],
+        "ssim": 0.9997667437558876,
+        "mae": 0.7164404223227753,
+        "max_channel": 5,
+        "different_pixels": 238,
+        "pixels": 884
+      },
+      "control1": {
+        "xyxy": [
+          331,
+          86,
+          461,
+          124
+        ],
+        "ssim": 0.9997586009054334,
+        "mae": 0.15620782726045884,
+        "max_channel": 13,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "value1": {
+        "xyxy": [
+          331,
+          86,
+          461,
+          124
+        ],
+        "ssim": 0.9997586009054334,
+        "mae": 0.15620782726045884,
+        "max_channel": 13,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "row2": {
+        "xyxy": [
+          28,
+          137,
+          461,
+          199
+        ],
+        "ssim": 0.9999399322917734,
+        "mae": 0.035014527303881396,
+        "max_channel": 12,
+        "different_pixels": 602,
+        "pixels": 26846
+      },
+      "label2": {
+        "xyxy": [
+          28,
+          159,
+          80,
+          176
+        ],
+        "ssim": 0.9998277091610387,
+        "mae": 0.5659879336349924,
+        "max_channel": 5,
+        "different_pixels": 175,
+        "pixels": 884
+      },
+      "control2": {
+        "xyxy": [
+          331,
+          148,
+          461,
+          186
+        ],
+        "ssim": 0.9998299498483854,
+        "mae": 0.0829284750337382,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "value2": {
+        "xyxy": [
+          331,
+          148,
+          461,
+          186
+        ],
+        "ssim": 0.9998299498483854,
+        "mae": 0.0829284750337382,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "row3": {
+        "xyxy": [
+          28,
+          199,
+          461,
+          261
+        ],
+        "ssim": 0.9998201059642365,
+        "mae": 0.06064218133055204,
+        "max_channel": 17,
+        "different_pixels": 746,
+        "pixels": 26846
+      },
+      "label3": {
+        "xyxy": [
+          28,
+          221,
+          106,
+          238
+        ],
+        "ssim": 0.9997772797919945,
+        "mae": 0.698340874811463,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1326
+      },
+      "control3": {
+        "xyxy": [
+          423,
+          218,
+          461,
+          240
+        ],
+        "ssim": 0.995032290533989,
+        "mae": 0.79585326953748,
+        "max_channel": 17,
+        "different_pixels": 353,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          28,
+          261,
+          461,
+          323
+        ],
+        "ssim": 0.9998824913332216,
+        "mae": 0.03985696193101393,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 26846
+      },
+      "label4": {
+        "xyxy": [
+          28,
+          283,
+          80,
+          300
+        ],
+        "ssim": 0.9997676032891262,
+        "mae": 0.7002262443438914,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 884
+      },
+      "control4": {
+        "xyxy": [
+          426,
+          278,
+          461,
+          307
+        ],
+        "ssim": 0.9993891264867463,
+        "mae": 0.432183908045977,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          426,
+          278,
+          461,
+          307
+        ],
+        "ssim": 0.9993891264867463,
+        "mae": 0.432183908045977,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "a095c5d869413c389865585b82f98ecabac8318fd523d121232aa31386fdad50",
+    "native_sha256": "9fe4777bd70c7d98cb09f053a8ad38c4295049f4bafc9e15fa4f0d8cab465a28"
+  },
+  "settings-513-on": {
+    "xyxy": [
+      0,
+      0,
+      489,
+      358
+    ],
+    "ssim": 0.9998493856322925,
+    "mae": 0.05344582681183428,
+    "max_channel": 37,
+    "different_pixels": 8086,
+    "pixels": 175062,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          489,
+          358
+        ],
+        "ssim": 0.9998493856322925,
+        "mae": 0.05344582681183428,
+        "max_channel": 37,
+        "different_pixels": 8086,
+        "pixels": 175062
+      },
+      "card": {
+        "xyxy": [
+          15,
+          10,
+          474,
+          326
+        ],
+        "ssim": 0.9998962927210368,
+        "mae": 0.045531011279335926,
+        "max_channel": 37,
+        "different_pixels": 3206,
+        "pixels": 145044
+      },
+      "row0": {
+        "xyxy": [
+          28,
+          13,
+          461,
+          75
+        ],
+        "ssim": 0.999817422521073,
+        "mae": 0.06152375276267104,
+        "max_channel": 17,
+        "different_pixels": 721,
+        "pixels": 26846
+      },
+      "label0": {
+        "xyxy": [
+          28,
+          35,
+          124,
+          52
+        ],
+        "ssim": 0.9998000041933478,
+        "mae": 0.5839460784313726,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1632
+      },
+      "control0": {
+        "xyxy": [
+          423,
+          32,
+          461,
+          54
+        ],
+        "ssim": 0.9950411486545283,
+        "mae": 0.7934609250398724,
+        "max_channel": 17,
+        "different_pixels": 350,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          28,
+          75,
+          461,
+          137
+        ],
+        "ssim": 0.999926855565139,
+        "mae": 0.053453028384116814,
+        "max_channel": 13,
+        "different_pixels": 807,
+        "pixels": 26846
+      },
+      "label1": {
+        "xyxy": [
+          28,
+          97,
+          80,
+          114
+        ],
+        "ssim": 0.9997667437558876,
+        "mae": 0.7164404223227753,
+        "max_channel": 5,
+        "different_pixels": 238,
+        "pixels": 884
+      },
+      "control1": {
+        "xyxy": [
+          331,
+          86,
+          461,
+          124
+        ],
+        "ssim": 0.9997586009054334,
+        "mae": 0.15620782726045884,
+        "max_channel": 13,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "value1": {
+        "xyxy": [
+          331,
+          86,
+          461,
+          124
+        ],
+        "ssim": 0.9997586009054334,
+        "mae": 0.15620782726045884,
+        "max_channel": 13,
+        "different_pixels": 557,
+        "pixels": 4940
+      },
+      "row2": {
+        "xyxy": [
+          28,
+          137,
+          461,
+          199
+        ],
+        "ssim": 0.9999399322917734,
+        "mae": 0.035014527303881396,
+        "max_channel": 12,
+        "different_pixels": 602,
+        "pixels": 26846
+      },
+      "label2": {
+        "xyxy": [
+          28,
+          159,
+          80,
+          176
+        ],
+        "ssim": 0.9998277091610387,
+        "mae": 0.5659879336349924,
+        "max_channel": 5,
+        "different_pixels": 175,
+        "pixels": 884
+      },
+      "control2": {
+        "xyxy": [
+          331,
+          148,
+          461,
+          186
+        ],
+        "ssim": 0.9998299498483854,
+        "mae": 0.0829284750337382,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "value2": {
+        "xyxy": [
+          331,
+          148,
+          461,
+          186
+        ],
+        "ssim": 0.9998299498483854,
+        "mae": 0.0829284750337382,
+        "max_channel": 12,
+        "different_pixels": 415,
+        "pixels": 4940
+      },
+      "row3": {
+        "xyxy": [
+          28,
+          199,
+          461,
+          261
+        ],
+        "ssim": 0.9999565818505588,
+        "mae": 0.05005090764608011,
+        "max_channel": 9,
+        "different_pixels": 739,
+        "pixels": 26846
+      },
+      "label3": {
+        "xyxy": [
+          28,
+          221,
+          106,
+          238
+        ],
+        "ssim": 0.9997772797919945,
+        "mae": 0.698340874811463,
+        "max_channel": 5,
+        "different_pixels": 367,
+        "pixels": 1326
+      },
+      "control3": {
+        "xyxy": [
+          423,
+          218,
+          461,
+          240
+        ],
+        "ssim": 0.9991085914950419,
+        "mae": 0.46291866028708134,
+        "max_channel": 9,
+        "different_pixels": 346,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          28,
+          261,
+          461,
+          323
+        ],
+        "ssim": 0.9998824913332216,
+        "mae": 0.03985696193101393,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 26846
+      },
+      "label4": {
+        "xyxy": [
+          28,
+          283,
+          80,
+          300
+        ],
+        "ssim": 0.9997676032891262,
+        "mae": 0.7002262443438914,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 884
+      },
+      "control4": {
+        "xyxy": [
+          426,
+          278,
+          461,
+          307
+        ],
+        "ssim": 0.9993891264867463,
+        "mae": 0.432183908045977,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          426,
+          278,
+          461,
+          307
+        ],
+        "ssim": 0.9993891264867463,
+        "mae": 0.432183908045977,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "9f6514f8aa40dc3052999bbcc71ecb2806a5d772b8c71e749ea7436b3ac7260e",
+    "native_sha256": "cdb64c6f03eaed646098317deb5c25dfacf9db1358176f0b2eaa2cf259619688"
+  },
+  "settings-667-off": {
+    "xyxy": [
+      0,
+      0,
+      631,
+      265
+    ],
+    "ssim": 0.9995471943507807,
+    "mae": 0.08029183984690369,
+    "max_channel": 206,
+    "different_pixels": 4408,
+    "pixels": 167215,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          631,
+          265
+        ],
+        "ssim": 0.9995471943507807,
+        "mae": 0.08029183984690369,
+        "max_channel": 206,
+        "different_pixels": 4408,
+        "pixels": 167215
+      },
+      "card": {
+        "xyxy": [
+          19,
+          8,
+          612,
+          265
+        ],
+        "ssim": 0.9997106530265149,
+        "mae": 0.05499963910997959,
+        "max_channel": 17,
+        "different_pixels": 3831,
+        "pixels": 152401
+      },
+      "row0": {
+        "xyxy": [
+          46,
+          15,
+          585,
+          76
+        ],
+        "ssim": 0.9998180539225912,
+        "mae": 0.06883826555957703,
+        "max_channel": 17,
+        "different_pixels": 925,
+        "pixels": 32879
+      },
+      "label0": {
+        "xyxy": [
+          46,
+          36,
+          149,
+          55
+        ],
+        "ssim": 0.9998254778464098,
+        "mae": 0.4701073071027082,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          547,
+          34,
+          585,
+          56
+        ],
+        "ssim": 0.9947416585268675,
+        "mae": 0.8325358851674641,
+        "max_channel": 17,
+        "different_pixels": 372,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          46,
+          76,
+          585,
+          137
+        ],
+        "ssim": 0.9999056044040665,
+        "mae": 0.06556363230836298,
+        "max_channel": 13,
+        "different_pixels": 1089,
+        "pixels": 32879
+      },
+      "label1": {
+        "xyxy": [
+          46,
+          96,
+          102,
+          115
+        ],
+        "ssim": 0.9997864477205477,
+        "mae": 0.6171679197994987,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          405,
+          87,
+          585,
+          125
+        ],
+        "ssim": 0.9998321151216757,
+        "mae": 0.12426900584795321,
+        "max_channel": 13,
+        "different_pixels": 643,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          405,
+          87,
+          585,
+          125
+        ],
+        "ssim": 0.9998321151216757,
+        "mae": 0.12426900584795321,
+        "max_channel": 13,
+        "different_pixels": 643,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          46,
+          137,
+          585,
+          198
+        ],
+        "ssim": 0.9999101733145705,
+        "mae": 0.04857203686243499,
+        "max_channel": 12,
+        "different_pixels": 850,
+        "pixels": 32879
+      },
+      "label2": {
+        "xyxy": [
+          46,
+          158,
+          102,
+          177
+        ],
+        "ssim": 0.9998495752311444,
+        "mae": 0.43295739348370926,
+        "max_channel": 5,
+        "different_pixels": 176,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          405,
+          148,
+          585,
+          186
+        ],
+        "ssim": 0.9998465779463972,
+        "mae": 0.07085769980506823,
+        "max_channel": 12,
+        "different_pixels": 469,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          405,
+          148,
+          585,
+          186
+        ],
+        "ssim": 0.9998465779463972,
+        "mae": 0.07085769980506823,
+        "max_channel": 12,
+        "different_pixels": 469,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          46,
+          198,
+          585,
+          259
+        ],
+        "ssim": 0.9998184575246055,
+        "mae": 0.07085576406419498,
+        "max_channel": 17,
+        "different_pixels": 946,
+        "pixels": 32879
+      },
+      "label3": {
+        "xyxy": [
+          46,
+          218,
+          130,
+          237
+        ],
+        "ssim": 0.9997875087086348,
+        "mae": 0.6180033416875522,
+        "max_channel": 5,
+        "different_pixels": 370,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          547,
+          217,
+          585,
+          239
+        ],
+        "ssim": 0.9947258973787946,
+        "mae": 0.8345295055821371,
+        "max_channel": 17,
+        "different_pixels": 371,
+        "pixels": 836
+      }
+    },
+    "html_sha256": "ab6713a0810465bc1d6df55f25e08fdf6ed9e25a9460742ea8fcc2df2573ce4d",
+    "native_sha256": "e3ec817ee6c48d76f0e6a8a14b71fa0442fee1436ef44767a5ad663494ba1471",
+    "identical_reference": false,
+    "reference_drift": {
+      "xyxy": [
+        0,
+        0,
+        631,
+        265
+      ],
+      "ssim": 0.9999817119379424,
+      "mae": 0.003233362238236203,
+      "max_channel": 7,
+      "different_pixels": 348,
+      "pixels": 167215
+    },
+    "native_against_historical_web": {
+      "xyxy": [
+        0,
+        0,
+        631,
+        265
+      ],
+      "ssim": 0.9995601295187996,
+      "mae": 0.07870506035144376,
+      "max_channel": 205,
+      "different_pixels": 4392,
+      "pixels": 167215
+    },
+    "historical_same_region": {
+      "xyxy": [
+        0,
+        0,
+        631,
+        265
+      ],
+      "ssim": 0.917519300593865,
+      "mae": 3.2110237319219768,
+      "max_channel": 204,
+      "different_pixels": 32324,
+      "pixels": 167215
+    }
+  },
+  "settings-667-on": {
+    "xyxy": [
+      0,
+      0,
+      631,
+      265
+    ],
+    "ssim": 0.9995645118489919,
+    "mae": 0.07944462717658902,
+    "max_channel": 206,
+    "different_pixels": 4404,
+    "pixels": 167215,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          631,
+          265
+        ],
+        "ssim": 0.9995645118489919,
+        "mae": 0.07944462717658902,
+        "max_channel": 206,
+        "different_pixels": 4404,
+        "pixels": 167215
+      },
+      "card": {
+        "xyxy": [
+          19,
+          8,
+          612,
+          265
+        ],
+        "ssim": 0.9997296792726234,
+        "mae": 0.05407007390590175,
+        "max_channel": 17,
+        "different_pixels": 3827,
+        "pixels": 152401
+      },
+      "row0": {
+        "xyxy": [
+          46,
+          15,
+          585,
+          76
+        ],
+        "ssim": 0.9998180539225912,
+        "mae": 0.06883826555957703,
+        "max_channel": 17,
+        "different_pixels": 925,
+        "pixels": 32879
+      },
+      "label0": {
+        "xyxy": [
+          46,
+          36,
+          149,
+          55
+        ],
+        "ssim": 0.9998254778464098,
+        "mae": 0.4701073071027082,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          547,
+          34,
+          585,
+          56
+        ],
+        "ssim": 0.9947416585268675,
+        "mae": 0.8325358851674641,
+        "max_channel": 17,
+        "different_pixels": 372,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          46,
+          76,
+          585,
+          137
+        ],
+        "ssim": 0.9999056044040665,
+        "mae": 0.06556363230836298,
+        "max_channel": 13,
+        "different_pixels": 1089,
+        "pixels": 32879
+      },
+      "label1": {
+        "xyxy": [
+          46,
+          96,
+          102,
+          115
+        ],
+        "ssim": 0.9997864477205477,
+        "mae": 0.6171679197994987,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          405,
+          87,
+          585,
+          125
+        ],
+        "ssim": 0.9998321151216757,
+        "mae": 0.12426900584795321,
+        "max_channel": 13,
+        "different_pixels": 643,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          405,
+          87,
+          585,
+          125
+        ],
+        "ssim": 0.9998321151216757,
+        "mae": 0.12426900584795321,
+        "max_channel": 13,
+        "different_pixels": 643,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          46,
+          137,
+          585,
+          198
+        ],
+        "ssim": 0.9999101733145705,
+        "mae": 0.04857203686243499,
+        "max_channel": 12,
+        "different_pixels": 850,
+        "pixels": 32879
+      },
+      "label2": {
+        "xyxy": [
+          46,
+          158,
+          102,
+          177
+        ],
+        "ssim": 0.9998495752311444,
+        "mae": 0.43295739348370926,
+        "max_channel": 5,
+        "different_pixels": 176,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          405,
+          148,
+          585,
+          186
+        ],
+        "ssim": 0.9998465779463972,
+        "mae": 0.07085769980506823,
+        "max_channel": 12,
+        "different_pixels": 469,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          405,
+          148,
+          585,
+          186
+        ],
+        "ssim": 0.9998465779463972,
+        "mae": 0.07085769980506823,
+        "max_channel": 12,
+        "different_pixels": 469,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          46,
+          198,
+          585,
+          259
+        ],
+        "ssim": 0.9999065289610433,
+        "mae": 0.06654703610207123,
+        "max_channel": 15,
+        "different_pixels": 942,
+        "pixels": 32879
+      },
+      "label3": {
+        "xyxy": [
+          46,
+          218,
+          130,
+          237
+        ],
+        "ssim": 0.9997875087086348,
+        "mae": 0.6180033416875522,
+        "max_channel": 5,
+        "different_pixels": 370,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          547,
+          217,
+          585,
+          239
+        ],
+        "ssim": 0.9978970478234487,
+        "mae": 0.6650717703349283,
+        "max_channel": 15,
+        "different_pixels": 367,
+        "pixels": 836
+      }
+    },
+    "html_sha256": "0b24c5589c23d33d4f45b0fda83f1cb7c82fdf2d80e5625db72470530b664fb7",
+    "native_sha256": "b5d0a9552ed8e9aba723bf914b846228eaca23ad20fa4a3c2a8389cc1d80a04f"
+  },
+  "settings-800-off": {
+    "xyxy": [
+      0,
+      0,
+      764,
+      359
+    ],
+    "ssim": 0.999778781510718,
+    "mae": 0.04187144822490241,
+    "max_channel": 37,
+    "different_pixels": 8195,
+    "pixels": 274276,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          764,
+          359
+        ],
+        "ssim": 0.999778781510718,
+        "mae": 0.04187144822490241,
+        "max_channel": 37,
+        "different_pixels": 8195,
+        "pixels": 274276
+      },
+      "card": {
+        "xyxy": [
+          22,
+          8,
+          742,
+          327
+        ],
+        "ssim": 0.9997601965542291,
+        "mae": 0.04431818181818182,
+        "max_channel": 37,
+        "different_pixels": 4369,
+        "pixels": 229680
+      },
+      "row0": {
+        "xyxy": [
+          49,
+          15,
+          715,
+          76
+        ],
+        "ssim": 0.9998458534812569,
+        "mae": 0.059592379264510414,
+        "max_channel": 17,
+        "different_pixels": 978,
+        "pixels": 40626
+      },
+      "label0": {
+        "xyxy": [
+          49,
+          36,
+          152,
+          55
+        ],
+        "ssim": 0.9998254778464098,
+        "mae": 0.4701073071027082,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          677,
+          34,
+          715,
+          56
+        ],
+        "ssim": 0.9947091641618829,
+        "mae": 0.8369218500797448,
+        "max_channel": 17,
+        "different_pixels": 377,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          49,
+          76,
+          715,
+          137
+        ],
+        "ssim": 0.999917629422629,
+        "mae": 0.05682731912240109,
+        "max_channel": 12,
+        "different_pixels": 1143,
+        "pixels": 40626
+      },
+      "label1": {
+        "xyxy": [
+          49,
+          96,
+          105,
+          115
+        ],
+        "ssim": 0.9997864477205477,
+        "mae": 0.6171679197994987,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          535,
+          87,
+          715,
+          125
+        ],
+        "ssim": 0.9998323880555745,
+        "mae": 0.12436647173489279,
+        "max_channel": 12,
+        "different_pixels": 644,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          535,
+          87,
+          715,
+          125
+        ],
+        "ssim": 0.9998323880555745,
+        "mae": 0.12436647173489279,
+        "max_channel": 12,
+        "different_pixels": 644,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          49,
+          137,
+          715,
+          198
+        ],
+        "ssim": 0.9999207050174274,
+        "mae": 0.043075862747993895,
+        "max_channel": 13,
+        "different_pixels": 908,
+        "pixels": 40626
+      },
+      "label2": {
+        "xyxy": [
+          49,
+          158,
+          105,
+          177
+        ],
+        "ssim": 0.9998495752311444,
+        "mae": 0.43295739348370926,
+        "max_channel": 5,
+        "different_pixels": 176,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          535,
+          148,
+          715,
+          186
+        ],
+        "ssim": 0.9998462298117468,
+        "mae": 0.0706140350877193,
+        "max_channel": 13,
+        "different_pixels": 467,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          535,
+          148,
+          715,
+          186
+        ],
+        "ssim": 0.9998462298117468,
+        "mae": 0.0706140350877193,
+        "max_channel": 13,
+        "different_pixels": 467,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          49,
+          198,
+          715,
+          259
+        ],
+        "ssim": 0.9998470547549302,
+        "mae": 0.061282594069479314,
+        "max_channel": 17,
+        "different_pixels": 1002,
+        "pixels": 40626
+      },
+      "label3": {
+        "xyxy": [
+          49,
+          218,
+          133,
+          237
+        ],
+        "ssim": 0.9997875087086348,
+        "mae": 0.6180033416875522,
+        "max_channel": 5,
+        "different_pixels": 370,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          677,
+          217,
+          715,
+          239
+        ],
+        "ssim": 0.9947361356324298,
+        "mae": 0.8325358851674641,
+        "max_channel": 17,
+        "different_pixels": 372,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          49,
+          259,
+          715,
+          320
+        ],
+        "ssim": 0.9999228356141981,
+        "mae": 0.025968591542362033,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 40626
+      },
+      "label4": {
+        "xyxy": [
+          49,
+          280,
+          105,
+          299
+        ],
+        "ssim": 0.9997969602987499,
+        "mae": 0.5695488721804511,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          680,
+          275,
+          715,
+          304
+        ],
+        "ssim": 0.9993901315457693,
+        "mae": 0.43119868637110015,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          680,
+          275,
+          715,
+          304
+        ],
+        "ssim": 0.9993901315457693,
+        "mae": 0.43119868637110015,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "96f62c5b1d528bbe4f490d7bda5001ac6839fc595cef40abae3df8af5f786b10",
+    "native_sha256": "a2c0e0a2ba8fbbf90bd963c4e5e786b80347a976ad112647fb992fa5357a8597",
+    "identical_reference": false,
+    "reference_drift": {
+      "xyxy": [
+        0,
+        0,
+        764,
+        359
+      ],
+      "ssim": 0.9999895569820095,
+      "mae": 0.0015957162371722888,
+      "max_channel": 7,
+      "different_pixels": 275,
+      "pixels": 274276
+    },
+    "native_against_historical_web": {
+      "xyxy": [
+        0,
+        0,
+        764,
+        359
+      ],
+      "ssim": 0.9997875298670351,
+      "mae": 0.04090283753105145,
+      "max_channel": 37,
+      "different_pixels": 8175,
+      "pixels": 274276
+    },
+    "historical_same_region": {
+      "xyxy": [
+        0,
+        0,
+        764,
+        359
+      ],
+      "ssim": 0.9233671119409769,
+      "mae": 2.8042555673846783,
+      "max_channel": 214,
+      "different_pixels": 63917,
+      "pixels": 274276
+    }
+  },
+  "settings-800-on": {
+    "xyxy": [
+      0,
+      0,
+      764,
+      359
+    ],
+    "ssim": 0.9997893116117051,
+    "mae": 0.041348860272134635,
+    "max_channel": 37,
+    "different_pixels": 8190,
+    "pixels": 274276,
+    "regions": {
+      "workspace": {
+        "xyxy": [
+          0,
+          0,
+          764,
+          359
+        ],
+        "ssim": 0.9997893116117051,
+        "mae": 0.041348860272134635,
+        "max_channel": 37,
+        "different_pixels": 8190,
+        "pixels": 274276
+      },
+      "card": {
+        "xyxy": [
+          22,
+          8,
+          742,
+          327
+        ],
+        "ssim": 0.9997728041970882,
+        "mae": 0.043694125159642404,
+        "max_channel": 37,
+        "different_pixels": 4364,
+        "pixels": 229680
+      },
+      "row0": {
+        "xyxy": [
+          49,
+          15,
+          715,
+          76
+        ],
+        "ssim": 0.9998458534812569,
+        "mae": 0.059592379264510414,
+        "max_channel": 17,
+        "different_pixels": 978,
+        "pixels": 40626
+      },
+      "label0": {
+        "xyxy": [
+          49,
+          36,
+          152,
+          55
+        ],
+        "ssim": 0.9998254778464098,
+        "mae": 0.4701073071027082,
+        "max_channel": 5,
+        "different_pixels": 345,
+        "pixels": 1957
+      },
+      "control0": {
+        "xyxy": [
+          677,
+          34,
+          715,
+          56
+        ],
+        "ssim": 0.9947091641618829,
+        "mae": 0.8369218500797448,
+        "max_channel": 17,
+        "different_pixels": 377,
+        "pixels": 836
+      },
+      "row1": {
+        "xyxy": [
+          49,
+          76,
+          715,
+          137
+        ],
+        "ssim": 0.999917629422629,
+        "mae": 0.05682731912240109,
+        "max_channel": 12,
+        "different_pixels": 1143,
+        "pixels": 40626
+      },
+      "label1": {
+        "xyxy": [
+          49,
+          96,
+          105,
+          115
+        ],
+        "ssim": 0.9997864477205477,
+        "mae": 0.6171679197994987,
+        "max_channel": 5,
+        "different_pixels": 237,
+        "pixels": 1064
+      },
+      "control1": {
+        "xyxy": [
+          535,
+          87,
+          715,
+          125
+        ],
+        "ssim": 0.9998323880555745,
+        "mae": 0.12436647173489279,
+        "max_channel": 12,
+        "different_pixels": 644,
+        "pixels": 6840
+      },
+      "value1": {
+        "xyxy": [
+          535,
+          87,
+          715,
+          125
+        ],
+        "ssim": 0.9998323880555745,
+        "mae": 0.12436647173489279,
+        "max_channel": 12,
+        "different_pixels": 644,
+        "pixels": 6840
+      },
+      "row2": {
+        "xyxy": [
+          49,
+          137,
+          715,
+          198
+        ],
+        "ssim": 0.9999207050174274,
+        "mae": 0.043075862747993895,
+        "max_channel": 13,
+        "different_pixels": 908,
+        "pixels": 40626
+      },
+      "label2": {
+        "xyxy": [
+          49,
+          158,
+          105,
+          177
+        ],
+        "ssim": 0.9998495752311444,
+        "mae": 0.43295739348370926,
+        "max_channel": 5,
+        "different_pixels": 176,
+        "pixels": 1064
+      },
+      "control2": {
+        "xyxy": [
+          535,
+          148,
+          715,
+          186
+        ],
+        "ssim": 0.9998462298117468,
+        "mae": 0.0706140350877193,
+        "max_channel": 13,
+        "different_pixels": 467,
+        "pixels": 6840
+      },
+      "value2": {
+        "xyxy": [
+          535,
+          148,
+          715,
+          186
+        ],
+        "ssim": 0.9998462298117468,
+        "mae": 0.0706140350877193,
+        "max_channel": 13,
+        "different_pixels": 467,
+        "pixels": 6840
+      },
+      "row3": {
+        "xyxy": [
+          49,
+          198,
+          715,
+          259
+        ],
+        "ssim": 0.9999180352636842,
+        "mae": 0.05775447578726267,
+        "max_channel": 15,
+        "different_pixels": 997,
+        "pixels": 40626
+      },
+      "label3": {
+        "xyxy": [
+          49,
+          218,
+          133,
+          237
+        ],
+        "ssim": 0.9997875087086348,
+        "mae": 0.6180033416875522,
+        "max_channel": 5,
+        "different_pixels": 370,
+        "pixels": 1596
+      },
+      "control3": {
+        "xyxy": [
+          677,
+          217,
+          715,
+          239
+        ],
+        "ssim": 0.9979151308358043,
+        "mae": 0.6610845295055822,
+        "max_channel": 15,
+        "different_pixels": 367,
+        "pixels": 836
+      },
+      "row4": {
+        "xyxy": [
+          49,
+          259,
+          715,
+          320
+        ],
+        "ssim": 0.9999228356141981,
+        "mae": 0.025968591542362033,
+        "max_channel": 37,
+        "different_pixels": 297,
+        "pixels": 40626
+      },
+      "label4": {
+        "xyxy": [
+          49,
+          280,
+          105,
+          299
+        ],
+        "ssim": 0.9997969602987499,
+        "mae": 0.5695488721804511,
+        "max_channel": 5,
+        "different_pixels": 206,
+        "pixels": 1064
+      },
+      "control4": {
+        "xyxy": [
+          680,
+          275,
+          715,
+          304
+        ],
+        "ssim": 0.9993901315457693,
+        "mae": 0.43119868637110015,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      },
+      "value4": {
+        "xyxy": [
+          680,
+          275,
+          715,
+          304
+        ],
+        "ssim": 0.9993901315457693,
+        "mae": 0.43119868637110015,
+        "max_channel": 37,
+        "different_pixels": 83,
+        "pixels": 1015
+      }
+    },
+    "html_sha256": "571ef3b233c5fe8b25e17d2e4b58b5c7398154baa436562d3d72f48118eab005",
+    "native_sha256": "a40f6633317120361d26738d5d6dbe480e9a7f6e9c68ab6cba40bdc34e4054e7"
+  }
+}

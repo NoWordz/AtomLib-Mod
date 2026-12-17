@@ -1,0 +1,8 @@
+buildscript {
+ repositories { maven { url=uri('../maven') }; mavenCentral() }
+ dependencies {
+  classpath 'com.atom.lib:atomlib-frontend-checker:0.11.0'
+  classpath 'org.ow2.asm:asm:9.9'
+ }
+}
+apply plugin: com.atom.lib.frontend.checker.RenderCheckPlugin

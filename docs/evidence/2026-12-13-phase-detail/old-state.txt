@@ -1,0 +1,6 @@
+6f5e95e6
+captureNanos n=1215 sum=447816000 min=233700 p50=331800 p95=606800 max=1379800
+restoreNanos n=1215 sum=19621500 min=7300 p50=13500 p95=30000 max=180800
+captureNativeCalls n=1215 sum=332910 min=274 p50=274 p95=274 max=274
+restoreNativeCalls n=1215 sum=245430 min=202 p50=202 p95=202 max=202
+captureTextureUnits n=1215 sum=38880 min=32 p50=32 p95=32 max=32

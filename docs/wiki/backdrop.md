@@ -1,6 +1,6 @@
-# 背景磨砂（本地外观候选）
+# 背景磨砂
 
-本能力由库持有 shader、程序和每实例区域缓冲。只在客户端渲染线程、当前 OpenGL 3.3 context、宿主批次已 flush 且 Skija pass 之外调用；不会另建 Skija context。公开 beta3 尚不包含它。
+本能力由库持有 shader、程序和每实例区域缓冲。只在客户端渲染线程、当前 OpenGL 3.3 context、宿主批次已 flush 且 Skija pass 之外调用；不会另建 Skija context。这项 GL 服务与 [GPU 前景图层](gpu-layers.md)的合成入口独立。
 
 ```java
 var bridge = MinecraftRenderBridge.get();
@@ -12,7 +12,7 @@ var result = bridge.drawBackdrop(panelBoundsInGuiUnits, pixelsPerUnit,
 
 GUI 单位入口向外圆整物理区域并计算采样 padding。显式 `drawBackdrop(source, destination, physicalBounds, style, frameId)` 留给 HUD/cache 宿主，不猜“当前绑定 FBO”是否就是目标。宿主负责正确的捕获阶段、flush、目标身份及销毁前释放。
 
-便捷入口共享 MinecraftRenderBridge 的长寿命服务，`frameId` 必须在该服务整个生命周期内单调不减，不能使用每次开屏从1开始的局部计数。样例传入本次渲染已采样的 `System.nanoTime()`；UiSession 自己的帧号仍可按屏幕从1开始。关闭再打开 Screen 不会重置共享模糊服务。
+从 0.11.0 起，MinecraftRenderBridge 的便捷入口为每次捕获分配内部序号，签名保留 frameId，两个页面的局部计数不再相互干扰。低层 BackdropRenderer.capture 仍要求传入单调不减的帧号。同一有效快照、同一半径可以重复合成而无需反复滤波。下一次 capture 会让旧票据失效，即使帧号不变。不要跨背景变化复用快照。
 
 共享层可 `new BackdropRenderer()`，使用 `capture(source, paddedRegion, frameId)` 和 `draw(snapshot, destination, outputRegion, style)`。低层 capture 区域已经包含 padding；便捷 `render` 自动外扩并 clamp 到源边缘。物理输出使用整数像素区域，必须位于捕获和目标范围内。零 blurRadius 是未模糊 RGB 拷贝，opacity 零不改变颜色。
 

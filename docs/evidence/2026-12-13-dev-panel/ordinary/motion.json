@@ -1,0 +1,37 @@
+{
+  "playing": {
+    "changed": 5696,
+    "maximum": 234,
+    "bounds": [
+      883,
+      330,
+      976,
+      457
+    ]
+  },
+  "paused": {
+    "changed": 0,
+    "maximum": 0,
+    "bounds": null
+  },
+  "resumed": {
+    "changed": 6070,
+    "maximum": 233,
+    "bounds": [
+      753,
+      392,
+      944,
+      519
+    ]
+  },
+  "again": {
+    "changed": 5900,
+    "maximum": 234,
+    "bounds": [
+      877,
+      331,
+      975,
+      461
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # Quickstart: build a client screen
 
+0.11.0 候选请先看[宿主选型](choosing-atomlib.md)，新页面可直接从[自动布局与局部重绘](page-pipeline.md)开始。
+
+**先确定桥的所有权。** 同一个 MC 上下文只能有一座桥，离屏目标也使用共享桥。0.11.0 候选可在首次启动前[检查接入并定位性能问题](render-check.md)。下方旧版本坐标仅供已有工程参考。
+
 安装包和 Maven 输入包见[接入指南](getting-started.md)。新界面优先使用 `AtomDefault.createSession(runtime)`，每窗口保留一个实例，在 `beginFrame` 后布局与绘制，并在移除时关闭；完整接线见 [隔离会话与编辑/容器](sessions.md)和可编译的 `examples/a/.../AppearanceRecipe.java`。完整转发 pointer/key-up/wheel/char/window-focus/removed，不能只抄 press/release 或再次乘像素比。
 
 This is the shortest path from an empty mod to a painted Skija screen. The

@@ -1,0 +1,72 @@
+{
+  "sources": {
+    "guide.md": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/docs/en/guide/webview.md",
+    "script.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/targets/neoforge-1.21.1/src/main/java/com/sighs/apricityui/script/ScriptRuntimeSupport.java",
+    "fabric.gradle": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/targets/fabric-1.21.1/build.gradle",
+    "ParserHTML.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/parser/HTML.java",
+    "AUI/CSS.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/parser/CSS.java",
+    "AUI/ComputedStyleResolver.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/style/ComputedStyleResolver.java",
+    "AUI/CommittedGeometry.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/render/CommittedGeometry.java",
+    "AUI/HitTestCache.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/render/HitTestCache.java",
+    "AUI/ScreenDocumentCache.java": "https://github.com/Tower-of-Sighs/AUI/blob/f9a9ec95083f78c3d4749b0329f5c6d74ae0aab5/common/src/main/java/com/sighs/apricityui/render/ScreenDocumentCache.java"
+  },
+  "jars": {
+    "FTnwS5uv": {
+      "version": "1.3.2",
+      "game": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "bytes": 2875177,
+      "file": "ApricityUI-fabric-1.21.1-1.3.2.jar",
+      "sha512": "4707d7f9cc49b23830f4318eb9622ad1959370966893cfc40389d2dd0195ca61c1e0a4dcc500d03a7bd08a8c8d64d2ce4f38e40896e785da048eab1eb3325873",
+      "url": "https://cdn.modrinth.com/data/UfPdUeGy/versions/FTnwS5uv/ApricityUI-fabric-1.21.1-1.3.2.jar"
+    },
+    "1xAPo8jl": {
+      "version": "1.3.2-lite",
+      "game": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "fabric"
+      ],
+      "bytes": 2215693,
+      "file": "ApricityUI-fabric-1.21.1-1.3.2-lite.jar",
+      "sha512": "0675751483cfad0fecd4e25628f03044774508e2e284e3e8f6f990dae8468b353d647a50f783ce1d642e9f3a9331bf5bc62b2eb313806cdb409dc02b0d11e9df",
+      "url": "https://cdn.modrinth.com/data/UfPdUeGy/versions/1xAPo8jl/ApricityUI-fabric-1.21.1-1.3.2-lite.jar"
+    },
+    "4OFPirLJ": {
+      "version": "1.0.0",
+      "game": [
+        "1.21.1"
+      ],
+      "loaders": [
+        "neoforge"
+      ],
+      "bytes": 935947,
+      "file": "apricityui-1.0.0.jar",
+      "sha512": "47f1041ae71a3aa54f5898aa93a90cc05179c49887a04b114f40b2b8a2754b5b6f64931d474341a0424c0d54fe3e00bc212de98ef76b703fbcf6fbc693e6a154",
+      "url": "https://cdn.modrinth.com/data/UfPdUeGy/versions/4OFPirLJ/apricityui-1.0.0.jar"
+    },
+    "1blNivZ6": {
+      "version": "1.0.0",
+      "game": [
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4",
+        "1.20.5",
+        "1.20.6"
+      ],
+      "loaders": [
+        "forge"
+      ],
+      "bytes": 911031,
+      "file": "ApricityUI-1.0.0.jar",
+      "sha512": "af5b72b38789d0fe9aee583b1ef508ef4f000ee4cadfc6fc47f53887d52d806623750d2cb6c8c4f828a69cf06f9861de6f51ef3d8f668469c4b6301bd2d969db",
+      "url": "https://cdn.modrinth.com/data/UfPdUeGy/versions/1blNivZ6/ApricityUI-1.0.0.jar"
+    }
+  }
+}

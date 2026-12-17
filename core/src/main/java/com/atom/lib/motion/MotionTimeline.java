@@ -10,10 +10,15 @@ import java.util.Objects;
 
 /** Immutable scalar tracks on one clock. All times are in seconds. */
 public final class MotionTimeline<K> {
-    public enum Easing {
+    /** Immutable timing functions. Segment times are normalized before sampling. */
+    public sealed interface Curve permits Easing, CubicBezier {
+        double at(double t);
+    }
+
+    public enum Easing implements Curve {
         LINEAR, SMOOTHSTEP, CUBIC_OUT;
 
-        private double apply(double t) {
+        @Override public double at(double t) {
             return switch (this) {
                 case LINEAR -> t;
                 case SMOOTHSTEP -> t * t * (3 - 2 * t);
@@ -22,11 +27,11 @@ public final class MotionTimeline<K> {
         }
     }
 
-    private record Segment(double start, double end, float from, float to, Easing easing) {
+    private record Segment(double start, double end, float from, float to, Curve easing) {
         float at(double seconds) {
             if (seconds <= start) return from;
             if (seconds >= end) return to;
-            double t = easing.apply((seconds - start) / (end - start));
+            double t = easing.at((seconds - start) / (end - start));
             return (float) (from + ((double) to - from) * t);
         }
     }
@@ -103,6 +108,10 @@ public final class MotionTimeline<K> {
         }
 
         public Builder<K> at(K key, double start, double length, float from, float to, Easing easing) {
+            return at(key, start, length, from, to, (Curve) easing);
+        }
+
+        public Builder<K> at(K key, double start, double length, float from, float to, Curve easing) {
             Objects.requireNonNull(key);
             Objects.requireNonNull(easing);
             double end = start + length;
@@ -120,6 +129,14 @@ public final class MotionTimeline<K> {
 
         public Builder<K> then(K key, double length, float from, float to) {
             return at(key, duration, length, from, to);
+        }
+
+        public Builder<K> at(K key, String label, double offset, double length, float from, float to, Curve easing) {
+            return at(key, labelTime(labels, label) + offset, length, from, to, easing);
+        }
+
+        public Builder<K> then(K key, double length, float from, float to, Curve easing) {
+            return at(key, duration, length, from, to, easing);
         }
 
         public MotionTimeline<K> build() {

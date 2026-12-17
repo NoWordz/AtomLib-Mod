@@ -13,5 +13,11 @@ public final class SegmentedChoice {
     private ActionModel action(ChoiceModel.Option o){return new ActionModel(o.label(),o.enabled(),ActionModel.Role.SEGMENT,model.selected().equals(o.id()));}
     public List<ActionButton> controls(){return buttons;}
     public void update(ChoiceModel next){if(!model.options().stream().map(ChoiceModel.Option::id).toList().equals(next.options().stream().map(ChoiceModel.Option::id).toList()))throw new IllegalArgumentException("Option identities are stable");model=next;for(int i=0;i<buttons.size();i++)buttons.get(i).update(action(next.options().get(i)));}
-    public LayoutNode node(LayoutStyle style){return new LayoutNode(id,style.direction(LayoutStyle.Direction.ROW),buttons.stream().map(b->b.node(LayoutStyle.column().flex(1,1,Length.points(0)))).toList(),null,0);}
+    public LayoutNode node(LayoutStyle style) {
+        var row = style.direction(LayoutStyle.Direction.ROW);
+        var binding = buttons.get(0).family;
+        if (binding != null) row = row.spacing(0, binding.segments().gap()).padding(style.padding());
+        var option = LayoutStyle.column().flex(1, 1, Length.points(0));
+        return new LayoutNode(id, row, buttons.stream().map(b -> b.node(option)).toList(), null, 0);
+    }
 }

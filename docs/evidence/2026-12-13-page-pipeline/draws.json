@@ -1,0 +1,57 @@
+{
+  "cached": {
+    "id": "21732818",
+    "frames": 650,
+    "map": {
+      "allocate": 1,
+      "redraw": 1,
+      "release": 1,
+      "reuse": 649
+    },
+    "switch": {
+      "allocate": 1,
+      "redraw": 3,
+      "release": 1,
+      "reuse": 647
+    }
+  },
+  "reopened": {
+    "id": "28c880f8",
+    "frames": 215,
+    "map": {
+      "allocate": 1,
+      "redraw": 1,
+      "release": 1,
+      "reuse": 214
+    },
+    "switch": {
+      "allocate": 1,
+      "redraw": 1,
+      "release": 1,
+      "reuse": 214
+    }
+  },
+  "partial": {
+    "id": "2a4bff06",
+    "frames": 619,
+    "map": {
+      "allocate": 1,
+      "redraw": 1,
+      "release": 1,
+      "reuse": 618
+    },
+    "switch": {
+      "unavailable": 619
+    }
+  },
+  "zero": {
+    "id": "9845a63",
+    "frames": 426,
+    "map": {
+      "unavailable": 426
+    },
+    "switch": {
+      "unavailable": 426
+    }
+  }
+}

@@ -23,6 +23,10 @@ final class GlBridgeDiagnostics extends Event {
     @Timespan(Timespan.NANOSECONDS) long captureNanos;
     @Timespan(Timespan.NANOSECONDS) long normalizeNanos;
     @Timespan(Timespan.NANOSECONDS) long resetNanos;
+    @Timespan(Timespan.NANOSECONDS) long rebuildNanos;
+    @Timespan(Timespan.NANOSECONDS) long painterNanos;
+    boolean painterCalled;
+    String path;
     @Timespan(Timespan.NANOSECONDS) long submitNanos;
     @Timespan(Timespan.NANOSECONDS) long restoreNanos;
     int captureNativeCalls;
@@ -36,6 +40,14 @@ final class GlBridgeDiagnostics extends Event {
     boolean contextCreated;
     boolean targetRebuilt;
     boolean pendingImageReads;
+    String host;
+    int hostIdentity;
+    String layer;
+    long generation;
+    long resourceGeneration;
+    String targetReason;
+    int submissions;
+    boolean submitted;
     boolean success;
 
     static GlBridgeDiagnostics start(boolean fullState, boolean recording) {

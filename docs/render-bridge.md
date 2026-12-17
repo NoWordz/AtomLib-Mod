@@ -1,5 +1,7 @@
 # T3 GL 渲染桥与接线
 
+> 下文是早期实现记录。0.11.0 接入、能力和资源所有权见[共享渲染桥与 GPU 图层](wiki/gpu-layers.md)。
+
 本轮实现限于 `platforms/shared/src/**`、各平台 `client/render/**` 和新脚本 `gradle/render-adapter.gradle`。后续已补 `runtime/image/BackdropBlur.java`：它只消费宿主捕获的 `Image`，在目标裁剪区内做 Skija blur；空图/零 sigma 用不透明实底回退。它不读取默认 framebuffer，也不拥有 DirectContext。
 
 ## 来源与边界

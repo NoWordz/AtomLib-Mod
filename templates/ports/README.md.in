@@ -1,0 +1,29 @@
+# 环星飞行 · AtomLib @PLATFORM@ 宿主模板
+
+[English](README_EN.md)
+
+这是可选的独立客户端示例。只有安装本模组才会注册 **O** 键。进入世界按 O 打开，按 **空格** 或点击下方控制栏暂停和继续，按 **Esc** 关闭。再次打开从起点开始。打开键可以在「控制 → 按键绑定 → 轨道观测」修改。
+
+## 构建与运行
+
+1. 复制整个目录，包括 `gradle/wrapper`。让 `JAVA_HOME` 指向 JDK @JDK@。工程使用 Gradle @GRADLE@ 和 @TOOLS@。
+2. 解压 AtomLib @ATOM@ 的 Maven 开发输入。将 `-PatomlibRepo` 指向直接包含 `com/atom/lib` 的目录。确认有 `atomlib-@KEY@` 和 `atomlib-frontend-checker`。下例使用与项目并列的 `atomlib-maven`。
+3. 在工程根目录执行以下命令。首次构建需取得公开依赖，Gradle 和游戏依赖缓存齐全后可加 `--offline`。
+
+```powershell
+.\gradlew.bat "-PatomlibRepo=../atomlib-maven" build
+.\gradlew.bat "-PatomlibRepo=../atomlib-maven" runClient
+```
+
+macOS 或 Linux 可使用 `sh ./gradlew -PatomlibRepo=../atomlib-maven build`，启动时将 `build` 替换为 `runClient`。@MAPPING@
+
+实际安装使用 `build/libs/atomlibstarter-@VERSION@.jar`，另装对应的 **@PLATFORM@** 加载器和 **AtomLib @ATOM@**@API@。请勿把检查器、Maven 开发输入或原生库复制进模组目录。
+
+## 接线
+
+- [StarterClient](src/main/java/com/niuqu/atomlibstarter/StarterClient.java) 注册按键和客户端事件，原生服务可用后才打开界面。@ENTRY@
+- [OrbitScreen](src/main/java/com/niuqu/atomlibstarter/OrbitScreen.java) 通过共享桥为每次打开创建宿主、页面及区域。@DRAW@ 点击使用最后一次绘制的几何，关闭界面或客户端时按所有权逆序释放资源，不关闭平台共享桥。
+- [OrbitArt](src/main/java/com/niuqu/atomlibstarter/OrbitArt.java) 将稳定星空和控制栏分别缓存。卫星和尾迹通过 `plan.draw` 按时钟直接绘制。不要把时间戳放进静态输入。替换图像、字体或配色时，相关版本需要进入区域快照。
+- `atomlibRenderCheck` 在构建与启动前执行严格检查。使用同一 Maven 参数运行 `atomlibRenderGuide` 查看说明。默认不启动 JFR。
+
+改为自己的项目时，同步更换 Java 包名、模组 ID、入口、语言目录、翻译键、`@META@` 及 `settings.gradle` 的工程名。@RENAME@

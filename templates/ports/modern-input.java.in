@@ -1,0 +1,23 @@
+    @Override public boolean keyPressed(KeyEvent event) {
+        if (event.key() != GLFW.GLFW_KEY_SPACE) return super.keyPressed(event);
+        if (!spaceHeld) clock.toggle();
+        spaceHeld = true;
+        return true;
+    }
+
+    @Override public boolean keyReleased(KeyEvent event) {
+        if (event.key() != GLFW.GLFW_KEY_SPACE) return super.keyReleased(event);
+        spaceHeld = false;
+        return true;
+    }
+
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.button() == 0 && displayed != null) {
+            var row = displayed.box(CONTROLS);
+            if (row.hit().intersect(row.clip()).contains((float)event.x(), (float)event.y())) {
+                clock.toggle();
+                return true;
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
+    }

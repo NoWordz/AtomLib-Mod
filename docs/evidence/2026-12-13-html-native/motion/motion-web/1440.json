@@ -1,0 +1,300 @@
+{
+  "page-1440-0": {
+    "pageX": 65,
+    "cosY": 0.992546,
+    "perspectiveX": 8.12462e-05,
+    "pageAlpha": 0,
+    "cardY": 18,
+    "cardAlpha": 0,
+    "edgeX": 1220,
+    "edgeRight": 1042
+  },
+  "page-1440-45": {
+    "pageX": 65,
+    "cosY": 0.992546,
+    "perspectiveX": 8.12462e-05,
+    "pageAlpha": 0,
+    "cardY": 18,
+    "cardAlpha": 0,
+    "edgeX": 1199.77,
+    "edgeRight": 1021.7725830078125
+  },
+  "page-1440-75": {
+    "pageX": 53.8191,
+    "cosY": 0.994888,
+    "perspectiveX": 6.73234e-05,
+    "pageAlpha": 0.172014,
+    "cardY": 18,
+    "cardAlpha": 0,
+    "edgeX": 1162.51,
+    "edgeRight": 984.50830078125
+  },
+  "page-1440-120": {
+    "pageX": 29.688,
+    "cosY": 0.998444,
+    "perspectiveX": 3.71814e-05,
+    "pageAlpha": 0.543262,
+    "cardY": 12.3741,
+    "cardAlpha": 0.312547,
+    "edgeX": 1068.95,
+    "edgeRight": 890.947265625
+  },
+  "page-1440-180": {
+    "pageX": 9.48662,
+    "cosY": 0.999841,
+    "perspectiveX": 1.18866e-05,
+    "pageAlpha": 0.854052,
+    "cardY": 3.60489,
+    "cardAlpha": 0.799729,
+    "edgeX": 876.997,
+    "edgeRight": 698.997314453125
+  },
+  "page-1440-220": {
+    "pageX": 5.37557,
+    "cosY": 0.999949,
+    "perspectiveX": 6.73577e-06,
+    "pageAlpha": 0.917299,
+    "cardY": 1.84108,
+    "cardAlpha": 0.897718,
+    "edgeX": 716.61,
+    "edgeRight": 538.6104736328125
+  },
+  "page-1440-260": {
+    "pageX": 3.14311,
+    "cosY": 0.999983,
+    "perspectiveX": 3.93848e-06,
+    "pageAlpha": 0.951644,
+    "cardY": 1.01586,
+    "cardAlpha": 0.943563,
+    "edgeX": 545.762,
+    "edgeRight": 367.7623291015625
+  },
+  "page-1440-300": {
+    "pageX": 1.79862,
+    "cosY": 0.999994,
+    "perspectiveX": 2.25377e-06,
+    "pageAlpha": 0.972329,
+    "cardY": 0.555069,
+    "cardAlpha": 0.969163,
+    "edgeX": 381.27,
+    "edgeRight": 203.2696533203125
+  },
+  "page-1440-340": {
+    "pageX": 0.961067,
+    "cosY": 0.999998,
+    "perspectiveX": 1.20427e-06,
+    "pageAlpha": 0.985214,
+    "cardY": 0.282333,
+    "cardAlpha": 0.984315,
+    "edgeX": 238.178,
+    "edgeRight": 60.17840576171875
+  },
+  "page-1440-380": {
+    "pageX": 0.446755,
+    "cosY": 1,
+    "perspectiveX": 5.59809e-07,
+    "pageAlpha": 0.993127,
+    "cardY": 0.122369,
+    "cardAlpha": 0.993202,
+    "edgeX": 126.336,
+    "edgeRight": -51.6644287109375
+  },
+  "page-1440-420": {
+    "pageX": 0.153924,
+    "cosY": 1,
+    "perspectiveX": 1.92876e-07,
+    "pageAlpha": 0.997632,
+    "cardY": 0.0365147,
+    "cardAlpha": 0.997971,
+    "edgeX": 49.9031,
+    "edgeRight": -128.0968780517578
+  },
+  "page-1440-460": {
+    "pageX": 0.0206957,
+    "cosY": 1,
+    "perspectiveX": 2.59329e-08,
+    "pageAlpha": 0.999682,
+    "cardY": 0.00244922,
+    "cardAlpha": 0.999864,
+    "edgeX": 8.87713,
+    "edgeRight": -169.12286376953125
+  },
+  "page-1440-475": {
+    "pageX": 0.0032023,
+    "cosY": 1,
+    "perspectiveX": 4.01267e-09,
+    "pageAlpha": 0.999951,
+    "cardY": 0,
+    "cardAlpha": 1,
+    "edgeX": 2.19015,
+    "edgeRight": -175.80984497070312
+  },
+  "page-1440-485": {
+    "pageX": 0,
+    "cosY": 1,
+    "perspectiveX": 0,
+    "pageAlpha": 1,
+    "cardY": 0,
+    "cardAlpha": 1,
+    "edgeX": 0.241151,
+    "edgeRight": -177.75885009765625
+  },
+  "page-1440-490": {
+    "pageX": 0,
+    "cosY": 1,
+    "perspectiveX": 0,
+    "pageAlpha": 1,
+    "cardY": 0,
+    "cardAlpha": 1,
+    "edgeX": 0,
+    "edgeRight": -178
+  },
+  "forward-1440-0": {
+    "thumb": 0,
+    "color": [
+      213,
+      206,
+      191
+    ]
+  },
+  "forward-1440-20": {
+    "thumb": 5.21507,
+    "color": [
+      202,
+      201,
+      181
+    ]
+  },
+  "forward-1440-40": {
+    "thumb": 9.35198,
+    "color": [
+      181,
+      191,
+      162
+    ]
+  },
+  "forward-1440-80": {
+    "thumb": 13.8283,
+    "color": [
+      150,
+      177,
+      135
+    ]
+  },
+  "forward-1440-120": {
+    "thumb": 15.3592,
+    "color": [
+      137,
+      171,
+      124
+    ]
+  },
+  "forward-1440-160": {
+    "thumb": 15.8474,
+    "color": [
+      134,
+      170,
+      121
+    ]
+  },
+  "forward-1440-200": {
+    "thumb": 15.98,
+    "color": [
+      134,
+      170,
+      121
+    ]
+  },
+  "forward-1440-240": {
+    "thumb": 15.9999,
+    "color": [
+      134,
+      170,
+      121
+    ]
+  },
+  "forward-1440-250": {
+    "thumb": 16,
+    "color": [
+      134,
+      170,
+      121
+    ]
+  },
+  "reverse-1440-0": {
+    "thumb": 16,
+    "color": [
+      134,
+      170,
+      121
+    ]
+  },
+  "reverse-1440-20": {
+    "thumb": 10.7849,
+    "color": [
+      145,
+      175,
+      131
+    ]
+  },
+  "reverse-1440-40": {
+    "thumb": 6.64802,
+    "color": [
+      166,
+      185,
+      150
+    ]
+  },
+  "reverse-1440-80": {
+    "thumb": 2.17172,
+    "color": [
+      197,
+      199,
+      177
+    ]
+  },
+  "reverse-1440-120": {
+    "thumb": 0.640778,
+    "color": [
+      210,
+      205,
+      188
+    ]
+  },
+  "reverse-1440-160": {
+    "thumb": 0.152629,
+    "color": [
+      213,
+      206,
+      191
+    ]
+  },
+  "reverse-1440-200": {
+    "thumb": 0.0199584,
+    "color": [
+      213,
+      206,
+      191
+    ]
+  },
+  "reverse-1440-240": {
+    "thumb": 0.000127049,
+    "color": [
+      213,
+      206,
+      191
+    ]
+  },
+  "reverse-1440-250": {
+    "thumb": 0,
+    "color": [
+      213,
+      206,
+      191
+    ]
+  },
+  "reduced": {
+    "x": 16,
+    "transforms": 0
+  }
+}

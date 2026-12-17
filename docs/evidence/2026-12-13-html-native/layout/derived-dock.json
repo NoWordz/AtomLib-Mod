@@ -1,0 +1,170 @@
+[
+  {
+    "case": "375:maker",
+    "attr": "x",
+    "html": 12,
+    "java": 12.0,
+    "delta": 0.0
+  },
+  {
+    "case": "375:maker",
+    "attr": "y",
+    "html": 638.5,
+    "java": 638.5,
+    "delta": 0.0
+  },
+  {
+    "case": "375:maker",
+    "attr": "width",
+    "html": 351,
+    "java": 351.0,
+    "delta": 0.0
+  },
+  {
+    "case": "375:maker",
+    "attr": "height",
+    "html": 147.5,
+    "java": 147.5,
+    "delta": 0.0
+  },
+  {
+    "case": "1440:maker",
+    "attr": "x",
+    "html": 110,
+    "java": 110.0,
+    "delta": 0.0
+  },
+  {
+    "case": "1440:maker",
+    "attr": "y",
+    "html": 686.5,
+    "java": 686.5,
+    "delta": 0.0
+  },
+  {
+    "case": "1440:maker",
+    "attr": "width",
+    "html": 1220,
+    "java": 1220.0,
+    "delta": 0.0
+  },
+  {
+    "case": "1440:maker",
+    "attr": "height",
+    "html": 143.5,
+    "java": 143.5,
+    "delta": 0.0
+  },
+  {
+    "case": "800:maker",
+    "attr": "x",
+    "html": 18,
+    "java": 18.0,
+    "delta": 0.0
+  },
+  {
+    "case": "800:maker",
+    "attr": "y",
+    "html": 450.5,
+    "java": 450.5,
+    "delta": 0.0
+  },
+  {
+    "case": "800:maker",
+    "attr": "width",
+    "html": 764,
+    "java": 764.0,
+    "delta": 0.0
+  },
+  {
+    "case": "800:maker",
+    "attr": "height",
+    "html": 127.5,
+    "java": 127.5,
+    "delta": 0.0
+  },
+  {
+    "case": "667:maker",
+    "attr": "x",
+    "html": 18,
+    "java": 18.0,
+    "delta": 0.0
+  },
+  {
+    "case": "667:maker",
+    "attr": "y",
+    "html": 253.5,
+    "java": 253.5,
+    "delta": 0.0
+  },
+  {
+    "case": "667:maker",
+    "attr": "width",
+    "html": 631,
+    "java": 631.0,
+    "delta": 0.0
+  },
+  {
+    "case": "667:maker",
+    "attr": "height",
+    "html": 107.5,
+    "java": 107.5,
+    "delta": 0.0
+  },
+  {
+    "case": "513:maker",
+    "attr": "x",
+    "html": 12,
+    "java": 12.0,
+    "delta": 0.0
+  },
+  {
+    "case": "513:maker",
+    "attr": "y",
+    "html": 564.5,
+    "java": 564.5,
+    "delta": 0.0
+  },
+  {
+    "case": "513:maker",
+    "attr": "width",
+    "html": 489,
+    "java": 489.0,
+    "delta": 0.0
+  },
+  {
+    "case": "513:maker",
+    "attr": "height",
+    "html": 134.5,
+    "java": 134.5,
+    "delta": 0.0
+  },
+  {
+    "case": "1187:maker",
+    "attr": "x",
+    "html": 42,
+    "java": 42.0,
+    "delta": 0.0
+  },
+  {
+    "case": "1187:maker",
+    "attr": "y",
+    "html": 627.5,
+    "java": 627.5,
+    "delta": 0.0
+  },
+  {
+    "case": "1187:maker",
+    "attr": "width",
+    "html": 1103,
+    "java": 1103.0,
+    "delta": 0.0
+  },
+  {
+    "case": "1187:maker",
+    "attr": "height",
+    "html": 143.5,
+    "java": 143.5,
+    "delta": 0.0
+  }
+]

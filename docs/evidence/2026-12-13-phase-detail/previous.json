@@ -1,0 +1,109 @@
+{
+  "host": "6f5e95e6",
+  "unit": "ns",
+  "page": {
+    "n": 2430,
+    "total": 295226500,
+    "layout": 9474700,
+    "build": 15974200,
+    "dynamic": 59266100,
+    "region": 4201900,
+    "other": 206309600,
+    "p50": 72100,
+    "p95": 178500
+  },
+  "prepare": {
+    "n": 1215,
+    "total": 147606100,
+    "layout": 9474700,
+    "build": 15974200,
+    "dynamic": 0,
+    "region": 4201900,
+    "other": 117955300,
+    "p50": 35600,
+    "p95": 93200
+  },
+  "present": {
+    "n": 1215,
+    "total": 147620400,
+    "layout": 0,
+    "build": 0,
+    "dynamic": 59266100,
+    "region": 0,
+    "other": 88354300,
+    "p50": 104000,
+    "p95": 210100
+  },
+  "firstPrepare": {
+    "n": 1,
+    "total": 88734200,
+    "layout": 1407000,
+    "build": 1039300,
+    "dynamic": 0,
+    "region": 3419800,
+    "other": 82868100,
+    "p50": 88734200,
+    "p95": 88734200
+  },
+  "firstPresent": {
+    "n": 1,
+    "total": 3343400,
+    "layout": 0,
+    "build": 0,
+    "dynamic": 173100,
+    "region": 0,
+    "other": 3170300,
+    "p50": 3343400,
+    "p95": 3343400
+  },
+  "afterFirstPair": {
+    "n": 2428,
+    "total": 203148900,
+    "layout": 8067700,
+    "build": 14934900,
+    "dynamic": 59093000,
+    "region": 782100,
+    "other": 120271200,
+    "p50": 72100,
+    "p95": 178200
+  },
+  "main": {
+    "n": 1215,
+    "total": 805957900,
+    "capture": 447816000,
+    "normalize": 1783500,
+    "reset": 2594100,
+    "restore": 19621500,
+    "rebuild": 385800,
+    "painter": 152104500,
+    "submit": 143164600,
+    "p50": 607900,
+    "p95": 1033500
+  },
+  "layer": {
+    "n": 4,
+    "total": 76648600,
+    "capture": 1741100,
+    "normalize": 7800,
+    "reset": 12500,
+    "restore": 115400,
+    "rebuild": 719100,
+    "painter": 6457100,
+    "submit": 67473000,
+    "p50": 1897700,
+    "p95": 71391400
+  },
+  "firstSky": {
+    "n": 1,
+    "total": 71391400,
+    "capture": 575700,
+    "normalize": 3100,
+    "reset": 5300,
+    "restore": 43900,
+    "rebuild": 180900,
+    "painter": 4071700,
+    "submit": 66451200,
+    "p50": 71391400,
+    "p95": 71391400
+  }
+}

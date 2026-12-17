@@ -1,0 +1,197 @@
+{
+  "targets": {
+    "1.20.1-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:44:10.736662",
+      "jar": "atomlib-Fabric-1.20.1-v0.11.0.jar",
+      "sha256": "eafbb000a7d9c8cc7c3a3f35c161c51377fc987fd820e9c75ae8a7ed6b40bcbb",
+      "bytes": 28088404,
+      "hiddenGlTest": {
+        "tests": 136,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "2257fe31b86b00d552f214a916babb83cae710470e529165ef4e926673fc8f59"
+    },
+    "1.20.1-forge": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:44:35.534074",
+      "jar": "atomlib-Forge-1.20.1-v0.11.0.jar",
+      "sha256": "69320d4013346a17251cce8b90531b9c81289e4cf25f30fb11bc183fa1ae70b3",
+      "bytes": 28074346,
+      "hiddenGlTest": {
+        "tests": 136,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "7c677efc005d09bc3d82cbc73ff9fbc256daa99da687be385d92c6ac175f3173"
+    },
+    "1.21.1-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:43:30.567756",
+      "jar": "atomlib-Fabric-1.21.1-v0.11.0.jar",
+      "sha256": "c3405eb0cd7944d48f4526556dcac21325fe7a6f126ba5bdea5528bd2e62733a",
+      "bytes": 28090598,
+      "hiddenGlTest": {
+        "tests": 136,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "19ebc59a217849036f36f6e9be8d498fd0ae70e6621d5458622be99b5aff7a2f"
+    },
+    "1.21.1-neoforge": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:44:53.657369",
+      "jar": "atomlib-NeoForge-1.21.1-v0.11.0.jar",
+      "sha256": "3ab973cd89b2bbd5610b06bb9c84917ee736c5ba9ae35ce3fbfab4d3ce49bafc",
+      "bytes": 28080164,
+      "hiddenGlTest": {
+        "tests": 136,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "4dc0e00fa4da463918a22fbc02ef650608f1a9adff6dc0451f8eaeda339302f5"
+    },
+    "26.1.2-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:43:26.025179",
+      "jar": "AtomLib-Fabric-26.1.2-v0.11.0.jar",
+      "sha256": "622b22895a5aaa5961047613a07e829823db25b73b179bbd40717ddf5c42e11a",
+      "bytes": 28092698,
+      "hiddenGlTest": {
+        "tests": 137,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "e4dc9c9bf0a084c3f76ce79934e929862af67452e7bf902a59a5aa1ad404008b"
+    },
+    "26.2-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:45:54.950075",
+      "jar": "AtomLib-Fabric-26.2-v0.11.0.jar",
+      "sha256": "6d804947b0fc3d56c68f3b342c3f8b55982f20a198cc27383f2e466bcc5a2ef6",
+      "bytes": 28125468,
+      "hiddenGlTest": {
+        "tests": 137,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "2151885cf698b2df92c5a13dc2b903c8a7f7bd1d41e5c99588507d50bb0c76c5"
+    },
+    "26.3-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:46:23.810152",
+      "jar": "AtomLib-Fabric-26.3-v0.11.0.jar",
+      "sha256": "06ef7fdad7e79a530efdc2f65445075ad006eaff6bce260cea90bc7033835629",
+      "bytes": 28125571,
+      "hiddenGlTest": {
+        "tests": 137,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "8246e8573666a84d0972f30d181ad027db4c7dc4b11b96068107c66fc269481b"
+    },
+    "1.21.11-fabric": {
+      "build": "gate4",
+      "ended": "2026-12-13T14:45:33.391496",
+      "jar": "atomlib-Fabric-1.21.11-v0.11.0.jar",
+      "sha256": "9600fb127b798d068de3275361857606974438573bbea17ee415abdf348db69c",
+      "bytes": 28104417,
+      "hiddenGlTest": {
+        "tests": 136,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "skips": [
+          "alternateContextCreationOnTheSameHostContext()"
+        ]
+      },
+      "hiddenGlBrokenShaderTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "skips": []
+      },
+      "testedBeforeManifest": "996c64a9539b407763a189d3e626bc42ba2056077ec8b9ed5fb67f882734f401"
+    }
+  },
+  "maven": "ad69a0a2225444dbc3b9cfeffe78643cce6c4fa0db93b57332403084c0aba4a8"
+}

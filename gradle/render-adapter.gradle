@@ -80,6 +80,9 @@ def brokenShaderResources = tasks.register('brokenShaderResources') {
         def shader = new File(output.get().asFile, 'assets/atomlib/shaders/backdrop/composite.frag')
         shader.parentFile.mkdirs()
         shader.setText('#version 330 core\nthis is deliberately invalid GLSL\n', 'UTF-8')
+        def layer = new File(output.get().asFile, 'assets/atomlib/shaders/layer/composite.frag')
+        layer.parentFile.mkdirs()
+        layer.setText('#version 150 core\nthis is deliberately invalid GLSL\n', 'UTF-8')
     }
 }
 tasks.register('hiddenGlBrokenShaderTest', Test) {

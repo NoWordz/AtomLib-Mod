@@ -2,6 +2,7 @@
 package com.atom.lib.client.render;
 
 import com.atom.lib.RuntimeHandle;
+import com.atom.lib.client.render.internal.GlTargetValidation;
 import com.atom.lib.natives.ClientNatives;
 import com.atom.lib.render.CustomPainter;
 import com.atom.lib.render.RenderSession;
@@ -67,6 +68,81 @@ public final class SkijaRenderBridge implements AutoCloseable {
     static int lastResetFlags() { return lastResetFlags; }
     /** Guard for library Raw GL services sharing this context. */
     public static void assertOutsideSkijaPass(){if(PAINTING.get())throw new IllegalStateException("Raw GL cannot run inside a Skija pass");}
+    private final java.util.Set<RenderHost> hosts = new java.util.HashSet<>();
+    private boolean stopping;
+    private GlLayerCompositor compositor;
+
+    GlLayerCompositor compositor() {
+        if (compositor == null) compositor = new GlLayerCompositor();
+        return compositor;
+    }
+
+    private void resetCompositor() {
+        if (compositor == null) return;
+        requireContext();
+        compositor.close();
+        compositor = null;
+    }
+    private long resourceGeneration;
+
+    RenderHost openHost(String modId, long budget, java.util.function.Supplier<RenderCapabilities> capabilities,
+                        java.util.function.Supplier<FramebufferTarget> main) {
+        return openHost(modId, budget, capabilities, main, null);
+    }
+
+    RenderHost openHost(String modId, long budget, java.util.function.Supplier<RenderCapabilities> capabilities,
+                        java.util.function.Supplier<FramebufferTarget> main, java.util.function.Supplier<VulkanLayerDevice> vulkan) {
+        checkHost();
+        requireOutsidePass();
+        if (stopping) throw new IllegalStateException("Render device is shutting down");
+        var host = new RenderHost(this, modId, budget, capabilities, main, vulkan);
+        hosts.add(host);
+        return host;
+    }
+
+    void checkHost() {
+        requireThreadAndOpen();
+        runtime.requireOpen();
+        if (context != null) requireContext();
+    }
+
+    long resourceGeneration() { return resourceGeneration; }
+    private record Lease(RenderHost owner, long generation, FramebufferTarget target, int stencil) {}
+    private final Map<Object, Lease> external = new java.util.IdentityHashMap<>();
+
+    void drawExternal(RenderHost host, FramebufferTarget target, long generation, BorrowedFramePainter painter) {
+        var previous = external.get(target.identity());
+        if (previous != null && (previous.owner != host || previous.generation != generation ||
+                !sameTarget(previous.target, target))) {
+            throw new IllegalStateException("Target already leased by " + previous.owner.modId + " generation "
+                    + previous.generation + ". Release it before drawing for " + host.modId);
+        }
+        drawFrame(target, painter, false, false, host, null, generation, true);
+    }
+
+    void releaseExternal(RenderHost host, Object identity, long generation) {
+        var lease = external.get(identity);
+        if (lease == null || lease.owner != host || lease.generation != generation) return;
+        releaseTarget(identity);
+        external.remove(identity);
+    }
+
+    void removeHost(RenderHost host) {
+        if (current != null) {
+            var lease = external.get(current.identity());
+            if (lease != null && lease.owner == host) releaseTarget(current.identity());
+        }
+        external.values().removeIf(lease -> lease.owner == host);
+        hosts.remove(host);
+    }
+
+    void closeHosts() {
+        requireOutsidePass();
+        stopping = true;
+        resetCompositor();
+        for (var host : java.util.List.copyOf(hosts)) host.close();
+    }
+
     private final RuntimeHandle runtime;
     private final ToLongFunction<String> glResolver;
     private final Thread thread = Thread.currentThread();
@@ -81,6 +157,11 @@ public final class SkijaRenderBridge implements AutoCloseable {
     private FramebufferTarget current;
     private boolean invalidated, closed;
 
+    /**
+     * For standalone GL contexts. Minecraft mods should use MinecraftRenderBridge.openHost
+     * or MinecraftRenderBridge.get(), even for their own offscreen framebuffer.
+     * A second bridge cannot own the same native context.
+     */
     public SkijaRenderBridge(RuntimeHandle runtime) {
         this(runtime, null);
     }
@@ -236,17 +317,48 @@ public final class SkijaRenderBridge implements AutoCloseable {
     }
 
     private void drawFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean fullState, boolean recording) {
+        drawFrame(target, painter, fullState, recording, null, null, 0, false);
+    }
+
+    void drawHostFrame(RenderHost host, String layer, FramebufferTarget target, long generation, BorrowedFramePainter painter) {
+        drawFrame(target, painter, false, false, host, layer, generation, false);
+    }
+
+    private void drawFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean fullState, boolean recording,
+                           RenderHost host, String layer, long generation, boolean borrowed) {
         Objects.requireNonNull(target);Objects.requireNonNull(painter);
         requireThreadAndOpen();runtime.requireOpen();requireOutsidePass();
         requireContext();
         GlBridgeDiagnostics diagnostics = GlBridgeDiagnostics.start(fullState, recording);
+        if (diagnostics != null) {
+            diagnostics.host = host == null ? "legacy" : host.modId;
+            diagnostics.hostIdentity = System.identityHashCode(host);
+            diagnostics.layer = layer;
+            diagnostics.path = borrowed ? "external" : layer != null ? "layer" : host != null ? "main"
+                    : recording ? "record" : "legacy";
+            diagnostics.generation = generation;
+            diagnostics.resourceGeneration = resourceGeneration;
+            diagnostics.targetReason = invalidated ? "invalidated" : current == null ? "cold"
+                    : sameTarget(target, current) ? "retained" : "switched";
+        }
         PAINTING.set(true);
         try {
             GlStateScope scope = captureFrameState(fullState, diagnostics);
             long restoreStarted = 0;
             try (scope) {
                 try {
-                    paintFrame(target, painter, recording, scope, diagnostics);
+                    if (borrowed) {
+                        String issue = GlTargetValidation.validate(target, true);
+                        if (issue != null) throw new IllegalArgumentException(host.modId + ": " + issue);
+                        if (glGetInteger(GL_DRAW_BUFFER0) != GL_COLOR_ATTACHMENT0)
+                            throw new IllegalArgumentException("Draw buffer zero must select color attachment zero");
+                        int stencil = GlTargetValidation.stencilBits();
+                        if (stencil != 0 && stencil != 8) throw new IllegalArgumentException("Unsupported stencil size");
+                        var previous = external.get(target.identity());
+                        if (previous == null) external.put(target.identity(), new Lease(host, generation, target, stencil));
+                        else if (previous.stencil != stencil) throw new IllegalStateException("Stencil changed without release");
+                    }
+                    paintFrame(target, painter, recording, scope, diagnostics, host != null);
                 } finally {
                     if (diagnostics != null) restoreStarted = System.nanoTime();
                 }
@@ -279,7 +391,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
     }
 
     private void paintFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean recording,
-                            GlStateScope scope, GlBridgeDiagnostics diagnostics) {
+                            GlStateScope scope, GlBridgeDiagnostics diagnostics, boolean checkedSubmit) {
         long normalizeStarted = diagnostics == null ? 0 : System.nanoTime();
         try {
             scope.normalizePixelTransfer(diagnostics);
@@ -306,16 +418,29 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if (invalidated || !sameTarget(target, current)) {
             if (diagnostics != null) diagnostics.targetRebuilt = true;
             // Rebuild binds a 2D attachment before Skia selects its scratch unit.
-            glActiveTexture(GL_TEXTURE0);
-            rebuild(target);
+            long started = diagnostics == null ? 0 : System.nanoTime();
+            try {
+                glActiveTexture(GL_TEXTURE0);
+                rebuild(target);
+            } finally {
+                if (diagnostics != null) diagnostics.rebuildNanos = System.nanoTime() - started;
+            }
         }
         if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
         var frame = new BorrowedFrame(context, backend, surface);
+        frame.setDestination(target.colorTexture(), recording);
         Throwable failure = null;
         try {
             session.paint(canvas -> {
+                long started = diagnostics == null ? 0 : System.nanoTime();
                 try { painter.paint(canvas, frame); }
-                finally { frame.invalidate(); }
+                finally {
+                    if (diagnostics != null) {
+                        diagnostics.painterNanos = System.nanoTime() - started;
+                        diagnostics.painterCalled = true;
+                    }
+                    frame.invalidate();
+                }
             });
         } catch (RuntimeException | Error e) {
             failure = e;
@@ -323,7 +448,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
         } finally {
             frame.invalidate();
             try {
-                submitFrame(frame, recording, diagnostics);
+                submitFrame(frame, recording, diagnostics, checkedSubmit);
             } catch (RuntimeException | Error submitFailure) {
                 if (failure == null) throw submitFailure;
                 if (failure != submitFailure) failure.addSuppressed(submitFailure);
@@ -331,7 +456,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
         }
     }
 
-    private void submitFrame(BorrowedFrame frame, boolean recording, GlBridgeDiagnostics diagnostics) {
+    private void submitFrame(BorrowedFrame frame, boolean recording, GlBridgeDiagnostics diagnostics, boolean checkedSubmit) {
         Throwable failure = null;
         long started = diagnostics == null ? 0 : System.nanoTime();
         try {
@@ -339,9 +464,14 @@ public final class SkijaRenderBridge implements AutoCloseable {
             if (diagnostics != null) diagnostics.pendingImageReads = pendingImageReads;
             // Borrowed textures may have been sampled by a detached surface.
             // Submit all of this context's work before releasing their images.
+            if (diagnostics != null) diagnostics.submissions++;
             if (pendingImageReads) submitTextureReads(context);
-            else if (recording) context.flushAndSubmit(false);
+            else if (checkedSubmit) {
+                context.flush(surface);
+                if (!context.submit(false)) throw new IllegalStateException("Skija rejected the host framebuffer submission");
+            } else if (recording) context.flushAndSubmit(false);
             else context.flushAndSubmit(surface);
+            if (diagnostics != null) diagnostics.submitted = true;
         } catch (RuntimeException | Error e) {
             failure = e;
             throw e;
@@ -365,7 +495,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
 
     /** Host calls this after reusing GL object names for a new attachment generation. */
     public void invalidate() {
-        requireThreadAndOpen();requireOutsidePass();invalidated=true;
+        requireThreadAndOpen();requireOutsidePass();invalidated=true;resourceGeneration++;resetCompositor();
+        for (var host : hosts) host.discardPendingPaints();
     }
 
     /** Drop the cached wrapper before its owner releases or resizes the framebuffer. */
@@ -383,6 +514,13 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if(Thread.currentThread()!=thread) throw new IllegalStateException("Bridge belongs to the render thread that created it");
         if(closed) throw new IllegalStateException("Bridge is closed");
     }
+    static void enterDevicePass() {
+        requireOutsidePass();
+        PAINTING.set(true);
+    }
+
+    static void exitDevicePass() { PAINTING.remove(); }
+
     private static void requireOutsidePass() {
         if(PAINTING.get()) throw new IllegalStateException("Recursive Skija pass, vanilla drawing or lifecycle change inside a Skija pass");
     }
@@ -391,6 +529,11 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if(now==0) throw new IllegalStateException("Bridge requires a current native OpenGL context");
         if(window!=0 && (now!=window || GL.getCapabilities()!=capabilities)) throw new IllegalStateException("Bridge belongs to another GL context; close it before destroying that context");
     }
+    private String ownerName() {
+        return "bridge#" + Integer.toHexString(System.identityHashCode(this))
+                + (hosts.isEmpty() ? " (unknown host)" : hosts.stream().map(h -> h.modId).toList().toString());
+    }
+
     private void ensureContext() {
         if(context!=null) return;
         long now=GlContext.current();
@@ -398,7 +541,9 @@ public final class SkijaRenderBridge implements AutoCloseable {
         GLCapabilities currentCapabilities = GL.getCapabilities();
         synchronized(OWNERS) {
             SkijaRenderBridge other=OWNERS.get(now);
-            if(other!=null && other!=this) throw new IllegalStateException("This GL context already has an AtomLib bridge");
+            if(other!=null && other!=this) throw new IllegalStateException(
+                    "This GL context already has an AtomLib bridge (owner=" + other.ownerName()
+                    + ", requester=" + ownerName() + ", phase=context creation). Use MinecraftRenderBridge.openHost in Minecraft");
             OWNERS.put(now,this);
         }
         try {
@@ -446,21 +591,10 @@ public final class SkijaRenderBridge implements AutoCloseable {
         // P0-2 limits cache is consulted only on the fast path. The legacy path
         // must not do this extra work (byte-for-byte identical to the original).
         if(fastState) GlStateScope.invalidateLimits();
-        glBindFramebuffer(GL_FRAMEBUFFER,target.framebuffer());
-        if(glCheckFramebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) throw new IllegalArgumentException("Host framebuffer is incomplete");
-        if(glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE)!=GL_TEXTURE ||
-            glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME)!=target.colorTexture()) {
-            throw new IllegalArgumentException("Framebuffer color attachment identity changed");
-        }
-        glBindTexture(GL_TEXTURE_2D,target.colorTexture());
-        if(glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_INTERNAL_FORMAT)!=GL_RGBA8 ||
-            glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH)!=target.width() ||
-            glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_HEIGHT)!=target.height()) {
-            throw new IllegalArgumentException("Initial bridge requires an RGBA8 2D color attachment with the reported physical size");
-        }
-        int samples=glGetInteger(GL_SAMPLES);
-        int stencil=glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_STENCIL_ATTACHMENT,GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE)==GL_NONE ? 0
-            : glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_STENCIL_ATTACHMENT,GL_FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE);
+        String issue = GlTargetValidation.validate(target, false);
+        if (issue != null) throw new IllegalArgumentException(issue);
+        int samples = glGetInteger(GL_SAMPLES);
+        int stencil = GlTargetValidation.stencilBits();
         dropSurface();
         BackendRenderTarget nextBackend=BackendRenderTarget.makeGL(target.width(),target.height(),samples,stencil,target.framebuffer(),GL_RGBA8);
         try {
@@ -485,6 +619,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
         if(Thread.currentThread()!=thread) throw new IllegalStateException("Bridge close must run on its render thread");
         if(closed) return;
         requireOutsidePass();
+        closeHosts();
         if(context==null) { closed=true;return; }
         requireContext();
         try(GlStateScope scope=GlStateScope.capture()) {

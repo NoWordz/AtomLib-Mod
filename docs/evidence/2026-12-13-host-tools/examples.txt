@@ -1,0 +1,24 @@
+a 1.20.1-forge
+AtomLib render check: classes=16 entries=[get] risks=0 notes=0
+BUILD SUCCESSFUL in 55s
+main AtomLib render check: classes=16 entries=[get] risks=0 notes=0
+a 1.21.1-fabric
+AtomLib render check: classes=17 entries=[RenderHost.close, RenderHost.drawMain, openHost] risks=0 notes=0
+BUILD SUCCESSFUL in 1m 6s
+main AtomLib render check: classes=17 entries=[RenderHost.close, RenderHost.drawMain, openHost] risks=0 notes=0
+a 1.21.1-neoforge
+AtomLib render check: classes=16 entries=[get] risks=0 notes=0
+BUILD SUCCESSFUL in 37s
+main AtomLib render check: classes=16 entries=[get] risks=0 notes=0
+b 1.20.1-forge
+AtomLib render check: classes=4 entries=[] risks=0 notes=0
+BUILD SUCCESSFUL in 43s
+main AtomLib render check: classes=4 entries=[] risks=0 notes=0
+b 1.21.1-fabric
+AtomLib render check: classes=5 entries=[RenderHost.createLayer, RenderHost.drawMain, openHost] risks=0 notes=0
+BUILD SUCCESSFUL in 52s
+main AtomLib render check: classes=5 entries=[RenderHost.createLayer, RenderHost.drawMain, openHost] risks=0 notes=0
+b 1.21.1-neoforge
+AtomLib render check: classes=4 entries=[] risks=0 notes=0
+BUILD SUCCESSFUL in 26s
+main AtomLib render check: classes=4 entries=[] risks=0 notes=0

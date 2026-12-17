@@ -1,0 +1,9 @@
+# Consecutive pages and borrowed images
+
+[简体中文](README.md) · [Integration](../../wiki/page-pipeline-en.md) · [Samples](ab.csv)
+
+December 17, 2026, 19:08–19:12. Windows x64, Fabric 1.21.1, JDK 21, main 14c5c0a with local edits. Running `gradlew.bat --offline --max-workers=2 hiddenGlTest hiddenGlBrokenShaderTest :build :verifyArtifact` in the platform project passed 161 tests. The optional context creation benchmark was skipped. See build/bridge-batch/second.log. Review covered same-name host rejection, array mutation, callback recovery, alternating layers, simulated submission failure cleanup and throwing release callbacks. Actual device loss was not exercised.
+
+Pixels matched across separate and batched presentation. JFR recorded two separate passes and one batched pass with equal capture counts per pass and one submission each. Two consecutive draws of one layer queued one image for release. A, A, B, A queued three. Borrow timings include the cache lookup. Cross-frame ownership and state guards remain unchanged.
+
+Place the [test](BatchMeasureTest.java) under build/bridge-batch/src and the [init script](local.gradle) under build/bridge-batch at the repository root. From the platform project run `gradlew.bat --offline -I ../../build/bridge-batch/local.gradle -PatomlibRenderEvidence=../../build/bridge-batch/gl hiddenGlTest --tests "*BatchMeasureTest"`. The 24×12 target combines a background and a translucent cached region. Two warmup rounds preceded six alternating rounds, 960 samples per path. Nearest-rank median fell from 0.4703 to 0.2427 ms and P95 from 0.6682 to 0.3720 ms. Only calling-thread presentation time was measured. Synchronization and readback occurred outside timed blocks for testing. Full game frames, other platforms and production hosts were not measured. The previous eight-target distribution remains unchanged.

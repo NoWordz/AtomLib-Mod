@@ -1,0 +1,76 @@
+21.0.8+9-LTS NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 3.3.0 NVIDIA 617.42
+Status[state=AVAILABLE, platform=windows-x64, detail=, failure=null, retryable=false]
+Dec 13, 2026 1:13:25 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2196e343290, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+256x96 hybrid-vs-sk rgbDiff=1399 max=38 mae=0.189440 alphaDiff=0
+256x96 direct-vs-sk rgbDiff=0 max=0 mae=0.000000 alphaDiff=0
+256x96 input-vs-hybrid rgbDiff=55162 max=195 mae=29.248752 alphaDiff=0
+256x96 exact RGBA mismatch filter=0 productionInterior=0
+256x96,0,front cpu us 335.4/497.2 GL us 2.7/3.0
+256x96,0,split cpu us 489.9/772.8 GL us 2.7/2.9
+256x96,0,hybrid cpu us 664.9/968.8 GL us 19.1/4753.8
+256x96,0,direct cpu us 439.1/703.7 GL us 13.5/4981.2
+256x96,0,sk cpu us 320.0/553.2 GL us 14.2/3400.6
+256x96,1,sk cpu us 328.1/489.4 GL us 14.4/3552.5
+256x96,1,direct cpu us 483.2/640.7 GL us 13.4/5039.9
+256x96,1,hybrid cpu us 734.9/982.3 GL us 19.2/4571.7
+256x96,1,split cpu us 505.2/732.0 GL us 2.7/3.0
+256x96,1,front cpu us 243.5/575.6 GL us 2.7/3.0
+Dec 13, 2026 1:13:26 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2196e343290)
+Dec 13, 2026 1:13:26 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2196e343290, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+960x540 hybrid-vs-sk rgbDiff=6347 max=38 mae=0.039674 alphaDiff=0
+960x540 direct-vs-sk rgbDiff=19 max=1 mae=0.000012 alphaDiff=0
+960x540 input-vs-hybrid rgbDiff=1158188 max=193 mae=30.253248 alphaDiff=0
+960x540 exact RGBA mismatch filter=19 productionInterior=19
+960x540,0,front cpu us 340.0/449.7 GL us 2.7/3.1
+960x540,0,split cpu us 672.0/862.6 GL us 2.7/3.6
+960x540,0,hybrid cpu us 737.0/975.6 GL us 58.7/4880.5
+960x540,0,direct cpu us 502.8/765.6 GL us 42.9/4999.7
+960x540,0,sk cpu us 365.5/547.3 GL us 44.3/3730.1
+960x540,1,sk cpu us 362.5/546.6 GL us 44.2/3611.2
+960x540,1,direct cpu us 465.9/554.3 GL us 42.7/4578.5
+960x540,1,hybrid cpu us 755.2/1042.1 GL us 58.6/4250.2
+960x540,1,split cpu us 503.7/623.1 GL us 2.7/3.1
+960x540,1,front cpu us 252.3/371.5 GL us 2.7/3.1
+Dec 13, 2026 1:13:28 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2196e343290)
+Dec 13, 2026 1:13:28 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2196e343290, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+1920x1080 hybrid-vs-sk rgbDiff=12443 max=36 mae=0.019844 alphaDiff=0
+1920x1080 direct-vs-sk rgbDiff=73 max=1 mae=0.000012 alphaDiff=0
+1920x1080 input-vs-hybrid rgbDiff=4608158 max=163 mae=30.323462 alphaDiff=0
+1920x1080 exact RGBA mismatch filter=73 productionInterior=73
+1920x1080,0,front cpu us 220.2/379.6 GL us 2.7/3.3
+1920x1080,0,split cpu us 451.7/608.4 GL us 2.7/2.9
+1920x1080,0,hybrid cpu us 581.5/769.7 GL us 181.6/2848.3
+1920x1080,0,direct cpu us 369.2/525.2 GL us 132.7/3020.3
+1920x1080,0,sk cpu us 306.5/465.2 GL us 140.1/1618.5
+1920x1080,1,sk cpu us 256.9/336.0 GL us 139.7/1319.5
+1920x1080,1,direct cpu us 376.0/496.0 GL us 134.8/2559.1
+1920x1080,1,hybrid cpu us 535.3/684.0 GL us 183.2/2620.1
+1920x1080,1,split cpu us 433.5/560.8 GL us 2.7/2.9
+1920x1080,1,front cpu us 224.5/353.6 GL us 2.7/4.7
+Dec 13, 2026 1:13:29 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2196e343290)
+Dec 13, 2026 1:13:29 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=2196e343290, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+1024x512 hybrid-vs-sk rgbDiff=5482 max=38 mae=0.038088 alphaDiff=0
+1024x512 direct-vs-sk rgbDiff=18 max=1 mae=0.000011 alphaDiff=0
+1024x512 input-vs-hybrid rgbDiff=1156932 max=165 mae=29.645154 alphaDiff=0
+1024x512 exact RGBA mismatch filter=18 productionInterior=18
+1024x512,0,front cpu us 211.9/263.1 GL us 2.7/2.9
+1024x512,0,split cpu us 424.0/612.1 GL us 2.7/4.4
+1024x512,0,hybrid cpu us 538.2/749.8 GL us 58.4/3003.0
+1024x512,0,direct cpu us 348.4/485.3 GL us 42.8/3305.3
+1024x512,0,sk cpu us 242.7/347.6 GL us 44.4/2165.2
+1024x512,1,sk cpu us 248.0/353.7 GL us 44.2/2168.1
+1024x512,1,direct cpu us 355.8/468.7 GL us 42.9/3166.5
+1024x512,1,hybrid cpu us 525.1/671.6 GL us 58.8/3236.7
+1024x512,1,split cpu us 428.8/562.2 GL us 2.7/3.9
+1024x512,1,front cpu us 217.4/354.0 GL us 2.7/4.1
+Dec 13, 2026 1:13:31 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=2196e343290)
+Exception in thread "main" java.lang.AssertionError: Exact pixel comparisons failed, differing bytes across comparisons=220
+	at BlurProbe.main(BlurProbe.java:222)

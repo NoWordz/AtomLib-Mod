@@ -31,6 +31,7 @@ public final class UiSession implements AutoCloseable {
     private Composite composite;
     private com.atom.lib.layout.internal.YogaLayoutEngine legacyModalLayout;
     private final boolean modalChild;
+    private final UiSession familyRoot;
     private static final class Composite {
         final ModalDialog dialog; final java.util.function.Consumer<ModalCloseReason> callback; final NodeId savedFocus;
         final UiSession child; final ModalLayout layout=new ModalLayout();
@@ -42,7 +43,7 @@ public final class UiSession implements AutoCloseable {
         ModalCloseReason closeReason;
         NodeId focusWhenVisible;
 
-        Composite(ModalDialog dialog, java.util.function.Consumer<ModalCloseReason> callback, NodeId savedFocus,
+        Composite(UiSession parent, ModalDialog dialog, java.util.function.Consumer<ModalCloseReason> callback, NodeId savedFocus,
                   ModalPlacement placement, boolean reversible) {
             this.dialog = dialog;
             this.callback = callback;
@@ -50,7 +51,7 @@ public final class UiSession implements AutoCloseable {
             this.placement = placement;
             this.reversible = reversible;
             focusWhenVisible = dialog.options.initialFocus();
-            child = new UiSession(List.of(), true);
+            child = new UiSession(List.of(), parent);
             child.scrollViewport(layout.scroll);
         }
 
@@ -83,8 +84,12 @@ public final class UiSession implements AutoCloseable {
     private final Map<NodeId,PointerTarget> modalTargets=new LinkedHashMap<>();
     private final Set<Integer> buttonsDown=new HashSet<>(),swallowedButtons=new HashSet<>();
     private final Set<KeyEvent.Key> keysDown=EnumSet.noneOf(KeyEvent.Key.class),swallowedKeys=EnumSet.noneOf(KeyEvent.Key.class);
-    public UiSession(List<? extends Control> controls){this(controls,false);}
-    private UiSession(List<? extends Control> controls,boolean modalChild){this.modalChild=modalChild;setControls(controls);}
+    public UiSession(List<? extends Control> controls){this(controls,null);}
+    private UiSession(List<? extends Control> controls,UiSession parent){
+        modalChild=parent!=null;
+        familyRoot=parent==null?this:parent.familyRoot;
+        setControls(controls);
+    }
     public List<Control> controls(){return controls;}
     /** Call before model update and Yoga layout, so density cancellation's
      * rollback participates in that layout rather than changing it during draw. */
@@ -105,6 +110,8 @@ public final class UiSession implements AutoCloseable {
         requireOpen();List<Control> copy=List.copyOf(next);var ids=new HashSet<NodeId>();
         for(var c:copy){
             if(c instanceof ConfirmationDialog)throw new IllegalArgumentException("Dialogs must use open()");
+            if(c.family!=null&&!c.family.belongsTo(familyRoot))
+                throw new IllegalArgumentException("A family control belongs to its creating appearance session");
             if(c.owner!=null&&c.owner!=this)throw new IllegalArgumentException("Control belongs to another session");
             for(var id:c.slots())if(!ids.add(id))throw new IllegalArgumentException("Duplicate or reserved control ID: "+id);
         }
@@ -483,7 +490,7 @@ public final class UiSession implements AutoCloseable {
         Objects.requireNonNull(onClosed);
         requireModalSlot();
         if(dialog.owner!=null)throw new IllegalArgumentException("Dialog already owned");
-        var state = new Composite(dialog, onClosed, focus.current(), placement, reversible);
+        var state = new Composite(this, dialog, onClosed, focus.current(), placement, reversible);
         openingComposite = true;
         dialog.owner = this;
         try {

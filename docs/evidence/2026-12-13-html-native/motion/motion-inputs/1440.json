@@ -1,0 +1,3200 @@
+{
+  "page": {
+    "delay": 45,
+    "duration": 440,
+    "bezier": [
+      0.32,
+      0.72,
+      0,
+      1
+    ],
+    "start": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "perspective(1500px) translateX(65px) rotateY(7deg)",
+      "transformOrigin": "0% 45%",
+      "opacity": "0",
+      "computedOffset": 0
+    },
+    "end": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "perspective(1500px) translateX(0px) rotateY(0deg)",
+      "transformOrigin": "0% 45%",
+      "opacity": "1",
+      "computedOffset": 1
+    },
+    "distance": 1500,
+    "dx": 65,
+    "angle": 7,
+    "origin": [
+      0,
+      283.5
+    ]
+  },
+  "card": {
+    "delay": 75,
+    "duration": 400,
+    "bezier": [
+      0.32,
+      0.72,
+      0,
+      1
+    ],
+    "start": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "translateY(18px)",
+      "opacity": "0",
+      "computedOffset": 0
+    },
+    "end": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "none",
+      "opacity": "1",
+      "computedOffset": 1
+    },
+    "dy": 18
+  },
+  "edge": {
+    "delay": 0,
+    "duration": 490,
+    "bezier": [
+      0.42,
+      0,
+      0.58,
+      1
+    ],
+    "start": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "translateX(1220px)",
+      "computedOffset": 0
+    },
+    "end": {
+      "offset": null,
+      "easing": "linear",
+      "composite": "auto",
+      "transform": "translateX(0px)",
+      "computedOffset": 1
+    },
+    "dx": 1220
+  },
+  "gallery": {
+    "ops": [
+      {
+        "type": "box",
+        "x": -226,
+        "y": 0,
+        "w": 1220,
+        "h": 630,
+        "fill": "#fffdf5ff",
+        "grain": true,
+        "radius": 0,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": []
+      },
+      {
+        "type": "box",
+        "x": 448,
+        "y": 0,
+        "w": 235,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 483,
+        "y": 7.5,
+        "w": 189,
+        "h": 23,
+        "text": "查找照片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 25,
+        "color": "#757575ff"
+      },
+      {
+        "type": "path",
+        "x": 459,
+        "y": 11,
+        "scale": 0.6666666666666666,
+        "svg": "M18 10A8 8 0 1 0 2 10A8 8 0 1 0 18 10M16 16l6 6",
+        "stroke": "#646b5eff",
+        "border": 1.7,
+        "fill": "#00000000"
+      },
+      {
+        "type": "box",
+        "x": 736,
+        "y": 0,
+        "w": 100,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 699,
+        "y": 0,
+        "w": 137,
+        "h": 38,
+        "text": "排序",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 25,
+        "color": "#646b5eff"
+      },
+      {
+        "type": "text",
+        "x": 747,
+        "y": 0,
+        "w": 100,
+        "h": 38,
+        "text": "最新在前",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 25,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "arrow",
+        "x": 811,
+        "y": 15,
+        "w": 12,
+        "h": 8,
+        "color": "#536b51ff"
+      },
+      {
+        "type": "text",
+        "x": -196,
+        "y": 8.5,
+        "w": 53.390625,
+        "h": 21,
+        "text": "1 张照片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 25,
+        "color": "#646b5eff"
+      },
+      {
+        "type": "box",
+        "x": 852,
+        "y": 0,
+        "w": 112,
+        "h": 38,
+        "fill": "#00000000",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffff",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 0,
+            "spread": 0,
+            "color": "#aea38dff",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 4,
+            "blur": 6,
+            "spread": 0,
+            "color": "#493a2815",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "gradient",
+        "x": 854,
+        "y": 2,
+        "w": 108,
+        "h": 35,
+        "angle": 180,
+        "colors": [
+          "#fffef8ff",
+          "#f1ebdcff"
+        ],
+        "stops": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "path",
+        "x": 867,
+        "y": 10,
+        "scale": 0.75,
+        "svg": "M12 5V19M5 12H19",
+        "stroke": "#394d36ff",
+        "border": 1.7,
+        "fill": "#00000000"
+      },
+      {
+        "type": "text",
+        "x": 893,
+        "y": 0,
+        "w": 112,
+        "h": 38,
+        "text": "放入照片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 600,
+        "baseline": 25,
+        "color": "#394d36ff"
+      },
+      {
+        "type": "line",
+        "x": -226,
+        "y": 54,
+        "w": 1220,
+        "h": 571,
+        "dashed": false,
+        "color": "#fffdf654"
+      },
+      {
+        "type": "gradient",
+        "x": -226,
+        "y": 54,
+        "w": 1220,
+        "h": 571,
+        "angle": 180,
+        "colors": [
+          "#cbbc9e1c",
+          "#00000000"
+        ],
+        "stops": [
+          0,
+          0.06
+        ]
+      },
+      {
+        "type": "gradient",
+        "x": -226,
+        "y": 54,
+        "w": 1220,
+        "h": 571,
+        "angle": 90,
+        "colors": [
+          "#957c5010",
+          "#00000000",
+          "#00000000",
+          "#94774909",
+          "#8b714723",
+          "#59452b61",
+          "#fffdf6ff",
+          "#cdbfa34d",
+          "#00000000",
+          "#00000000",
+          "#957c5012"
+        ],
+        "stops": [
+          0,
+          0.03,
+          0.46,
+          0.48,
+          0.4965,
+          0.4996,
+          0.5013,
+          0.5046,
+          0.54,
+          0.97,
+          1
+        ]
+      },
+      {
+        "type": "line",
+        "x": -226,
+        "y": 54,
+        "w": 1220,
+        "h": 1,
+        "dashed": false,
+        "color": "#d3c9b6ff"
+      },
+      {
+        "type": "rotate",
+        "x": 102.6718747623,
+        "y": 327.69418646676564,
+        "angle": -1.099997254478474
+      },
+      {
+        "type": "box",
+        "x": -132,
+        "y": 109,
+        "w": 470,
+        "h": 322,
+        "fill": "#fffef8ff",
+        "grain": false,
+        "radius": 3,
+        "border": 1,
+        "stroke": "#c3b9a4ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 14,
+            "blur": 22,
+            "spread": -8,
+            "color": "#49391f4a",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "blur": 5,
+            "spread": 0,
+            "color": "#49391f26",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 1,
+            "spread": 0,
+            "color": "#59472b33",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "photo",
+        "x": -119,
+        "y": 122,
+        "w": 444,
+        "h": 250
+      },
+      {
+        "type": "text",
+        "x": -113,
+        "y": 386,
+        "w": 41,
+        "h": 27,
+        "text": "青白",
+        "family": "SimSun",
+        "size": 19,
+        "weight": 700,
+        "baseline": 408,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "text",
+        "x": 204,
+        "y": 390,
+        "w": 115,
+        "h": 18,
+        "text": "2026.06.13 17:33",
+        "family": "Consolas",
+        "size": 13,
+        "weight": 400,
+        "baseline": 404,
+        "color": "#646b5eff"
+      },
+      {
+        "type": "rotate",
+        "x": 103,
+        "y": 113,
+        "angle": -2
+      },
+      {
+        "type": "box",
+        "x": 19,
+        "y": 101,
+        "w": 168,
+        "h": 24,
+        "fill": "#b8cc9fd6",
+        "grain": true,
+        "radius": 0,
+        "border": 0,
+        "stroke": "#7f94675e",
+        "shadows": []
+      },
+      {
+        "type": "line",
+        "x": 19,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 24,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 29,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 34,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 39,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 44,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 49,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 54,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 59,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 64,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 69,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 74,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 79,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 84,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 89,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 94,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 99,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 104,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 109,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 114,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 119,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 124,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 129,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 134,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 139,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 144,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 149,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 154,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 159,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 164,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 169,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 174,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 179,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 184,
+        "y": 101,
+        "w": 1,
+        "h": 24,
+        "dashed": false,
+        "color": "#ffffff35"
+      },
+      {
+        "type": "line",
+        "x": 19,
+        "y": 101,
+        "w": 168,
+        "h": 1,
+        "dashed": false,
+        "color": "#7f94675e"
+      },
+      {
+        "type": "line",
+        "x": 19,
+        "y": 124,
+        "w": 168,
+        "h": 1,
+        "dashed": false,
+        "color": "#7f94675e"
+      },
+      {
+        "type": "pop"
+      },
+      {
+        "type": "pop"
+      },
+      {
+        "type": "rotate",
+        "x": 665.3281063117531,
+        "y": 329.2880569264063,
+        "angle": 0.8500025732828973
+      },
+      {
+        "type": "gradient",
+        "x": 430,
+        "y": 109,
+        "w": 470,
+        "h": 324,
+        "angle": 150,
+        "colors": [
+          "#eae5d36b",
+          "#f6f2e5be"
+        ],
+        "stops": [
+          0,
+          1
+        ]
+      },
+      {
+        "type": "box",
+        "x": 430,
+        "y": 109,
+        "w": 470,
+        "h": 324,
+        "fill": "#00000000",
+        "grain": true,
+        "radius": 3,
+        "border": 0,
+        "stroke": "#a8a18aff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 0,
+            "blur": 0,
+            "spread": 6,
+            "color": "#fffdf576",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "blur": 0,
+            "spread": 7,
+            "color": "#d8cfb755",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 109,
+        "w": 470,
+        "h": 1,
+        "dashed": true,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 432,
+        "w": 470,
+        "h": 1,
+        "dashed": true,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 109,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 114,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 119,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 124,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 129,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 134,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 139,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 144,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 149,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 154,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 159,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 164,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 169,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 174,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 179,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 184,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 189,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 194,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 199,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 204,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 209,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 214,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 219,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 224,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 229,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 234,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 239,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 244,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 249,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 254,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 259,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 264,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 269,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 274,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 279,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 284,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 289,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 294,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 299,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 304,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 309,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 314,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 319,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 324,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 329,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 334,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 339,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 344,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 349,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 354,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 359,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 364,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 369,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 374,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 379,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 384,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 389,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 394,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 399,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 404,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 409,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 414,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 419,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 424,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 430,
+        "y": 429,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 109,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 114,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 119,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 124,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 129,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 134,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 139,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 144,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 149,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 154,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 159,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 164,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 169,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 174,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 179,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 184,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 189,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 194,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 199,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 204,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 209,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 214,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 219,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 224,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 229,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 234,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 239,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 244,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 249,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 254,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 259,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 264,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 269,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 274,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 279,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 284,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 289,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 294,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 299,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 304,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 309,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 314,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 319,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 324,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 329,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 334,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 339,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 344,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 349,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 354,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 359,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 364,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 369,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 374,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 379,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 384,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 389,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 394,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 399,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 404,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 409,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 414,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 419,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 424,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "line",
+        "x": 899,
+        "y": 429,
+        "w": 1,
+        "h": 3,
+        "dashed": false,
+        "color": "#a8a18aff"
+      },
+      {
+        "type": "path",
+        "x": 446,
+        "y": 125,
+        "scale": 1,
+        "svg": "M0 20V0H20",
+        "stroke": "#bcb79fff",
+        "border": 1,
+        "fill": "#00000000"
+      },
+      {
+        "type": "rotate",
+        "x": 661.1333333333333,
+        "y": 252.5,
+        "angle": -9
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M6 8h39v34h-39Z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#ebe9d9ff"
+      },
+      {
+        "type": "pop"
+      },
+      {
+        "type": "rotate",
+        "x": 667.9,
+        "y": 254.43333333333334,
+        "angle": 7
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M13 11h39v34h-39Z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#fffdf4ff"
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M17 15h31v22H17z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#dce7d5ff"
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M35.4 21a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0Z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#fffdf4ff"
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "m17 32 9-9 10 10 6-6 6 6v4H17z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#b2c5a6ff"
+      },
+      {
+        "type": "pop"
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M40 11a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z",
+        "stroke": "#637358ff",
+        "border": 1.4,
+        "fill": "#70885fff"
+      },
+      {
+        "type": "path",
+        "x": 636,
+        "y": 227.36666666666667,
+        "scale": 0.9666666666666667,
+        "svg": "M49 7v8m-4-4h8",
+        "stroke": "#ffffffff",
+        "border": 1.4,
+        "fill": "#00000000"
+      },
+      {
+        "type": "text",
+        "x": 631,
+        "y": 290,
+        "w": 69,
+        "h": 24,
+        "text": "放入照片",
+        "family": "Microsoft YaHei",
+        "size": 16,
+        "weight": 600,
+        "baseline": 309,
+        "color": "#637358ff"
+      },
+      {
+        "type": "pop"
+      }
+    ],
+    "left": -226,
+    "pageWidth": 1220,
+    "edgeWidth": 96,
+    "edgeColors": [
+      "#00000000",
+      "#a18d661a",
+      "#fff9e9a6",
+      "#a99a7970",
+      "#5d47232e",
+      "#00000000"
+    ],
+    "edgeStops": [
+      0,
+      0.32,
+      0.48,
+      0.5,
+      0.51,
+      0.88
+    ]
+  },
+  "pivot": [
+    -226,
+    283.5
+  ],
+  "scene": {
+    "width": 768,
+    "height": 420,
+    "ops": [
+      {
+        "type": "box",
+        "x": -226,
+        "y": -56,
+        "w": 1220,
+        "h": 686,
+        "fill": "#fffdf5ff",
+        "grain": true,
+        "radius": 0,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "blur": 0,
+            "spread": 0,
+            "color": "#d6cbb5ff",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": -5,
+            "blur": 0,
+            "spread": 0,
+            "color": "#f5eddeff",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "blur": 6,
+            "spread": 0,
+            "color": "#3d312036",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 24,
+        "y": 24,
+        "w": 720,
+        "h": 364,
+        "fill": "#f7f2e5ff",
+        "grain": true,
+        "radius": 4,
+        "border": 1,
+        "stroke": "#c1b59dff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 14,
+            "blur": 22,
+            "spread": -8,
+            "color": "#49391f4a",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "blur": 5,
+            "spread": 0,
+            "color": "#49391f26",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 1,
+            "spread": 0,
+            "color": "#59472b33",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "blur": 0,
+            "spread": 4,
+            "color": "#ffffff66",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 100,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 56,
+        "w": 19.203125,
+        "h": 19,
+        "text": "F2 ",
+        "family": "Segoe UI",
+        "size": 14,
+        "weight": 700,
+        "baseline": 71,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "text",
+        "x": 70.1875,
+        "y": 56,
+        "w": 84.015625,
+        "h": 19,
+        "text": "自动制作卡片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 71,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 679,
+        "y": 55,
+        "w": 38,
+        "h": 22,
+        "fill": "#d5cebfff",
+        "grain": false,
+        "radius": 14,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#392e1952",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 58,
+        "w": 16,
+        "h": 16,
+        "fill": "#fffef9ff",
+        "grain": false,
+        "radius": 8,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#40392980",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 170,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 126,
+        "w": 56,
+        "h": 19,
+        "text": "当前模板",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 141,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 537,
+        "y": 117,
+        "w": 180,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 548,
+        "y": 116.5,
+        "w": 70,
+        "h": 38,
+        "text": "请选择模板",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 141,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "arrow",
+        "x": 692,
+        "y": 132,
+        "w": 12,
+        "h": 8,
+        "color": "#536b51ff"
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 240,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 196,
+        "w": 56,
+        "h": 19,
+        "text": "保存方式",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 211,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 537,
+        "y": 187,
+        "w": 180,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 548,
+        "y": 186.5,
+        "w": 42,
+        "h": 38,
+        "text": "仅卡片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 211,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "arrow",
+        "x": 692,
+        "y": 202,
+        "w": 12,
+        "h": 8,
+        "color": "#536b51ff"
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 310,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 266,
+        "w": 84,
+        "h": 19,
+        "text": "减少动态效果",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 281,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 679,
+        "y": 265,
+        "w": 38,
+        "h": 22,
+        "fill": "#d5cebfff",
+        "grain": false,
+        "radius": 14,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#392e1952",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 268,
+        "w": 16,
+        "h": 16,
+        "fill": "#fffef9ff",
+        "grain": false,
+        "radius": 8,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#40392980",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 336.5,
+        "w": 56,
+        "h": 19,
+        "text": "打开界面",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 352,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 332,
+        "w": 35,
+        "h": 29,
+        "fill": "#fffdf4ff",
+        "grain": false,
+        "radius": 5,
+        "border": 1,
+        "stroke": "#b2a88fff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 0,
+            "spread": 0,
+            "color": "#aca089ff",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 695.203125,
+        "y": 331.5,
+        "w": 8.796875,
+        "h": 29,
+        "text": "\\",
+        "family": "Consolas",
+        "size": 16,
+        "weight": 400,
+        "baseline": 352,
+        "color": "#293e34ff"
+      }
+    ]
+  },
+  "pageTimes": [
+    0,
+    45,
+    75,
+    120,
+    180,
+    220,
+    260,
+    300,
+    340,
+    380,
+    420,
+    460,
+    475,
+    485,
+    490
+  ],
+  "switchTimes": [
+    0,
+    20,
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    250
+  ],
+  "switchScene": {
+    "width": 768,
+    "height": 420,
+    "ops": [
+      {
+        "type": "box",
+        "x": -226,
+        "y": -56,
+        "w": 1220,
+        "h": 686,
+        "fill": "#fffdf5ff",
+        "grain": true,
+        "radius": 0,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": -3,
+            "blur": 0,
+            "spread": 0,
+            "color": "#d6cbb5ff",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": -5,
+            "blur": 0,
+            "spread": 0,
+            "color": "#f5eddeff",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "blur": 6,
+            "spread": 0,
+            "color": "#3d312036",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 24,
+        "y": 24,
+        "w": 720,
+        "h": 364,
+        "fill": "#f7f2e5ff",
+        "grain": true,
+        "radius": 4,
+        "border": 1,
+        "stroke": "#c1b59dff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 14,
+            "blur": 22,
+            "spread": -8,
+            "color": "#49391f4a",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 3,
+            "blur": 5,
+            "spread": 0,
+            "color": "#49391f26",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 1,
+            "spread": 0,
+            "color": "#59472b33",
+            "inset": false
+          },
+          {
+            "dx": 0,
+            "dy": 0,
+            "blur": 0,
+            "spread": 4,
+            "color": "#ffffff66",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 100,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 56,
+        "w": 19.203125,
+        "h": 19,
+        "text": "F2 ",
+        "family": "Segoe UI",
+        "size": 14,
+        "weight": 700,
+        "baseline": 71,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "text",
+        "x": 70.1875,
+        "y": 56,
+        "w": 84.015625,
+        "h": 19,
+        "text": "自动制作卡片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 71,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 679,
+        "y": 55,
+        "w": 38,
+        "h": 22,
+        "fill": "#d5cebfff",
+        "grain": false,
+        "radius": 14,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#392e1952",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 58,
+        "w": 16,
+        "h": 16,
+        "fill": "#fffef9ff",
+        "grain": false,
+        "radius": 8,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#40392980",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 170,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 126,
+        "w": 56,
+        "h": 19,
+        "text": "当前模板",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 141,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 537,
+        "y": 117,
+        "w": 180,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 548,
+        "y": 116.5,
+        "w": 56,
+        "h": 38,
+        "text": "摄影留白",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 141,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "arrow",
+        "x": 692,
+        "y": 132,
+        "w": 12,
+        "h": 8,
+        "color": "#536b51ff"
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 240,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 196,
+        "w": 56,
+        "h": 19,
+        "text": "保存方式",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 211,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 537,
+        "y": 187,
+        "w": 180,
+        "h": 38,
+        "fill": "#eee8d9ff",
+        "grain": false,
+        "radius": 7,
+        "border": 1,
+        "stroke": "#bcb199ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 4,
+            "spread": 0,
+            "color": "#5d482912",
+            "inset": true
+          },
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 0,
+            "spread": 0,
+            "color": "#ffffffd9",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 548,
+        "y": 186.5,
+        "w": 42,
+        "h": 38,
+        "text": "仅卡片",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 400,
+        "baseline": 211,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "arrow",
+        "x": 692,
+        "y": 202,
+        "w": 12,
+        "h": 8,
+        "color": "#536b51ff"
+      },
+      {
+        "type": "line",
+        "x": 51,
+        "y": 310,
+        "w": 666,
+        "h": 1,
+        "color": "#c7bca7ff",
+        "dashed": true
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 266,
+        "w": 84,
+        "h": 19,
+        "text": "减少动态效果",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 281,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 679,
+        "y": 265,
+        "w": 38,
+        "h": 22,
+        "fill": "#d5cebfff",
+        "grain": false,
+        "radius": 14,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#392e1952",
+            "inset": true
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 268,
+        "w": 16,
+        "h": 16,
+        "fill": "#fffef9ff",
+        "grain": false,
+        "radius": 8,
+        "border": 0,
+        "stroke": "#293e34ff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 1,
+            "blur": 3,
+            "spread": 0,
+            "color": "#40392980",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 51,
+        "y": 336.5,
+        "w": 56,
+        "h": 19,
+        "text": "打开界面",
+        "family": "Microsoft YaHei",
+        "size": 14,
+        "weight": 700,
+        "baseline": 352,
+        "color": "#293e34ff"
+      },
+      {
+        "type": "box",
+        "x": 682,
+        "y": 332,
+        "w": 35,
+        "h": 29,
+        "fill": "#fffdf4ff",
+        "grain": false,
+        "radius": 5,
+        "border": 1,
+        "stroke": "#b2a88fff",
+        "shadows": [
+          {
+            "dx": 0,
+            "dy": 2,
+            "blur": 0,
+            "spread": 0,
+            "color": "#aca089ff",
+            "inset": false
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "x": 695.203125,
+        "y": 331.5,
+        "w": 8.796875,
+        "h": 29,
+        "text": "\\",
+        "family": "Consolas",
+        "size": 16,
+        "weight": 400,
+        "baseline": 352,
+        "color": "#293e34ff"
+      }
+    ]
+  },
+  "toggleBox": [
+    679,
+    55,
+    38,
+    22
+  ],
+  "forward": {
+    "thumb": {
+      "delay": 0,
+      "duration": 250,
+      "bezier": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
+      "start": {
+        "offset": 0,
+        "easing": "linear",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 0
+      },
+      "end": {
+        "offset": 1,
+        "easing": "linear",
+        "composite": "auto",
+        "transform": "translateX(16px)",
+        "computedOffset": 1
+      },
+      "from": 0,
+      "to": 16
+    },
+    "color": {
+      "delay": 0,
+      "duration": 160,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "start": {
+        "offset": 0,
+        "easing": "linear",
+        "composite": "auto",
+        "backgroundColor": "rgb(213, 206, 191)",
+        "computedOffset": 0
+      },
+      "end": {
+        "offset": 1,
+        "easing": "linear",
+        "composite": "auto",
+        "backgroundColor": "rgb(134, 170, 121)",
+        "computedOffset": 1
+      },
+      "from": [
+        213,
+        206,
+        191
+      ],
+      "to": [
+        134,
+        170,
+        121
+      ]
+    }
+  },
+  "reverse": {
+    "thumb": {
+      "delay": 0,
+      "duration": 250,
+      "bezier": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
+      "start": {
+        "offset": 0,
+        "easing": "linear",
+        "composite": "auto",
+        "transform": "translateX(16px)",
+        "computedOffset": 0
+      },
+      "end": {
+        "offset": 1,
+        "easing": "linear",
+        "composite": "auto",
+        "transform": "none",
+        "computedOffset": 1
+      },
+      "from": 16,
+      "to": 0
+    },
+    "color": {
+      "delay": 0,
+      "duration": 160,
+      "bezier": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "start": {
+        "offset": 0,
+        "easing": "linear",
+        "composite": "auto",
+        "backgroundColor": "rgb(134, 170, 121)",
+        "computedOffset": 0
+      },
+      "end": {
+        "offset": 1,
+        "easing": "linear",
+        "composite": "auto",
+        "backgroundColor": "rgb(213, 206, 191)",
+        "computedOffset": 1
+      },
+      "from": [
+        134,
+        170,
+        121
+      ],
+      "to": [
+        213,
+        206,
+        191
+      ]
+    }
+  }
+}

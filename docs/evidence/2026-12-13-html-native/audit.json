@@ -1,0 +1,65 @@
+{
+  "type": {
+    "exit": 1,
+    "diagnosis": "Unknown op screenshot"
+  },
+  "number": {
+    "exit": 1,
+    "diagnosis": "Expected finite x"
+  },
+  "color": {
+    "exit": 1,
+    "diagnosis": "Expected #RRGGBBAA"
+  },
+  "clip": {
+    "exit": 1,
+    "diagnosis": "restore without clip"
+  },
+  "asset": {
+    "exit": 1,
+    "diagnosis": "NoSuchFileException"
+  },
+  "size": {
+    "exit": 1,
+    "diagnosis": "height outside"
+  },
+  "repeat": {
+    "identical_png": 12
+  },
+  "375": {
+    "change_pixels": 782,
+    "changed_outside_control": 44,
+    "delta_mae": 0.907928388746803,
+    "delta_peak": 17
+  },
+  "513": {
+    "change_pixels": 782,
+    "changed_outside_control": 44,
+    "delta_mae": 0.7318840579710145,
+    "delta_peak": 17
+  },
+  "667": {
+    "change_pixels": 782,
+    "changed_outside_control": 16,
+    "delta_mae": 0.8938618925831202,
+    "delta_peak": 17
+  },
+  "800": {
+    "change_pixels": 782,
+    "changed_outside_control": 16,
+    "delta_mae": 0.8900255754475703,
+    "delta_peak": 17
+  },
+  "1187": {
+    "change_pixels": 782,
+    "changed_outside_control": 54,
+    "delta_mae": 0.8895993179880648,
+    "delta_peak": 17
+  },
+  "1440": {
+    "change_pixels": 782,
+    "changed_outside_control": 44,
+    "delta_mae": 0.8908780903665814,
+    "delta_peak": 17
+  }
+}

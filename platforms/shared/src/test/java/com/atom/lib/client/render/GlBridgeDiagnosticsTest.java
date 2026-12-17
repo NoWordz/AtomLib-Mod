@@ -82,6 +82,36 @@ final class GlBridgeDiagnosticsTest extends HiddenGlFixture {
         assertEvent(events.get(2), true, false, false, 4);
     }
 
+    @Test void splitsNamedHostsAndCountsReuseWithoutAnotherPaint() throws Exception {
+        Path file = directory.resolve("hosts.jfr");
+        var target = framebuffer(32, 24);
+        var external = framebuffer(12, 12);
+        try (var recording = new Recording();
+             var runtime = AtomLibRuntime.open("named-hosts");
+             var bridge = new SkijaRenderBridge(runtime);
+             var a = bridge.openHost("a", 1024, () -> RenderCapabilities.DIRECT_GL, () -> target);
+             var b = bridge.openHost("b", 0, () -> RenderCapabilities.DIRECT_GL, () -> target);
+             var layer = a.createLayer("paper", 8, 8)) {
+            recording.enable(EVENT);
+            recording.enable("com.atomlib.GpuLayer");
+            recording.start();
+            layer.update(1, c -> c.clear(0xff123456));
+            layer.update(1, c -> fail("should reuse"));
+            a.drawMain((c,f) -> layer.drawInto(f, 0, 0, 1));
+            b.drawGlTarget(external, 1, (c,f) -> c.clear(0xff789abc));
+            b.releaseGlTarget(external.identity(), 1);
+            recording.stop();
+            recording.dump(file);
+        }
+        var passes = readEvents(file);
+        assertEquals(List.of("a:layer","a:main","b:external"),
+                passes.stream().map(e -> e.getString("host")+":"+e.getString("path")).toList());
+        assertEquals("paper", passes.get(0).getString("layer"));
+        assertEquals(List.of("allocate","redraw","reuse"), RecordingFile.readAllEvents(file).stream()
+                .filter(e -> e.getEventType().getName().equals("com.atomlib.GpuLayer"))
+                .map(e -> e.getString("operation")).toList());
+    }
+
     private static List<RecordedEvent> readEvents(Path file) throws Exception {
         return RecordingFile.readAllEvents(file).stream()
                 .filter(event -> event.getEventType().getName().equals(EVENT))
@@ -92,6 +122,12 @@ final class GlBridgeDiagnosticsTest extends HiddenGlFixture {
         assertEquals(fast, event.getBoolean("fastState"));
         assertEquals(success, event.getBoolean("success"));
         assertEquals(rebuilt, event.getBoolean("targetRebuilt"));
+        assertEquals(1, event.getInt("submissions"));
+        assertEquals("legacy", event.getString("path"));
+        assertTrue(event.getBoolean("painterCalled"));
+        assertTrue(event.getDuration("painterNanos").toNanos() > 0);
+        assertEquals(rebuilt, event.getDuration("rebuildNanos").toNanos() > 0);
+        assertEquals(rebuilt ? "cold" : "retained", event.getString("targetReason"));
         assertEquals(writes, event.getInt("normalizeNativeCalls"));
         assertTrue(event.getInt("captureNativeCalls") > 0);
         assertTrue(event.getInt("restoreNativeCalls") > 0);

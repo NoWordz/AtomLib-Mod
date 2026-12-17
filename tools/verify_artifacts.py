@@ -21,9 +21,10 @@ SHIPPED_FONTS = {
     'com/atom/lib/fonts/bundled-default.otf': b'\x00\x01\x00\x00',
     'com/atom/lib/fonts/bundled-default-bold.otf': b'OTTO',
 }
-_SHADER_ROOT = Path(__file__).resolve().parents[1]/'platforms/shared/src/main/resources/assets/atomlib/shaders/backdrop'
-SHIPPED_SHADERS = {f'assets/atomlib/shaders/backdrop/{name}':(_SHADER_ROOT/name).read_bytes()
-                   for name in ('fullscreen.vert','kawase.frag','composite.frag')}
+_SHADER_ROOT = Path(__file__).resolve().parents[1]/'platforms/shared/src/main/resources/assets/atomlib/shaders'
+SHIPPED_SHADERS = {f'assets/atomlib/shaders/{name}':(_SHADER_ROOT/name).read_bytes()
+                   for name in ('backdrop/fullscreen.vert','backdrop/kawase.frag','backdrop/composite.frag',
+                                'layer/composite.frag')}
 _NATIVE_LOCK = Path(__file__).resolve().parents[1] / 'versions/native-artifacts.json'
 _ANDROID_LOCK = _NATIVE_LOCK.with_name('android-native-artifacts.json')
 _WINDOWS_SKIJA_ROOT = 'META-INF/atomlib/skija-host-gl/'

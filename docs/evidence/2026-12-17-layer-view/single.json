@@ -1,0 +1,35 @@
+{
+  "solo": {
+    "jfr": false,
+    "start": 1797506825.1926374,
+    "mods": {
+      "atomlib-Fabric-1.21.1-v0.11.0.jar": "ad83cfccae656d545ec6b9a9be214585ca090e8f9d2b067d39b0ecdaedd8e813",
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "3570c9ef82bee3a75ad7617350d4fa7425a3575c94b23c0ccb4b6c46be1523ea",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "end": 1797506865.8159962,
+    "exit": 0,
+    "keys": 34,
+    "keys_sha256": "2ea8f409a30f1c2a0b051b70309b7e3916caf18488248c118b16a4ceff36a6cf",
+    "observed": "O dispatched, no screen for two seconds. JFR running=false"
+  },
+  "control": {
+    "jfr": false,
+    "start": 1797506868.41158,
+    "mods": {
+      "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+      "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+      "probe.jar": "6d79d3a4301fd57ad137b56510b61834bf460990d4b32e933271f45ae34ccbba",
+      "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+      "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+    },
+    "end": 1797506906.062809,
+    "exit": 0,
+    "keys": 34,
+    "keys_sha256": "2ea8f409a30f1c2a0b051b70309b7e3916caf18488248c118b16a4ceff36a6cf",
+    "observed": "O dispatched, no screen for two seconds. JFR running=false"
+  }
+}

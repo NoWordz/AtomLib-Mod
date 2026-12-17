@@ -1,0 +1,59 @@
+buildscript {
+    def repo = project.findProperty('atomlibRepo')
+    if (!repo || !file(repo).toPath().resolve('com/atom/lib').toFile().isDirectory()) {
+        throw new GradleException('Set -PatomlibRepo to the unpacked AtomLib Maven directory containing com/atom/lib.')
+    }
+    repositories {
+        exclusiveContent {
+            forRepository { maven { url = file(repo).toURI() } }
+            filter { includeGroup 'com.atom.lib' }
+        }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.atom.lib:atomlib-frontend-checker:${project.atomlib_version}"
+        classpath 'org.ow2.asm:asm:9.9'
+    }
+}
+
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+
+apply plugin: com.atom.lib.frontend.checker.RenderCheckPlugin
+
+group = 'com.niuqu'
+version = project.mod_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = file(project.atomlibRepo).toURI() } }
+        filter { includeGroup 'com.atom.lib' }
+    }
+    exclusiveContent {
+        forRepository { mavenCentral() }
+        filter { includeGroup 'org.lwjgl'; includeGroup 'io.github.humbleui' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "com.atom.lib:atomlib-1.21.1-fabric:${project.atomlib_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.named('processResources') {
+    def versions = [version: project.version, atomlib: project.atomlib_version, loader: project.loader_version]
+    inputs.properties(versions)
+    filesMatching('fabric.mod.json') { expand versions }
+}
+
+tasks.named('atomlibRenderCheck') { strict.set(true) }

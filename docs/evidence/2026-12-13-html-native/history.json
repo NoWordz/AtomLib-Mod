@@ -1,0 +1,7638 @@
+{
+  "game": {
+    "drawer-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.912929483247944,
+      "mae": 4.523319338231619,
+      "max_channel": 215,
+      "different_pixels": 99876,
+      "pixels": 266760,
+      "recorded": 0.912929483247944,
+      "error": 0.0,
+      "web_sha256": "bd7601caed09a79076a62946f42e47c0d3bfe7b4efd0788d5bf60061c539e13d",
+      "game_sha256": "710902f8c40e08226604db6e8eab4d53a86a88b66866e59e178b03bc410e80a2",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            12,
+            26,
+            363,
+            85
+          ],
+          "ssim": 0.8855476779473546,
+          "mae": 5.780610684565487,
+          "max_channel": 207,
+          "different_pixels": 13675,
+          "pixels": 20709
+        },
+        ".brand:0": {
+          "xyxy": [
+            21,
+            48,
+            85,
+            71
+          ],
+          "ssim": 0.9525844077892489,
+          "mae": 7.005208333333333,
+          "max_channel": 61,
+          "different_pixels": 1165,
+          "pixels": 1472
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            91,
+            40,
+            141,
+            85
+          ],
+          "ssim": 0.8408045769842131,
+          "mae": 9.736444444444444,
+          "max_channel": 207,
+          "different_pixels": 545,
+          "pixels": 2250
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            144,
+            46,
+            207,
+            85
+          ],
+          "ssim": 0.8719465049934887,
+          "mae": 7.181386514719848,
+          "max_channel": 141,
+          "different_pixels": 982,
+          "pixels": 2457
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            210,
+            46,
+            260,
+            85
+          ],
+          "ssim": 0.8029576502131248,
+          "mae": 8.646495726495726,
+          "max_channel": 141,
+          "different_pixels": 822,
+          "pixels": 1950
+        },
+        "#replay:0": {
+          "xyxy": [
+            296,
+            42,
+            325,
+            76
+          ],
+          "ssim": 0.8187835087471215,
+          "mae": 6.064908722109534,
+          "max_channel": 146,
+          "different_pixels": 716,
+          "pixels": 986
+        },
+        ".topbar:0": {
+          "xyxy": [
+            12,
+            85,
+            363,
+            130
+          ],
+          "ssim": 0.9636766875304684,
+          "mae": 2.0258942703387146,
+          "max_channel": 179,
+          "different_pixels": 1956,
+          "pixels": 15795
+        },
+        "#page-title:0": {
+          "xyxy": [
+            27,
+            94,
+            103,
+            120
+          ],
+          "ssim": 0.9571033066857133,
+          "mae": 6.206815114709851,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            324,
+            85,
+            348,
+            119
+          ],
+          "ssim": 0.5265094462096026,
+          "mae": 12.748774509803921,
+          "max_channel": 179,
+          "different_pixels": 756,
+          "pixels": 816
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            12,
+            130,
+            363,
+            181
+          ],
+          "ssim": 0.9161991753778883,
+          "mae": 6.109546952684208,
+          "max_channel": 211,
+          "different_pixels": 10174,
+          "pixels": 17901
+        },
+        "#save-template:0": {
+          "xyxy": [
+            150,
+            130,
+            245,
+            168
+          ],
+          "ssim": 0.8761469670002091,
+          "mae": 9.008125577100646,
+          "max_channel": 209,
+          "different_pixels": 2683,
+          "pixels": 3610
+        },
+        "#export:0": {
+          "xyxy": [
+            253,
+            130,
+            348,
+            168
+          ],
+          "ssim": 0.8473554874327441,
+          "mae": 9.112280701754386,
+          "max_channel": 179,
+          "different_pixels": 2564,
+          "pixels": 3610
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            12,
+            181,
+            363,
+            639
+          ],
+          "ssim": 0.9085385025884437,
+          "mae": 4.308716621671498,
+          "max_channel": 215,
+          "different_pixels": 41836,
+          "pixels": 160758
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            12,
+            182,
+            363,
+            638
+          ],
+          "ssim": 0.9086738003141527,
+          "mae": 4.283825661018644,
+          "max_channel": 215,
+          "different_pixels": 41134,
+          "pixels": 160056
+        },
+        "#preview:0": {
+          "xyxy": [
+            28,
+            277,
+            347,
+            528
+          ],
+          "ssim": 0.8745660303418864,
+          "mae": 5.957923790730495,
+          "max_channel": 215,
+          "different_pixels": 18705,
+          "pixels": 80069
+        },
+        ".size-label:0": {
+          "xyxy": [
+            12,
+            609,
+            363,
+            627
+          ],
+          "ssim": 0.9298363131397099,
+          "mae": 5.9322042840561355,
+          "max_channel": 207,
+          "different_pixels": 3505,
+          "pixels": 6318
+        },
+        ".properties:0": {
+          "xyxy": [
+            91,
+            182,
+            363,
+            638
+          ],
+          "ssim": 0.9229289853583098,
+          "mae": 3.6854790161678705,
+          "max_channel": 209,
+          "different_pixels": 19675,
+          "pixels": 124032
+        },
+        ".property-heading:0": {
+          "xyxy": [
+            108,
+            182,
+            347,
+            222
+          ],
+          "ssim": 0.9755460037160101,
+          "mae": 1.7047768479776848,
+          "max_channel": 184,
+          "different_pixels": 749,
+          "pixels": 9560
+        },
+        ".property-scroll:0": {
+          "xyxy": [
+            102,
+            222,
+            361,
+            580
+          ],
+          "ssim": 0.9186992639704247,
+          "mae": 3.7469963978343865,
+          "max_channel": 204,
+          "different_pixels": 11922,
+          "pixels": 92722
+        },
+        "summary:0": {
+          "xyxy": [
+            108,
+            223,
+            347,
+            262
+          ],
+          "ssim": 0.8997497436534899,
+          "mae": 4.725601687944784,
+          "max_channel": 203,
+          "different_pixels": 529,
+          "pixels": 9321
+        },
+        "summary:1": {
+          "xyxy": [
+            108,
+            460,
+            347,
+            499
+          ],
+          "ssim": 0.8114218019879588,
+          "mae": 8.814719450702714,
+          "max_channel": 204,
+          "different_pixels": 844,
+          "pixels": 9321
+        },
+        "#title-input:0": {
+          "xyxy": [
+            157,
+            267,
+            347,
+            305
+          ],
+          "ssim": 0.9516744315337685,
+          "mae": 2.9090489381348106,
+          "max_channel": 197,
+          "different_pixels": 2330,
+          "pixels": 7220
+        },
+        "#author-input:0": {
+          "xyxy": [
+            157,
+            317,
+            347,
+            355
+          ],
+          "ssim": 0.9461364478845943,
+          "mae": 3.7348107109879964,
+          "max_channel": 197,
+          "different_pixels": 2540,
+          "pixels": 7220
+        },
+        "#date-input:0": {
+          "xyxy": [
+            157,
+            407,
+            347,
+            445
+          ],
+          "ssim": 0.7506466376097697,
+          "mae": 9.000738688827331,
+          "max_channel": 197,
+          "different_pixels": 2914,
+          "pixels": 7220
+        },
+        ".toggle:0": {
+          "xyxy": [
+            309,
+            370,
+            347,
+            392
+          ],
+          "ssim": 0.980645708662223,
+          "mae": 2.508771929824561,
+          "max_channel": 22,
+          "different_pixels": 432,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            309,
+            714,
+            347,
+            736
+          ],
+          "ssim": 0.9848670102041982,
+          "mae": 2.6299840510366828,
+          "max_channel": 125,
+          "different_pixels": 596,
+          "pixels": 836
+        },
+        "#set-current:0": {
+          "xyxy": [
+            108,
+            590,
+            347,
+            628
+          ],
+          "ssim": 0.8682091254724124,
+          "mae": 8.12699111796227,
+          "max_channel": 209,
+          "different_pixels": 5894,
+          "pixels": 9082
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            12,
+            638,
+            363,
+            786
+          ],
+          "ssim": 0.9231602080080279,
+          "mae": 4.940677857344524,
+          "max_channel": 192,
+          "different_pixels": 32586,
+          "pixels": 51948
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            22,
+            646,
+            353,
+            672
+          ],
+          "ssim": 0.9163096590953601,
+          "mae": 5.035169261755365,
+          "max_channel": 162,
+          "different_pixels": 6430,
+          "pixels": 8606
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            22,
+            672,
+            353,
+            776
+          ],
+          "ssim": 0.9152293799751076,
+          "mae": 5.411931598109846,
+          "max_channel": 192,
+          "different_pixels": 20597,
+          "pixels": 34424
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            27,
+            680,
+            118,
+            770
+          ],
+          "ssim": 0.8616590020281717,
+          "mae": 8.146764346764346,
+          "max_channel": 185,
+          "different_pixels": 4409,
+          "pixels": 8190
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            125,
+            680,
+            216,
+            770
+          ],
+          "ssim": 0.9366055977127533,
+          "mae": 4.414652014652015,
+          "max_channel": 192,
+          "different_pixels": 5201,
+          "pixels": 8190
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            223,
+            680,
+            314,
+            770
+          ],
+          "ssim": 0.9113364565540497,
+          "mae": 6.16007326007326,
+          "max_channel": 192,
+          "different_pixels": 5844,
+          "pixels": 8190
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            321,
+            680,
+            363,
+            770
+          ],
+          "ssim": 0.9443592356490772,
+          "mae": 4.133950617283951,
+          "max_channel": 192,
+          "different_pixels": 2389,
+          "pixels": 3780
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            34,
+            688,
+            110,
+            740
+          ],
+          "ssim": 0.9761300626953343,
+          "mae": 2.6664136302294197,
+          "max_channel": 185,
+          "different_pixels": 2118,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            132,
+            688,
+            208,
+            740
+          ],
+          "ssim": 0.9584190522087871,
+          "mae": 3.370614035087719,
+          "max_channel": 172,
+          "different_pixels": 2249,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            230,
+            688,
+            306,
+            740
+          ],
+          "ssim": 0.9790370293120643,
+          "mae": 4.713900134952767,
+          "max_channel": 148,
+          "different_pixels": 2880,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            328,
+            688,
+            363,
+            740
+          ],
+          "ssim": 0.9762642363882305,
+          "mae": 2.697619047619048,
+          "max_channel": 167,
+          "different_pixels": 1055,
+          "pixels": 1820
+        }
+      }
+    },
+    "drawer-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9180905879165278,
+      "mae": 4.04923036638853,
+      "max_channel": 222,
+      "different_pixels": 81488,
+      "pixels": 218957,
+      "recorded": 0.9180905879165278,
+      "error": 0.0,
+      "web_sha256": "b8083409d8ab5c2e00e75289216718a04c9ee0ab80aadb77ed9a1066164ed601",
+      "game_sha256": "a7fe2f58f01b4f6b2feb7eda725bdc0d980c6f97bafcc096dbdb3cb1e98863ad",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            14,
+            649,
+            60
+          ],
+          "ssim": 0.8750112524528251,
+          "mae": 6.791347986862354,
+          "max_channel": 207,
+          "different_pixels": 20961,
+          "pixels": 29026
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            23,
+            145,
+            58
+          ],
+          "ssim": 0.902707201343706,
+          "mae": 7.7998299319727895,
+          "max_channel": 121,
+          "different_pixels": 3276,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            23,
+            239,
+            60
+          ],
+          "ssim": 0.7622173587137003,
+          "mae": 13.118387618387619,
+          "max_channel": 207,
+          "different_pixels": 898,
+          "pixels": 2886
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            27,
+            336,
+            60
+          ],
+          "ssim": 0.7265471468348704,
+          "mae": 12.452898550724637,
+          "max_channel": 142,
+          "different_pixels": 1555,
+          "pixels": 3036
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            27,
+            419,
+            60
+          ],
+          "ssim": 0.6946229051883801,
+          "mae": 12.698135198135198,
+          "max_channel": 144,
+          "different_pixels": 1326,
+          "pixels": 2574
+        },
+        "#replay:0": {
+          "xyxy": [
+            563,
+            24,
+            597,
+            58
+          ],
+          "ssim": 0.6688401929806519,
+          "mae": 8.700980392156863,
+          "max_channel": 163,
+          "different_pixels": 951,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            60,
+            649,
+            96
+          ],
+          "ssim": 0.9691656183348515,
+          "mae": 1.6640693784116922,
+          "max_channel": 158,
+          "different_pixels": 3538,
+          "pixels": 22716
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            65,
+            113,
+            91
+          ],
+          "ssim": 0.9573371558293687,
+          "mae": 6.211201079622132,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            601,
+            60,
+            630,
+            94
+          ],
+          "ssim": 0.5876026260763184,
+          "mae": 11.728870858688303,
+          "max_channel": 158,
+          "different_pixels": 956,
+          "pixels": 986
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            18,
+            96,
+            649,
+            140
+          ],
+          "ssim": 0.9402080073954501,
+          "mae": 2.202384382653796,
+          "max_channel": 211,
+          "different_pixels": 2115,
+          "pixels": 27764
+        },
+        "#save-template:0": {
+          "xyxy": [
+            394,
+            96,
+            506,
+            134
+          ],
+          "ssim": 0.9345345227101237,
+          "mae": 3.2076284461152884,
+          "max_channel": 75,
+          "different_pixels": 686,
+          "pixels": 4256
+        },
+        "#export:0": {
+          "xyxy": [
+            518,
+            96,
+            630,
+            134
+          ],
+          "ssim": 0.9110099941745099,
+          "mae": 1.9093045112781954,
+          "max_channel": 186,
+          "different_pixels": 259,
+          "pixels": 4256
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            18,
+            140,
+            649,
+            254
+          ],
+          "ssim": 0.9043053318107509,
+          "mae": 4.1425519689344865,
+          "max_channel": 222,
+          "different_pixels": 26060,
+          "pixels": 71934
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            18,
+            141,
+            649,
+            253
+          ],
+          "ssim": 0.9058285834980698,
+          "mae": 4.10201116896838,
+          "max_channel": 222,
+          "different_pixels": 25332,
+          "pixels": 70672
+        },
+        "#preview:0": {
+          "xyxy": [
+            152,
+            156,
+            235,
+            221
+          ],
+          "ssim": 0.7231082988367848,
+          "mae": 13.240284213778189,
+          "max_channel": 222,
+          "different_pixels": 3121,
+          "pixels": 5395
+        },
+        ".size-label:0": {
+          "xyxy": [
+            18,
+            228,
+            377,
+            246
+          ],
+          "ssim": 0.7765582208989237,
+          "mae": 5.129010626225111,
+          "max_channel": 125,
+          "different_pixels": 2848,
+          "pixels": 6462
+        },
+        ".properties:0": {
+          "xyxy": [
+            377,
+            96,
+            649,
+            361
+          ],
+          "ssim": 0.9292967831132543,
+          "mae": 3.779064927857936,
+          "max_channel": 209,
+          "different_pixels": 14757,
+          "pixels": 72080
+        },
+        ".property-heading:0": {
+          "xyxy": [
+            394,
+            96,
+            633,
+            130
+          ],
+          "ssim": 0.9702184752744721,
+          "mae": 2.0047994093034704,
+          "max_channel": 186,
+          "different_pixels": 749,
+          "pixels": 8126
+        },
+        ".property-scroll:0": {
+          "xyxy": [
+            388,
+            130,
+            647,
+            309
+          ],
+          "ssim": 0.9303451948065625,
+          "mae": 3.7273067161335316,
+          "max_channel": 204,
+          "different_pixels": 7504,
+          "pixels": 46361
+        },
+        "summary:0": {
+          "xyxy": [
+            394,
+            131,
+            633,
+            170
+          ],
+          "ssim": 0.8999603671474329,
+          "mae": 4.725530164860709,
+          "max_channel": 204,
+          "different_pixels": 529,
+          "pixels": 9321
+        },
+        "#title-input:0": {
+          "xyxy": [
+            443,
+            175,
+            633,
+            213
+          ],
+          "ssim": 0.9516751944637893,
+          "mae": 2.9087257617728532,
+          "max_channel": 197,
+          "different_pixels": 2330,
+          "pixels": 7220
+        },
+        "#author-input:0": {
+          "xyxy": [
+            443,
+            223,
+            633,
+            261
+          ],
+          "ssim": 0.9461378272328219,
+          "mae": 3.7342105263157896,
+          "max_channel": 197,
+          "different_pixels": 2540,
+          "pixels": 7220
+        },
+        "#date-input:0": {
+          "xyxy": [
+            443,
+            309,
+            633,
+            347
+          ],
+          "ssim": 0.8349691794421931,
+          "mae": 9.991089566020314,
+          "max_channel": 209,
+          "different_pixels": 4130,
+          "pixels": 7220
+        },
+        ".toggle:0": {
+          "xyxy": [
+            595,
+            274,
+            633,
+            296
+          ],
+          "ssim": 0.9807205752393573,
+          "mae": 2.5055821371610847,
+          "max_channel": 22,
+          "different_pixels": 432,
+          "pixels": 836
+        },
+        "#set-current:0": {
+          "xyxy": [
+            394,
+            313,
+            633,
+            351
+          ],
+          "ssim": 0.8683567412752388,
+          "mae": 8.123320854437349,
+          "max_channel": 209,
+          "different_pixels": 5829,
+          "pixels": 9082
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            18,
+            254,
+            377,
+            361
+          ],
+          "ssim": 0.9129421796645184,
+          "mae": 4.6913631669833995,
+          "max_channel": 193,
+          "different_pixels": 20879,
+          "pixels": 38413
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            33,
+            254,
+            362,
+            280
+          ],
+          "ssim": 0.8691545570702369,
+          "mae": 4.781739537058686,
+          "max_channel": 142,
+          "different_pixels": 5177,
+          "pixels": 8554
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            33,
+            280,
+            362,
+            356
+          ],
+          "ssim": 0.9142102704846483,
+          "mae": 5.382232176185144,
+          "max_channel": 193,
+          "different_pixels": 13559,
+          "pixels": 25004
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            38,
+            288,
+            142,
+            350
+          ],
+          "ssim": 0.873695780067044,
+          "mae": 8.492969396195203,
+          "max_channel": 179,
+          "different_pixels": 2647,
+          "pixels": 6448
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            152,
+            288,
+            256,
+            350
+          ],
+          "ssim": 0.9506398347738174,
+          "mae": 3.7461228287841193,
+          "max_channel": 193,
+          "different_pixels": 3804,
+          "pixels": 6448
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            266,
+            288,
+            370,
+            350
+          ],
+          "ssim": 0.9123247220002657,
+          "mae": 5.756565343258892,
+          "max_channel": 193,
+          "different_pixels": 4357,
+          "pixels": 6448
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            380,
+            288,
+            484,
+            350
+          ],
+          "ssim": 0.9562910087328215,
+          "mae": 3.1443858560794045,
+          "max_channel": 198,
+          "different_pixels": 2321,
+          "pixels": 6448
+        },
+        ".template-choice:4": {
+          "xyxy": [
+            494,
+            288,
+            598,
+            350
+          ],
+          "ssim": 0.8812476486101906,
+          "mae": 8.210401157981803,
+          "max_channel": 209,
+          "different_pixels": 2646,
+          "pixels": 6448
+        },
+        ".template-choice:5": {
+          "xyxy": [
+            608,
+            288,
+            649,
+            350
+          ],
+          "ssim": 0.9940347031710383,
+          "mae": 0.5955940204563336,
+          "max_channel": 25,
+          "different_pixels": 735,
+          "pixels": 2542
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            45,
+            294,
+            135,
+            324
+          ],
+          "ssim": 0.9931983615797003,
+          "mae": 1.6137037037037036,
+          "max_channel": 170,
+          "different_pixels": 843,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            159,
+            294,
+            249,
+            324
+          ],
+          "ssim": 0.9845551441506603,
+          "mae": 1.6601234567901235,
+          "max_channel": 149,
+          "different_pixels": 1536,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            273,
+            294,
+            363,
+            324
+          ],
+          "ssim": 0.9855680559714132,
+          "mae": 2.599135802469136,
+          "max_channel": 113,
+          "different_pixels": 1842,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            387,
+            294,
+            477,
+            324
+          ],
+          "ssim": 0.9950041892478758,
+          "mae": 0.32296296296296295,
+          "max_channel": 25,
+          "different_pixels": 561,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:4": {
+          "xyxy": [
+            501,
+            294,
+            591,
+            324
+          ],
+          "ssim": 0.9976594659951913,
+          "mae": 0.25296296296296295,
+          "max_channel": 8,
+          "different_pixels": 597,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:5": {
+          "xyxy": [
+            615,
+            294,
+            649,
+            324
+          ],
+          "ssim": 0.9902869340907329,
+          "mae": 0.5820261437908497,
+          "max_channel": 25,
+          "different_pixels": 166,
+          "pixels": 1020
+        }
+      }
+    },
+    "drawer-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9172004361676424,
+      "mae": 4.4389697665951005,
+      "max_channel": 239,
+      "different_pixels": 190847,
+      "pixels": 424784,
+      "recorded": 0.9172004361676424,
+      "error": 0.0,
+      "web_sha256": "4b1d9bb1623abf65909641a757da0f540cd4088b3506cc326a9315744beb3983",
+      "game_sha256": "48ff0e8194ec81705837dd6e8dae11c34c26e45715e5c05d24d74d4740f2a9a7",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            22,
+            782,
+            82
+          ],
+          "ssim": 0.8849886279107461,
+          "mae": 5.129464805119255,
+          "max_channel": 207,
+          "different_pixels": 31735,
+          "pixels": 45840
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            38,
+            145,
+            73
+          ],
+          "ssim": 0.9092549714845646,
+          "mae": 7.044642857142857,
+          "max_channel": 121,
+          "different_pixels": 2842,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            38,
+            239,
+            82
+          ],
+          "ssim": 0.837033674357353,
+          "mae": 10.157925407925408,
+          "max_channel": 207,
+          "different_pixels": 919,
+          "pixels": 3432
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            43,
+            336,
+            82
+          ],
+          "ssim": 0.7655841533547468,
+          "mae": 10.63907469342252,
+          "max_channel": 143,
+          "different_pixels": 1583,
+          "pixels": 3588
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            43,
+            419,
+            82
+          ],
+          "ssim": 0.7395357775885775,
+          "mae": 10.850756081525311,
+          "max_channel": 142,
+          "different_pixels": 1350,
+          "pixels": 3042
+        },
+        "#replay:0": {
+          "xyxy": [
+            696,
+            38,
+            730,
+            72
+          ],
+          "ssim": 0.6740459753206146,
+          "mae": 7.9333910034602075,
+          "max_channel": 163,
+          "different_pixels": 820,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            82,
+            782,
+            126
+          ],
+          "ssim": 0.9784555162667431,
+          "mae": 1.1793193717277486,
+          "max_channel": 159,
+          "different_pixels": 2616,
+          "pixels": 33616
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            91,
+            113,
+            117
+          ],
+          "ssim": 0.9576569418825974,
+          "mae": 6.204284750337382,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            734,
+            82,
+            763,
+            116
+          ],
+          "ssim": 0.5883507158172895,
+          "mae": 11.837052062204192,
+          "max_channel": 159,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            18,
+            126,
+            782,
+            174
+          ],
+          "ssim": 0.9474625030082949,
+          "mae": 3.9552156050029086,
+          "max_channel": 212,
+          "different_pixels": 10593,
+          "pixels": 36672
+        },
+        "#save-template:0": {
+          "xyxy": [
+            527,
+            126,
+            639,
+            164
+          ],
+          "ssim": 0.8469858094015246,
+          "mae": 10.178649749373433,
+          "max_channel": 209,
+          "different_pixels": 3186,
+          "pixels": 4256
+        },
+        "#export:0": {
+          "xyxy": [
+            651,
+            126,
+            763,
+            164
+          ],
+          "ssim": 0.8395231045451655,
+          "mae": 8.927631578947368,
+          "max_channel": 179,
+          "different_pixels": 2922,
+          "pixels": 4256
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            18,
+            174,
+            782,
+            450
+          ],
+          "ssim": 0.9020706384326783,
+          "mae": 5.020943989174697,
+          "max_channel": 239,
+          "different_pixels": 88578,
+          "pixels": 210864
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            18,
+            175,
+            782,
+            449
+          ],
+          "ssim": 0.9026435817262586,
+          "mae": 4.992205513305563,
+          "max_channel": 239,
+          "different_pixels": 87050,
+          "pixels": 209336
+        },
+        "#preview:0": {
+          "xyxy": [
+            115,
+            190,
+            405,
+            418
+          ],
+          "ssim": 0.8337620772141578,
+          "mae": 9.34984875983061,
+          "max_channel": 239,
+          "different_pixels": 35573,
+          "pixels": 66120
+        },
+        ".size-label:0": {
+          "xyxy": [
+            18,
+            425,
+            510,
+            443
+          ],
+          "ssim": 0.8400982618084472,
+          "mae": 5.583032219211081,
+          "max_channel": 124,
+          "different_pixels": 6553,
+          "pixels": 8856
+        },
+        ".properties:0": {
+          "xyxy": [
+            510,
+            175,
+            782,
+            449
+          ],
+          "ssim": 0.9319883650454636,
+          "mae": 3.6298482896808357,
+          "max_channel": 209,
+          "different_pixels": 15136,
+          "pixels": 74528
+        },
+        ".property-heading:0": {
+          "xyxy": [
+            527,
+            175,
+            766,
+            215
+          ],
+          "ssim": 0.9755460037160101,
+          "mae": 1.7047768479776848,
+          "max_channel": 184,
+          "different_pixels": 749,
+          "pixels": 9560
+        },
+        ".property-scroll:0": {
+          "xyxy": [
+            521,
+            215,
+            780,
+            393
+          ],
+          "ssim": 0.9300624809114234,
+          "mae": 3.7461643023440776,
+          "max_channel": 203,
+          "different_pixels": 7505,
+          "pixels": 46102
+        },
+        "summary:0": {
+          "xyxy": [
+            527,
+            216,
+            766,
+            255
+          ],
+          "ssim": 0.8997497436534899,
+          "mae": 4.725601687944784,
+          "max_channel": 203,
+          "different_pixels": 529,
+          "pixels": 9321
+        },
+        "summary:1": {
+          "xyxy": [
+            527,
+            447,
+            766,
+            486
+          ],
+          "ssim": 0.8987780184714648,
+          "mae": 6.569681364660444,
+          "max_channel": 162,
+          "different_pixels": 6850,
+          "pixels": 9321
+        },
+        "#title-input:0": {
+          "xyxy": [
+            576,
+            260,
+            766,
+            298
+          ],
+          "ssim": 0.9516744315337685,
+          "mae": 2.9090489381348106,
+          "max_channel": 197,
+          "different_pixels": 2330,
+          "pixels": 7220
+        },
+        "#author-input:0": {
+          "xyxy": [
+            576,
+            308,
+            766,
+            346
+          ],
+          "ssim": 0.9461355983954803,
+          "mae": 3.734949215143121,
+          "max_channel": 197,
+          "different_pixels": 2540,
+          "pixels": 7220
+        },
+        "#date-input:0": {
+          "xyxy": [
+            576,
+            394,
+            766,
+            432
+          ],
+          "ssim": 0.8414059337866863,
+          "mae": 9.916759002770084,
+          "max_channel": 209,
+          "different_pixels": 4063,
+          "pixels": 7220
+        },
+        ".toggle:0": {
+          "xyxy": [
+            728,
+            359,
+            766,
+            381
+          ],
+          "ssim": 0.9806529621097608,
+          "mae": 2.511961722488038,
+          "max_channel": 22,
+          "different_pixels": 433,
+          "pixels": 836
+        },
+        "#set-current:0": {
+          "xyxy": [
+            527,
+            402,
+            766,
+            440
+          ],
+          "ssim": 0.8685326241470831,
+          "mae": 8.076414886588857,
+          "max_channel": 209,
+          "different_pixels": 6224,
+          "pixels": 9082
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            18,
+            450,
+            782,
+            578
+          ],
+          "ssim": 0.9365209747511023,
+          "mae": 4.162330933682373,
+          "max_channel": 215,
+          "different_pixels": 57325,
+          "pixels": 97792
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            33,
+            454,
+            767,
+            480
+          ],
+          "ssim": 0.9021061318231315,
+          "mae": 4.627558862572487,
+          "max_channel": 162,
+          "different_pixels": 13714,
+          "pixels": 19084
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            33,
+            480,
+            767,
+            572
+          ],
+          "ssim": 0.9375540033962101,
+          "mae": 4.272430201792837,
+          "max_channel": 215,
+          "different_pixels": 38143,
+          "pixels": 67528
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            38,
+            488,
+            150,
+            566
+          ],
+          "ssim": 0.898860181530916,
+          "mae": 7.065934065934066,
+          "max_channel": 215,
+          "different_pixels": 3807,
+          "pixels": 8736
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            160,
+            488,
+            272,
+            566
+          ],
+          "ssim": 0.9554798405779144,
+          "mae": 3.3824786324786325,
+          "max_channel": 192,
+          "different_pixels": 5136,
+          "pixels": 8736
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            283,
+            488,
+            395,
+            566
+          ],
+          "ssim": 0.926514789327134,
+          "mae": 5.346001221001221,
+          "max_channel": 205,
+          "different_pixels": 5886,
+          "pixels": 8736
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            405,
+            488,
+            517,
+            566
+          ],
+          "ssim": 0.936945240230056,
+          "mae": 5.002747252747253,
+          "max_channel": 207,
+          "different_pixels": 5425,
+          "pixels": 8736
+        },
+        ".template-choice:4": {
+          "xyxy": [
+            527,
+            488,
+            639,
+            566
+          ],
+          "ssim": 0.9257412733179949,
+          "mae": 4.716842185592186,
+          "max_channel": 191,
+          "different_pixels": 5121,
+          "pixels": 8736
+        },
+        ".template-choice:5": {
+          "xyxy": [
+            650,
+            488,
+            762,
+            566
+          ],
+          "ssim": 0.9362538528220273,
+          "mae": 4.819024725274725,
+          "max_channel": 189,
+          "different_pixels": 5163,
+          "pixels": 8736
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            49,
+            494,
+            139,
+            539
+          ],
+          "ssim": 0.9831800382290177,
+          "mae": 1.8017283950617284,
+          "max_channel": 215,
+          "different_pixels": 1645,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            172,
+            494,
+            262,
+            539
+          ],
+          "ssim": 0.9727134228338858,
+          "mae": 2.2377777777777776,
+          "max_channel": 164,
+          "different_pixels": 2370,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            294,
+            494,
+            384,
+            539
+          ],
+          "ssim": 0.9824877056972742,
+          "mae": 3.816707818930041,
+          "max_channel": 205,
+          "different_pixels": 2974,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            416,
+            494,
+            506,
+            539
+          ],
+          "ssim": 0.9757222583108031,
+          "mae": 2.373991769547325,
+          "max_channel": 207,
+          "different_pixels": 2497,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:4": {
+          "xyxy": [
+            538,
+            494,
+            628,
+            539
+          ],
+          "ssim": 0.9798738890753507,
+          "mae": 2.3851851851851853,
+          "max_channel": 184,
+          "different_pixels": 2271,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:5": {
+          "xyxy": [
+            661,
+            494,
+            751,
+            539
+          ],
+          "ssim": 0.9701153949568074,
+          "mae": 3.8189300411522633,
+          "max_channel": 182,
+          "different_pixels": 2351,
+          "pixels": 4050
+        }
+      }
+    },
+    "gallery-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9532952244463586,
+      "mae": 3.441860080529192,
+      "max_channel": 214,
+      "different_pixels": 504581,
+      "pixels": 927200,
+      "recorded": 0.9532952244463586,
+      "error": 0.0,
+      "web_sha256": "d2916198674b721a7cadd482e6a50317c7b27b8b1e74d3815a4667bd819aefbb",
+      "game_sha256": "40a6c9a4bf57555a3df05dc74b0fc313be0c8753969ee8c64bf73046f7953942",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            110,
+            70,
+            1330,
+            144
+          ],
+          "ssim": 0.9271647714447546,
+          "mae": 3.398072662826761,
+          "max_channel": 207,
+          "different_pixels": 56997,
+          "pixels": 90280
+        },
+        ".brand:0": {
+          "xyxy": [
+            141,
+            93,
+            281,
+            128
+          ],
+          "ssim": 0.9252303676799246,
+          "mae": 6.289115646258503,
+          "max_channel": 132,
+          "different_pixels": 3468,
+          "pixels": 4900
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            313,
+            93,
+            417,
+            144
+          ],
+          "ssim": 0.8537087829185142,
+          "mae": 8.19211915535445,
+          "max_channel": 207,
+          "different_pixels": 1106,
+          "pixels": 5304
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            422,
+            101,
+            541,
+            144
+          ],
+          "ssim": 0.8849502344200756,
+          "mae": 6.4408833300762165,
+          "max_channel": 142,
+          "different_pixels": 1868,
+          "pixels": 5117
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            546,
+            101,
+            650,
+            144
+          ],
+          "ssim": 0.8821061948983866,
+          "mae": 6.404367918902802,
+          "max_channel": 141,
+          "different_pixels": 1601,
+          "pixels": 4472
+        },
+        "#replay:0": {
+          "xyxy": [
+            1235,
+            94,
+            1269,
+            128
+          ],
+          "ssim": 0.3943264114353211,
+          "mae": 12.86361014994233,
+          "max_channel": 165,
+          "different_pixels": 782,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            110,
+            144,
+            1330,
+            200
+          ],
+          "ssim": 0.9883634765124869,
+          "mae": 0.8290349336455893,
+          "max_channel": 179,
+          "different_pixels": 3579,
+          "pixels": 68320
+        },
+        "#page-title:0": {
+          "xyxy": [
+            141,
+            157,
+            230,
+            187
+          ],
+          "ssim": 0.9481280801754908,
+          "mae": 9.224968789013733,
+          "max_channel": 95,
+          "different_pixels": 1008,
+          "pixels": 2670
+        },
+        ".album-number:0": {
+          "xyxy": [
+            1270,
+            144,
+            1299,
+            186
+          ],
+          "ssim": 0.772765190668565,
+          "mae": 7.030651340996169,
+          "max_channel": 179,
+          "different_pixels": 1127,
+          "pixels": 1218
+        },
+        ".gallery-tools:0": {
+          "xyxy": [
+            110,
+            200,
+            1330,
+            254
+          ],
+          "ssim": 0.9478965888537614,
+          "mae": 2.472950819672131,
+          "max_channel": 209,
+          "different_pixels": 9317,
+          "pixels": 65880
+        },
+        ".search:0": {
+          "xyxy": [
+            784,
+            200,
+            1019,
+            238
+          ],
+          "ssim": 0.8275031987418325,
+          "mae": 6.333557297499067,
+          "max_channel": 197,
+          "different_pixels": 3267,
+          "pixels": 8930
+        },
+        "#sort:0": {
+          "xyxy": [
+            1072,
+            200,
+            1172,
+            238
+          ],
+          "ssim": 0.8130153628515598,
+          "mae": 9.08798245614035,
+          "max_channel": 197,
+          "different_pixels": 1829,
+          "pixels": 3800
+        },
+        ".import-button:0": {
+          "xyxy": [
+            1188,
+            200,
+            1300,
+            238
+          ],
+          "ssim": 0.8970315910216092,
+          "mae": 7.15609335839599,
+          "max_channel": 209,
+          "different_pixels": 2841,
+          "pixels": 4256
+        },
+        ".spread:0": {
+          "xyxy": [
+            110,
+            254,
+            1330,
+            825
+          ],
+          "ssim": 0.9575250414506634,
+          "mae": 3.630696314585666,
+          "max_channel": 214,
+          "different_pixels": 428588,
+          "pixels": 696620
+        },
+        ".photo-card:0": {
+          "xyxy": [
+            200,
+            305,
+            676,
+            636
+          ],
+          "ssim": 0.9351660501715715,
+          "mae": 4.26080885526416,
+          "max_channel": 214,
+          "different_pixels": 132898,
+          "pixels": 157556
+        },
+        ".photo-card>canvas:0": {
+          "xyxy": [
+            213,
+            318,
+            661,
+            576
+          ],
+          "ssim": 0.9643520489079317,
+          "mae": 3.5369572489848653,
+          "max_channel": 206,
+          "different_pixels": 91039,
+          "pixels": 115584
+        },
+        ".photo-meta:0": {
+          "xyxy": [
+            218,
+            567,
+            663,
+            634
+          ],
+          "ssim": 0.8404354169507352,
+          "mae": 6.978780256023255,
+          "max_channel": 214,
+          "different_pixels": 29687,
+          "pixels": 29815
+        },
+        ".import-tile:0": {
+          "xyxy": [
+            765,
+            306,
+            1239,
+            637
+          ],
+          "ssim": 0.9230969418223024,
+          "mae": 7.71801556039959,
+          "max_channel": 143,
+          "different_pixels": 153163,
+          "pixels": 156894
+        }
+      }
+    },
+    "gallery-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.916878326452586,
+      "mae": 4.276015894436947,
+      "max_channel": 214,
+      "different_pixels": 142422,
+      "pixels": 266760,
+      "recorded": 0.916878326452586,
+      "error": 0.0,
+      "web_sha256": "92e26c55104c8a2b2ca381484a974d2f0812aad7035a4f42086e65c862b7ca2b",
+      "game_sha256": "9ae78f90ddfd1d919c6cc1a2f89dcaac986c466e6b1c168dfe51aaa437627964",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            12,
+            26,
+            363,
+            85
+          ],
+          "ssim": 0.8855476779473546,
+          "mae": 5.780610684565487,
+          "max_channel": 207,
+          "different_pixels": 13675,
+          "pixels": 20709
+        },
+        ".brand:0": {
+          "xyxy": [
+            21,
+            48,
+            85,
+            71
+          ],
+          "ssim": 0.9525844077892489,
+          "mae": 7.005208333333333,
+          "max_channel": 61,
+          "different_pixels": 1165,
+          "pixels": 1472
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            91,
+            40,
+            141,
+            85
+          ],
+          "ssim": 0.8408045769842131,
+          "mae": 9.736444444444444,
+          "max_channel": 207,
+          "different_pixels": 545,
+          "pixels": 2250
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            144,
+            46,
+            207,
+            85
+          ],
+          "ssim": 0.8719465049934887,
+          "mae": 7.181386514719848,
+          "max_channel": 141,
+          "different_pixels": 982,
+          "pixels": 2457
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            210,
+            46,
+            260,
+            85
+          ],
+          "ssim": 0.8029576502131248,
+          "mae": 8.646495726495726,
+          "max_channel": 141,
+          "different_pixels": 822,
+          "pixels": 1950
+        },
+        "#replay:0": {
+          "xyxy": [
+            296,
+            42,
+            325,
+            76
+          ],
+          "ssim": 0.8187835087471215,
+          "mae": 6.064908722109534,
+          "max_channel": 146,
+          "different_pixels": 716,
+          "pixels": 986
+        },
+        ".topbar:0": {
+          "xyxy": [
+            12,
+            85,
+            363,
+            130
+          ],
+          "ssim": 0.9644581449370504,
+          "mae": 2.3695895325524954,
+          "max_channel": 159,
+          "different_pixels": 2035,
+          "pixels": 15795
+        },
+        "#page-title:0": {
+          "xyxy": [
+            27,
+            94,
+            103,
+            120
+          ],
+          "ssim": 0.9335695636645726,
+          "mae": 10.519568151147098,
+          "max_channel": 84,
+          "different_pixels": 843,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            324,
+            85,
+            348,
+            119
+          ],
+          "ssim": 0.6357785678356884,
+          "mae": 9.059640522875817,
+          "max_channel": 159,
+          "different_pixels": 756,
+          "pixels": 816
+        },
+        ".gallery-tools:0": {
+          "xyxy": [
+            12,
+            130,
+            363,
+            230
+          ],
+          "ssim": 0.8959735154326444,
+          "mae": 4.921348528015194,
+          "max_channel": 209,
+          "different_pixels": 9073,
+          "pixels": 35100
+        },
+        ".search:0": {
+          "xyxy": [
+            27,
+            180,
+            224,
+            218
+          ],
+          "ssim": 0.7942936188795073,
+          "mae": 7.433832042034019,
+          "max_channel": 197,
+          "different_pixels": 2887,
+          "pixels": 7486
+        },
+        "#sort:0": {
+          "xyxy": [
+            236,
+            180,
+            348,
+            218
+          ],
+          "ssim": 0.6564717450264825,
+          "mae": 13.293389724310776,
+          "max_channel": 197,
+          "different_pixels": 2002,
+          "pixels": 4256
+        },
+        ".import-button:0": {
+          "xyxy": [
+            236,
+            130,
+            348,
+            168
+          ],
+          "ssim": 0.8973291329652483,
+          "mae": 7.111372180451128,
+          "max_channel": 209,
+          "different_pixels": 3006,
+          "pixels": 4256
+        },
+        ".spread:0": {
+          "xyxy": [
+            12,
+            230,
+            363,
+            781
+          ],
+          "ssim": 0.9232737128766183,
+          "mae": 3.9897087743427733,
+          "max_channel": 214,
+          "different_pixels": 115884,
+          "pixels": 193401
+        },
+        ".photo-card:0": {
+          "xyxy": [
+            30,
+            258,
+            343,
+            498
+          ],
+          "ssim": 0.9299468942547202,
+          "mae": 4.579264288249911,
+          "max_channel": 214,
+          "different_pixels": 64399,
+          "pixels": 75120
+        },
+        ".photo-card>canvas:0": {
+          "xyxy": [
+            39,
+            267,
+            333,
+            436
+          ],
+          "ssim": 0.9703712101368945,
+          "mae": 3.5336446215567094,
+          "max_channel": 183,
+          "different_pixels": 39013,
+          "pixels": 49686
+        },
+        ".photo-meta:0": {
+          "xyxy": [
+            42,
+            431,
+            334,
+            497
+          ],
+          "ssim": 0.8165682478179225,
+          "mae": 7.582762557077626,
+          "max_channel": 214,
+          "different_pixels": 19233,
+          "pixels": 19272
+        },
+        ".import-tile:0": {
+          "xyxy": [
+            33,
+            523,
+            343,
+            636
+          ],
+          "ssim": 0.8388644390837996,
+          "mae": 9.182947949376725,
+          "max_channel": 150,
+          "different_pixels": 33621,
+          "pixels": 35030
+        }
+      }
+    },
+    "gallery-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9037251455661087,
+      "mae": 5.846371662015829,
+      "max_channel": 214,
+      "different_pixels": 151194,
+      "pixels": 218957,
+      "recorded": 0.9037251455661087,
+      "error": 0.0,
+      "web_sha256": "8a54d30075d4113e31bce315a160fb27c927afe4922fab07a0b890c9145f3e8b",
+      "game_sha256": "9d3f7e85366741f72ab311a311d36854f93af7471f0917b92a0cf6833b1cf646",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            14,
+            649,
+            60
+          ],
+          "ssim": 0.8750112524528251,
+          "mae": 6.791347986862354,
+          "max_channel": 207,
+          "different_pixels": 20961,
+          "pixels": 29026
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            23,
+            145,
+            58
+          ],
+          "ssim": 0.902707201343706,
+          "mae": 7.7998299319727895,
+          "max_channel": 121,
+          "different_pixels": 3276,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            23,
+            239,
+            60
+          ],
+          "ssim": 0.7622173587137003,
+          "mae": 13.118387618387619,
+          "max_channel": 207,
+          "different_pixels": 898,
+          "pixels": 2886
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            27,
+            336,
+            60
+          ],
+          "ssim": 0.7265471468348704,
+          "mae": 12.452898550724637,
+          "max_channel": 142,
+          "different_pixels": 1555,
+          "pixels": 3036
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            27,
+            419,
+            60
+          ],
+          "ssim": 0.6946229051883801,
+          "mae": 12.698135198135198,
+          "max_channel": 144,
+          "different_pixels": 1326,
+          "pixels": 2574
+        },
+        "#replay:0": {
+          "xyxy": [
+            563,
+            24,
+            597,
+            58
+          ],
+          "ssim": 0.6688401929806519,
+          "mae": 8.700980392156863,
+          "max_channel": 163,
+          "different_pixels": 951,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            60,
+            649,
+            96
+          ],
+          "ssim": 0.9704024380631253,
+          "mae": 1.8766067969712978,
+          "max_channel": 179,
+          "different_pixels": 2529,
+          "pixels": 22716
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            65,
+            113,
+            91
+          ],
+          "ssim": 0.9328200490574563,
+          "mae": 10.510290148448043,
+          "max_channel": 85,
+          "different_pixels": 843,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            601,
+            60,
+            630,
+            94
+          ],
+          "ssim": 0.6824292842257597,
+          "mae": 8.884381338742394,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".gallery-tools:0": {
+          "xyxy": [
+            18,
+            96,
+            649,
+            144
+          ],
+          "ssim": 0.8858143191046987,
+          "mae": 5.282818277865822,
+          "max_channel": 209,
+          "different_pixels": 8512,
+          "pixels": 30288
+        },
+        ".search:0": {
+          "xyxy": [
+            196,
+            96,
+            361,
+            134
+          ],
+          "ssim": 0.7540186037637772,
+          "mae": 8.75156831472621,
+          "max_channel": 197,
+          "different_pixels": 2567,
+          "pixels": 6270
+        },
+        "#sort:0": {
+          "xyxy": [
+            408,
+            96,
+            508,
+            134
+          ],
+          "ssim": 0.8130128257865622,
+          "mae": 9.088070175438597,
+          "max_channel": 197,
+          "different_pixels": 1829,
+          "pixels": 3800
+        },
+        ".import-button:0": {
+          "xyxy": [
+            518,
+            96,
+            630,
+            134
+          ],
+          "ssim": 0.8970219684507034,
+          "mae": 7.156798245614035,
+          "max_channel": 209,
+          "different_pixels": 2818,
+          "pixels": 4256
+        },
+        ".spread:0": {
+          "xyxy": [
+            18,
+            144,
+            649,
+            356
+          ],
+          "ssim": 0.9137986739415451,
+          "mae": 6.051405874672328,
+          "max_channel": 214,
+          "different_pixels": 116037,
+          "pixels": 133772
+        },
+        ".photo-card:0": {
+          "xyxy": [
+            41,
+            174,
+            315,
+            361
+          ],
+          "ssim": 0.927674577870924,
+          "mae": 4.976013895936609,
+          "max_channel": 214,
+          "different_pixels": 43274,
+          "pixels": 51238
+        },
+        ".photo-card>canvas:0": {
+          "xyxy": [
+            50,
+            184,
+            305,
+            331
+          ],
+          "ssim": 0.9722457316540729,
+          "mae": 3.5035436396780937,
+          "max_channel": 66,
+          "different_pixels": 29541,
+          "pixels": 37485
+        },
+        ".photo-meta:0": {
+          "xyxy": [
+            53,
+            325,
+            306,
+            361
+          ],
+          "ssim": 0.7136844878187624,
+          "mae": 11.167508417508417,
+          "max_channel": 214,
+          "different_pixels": 9073,
+          "pixels": 9108
+        },
+        ".import-tile:0": {
+          "xyxy": [
+            353,
+            175,
+            626,
+            361
+          ],
+          "ssim": 0.8829289711444074,
+          "mae": 9.158585739230901,
+          "max_channel": 142,
+          "different_pixels": 49621,
+          "pixels": 50778
+        }
+      }
+    },
+    "gallery-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9090590944447813,
+      "mae": 5.029431428679047,
+      "max_channel": 242,
+      "different_pixels": 254550,
+      "pixels": 424784,
+      "recorded": 0.9090590944447813,
+      "error": 0.0,
+      "web_sha256": "4d3784f65da97cc34bf016844c80444b35949041309fad8a4fe96f755518ef1b",
+      "game_sha256": "700f56071330e4e5695a28907c72654ba941ea93f36a115dae7b409a44d4b42b",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            22,
+            782,
+            82
+          ],
+          "ssim": 0.8849886279107461,
+          "mae": 5.129464805119255,
+          "max_channel": 207,
+          "different_pixels": 31735,
+          "pixels": 45840
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            38,
+            145,
+            73
+          ],
+          "ssim": 0.9092549714845646,
+          "mae": 7.044642857142857,
+          "max_channel": 121,
+          "different_pixels": 2842,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            38,
+            239,
+            82
+          ],
+          "ssim": 0.837033674357353,
+          "mae": 10.157925407925408,
+          "max_channel": 207,
+          "different_pixels": 919,
+          "pixels": 3432
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            43,
+            336,
+            82
+          ],
+          "ssim": 0.7655841533547468,
+          "mae": 10.63907469342252,
+          "max_channel": 143,
+          "different_pixels": 1583,
+          "pixels": 3588
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            43,
+            419,
+            82
+          ],
+          "ssim": 0.7395357775885775,
+          "mae": 10.850756081525311,
+          "max_channel": 142,
+          "different_pixels": 1350,
+          "pixels": 3042
+        },
+        "#replay:0": {
+          "xyxy": [
+            696,
+            38,
+            730,
+            72
+          ],
+          "ssim": 0.6740459753206146,
+          "mae": 7.9333910034602075,
+          "max_channel": 163,
+          "different_pixels": 820,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            82,
+            782,
+            126
+          ],
+          "ssim": 0.979009376828722,
+          "mae": 1.3431699190861495,
+          "max_channel": 179,
+          "different_pixels": 2678,
+          "pixels": 33616
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            91,
+            113,
+            117
+          ],
+          "ssim": 0.9327683647621833,
+          "mae": 10.510964912280702,
+          "max_channel": 84,
+          "different_pixels": 843,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            734,
+            82,
+            763,
+            116
+          ],
+          "ssim": 0.6824399495747304,
+          "mae": 8.893847194050034,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".gallery-tools:0": {
+          "xyxy": [
+            18,
+            126,
+            782,
+            174
+          ],
+          "ssim": 0.9059038266293999,
+          "mae": 4.362129144851658,
+          "max_channel": 209,
+          "different_pixels": 8512,
+          "pixels": 36672
+        },
+        ".search:0": {
+          "xyxy": [
+            329,
+            126,
+            494,
+            164
+          ],
+          "ssim": 0.7540172299284391,
+          "mae": 8.752206273258905,
+          "max_channel": 197,
+          "different_pixels": 2567,
+          "pixels": 6270
+        },
+        "#sort:0": {
+          "xyxy": [
+            541,
+            126,
+            641,
+            164
+          ],
+          "ssim": 0.8130110983672356,
+          "mae": 9.089210526315789,
+          "max_channel": 197,
+          "different_pixels": 1829,
+          "pixels": 3800
+        },
+        ".import-button:0": {
+          "xyxy": [
+            651,
+            126,
+            763,
+            164
+          ],
+          "ssim": 0.8970209104907766,
+          "mae": 7.157111528822055,
+          "max_channel": 209,
+          "different_pixels": 2819,
+          "pixels": 4256
+        },
+        ".spread:0": {
+          "xyxy": [
+            18,
+            174,
+            782,
+            573
+          ],
+          "ssim": 0.9089434431745214,
+          "mae": 5.284626268988352,
+          "max_channel": 242,
+          "different_pixels": 207805,
+          "pixels": 304836
+        },
+        ".photo-card:0": {
+          "xyxy": [
+            46,
+            204,
+            377,
+            443
+          ],
+          "ssim": 0.8265849931681061,
+          "mae": 8.508484074715478,
+          "max_channel": 242,
+          "different_pixels": 70247,
+          "pixels": 79109
+        },
+        ".photo-card>canvas:0": {
+          "xyxy": [
+            55,
+            213,
+            367,
+            393
+          ],
+          "ssim": 0.8426761044458093,
+          "mae": 8.721397198480531,
+          "max_channel": 242,
+          "different_pixels": 47334,
+          "pixels": 56160
+        },
+        ".photo-meta:0": {
+          "xyxy": [
+            58,
+            387,
+            368,
+            442
+          ],
+          "ssim": 0.7783707125251677,
+          "mae": 8.921290322580646,
+          "max_channel": 224,
+          "different_pixels": 17028,
+          "pixels": 17050
+        },
+        ".import-tile:0": {
+          "xyxy": [
+            424,
+            205,
+            754,
+            435
+          ],
+          "ssim": 0.9016254177881736,
+          "mae": 8.23750109793588,
+          "max_channel": 143,
+          "different_pixels": 73960,
+          "pixels": 75900
+        }
+      }
+    },
+    "maker-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9274247165976487,
+      "mae": 3.650916738567731,
+      "max_channel": 222,
+      "different_pixels": 365835,
+      "pixels": 927200,
+      "recorded": 0.9274247165976487,
+      "error": 0.0,
+      "web_sha256": "9cadfd6d268a60c9239fe52d7ee6dfcd5105f6f91bfdfaf9862e769d1959049e",
+      "game_sha256": "8b8b9638ccd0976ef6e8b11a4be7683fc32e043f8fa8b2bfdfe8e332ec9f6d3b",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            110,
+            70,
+            1330,
+            144
+          ],
+          "ssim": 0.9271647714447546,
+          "mae": 3.398072662826761,
+          "max_channel": 207,
+          "different_pixels": 56997,
+          "pixels": 90280
+        },
+        ".brand:0": {
+          "xyxy": [
+            141,
+            93,
+            281,
+            128
+          ],
+          "ssim": 0.9252303676799246,
+          "mae": 6.289115646258503,
+          "max_channel": 132,
+          "different_pixels": 3468,
+          "pixels": 4900
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            313,
+            93,
+            417,
+            144
+          ],
+          "ssim": 0.8537087829185142,
+          "mae": 8.19211915535445,
+          "max_channel": 207,
+          "different_pixels": 1106,
+          "pixels": 5304
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            422,
+            101,
+            541,
+            144
+          ],
+          "ssim": 0.8849502344200756,
+          "mae": 6.4408833300762165,
+          "max_channel": 142,
+          "different_pixels": 1868,
+          "pixels": 5117
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            546,
+            101,
+            650,
+            144
+          ],
+          "ssim": 0.8821061948983866,
+          "mae": 6.404367918902802,
+          "max_channel": 141,
+          "different_pixels": 1601,
+          "pixels": 4472
+        },
+        "#replay:0": {
+          "xyxy": [
+            1235,
+            94,
+            1269,
+            128
+          ],
+          "ssim": 0.3943264114353211,
+          "mae": 12.86361014994233,
+          "max_channel": 165,
+          "different_pixels": 782,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            110,
+            144,
+            1330,
+            192
+          ],
+          "ssim": 0.9858759119905246,
+          "mae": 0.8491860200364298,
+          "max_channel": 159,
+          "different_pixels": 3405,
+          "pixels": 58560
+        },
+        "#page-title:0": {
+          "xyxy": [
+            141,
+            153,
+            230,
+            183
+          ],
+          "ssim": 0.9583925915604294,
+          "mae": 5.801373283395756,
+          "max_channel": 84,
+          "different_pixels": 750,
+          "pixels": 2670
+        },
+        ".album-number:0": {
+          "xyxy": [
+            1270,
+            144,
+            1299,
+            186
+          ],
+          "ssim": 0.6997056352811674,
+          "mae": 9.424192665571976,
+          "max_channel": 159,
+          "different_pixels": 1127,
+          "pixels": 1218
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            110,
+            192,
+            1330,
+            240
+          ],
+          "ssim": 0.9690058096198223,
+          "mae": 2.0630407559198543,
+          "max_channel": 211,
+          "different_pixels": 7468,
+          "pixels": 58560
+        },
+        "#save-template:0": {
+          "xyxy": [
+            1066,
+            192,
+            1178,
+            230
+          ],
+          "ssim": 0.8476288922360983,
+          "mae": 9.952615914786968,
+          "max_channel": 210,
+          "different_pixels": 2829,
+          "pixels": 4256
+        },
+        "#export:0": {
+          "xyxy": [
+            1190,
+            192,
+            1302,
+            230
+          ],
+          "ssim": 0.8402046507038955,
+          "mae": 8.675673558897243,
+          "max_channel": 180,
+          "different_pixels": 2527,
+          "pixels": 4256
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            110,
+            240,
+            1330,
+            686
+          ],
+          "ssim": 0.9083042823603519,
+          "mae": 4.550325908500576,
+          "max_channel": 222,
+          "different_pixels": 206546,
+          "pixels": 544120
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            110,
+            241,
+            1045,
+            685
+          ],
+          "ssim": 0.9081282560788334,
+          "mae": 4.737842655489715,
+          "max_channel": 222,
+          "different_pixels": 183973,
+          "pixels": 415140
+        },
+        "#preview:0": {
+          "xyxy": [
+            328,
+            259,
+            828,
+            652
+          ],
+          "ssim": 0.8691790309846074,
+          "mae": 8.142578456318914,
+          "max_channel": 222,
+          "different_pixels": 105239,
+          "pixels": 196500
+        },
+        ".size-label:0": {
+          "xyxy": [
+            110,
+            660,
+            1045,
+            678
+          ],
+          "ssim": 0.8992306140014398,
+          "mae": 4.800653594771242,
+          "max_channel": 123,
+          "different_pixels": 10709,
+          "pixels": 16830
+        },
+        ".properties:0": {
+          "xyxy": [
+            1045,
+            241,
+            1330,
+            685
+          ],
+          "ssim": 0.9141299380824247,
+          "mae": 3.9215610347189296,
+          "max_channel": 209,
+          "different_pixels": 20133,
+          "pixels": 126540
+        },
+        ".property-heading:0": {
+          "xyxy": [
+            1064,
+            241,
+            1312,
+            291
+          ],
+          "ssim": 0.8692711792949909,
+          "mae": 4.944731182795699,
+          "max_channel": 203,
+          "different_pixels": 891,
+          "pixels": 12400
+        },
+        ".property-scroll:0": {
+          "xyxy": [
+            1058,
+            291,
+            1326,
+            625
+          ],
+          "ssim": 0.9145349604196937,
+          "mae": 3.8973247534781184,
+          "max_channel": 204,
+          "different_pixels": 12197,
+          "pixels": 89512
+        },
+        "summary:0": {
+          "xyxy": [
+            1064,
+            292,
+            1312,
+            331
+          ],
+          "ssim": 0.903520231333641,
+          "mae": 4.555141990625861,
+          "max_channel": 203,
+          "different_pixels": 529,
+          "pixels": 9672
+        },
+        "summary:1": {
+          "xyxy": [
+            1064,
+            529,
+            1312,
+            568
+          ],
+          "ssim": 0.8184931771831391,
+          "mae": 8.492659222497933,
+          "max_channel": 204,
+          "different_pixels": 844,
+          "pixels": 9672
+        },
+        "#title-input:0": {
+          "xyxy": [
+            1113,
+            336,
+            1312,
+            374
+          ],
+          "ssim": 0.9536665104564244,
+          "mae": 2.806180022921626,
+          "max_channel": 197,
+          "different_pixels": 2420,
+          "pixels": 7562
+        },
+        "#author-input:0": {
+          "xyxy": [
+            1113,
+            386,
+            1312,
+            424
+          ],
+          "ssim": 0.9483887883039124,
+          "mae": 3.5941990655029534,
+          "max_channel": 197,
+          "different_pixels": 2630,
+          "pixels": 7562
+        },
+        "#date-input:0": {
+          "xyxy": [
+            1113,
+            476,
+            1312,
+            514
+          ],
+          "ssim": 0.7620167426219785,
+          "mae": 8.621264215815922,
+          "max_channel": 197,
+          "different_pixels": 3004,
+          "pixels": 7562
+        },
+        ".toggle:0": {
+          "xyxy": [
+            1274,
+            439,
+            1312,
+            461
+          ],
+          "ssim": 0.980634622759549,
+          "mae": 2.511164274322169,
+          "max_channel": 22,
+          "different_pixels": 434,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            1274,
+            784,
+            1312,
+            806
+          ],
+          "ssim": 0.9955461775494433,
+          "mae": 0.28149920255183414,
+          "max_channel": 1,
+          "different_pixels": 476,
+          "pixels": 836
+        },
+        "#set-current:0": {
+          "xyxy": [
+            1064,
+            634,
+            1312,
+            672
+          ],
+          "ssim": 0.8739998489095288,
+          "mae": 7.745154216185625,
+          "max_channel": 209,
+          "different_pixels": 6208,
+          "pixels": 9424
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            110,
+            686,
+            1330,
+            830
+          ],
+          "ssim": 0.9609266679529015,
+          "mae": 2.4583826654523375,
+          "max_channel": 215,
+          "different_pixels": 91419,
+          "pixels": 175680
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            134,
+            692,
+            1306,
+            718
+          ],
+          "ssim": 0.9615619267159515,
+          "mae": 1.5030629211516584,
+          "max_channel": 141,
+          "different_pixels": 16218,
+          "pixels": 30472
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            134,
+            718,
+            1306,
+            824
+          ],
+          "ssim": 0.9563200912395681,
+          "mae": 2.815527936978127,
+          "max_channel": 215,
+          "different_pixels": 64825,
+          "pixels": 124232
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            139,
+            726,
+            324,
+            818
+          ],
+          "ssim": 0.939560331303253,
+          "mae": 4.905346650998825,
+          "max_channel": 215,
+          "different_pixels": 5409,
+          "pixels": 17020
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            334,
+            726,
+            519,
+            818
+          ],
+          "ssim": 0.9715094994125502,
+          "mae": 2.0347630238934586,
+          "max_channel": 192,
+          "different_pixels": 9559,
+          "pixels": 17020
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            530,
+            726,
+            715,
+            818
+          ],
+          "ssim": 0.9593868236071316,
+          "mae": 3.0092244418331373,
+          "max_channel": 193,
+          "different_pixels": 10551,
+          "pixels": 17020
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            725,
+            726,
+            910,
+            818
+          ],
+          "ssim": 0.95884522320294,
+          "mae": 3.1652369761065415,
+          "max_channel": 197,
+          "different_pixels": 10076,
+          "pixels": 17020
+        },
+        ".template-choice:4": {
+          "xyxy": [
+            920,
+            726,
+            1105,
+            818
+          ],
+          "ssim": 0.9604064481508718,
+          "mae": 2.7280258519388956,
+          "max_channel": 193,
+          "different_pixels": 9601,
+          "pixels": 17020
+        },
+        ".template-choice:5": {
+          "xyxy": [
+            1116,
+            726,
+            1301,
+            818
+          ],
+          "ssim": 0.9594625588262193,
+          "mae": 2.9567175871523697,
+          "max_channel": 190,
+          "different_pixels": 9554,
+          "pixels": 17020
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            187,
+            732,
+            277,
+            788
+          ],
+          "ssim": 0.9789705216373429,
+          "mae": 2.716005291005291,
+          "max_channel": 215,
+          "different_pixels": 2471,
+          "pixels": 5040
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            382,
+            732,
+            472,
+            788
+          ],
+          "ssim": 0.9644115280241464,
+          "mae": 2.397883597883598,
+          "max_channel": 173,
+          "different_pixels": 2864,
+          "pixels": 5040
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            577,
+            732,
+            667,
+            788
+          ],
+          "ssim": 0.9919003227400659,
+          "mae": 3.3133597883597883,
+          "max_channel": 167,
+          "different_pixels": 3461,
+          "pixels": 5040
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            773,
+            732,
+            863,
+            788
+          ],
+          "ssim": 0.9629832111849591,
+          "mae": 3.4351190476190476,
+          "max_channel": 197,
+          "different_pixels": 3236,
+          "pixels": 5040
+        },
+        ".template-choice>canvas:4": {
+          "xyxy": [
+            968,
+            732,
+            1058,
+            788
+          ],
+          "ssim": 0.9754032618374833,
+          "mae": 2.7123015873015874,
+          "max_channel": 171,
+          "different_pixels": 2835,
+          "pixels": 5040
+        },
+        ".template-choice>canvas:5": {
+          "xyxy": [
+            1163,
+            732,
+            1253,
+            788
+          ],
+          "ssim": 0.9531739415031067,
+          "mae": 4.363624338624339,
+          "max_channel": 179,
+          "different_pixels": 2849,
+          "pixels": 5040
+        }
+      }
+    },
+    "maker-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9083164229692448,
+      "mae": 4.811595941420503,
+      "max_channel": 222,
+      "different_pixels": 137142,
+      "pixels": 266760,
+      "recorded": 0.9083164229692448,
+      "error": 0.0,
+      "web_sha256": "766fc60047d1b0d24532ff243b20c511e0eed0b0643477109a2fef7fdc15d596",
+      "game_sha256": "c932d3688b3b40bc8db7e889aaef5008a4a76389de07d7dd0febb77017fb4f3d",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            12,
+            26,
+            363,
+            85
+          ],
+          "ssim": 0.8855476779473546,
+          "mae": 5.780610684565487,
+          "max_channel": 207,
+          "different_pixels": 13675,
+          "pixels": 20709
+        },
+        ".brand:0": {
+          "xyxy": [
+            21,
+            48,
+            85,
+            71
+          ],
+          "ssim": 0.9525844077892489,
+          "mae": 7.005208333333333,
+          "max_channel": 61,
+          "different_pixels": 1165,
+          "pixels": 1472
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            91,
+            40,
+            141,
+            85
+          ],
+          "ssim": 0.8408045769842131,
+          "mae": 9.736444444444444,
+          "max_channel": 207,
+          "different_pixels": 545,
+          "pixels": 2250
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            144,
+            46,
+            207,
+            85
+          ],
+          "ssim": 0.8719465049934887,
+          "mae": 7.181386514719848,
+          "max_channel": 141,
+          "different_pixels": 982,
+          "pixels": 2457
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            210,
+            46,
+            260,
+            85
+          ],
+          "ssim": 0.8029576502131248,
+          "mae": 8.646495726495726,
+          "max_channel": 141,
+          "different_pixels": 822,
+          "pixels": 1950
+        },
+        "#replay:0": {
+          "xyxy": [
+            296,
+            42,
+            325,
+            76
+          ],
+          "ssim": 0.8187835087471215,
+          "mae": 6.064908722109534,
+          "max_channel": 146,
+          "different_pixels": 716,
+          "pixels": 986
+        },
+        ".topbar:0": {
+          "xyxy": [
+            12,
+            85,
+            363,
+            130
+          ],
+          "ssim": 0.9636766875304684,
+          "mae": 2.0258942703387146,
+          "max_channel": 179,
+          "different_pixels": 1956,
+          "pixels": 15795
+        },
+        "#page-title:0": {
+          "xyxy": [
+            27,
+            94,
+            103,
+            120
+          ],
+          "ssim": 0.9571033066857133,
+          "mae": 6.206815114709851,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            324,
+            85,
+            348,
+            119
+          ],
+          "ssim": 0.5265094462096026,
+          "mae": 12.748774509803921,
+          "max_channel": 179,
+          "different_pixels": 756,
+          "pixels": 816
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            12,
+            130,
+            363,
+            181
+          ],
+          "ssim": 0.9262394381663969,
+          "mae": 4.610189374895257,
+          "max_channel": 211,
+          "different_pixels": 6444,
+          "pixels": 17901
+        },
+        "#save-template:0": {
+          "xyxy": [
+            150,
+            130,
+            245,
+            168
+          ],
+          "ssim": 0.8764815183617669,
+          "mae": 8.932317636195753,
+          "max_channel": 209,
+          "different_pixels": 2510,
+          "pixels": 3610
+        },
+        "#export:0": {
+          "xyxy": [
+            253,
+            130,
+            348,
+            168
+          ],
+          "ssim": 0.8475936985234346,
+          "mae": 9.060018467220683,
+          "max_channel": 179,
+          "different_pixels": 2468,
+          "pixels": 3610
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            12,
+            181,
+            363,
+            639
+          ],
+          "ssim": 0.8988560038528597,
+          "mae": 5.085772817941668,
+          "max_channel": 222,
+          "different_pixels": 85409,
+          "pixels": 160758
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            12,
+            182,
+            363,
+            638
+          ],
+          "ssim": 0.8994549320855781,
+          "mae": 5.05848786258143,
+          "max_channel": 222,
+          "different_pixels": 84707,
+          "pixels": 160056
+        },
+        "#preview:0": {
+          "xyxy": [
+            28,
+            277,
+            347,
+            528
+          ],
+          "ssim": 0.8777022065174239,
+          "mae": 7.42330156906335,
+          "max_channel": 222,
+          "different_pixels": 44931,
+          "pixels": 80069
+        },
+        ".size-label:0": {
+          "xyxy": [
+            12,
+            609,
+            363,
+            627
+          ],
+          "ssim": 0.7811147567361943,
+          "mae": 5.255935422602089,
+          "max_channel": 131,
+          "different_pixels": 1248,
+          "pixels": 6318
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            12,
+            638,
+            363,
+            786
+          ],
+          "ssim": 0.9252313423302483,
+          "mae": 4.6090192756859425,
+          "max_channel": 201,
+          "different_pixels": 30009,
+          "pixels": 51948
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            22,
+            646,
+            353,
+            672
+          ],
+          "ssim": 0.916636867707432,
+          "mae": 4.822333255867999,
+          "max_channel": 201,
+          "different_pixels": 4765,
+          "pixels": 8606
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            22,
+            672,
+            353,
+            776
+          ],
+          "ssim": 0.9152293799751076,
+          "mae": 5.411931598109846,
+          "max_channel": 192,
+          "different_pixels": 20597,
+          "pixels": 34424
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            27,
+            680,
+            118,
+            770
+          ],
+          "ssim": 0.8616590020281717,
+          "mae": 8.146764346764346,
+          "max_channel": 185,
+          "different_pixels": 4409,
+          "pixels": 8190
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            125,
+            680,
+            216,
+            770
+          ],
+          "ssim": 0.9366055977127533,
+          "mae": 4.414652014652015,
+          "max_channel": 192,
+          "different_pixels": 5201,
+          "pixels": 8190
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            223,
+            680,
+            314,
+            770
+          ],
+          "ssim": 0.9113364565540497,
+          "mae": 6.16007326007326,
+          "max_channel": 192,
+          "different_pixels": 5844,
+          "pixels": 8190
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            321,
+            680,
+            363,
+            770
+          ],
+          "ssim": 0.9443592356490772,
+          "mae": 4.133950617283951,
+          "max_channel": 192,
+          "different_pixels": 2389,
+          "pixels": 3780
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            34,
+            688,
+            110,
+            740
+          ],
+          "ssim": 0.9761300626953343,
+          "mae": 2.6664136302294197,
+          "max_channel": 185,
+          "different_pixels": 2118,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            132,
+            688,
+            208,
+            740
+          ],
+          "ssim": 0.9584190522087871,
+          "mae": 3.370614035087719,
+          "max_channel": 172,
+          "different_pixels": 2249,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            230,
+            688,
+            306,
+            740
+          ],
+          "ssim": 0.9790370293120643,
+          "mae": 4.713900134952767,
+          "max_channel": 148,
+          "different_pixels": 2880,
+          "pixels": 3952
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            328,
+            688,
+            363,
+            740
+          ],
+          "ssim": 0.9762642363882305,
+          "mae": 2.697619047619048,
+          "max_channel": 167,
+          "different_pixels": 1055,
+          "pixels": 1820
+        }
+      }
+    },
+    "maker-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9237327888401642,
+      "mae": 3.882699951740905,
+      "max_channel": 222,
+      "different_pixels": 94614,
+      "pixels": 218957,
+      "recorded": 0.9237327888401642,
+      "error": 0.0,
+      "web_sha256": "06c0e8f8f4e56c560dae62cffd9dda317cc63d4a802e49581d6c87fd25f9d5ab",
+      "game_sha256": "35c0da63e66baee741198371cf26fcdfca5bbd65228087ed961f9e66571f424c",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            14,
+            649,
+            60
+          ],
+          "ssim": 0.8750112524528251,
+          "mae": 6.791347986862354,
+          "max_channel": 207,
+          "different_pixels": 20961,
+          "pixels": 29026
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            23,
+            145,
+            58
+          ],
+          "ssim": 0.902707201343706,
+          "mae": 7.7998299319727895,
+          "max_channel": 121,
+          "different_pixels": 3276,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            23,
+            239,
+            60
+          ],
+          "ssim": 0.7622173587137003,
+          "mae": 13.118387618387619,
+          "max_channel": 207,
+          "different_pixels": 898,
+          "pixels": 2886
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            27,
+            336,
+            60
+          ],
+          "ssim": 0.7265471468348704,
+          "mae": 12.452898550724637,
+          "max_channel": 142,
+          "different_pixels": 1555,
+          "pixels": 3036
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            27,
+            419,
+            60
+          ],
+          "ssim": 0.6946229051883801,
+          "mae": 12.698135198135198,
+          "max_channel": 144,
+          "different_pixels": 1326,
+          "pixels": 2574
+        },
+        "#replay:0": {
+          "xyxy": [
+            563,
+            24,
+            597,
+            58
+          ],
+          "ssim": 0.6688401929806519,
+          "mae": 8.700980392156863,
+          "max_channel": 163,
+          "different_pixels": 951,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            60,
+            649,
+            96
+          ],
+          "ssim": 0.9694945737840029,
+          "mae": 1.6349562716440689,
+          "max_channel": 159,
+          "different_pixels": 2467,
+          "pixels": 22716
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            65,
+            113,
+            91
+          ],
+          "ssim": 0.9573371558293687,
+          "mae": 6.211201079622132,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            601,
+            60,
+            630,
+            94
+          ],
+          "ssim": 0.5881924267655775,
+          "mae": 11.83130493576741,
+          "max_channel": 159,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            18,
+            96,
+            649,
+            140
+          ],
+          "ssim": 0.9339986644939522,
+          "mae": 4.328146760793354,
+          "max_channel": 211,
+          "different_pixels": 7624,
+          "pixels": 27764
+        },
+        "#save-template:0": {
+          "xyxy": [
+            394,
+            96,
+            506,
+            134
+          ],
+          "ssim": 0.8479226892932145,
+          "mae": 9.909852756892231,
+          "max_channel": 209,
+          "different_pixels": 2951,
+          "pixels": 4256
+        },
+        "#export:0": {
+          "xyxy": [
+            518,
+            96,
+            630,
+            134
+          ],
+          "ssim": 0.8403342505678456,
+          "mae": 8.74608395989975,
+          "max_channel": 179,
+          "different_pixels": 2897,
+          "pixels": 4256
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            18,
+            140,
+            649,
+            254
+          ],
+          "ssim": 0.9232175554904295,
+          "mae": 2.8304186244798473,
+          "max_channel": 222,
+          "different_pixels": 29080,
+          "pixels": 71934
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            18,
+            141,
+            649,
+            253
+          ],
+          "ssim": 0.9262140491376106,
+          "mae": 2.6804250622594523,
+          "max_channel": 222,
+          "different_pixels": 27818,
+          "pixels": 70672
+        },
+        "#preview:0": {
+          "xyxy": [
+            292,
+            156,
+            375,
+            221
+          ],
+          "ssim": 0.7231082988367848,
+          "mae": 13.240284213778189,
+          "max_channel": 222,
+          "different_pixels": 3121,
+          "pixels": 5395
+        },
+        ".size-label:0": {
+          "xyxy": [
+            18,
+            228,
+            649,
+            246
+          ],
+          "ssim": 0.8558173504814338,
+          "mae": 3.180636262252744,
+          "max_channel": 123,
+          "different_pixels": 3501,
+          "pixels": 11358
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            18,
+            254,
+            649,
+            361
+          ],
+          "ssim": 0.9279082297838874,
+          "mae": 4.3264511160152255,
+          "max_channel": 200,
+          "different_pixels": 34482,
+          "pixels": 67517
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            33,
+            254,
+            634,
+            280
+          ],
+          "ssim": 0.8850083702788156,
+          "mae": 4.90311020094714,
+          "max_channel": 200,
+          "different_pixels": 8027,
+          "pixels": 15626
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            33,
+            280,
+            634,
+            356
+          ],
+          "ssim": 0.9319028912697083,
+          "mae": 4.607919549289196,
+          "max_channel": 193,
+          "different_pixels": 24653,
+          "pixels": 45676
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            38,
+            288,
+            142,
+            350
+          ],
+          "ssim": 0.8737273765785685,
+          "mae": 8.490488006617039,
+          "max_channel": 179,
+          "different_pixels": 2651,
+          "pixels": 6448
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            152,
+            288,
+            256,
+            350
+          ],
+          "ssim": 0.9506144388491501,
+          "mae": 3.7539805624483042,
+          "max_channel": 193,
+          "different_pixels": 3970,
+          "pixels": 6448
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            266,
+            288,
+            370,
+            350
+          ],
+          "ssim": 0.9124264060407681,
+          "mae": 5.743744830438379,
+          "max_channel": 193,
+          "different_pixels": 4384,
+          "pixels": 6448
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            380,
+            288,
+            484,
+            350
+          ],
+          "ssim": 0.9207651108030634,
+          "mae": 6.005376344086022,
+          "max_channel": 192,
+          "different_pixels": 4162,
+          "pixels": 6448
+        },
+        ".template-choice:4": {
+          "xyxy": [
+            494,
+            288,
+            598,
+            350
+          ],
+          "ssim": 0.9205528529690662,
+          "mae": 5.57433829611249,
+          "max_channel": 193,
+          "different_pixels": 4096,
+          "pixels": 6448
+        },
+        ".template-choice:5": {
+          "xyxy": [
+            608,
+            288,
+            649,
+            350
+          ],
+          "ssim": 0.9962029291949058,
+          "mae": 0.24704956726986624,
+          "max_channel": 2,
+          "different_pixels": 1294,
+          "pixels": 2542
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            45,
+            294,
+            135,
+            324
+          ],
+          "ssim": 0.9931983615797003,
+          "mae": 1.6137037037037036,
+          "max_channel": 170,
+          "different_pixels": 843,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            159,
+            294,
+            249,
+            324
+          ],
+          "ssim": 0.9843732402884869,
+          "mae": 1.6748148148148148,
+          "max_channel": 149,
+          "different_pixels": 1555,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            273,
+            294,
+            363,
+            324
+          ],
+          "ssim": 0.985454730887802,
+          "mae": 2.6130864197530865,
+          "max_channel": 113,
+          "different_pixels": 1847,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            387,
+            294,
+            477,
+            324
+          ],
+          "ssim": 0.9896423978880021,
+          "mae": 1.614567901234568,
+          "max_channel": 147,
+          "different_pixels": 1617,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:4": {
+          "xyxy": [
+            501,
+            294,
+            591,
+            324
+          ],
+          "ssim": 0.9882850423123241,
+          "mae": 2.167530864197531,
+          "max_channel": 151,
+          "different_pixels": 1621,
+          "pixels": 2700
+        },
+        ".template-choice>canvas:5": {
+          "xyxy": [
+            615,
+            294,
+            649,
+            324
+          ],
+          "ssim": 0.9959657485611605,
+          "mae": 0.2601307189542484,
+          "max_channel": 1,
+          "different_pixels": 496,
+          "pixels": 1020
+        }
+      }
+    },
+    "maker-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9259926601051092,
+      "mae": 3.807359348123595,
+      "max_channel": 239,
+      "different_pixels": 182205,
+      "pixels": 424784,
+      "recorded": 0.9259926601051092,
+      "error": 0.0,
+      "web_sha256": "6f20b9aad548f00c663521dbe60745c27ce137c39dbfa6cee0be5426d0795f1f",
+      "game_sha256": "5e27bf1da10c2c2dda16573e77db6236d184d91966bd83c8e2c431cfc5b83841",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            22,
+            782,
+            82
+          ],
+          "ssim": 0.8849886279107461,
+          "mae": 5.129464805119255,
+          "max_channel": 207,
+          "different_pixels": 31735,
+          "pixels": 45840
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            38,
+            145,
+            73
+          ],
+          "ssim": 0.9092549714845646,
+          "mae": 7.044642857142857,
+          "max_channel": 121,
+          "different_pixels": 2842,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            38,
+            239,
+            82
+          ],
+          "ssim": 0.837033674357353,
+          "mae": 10.157925407925408,
+          "max_channel": 207,
+          "different_pixels": 919,
+          "pixels": 3432
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            43,
+            336,
+            82
+          ],
+          "ssim": 0.7655841533547468,
+          "mae": 10.63907469342252,
+          "max_channel": 143,
+          "different_pixels": 1583,
+          "pixels": 3588
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            43,
+            419,
+            82
+          ],
+          "ssim": 0.7395357775885775,
+          "mae": 10.850756081525311,
+          "max_channel": 142,
+          "different_pixels": 1350,
+          "pixels": 3042
+        },
+        "#replay:0": {
+          "xyxy": [
+            696,
+            38,
+            730,
+            72
+          ],
+          "ssim": 0.6740459753206146,
+          "mae": 7.9333910034602075,
+          "max_channel": 163,
+          "different_pixels": 820,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            82,
+            782,
+            126
+          ],
+          "ssim": 0.9784555162667431,
+          "mae": 1.1793193717277486,
+          "max_channel": 159,
+          "different_pixels": 2616,
+          "pixels": 33616
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            91,
+            113,
+            117
+          ],
+          "ssim": 0.9576569418825974,
+          "mae": 6.204284750337382,
+          "max_channel": 87,
+          "different_pixels": 681,
+          "pixels": 1976
+        },
+        ".album-number:0": {
+          "xyxy": [
+            734,
+            82,
+            763,
+            116
+          ],
+          "ssim": 0.5883507158172895,
+          "mae": 11.837052062204192,
+          "max_channel": 159,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".maker-toolbar:0": {
+          "xyxy": [
+            18,
+            126,
+            782,
+            174
+          ],
+          "ssim": 0.9503543424213019,
+          "mae": 3.294438990692263,
+          "max_channel": 212,
+          "different_pixels": 7474,
+          "pixels": 36672
+        },
+        "#save-template:0": {
+          "xyxy": [
+            527,
+            126,
+            639,
+            164
+          ],
+          "ssim": 0.847603683757982,
+          "mae": 9.954965538847118,
+          "max_channel": 209,
+          "different_pixels": 2828,
+          "pixels": 4256
+        },
+        "#export:0": {
+          "xyxy": [
+            651,
+            126,
+            763,
+            164
+          ],
+          "ssim": 0.8402334030645147,
+          "mae": 8.674890350877194,
+          "max_channel": 179,
+          "different_pixels": 2533,
+          "pixels": 4256
+        },
+        ".maker-body:0": {
+          "xyxy": [
+            18,
+            174,
+            782,
+            450
+          ],
+          "ssim": 0.9192188089152197,
+          "mae": 3.944023952247262,
+          "max_channel": 239,
+          "different_pixels": 85118,
+          "pixels": 210864
+        },
+        ".preview-stage:0": {
+          "xyxy": [
+            18,
+            175,
+            782,
+            449
+          ],
+          "ssim": 0.9194772838139165,
+          "mae": 3.939886116100432,
+          "max_channel": 239,
+          "different_pixels": 83590,
+          "pixels": 209336
+        },
+        "#preview:0": {
+          "xyxy": [
+            255,
+            190,
+            545,
+            418
+          ],
+          "ssim": 0.8337620772141578,
+          "mae": 9.34984875983061,
+          "max_channel": 239,
+          "different_pixels": 35573,
+          "pixels": 66120
+        },
+        ".size-label:0": {
+          "xyxy": [
+            18,
+            425,
+            782,
+            443
+          ],
+          "ssim": 0.8876712794013318,
+          "mae": 3.766724840023269,
+          "max_channel": 121,
+          "different_pixels": 7228,
+          "pixels": 13752
+        },
+        ".template-dock:0": {
+          "xyxy": [
+            18,
+            450,
+            782,
+            578
+          ],
+          "ssim": 0.9375043945584394,
+          "mae": 3.988673238438045,
+          "max_channel": 215,
+          "different_pixels": 55262,
+          "pixels": 97792
+        },
+        ".dock-heading:0": {
+          "xyxy": [
+            33,
+            454,
+            767,
+            480
+          ],
+          "ssim": 0.9054515255656019,
+          "mae": 4.075613079019074,
+          "max_channel": 202,
+          "different_pixels": 12285,
+          "pixels": 19084
+        },
+        ".template-strip:0": {
+          "xyxy": [
+            33,
+            480,
+            767,
+            572
+          ],
+          "ssim": 0.9375540033962101,
+          "mae": 4.272430201792837,
+          "max_channel": 215,
+          "different_pixels": 38143,
+          "pixels": 67528
+        },
+        ".template-choice:0": {
+          "xyxy": [
+            38,
+            488,
+            150,
+            566
+          ],
+          "ssim": 0.898860181530916,
+          "mae": 7.065934065934066,
+          "max_channel": 215,
+          "different_pixels": 3807,
+          "pixels": 8736
+        },
+        ".template-choice:1": {
+          "xyxy": [
+            160,
+            488,
+            272,
+            566
+          ],
+          "ssim": 0.9554798405779144,
+          "mae": 3.3824786324786325,
+          "max_channel": 192,
+          "different_pixels": 5136,
+          "pixels": 8736
+        },
+        ".template-choice:2": {
+          "xyxy": [
+            283,
+            488,
+            395,
+            566
+          ],
+          "ssim": 0.926514789327134,
+          "mae": 5.346001221001221,
+          "max_channel": 205,
+          "different_pixels": 5886,
+          "pixels": 8736
+        },
+        ".template-choice:3": {
+          "xyxy": [
+            405,
+            488,
+            517,
+            566
+          ],
+          "ssim": 0.936945240230056,
+          "mae": 5.002747252747253,
+          "max_channel": 207,
+          "different_pixels": 5425,
+          "pixels": 8736
+        },
+        ".template-choice:4": {
+          "xyxy": [
+            527,
+            488,
+            639,
+            566
+          ],
+          "ssim": 0.9257412733179949,
+          "mae": 4.716842185592186,
+          "max_channel": 191,
+          "different_pixels": 5121,
+          "pixels": 8736
+        },
+        ".template-choice:5": {
+          "xyxy": [
+            650,
+            488,
+            762,
+            566
+          ],
+          "ssim": 0.9362538528220273,
+          "mae": 4.819024725274725,
+          "max_channel": 189,
+          "different_pixels": 5163,
+          "pixels": 8736
+        },
+        ".template-choice>canvas:0": {
+          "xyxy": [
+            49,
+            494,
+            139,
+            539
+          ],
+          "ssim": 0.9831800382290177,
+          "mae": 1.8017283950617284,
+          "max_channel": 215,
+          "different_pixels": 1645,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:1": {
+          "xyxy": [
+            172,
+            494,
+            262,
+            539
+          ],
+          "ssim": 0.9727134228338858,
+          "mae": 2.2377777777777776,
+          "max_channel": 164,
+          "different_pixels": 2370,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:2": {
+          "xyxy": [
+            294,
+            494,
+            384,
+            539
+          ],
+          "ssim": 0.9824877056972742,
+          "mae": 3.816707818930041,
+          "max_channel": 205,
+          "different_pixels": 2974,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:3": {
+          "xyxy": [
+            416,
+            494,
+            506,
+            539
+          ],
+          "ssim": 0.9757222583108031,
+          "mae": 2.373991769547325,
+          "max_channel": 207,
+          "different_pixels": 2497,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:4": {
+          "xyxy": [
+            538,
+            494,
+            628,
+            539
+          ],
+          "ssim": 0.9798738890753507,
+          "mae": 2.3851851851851853,
+          "max_channel": 184,
+          "different_pixels": 2271,
+          "pixels": 4050
+        },
+        ".template-choice>canvas:5": {
+          "xyxy": [
+            661,
+            494,
+            751,
+            539
+          ],
+          "ssim": 0.9701153949568074,
+          "mae": 3.8189300411522633,
+          "max_channel": 182,
+          "different_pixels": 2351,
+          "pixels": 4050
+        }
+      }
+    },
+    "settings-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9637341936089013,
+      "mae": 1.6228968938740294,
+      "max_channel": 212,
+      "different_pixels": 137322,
+      "pixels": 927200,
+      "recorded": 0.9637341936089013,
+      "error": 0.0,
+      "web_sha256": "3685234713a4876984dff777e37a1b66ae63f69350021064a0f23602a777d0bd",
+      "game_sha256": "4b4f2974b903bf6444b9b3e2ac1696761bf98790ea3ca21dad290520d5cfac88",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            110,
+            70,
+            1330,
+            144
+          ],
+          "ssim": 0.9282269860090234,
+          "mae": 3.35533894550288,
+          "max_channel": 207,
+          "different_pixels": 56973,
+          "pixels": 90280
+        },
+        ".brand:0": {
+          "xyxy": [
+            141,
+            93,
+            281,
+            128
+          ],
+          "ssim": 0.9252300364857947,
+          "mae": 6.289183673469387,
+          "max_channel": 132,
+          "different_pixels": 3468,
+          "pixels": 4900
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            313,
+            101,
+            417,
+            144
+          ],
+          "ssim": 0.9033088156169612,
+          "mae": 5.530560524746571,
+          "max_channel": 142,
+          "different_pixels": 1604,
+          "pixels": 4472
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            422,
+            101,
+            541,
+            144
+          ],
+          "ssim": 0.8849398045804708,
+          "mae": 6.446029574620546,
+          "max_channel": 142,
+          "different_pixels": 1868,
+          "pixels": 5117
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            546,
+            93,
+            650,
+            144
+          ],
+          "ssim": 0.8565198552160943,
+          "mae": 8.193313222724987,
+          "max_channel": 207,
+          "different_pixels": 1079,
+          "pixels": 5304
+        },
+        "#replay:0": {
+          "xyxy": [
+            1235,
+            94,
+            1269,
+            128
+          ],
+          "ssim": 0.3943264114353211,
+          "mae": 12.86361014994233,
+          "max_channel": 165,
+          "different_pixels": 782,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            110,
+            144,
+            1330,
+            200
+          ],
+          "ssim": 0.98731480074505,
+          "mae": 0.677019906323185,
+          "max_channel": 179,
+          "different_pixels": 3089,
+          "pixels": 68320
+        },
+        "#page-title:0": {
+          "xyxy": [
+            141,
+            157,
+            186,
+            187
+          ],
+          "ssim": 0.9813858180297858,
+          "mae": 4.957530864197531,
+          "max_channel": 61,
+          "different_pixels": 473,
+          "pixels": 1350
+        },
+        ".album-number:0": {
+          "xyxy": [
+            1270,
+            144,
+            1299,
+            186
+          ],
+          "ssim": 0.5835569642469177,
+          "mae": 12.761631089217296,
+          "max_channel": 179,
+          "different_pixels": 1127,
+          "pixels": 1218
+        },
+        ".toggle:0": {
+          "xyxy": [
+            1015,
+            254,
+            1053,
+            276
+          ],
+          "ssim": 0.9559014913577482,
+          "mae": 3.2177033492822966,
+          "max_channel": 26,
+          "different_pixels": 407,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            1015,
+            464,
+            1053,
+            486
+          ],
+          "ssim": 0.9559500600233477,
+          "mae": 3.2169059011164274,
+          "max_channel": 26,
+          "different_pixels": 407,
+          "pixels": 836
+        },
+        ".settings-card:0": {
+          "xyxy": [
+            360,
+            224,
+            1080,
+            588
+          ],
+          "ssim": 0.9411815314435531,
+          "mae": 1.9827355514855516,
+          "max_channel": 204,
+          "different_pixels": 26192,
+          "pixels": 262080
+        },
+        ".setting-row:0": {
+          "xyxy": [
+            387,
+            231,
+            1053,
+            301
+          ],
+          "ssim": 0.971781559501809,
+          "mae": 1.7072072072072073,
+          "max_channel": 203,
+          "different_pixels": 1990,
+          "pixels": 46620
+        },
+        ".setting-row:1": {
+          "xyxy": [
+            387,
+            301,
+            1053,
+            371
+          ],
+          "ssim": 0.955495873129592,
+          "mae": 2.511583011583012,
+          "max_channel": 203,
+          "different_pixels": 4240,
+          "pixels": 46620
+        },
+        ".setting-row:2": {
+          "xyxy": [
+            387,
+            371,
+            1053,
+            441
+          ],
+          "ssim": 0.945096959586546,
+          "mae": 2.4117188617188616,
+          "max_channel": 204,
+          "different_pixels": 3979,
+          "pixels": 46620
+        },
+        ".setting-row:3": {
+          "xyxy": [
+            387,
+            441,
+            1053,
+            511
+          ],
+          "ssim": 0.9741647419626065,
+          "mae": 1.6732661232661232,
+          "max_channel": 203,
+          "different_pixels": 1966,
+          "pixels": 46620
+        },
+        ".setting-row:4": {
+          "xyxy": [
+            387,
+            511,
+            1053,
+            581
+          ],
+          "ssim": 0.9549533283233672,
+          "mae": 2.043193193193193,
+          "max_channel": 203,
+          "different_pixels": 3055,
+          "pixels": 46620
+        },
+        "#current-template:0": {
+          "xyxy": [
+            873,
+            316,
+            1053,
+            354
+          ],
+          "ssim": 0.8177982634020112,
+          "mae": 8.298148148148147,
+          "max_channel": 197,
+          "different_pixels": 2780,
+          "pixels": 6840
+        },
+        "#save-mode:0": {
+          "xyxy": [
+            873,
+            386,
+            1053,
+            424
+          ],
+          "ssim": 0.7525602432559958,
+          "mae": 7.933089668615985,
+          "max_channel": 197,
+          "different_pixels": 2626,
+          "pixels": 6840
+        },
+        "kbd:0": {
+          "xyxy": [
+            1018,
+            532,
+            1053,
+            561
+          ],
+          "ssim": 0.733792583638095,
+          "mae": 18.605254515599345,
+          "max_channel": 172,
+          "different_pixels": 1015,
+          "pixels": 1015
+        }
+      }
+    },
+    "settings-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9040531466940971,
+      "mae": 4.56855975408607,
+      "max_channel": 212,
+      "different_pixels": 60233,
+      "pixels": 266760,
+      "recorded": 0.9040531466940971,
+      "error": 0.0,
+      "web_sha256": "89c031600523a3f28d013ea4db26b561d8658a38314aa55c33352a0b2e26d02e",
+      "game_sha256": "2ab81ddf047e890cdf3c06f8310b983eadb84f519e7621138fdc98b2e06f8620",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            12,
+            26,
+            363,
+            85
+          ],
+          "ssim": 0.8856861583085657,
+          "mae": 5.775846250422521,
+          "max_channel": 207,
+          "different_pixels": 13744,
+          "pixels": 20709
+        },
+        ".brand:0": {
+          "xyxy": [
+            21,
+            48,
+            85,
+            71
+          ],
+          "ssim": 0.9525844077892489,
+          "mae": 7.005208333333333,
+          "max_channel": 61,
+          "different_pixels": 1165,
+          "pixels": 1472
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            91,
+            46,
+            141,
+            85
+          ],
+          "ssim": 0.8205856568929487,
+          "mae": 8.52017094017094,
+          "max_channel": 141,
+          "different_pixels": 803,
+          "pixels": 1950
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            144,
+            46,
+            207,
+            85
+          ],
+          "ssim": 0.8719502500115802,
+          "mae": 7.209469542802876,
+          "max_channel": 141,
+          "different_pixels": 1050,
+          "pixels": 2457
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            210,
+            40,
+            260,
+            85
+          ],
+          "ssim": 0.8270497147506065,
+          "mae": 9.77688888888889,
+          "max_channel": 207,
+          "different_pixels": 564,
+          "pixels": 2250
+        },
+        "#replay:0": {
+          "xyxy": [
+            296,
+            42,
+            325,
+            76
+          ],
+          "ssim": 0.8187835087471215,
+          "mae": 6.064908722109534,
+          "max_channel": 146,
+          "different_pixels": 716,
+          "pixels": 986
+        },
+        ".topbar:0": {
+          "xyxy": [
+            12,
+            85,
+            363,
+            130
+          ],
+          "ssim": 0.9616619580207133,
+          "mae": 1.8360873694207027,
+          "max_channel": 179,
+          "different_pixels": 1632,
+          "pixels": 15795
+        },
+        "#page-title:0": {
+          "xyxy": [
+            27,
+            94,
+            65,
+            120
+          ],
+          "ssim": 0.9841301223792153,
+          "mae": 5.275303643724697,
+          "max_channel": 62,
+          "different_pixels": 402,
+          "pixels": 988
+        },
+        ".album-number:0": {
+          "xyxy": [
+            324,
+            85,
+            348,
+            119
+          ],
+          "ssim": 0.36989298753578437,
+          "mae": 17.211601307189543,
+          "max_channel": 179,
+          "different_pixels": 756,
+          "pixels": 816
+        },
+        ".toggle:0": {
+          "xyxy": [
+            297,
+            162,
+            335,
+            184
+          ],
+          "ssim": 0.955912488066414,
+          "mae": 3.220494417862839,
+          "max_channel": 26,
+          "different_pixels": 407,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            297,
+            348,
+            335,
+            370
+          ],
+          "ssim": 0.9559208802572852,
+          "mae": 3.220494417862839,
+          "max_channel": 26,
+          "different_pixels": 407,
+          "pixels": 836
+        },
+        ".settings-card:0": {
+          "xyxy": [
+            27,
+            140,
+            348,
+            456
+          ],
+          "ssim": 0.867581041673401,
+          "mae": 5.426705837506737,
+          "max_channel": 204,
+          "different_pixels": 18775,
+          "pixels": 101436
+        },
+        ".setting-row:0": {
+          "xyxy": [
+            40,
+            143,
+            335,
+            205
+          ],
+          "ssim": 0.8987461821203918,
+          "mae": 5.007782030253326,
+          "max_channel": 204,
+          "different_pixels": 2263,
+          "pixels": 18290
+        },
+        ".setting-row:1": {
+          "xyxy": [
+            40,
+            205,
+            335,
+            267
+          ],
+          "ssim": 0.8463171137584,
+          "mae": 7.371405139420449,
+          "max_channel": 204,
+          "different_pixels": 3410,
+          "pixels": 18290
+        },
+        ".setting-row:2": {
+          "xyxy": [
+            40,
+            267,
+            335,
+            329
+          ],
+          "ssim": 0.852282162275181,
+          "mae": 5.891379624567159,
+          "max_channel": 204,
+          "different_pixels": 3078,
+          "pixels": 18290
+        },
+        ".setting-row:3": {
+          "xyxy": [
+            40,
+            329,
+            335,
+            391
+          ],
+          "ssim": 0.9126328001303077,
+          "mae": 4.7457444869692,
+          "max_channel": 204,
+          "different_pixels": 1632,
+          "pixels": 18290
+        },
+        ".setting-row:4": {
+          "xyxy": [
+            40,
+            391,
+            335,
+            453
+          ],
+          "ssim": 0.8550694144877328,
+          "mae": 5.913814470566794,
+          "max_channel": 203,
+          "different_pixels": 3080,
+          "pixels": 18290
+        },
+        "#current-template:0": {
+          "xyxy": [
+            205,
+            216,
+            335,
+            254
+          ],
+          "ssim": 0.6551976811503376,
+          "mae": 14.121255060728744,
+          "max_channel": 197,
+          "different_pixels": 2340,
+          "pixels": 4940
+        },
+        "#save-mode:0": {
+          "xyxy": [
+            205,
+            278,
+            335,
+            316
+          ],
+          "ssim": 0.6456668353225289,
+          "mae": 10.829824561403509,
+          "max_channel": 197,
+          "different_pixels": 2130,
+          "pixels": 4940
+        },
+        "kbd:0": {
+          "xyxy": [
+            300,
+            408,
+            335,
+            437
+          ],
+          "ssim": 0.7337865567101801,
+          "mae": 18.60032840722496,
+          "max_channel": 172,
+          "different_pixels": 1015,
+          "pixels": 1015
+        }
+      }
+    },
+    "settings-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9171954093802269,
+      "mae": 3.50776788745431,
+      "max_channel": 207,
+      "different_pixels": 55392,
+      "pixels": 218957,
+      "recorded": 0.9171954093802269,
+      "error": 0.0,
+      "web_sha256": "5712e5615554273d8ea7481b2bafb8ff9609a03f49f6eb5680e9884c605d8b3c",
+      "game_sha256": "d43f5ab5849f644244d8beb0ce60bee5bdadd43061c48139c0e8b4d74b5391d1",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            14,
+            649,
+            60
+          ],
+          "ssim": 0.8762697314645117,
+          "mae": 6.77264062105239,
+          "max_channel": 207,
+          "different_pixels": 20942,
+          "pixels": 29026
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            23,
+            145,
+            58
+          ],
+          "ssim": 0.9027074738140518,
+          "mae": 7.799744897959184,
+          "max_channel": 121,
+          "different_pixels": 3276,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            27,
+            239,
+            60
+          ],
+          "ssim": 0.7404775313190649,
+          "mae": 11.911551411551411,
+          "max_channel": 142,
+          "different_pixels": 1305,
+          "pixels": 2574
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            27,
+            336,
+            60
+          ],
+          "ssim": 0.7265025646923124,
+          "mae": 12.45838823012736,
+          "max_channel": 142,
+          "different_pixels": 1555,
+          "pixels": 3036
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            23,
+            419,
+            60
+          ],
+          "ssim": 0.7376281138399939,
+          "mae": 13.635481635481636,
+          "max_channel": 207,
+          "different_pixels": 894,
+          "pixels": 2886
+        },
+        "#replay:0": {
+          "xyxy": [
+            563,
+            24,
+            597,
+            58
+          ],
+          "ssim": 0.6688401929806519,
+          "mae": 8.700980392156863,
+          "max_channel": 163,
+          "different_pixels": 951,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            60,
+            649,
+            96
+          ],
+          "ssim": 0.9671910991807278,
+          "mae": 1.5203527616364383,
+          "max_channel": 179,
+          "different_pixels": 2126,
+          "pixels": 22716
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            65,
+            75,
+            91
+          ],
+          "ssim": 0.9837700887913763,
+          "mae": 5.275303643724697,
+          "max_channel": 63,
+          "different_pixels": 402,
+          "pixels": 988
+        },
+        ".album-number:0": {
+          "xyxy": [
+            601,
+            60,
+            630,
+            94
+          ],
+          "ssim": 0.4390765217004189,
+          "mae": 15.949966193373902,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".toggle:0": {
+          "xyxy": [
+            565,
+            130,
+            603,
+            152
+          ],
+          "ssim": 0.9142384215464049,
+          "mae": 5.476076555023924,
+          "max_channel": 47,
+          "different_pixels": 437,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            565,
+            313,
+            603,
+            335
+          ],
+          "ssim": 0.9138227556928858,
+          "mae": 5.4804625199362045,
+          "max_channel": 47,
+          "different_pixels": 437,
+          "pixels": 836
+        },
+        ".settings-card:0": {
+          "xyxy": [
+            37,
+            104,
+            630,
+            361
+          ],
+          "ssim": 0.9191221056675977,
+          "mae": 2.8870304875514816,
+          "max_channel": 204,
+          "different_pixels": 18180,
+          "pixels": 152401
+        },
+        ".setting-row:0": {
+          "xyxy": [
+            64,
+            111,
+            603,
+            172
+          ],
+          "ssim": 0.9572566976644823,
+          "mae": 2.4101199347100986,
+          "max_channel": 203,
+          "different_pixels": 1881,
+          "pixels": 32879
+        },
+        ".setting-row:1": {
+          "xyxy": [
+            64,
+            172,
+            603,
+            233
+          ],
+          "ssim": 0.897146373539834,
+          "mae": 4.090807709074688,
+          "max_channel": 203,
+          "different_pixels": 4609,
+          "pixels": 32879
+        },
+        ".setting-row:2": {
+          "xyxy": [
+            64,
+            233,
+            603,
+            294
+          ],
+          "ssim": 0.8822707673116913,
+          "mae": 3.947534900696493,
+          "max_channel": 204,
+          "different_pixels": 4348,
+          "pixels": 32879
+        },
+        ".setting-row:3": {
+          "xyxy": [
+            64,
+            294,
+            603,
+            355
+          ],
+          "ssim": 0.9607040051904333,
+          "mae": 2.3622981234222453,
+          "max_channel": 204,
+          "different_pixels": 1857,
+          "pixels": 32879
+        },
+        "#current-template:0": {
+          "xyxy": [
+            423,
+            183,
+            603,
+            221
+          ],
+          "ssim": 0.7898951045987389,
+          "mae": 10.421637426900585,
+          "max_channel": 197,
+          "different_pixels": 3286,
+          "pixels": 6840
+        },
+        "#save-mode:0": {
+          "xyxy": [
+            423,
+            244,
+            603,
+            282
+          ],
+          "ssim": 0.7246733149633998,
+          "mae": 10.056627680311891,
+          "max_channel": 197,
+          "different_pixels": 3132,
+          "pixels": 6840
+        }
+      }
+    },
+    "settings-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9194976492791415,
+      "mae": 3.3174036686880863,
+      "max_channel": 214,
+      "different_pixels": 104061,
+      "pixels": 424784,
+      "recorded": 0.9194976492791415,
+      "error": 0.0,
+      "web_sha256": "26aec1ca9858bf4675846cb93dd99eee18d36919c9052ec095fbca416d2906ab",
+      "game_sha256": "cb7e4d28694d49868031d9fe8830f2b17e22e37085f78a911f5f46c580aa7697",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            22,
+            782,
+            82
+          ],
+          "ssim": 0.8875082300313747,
+          "mae": 5.044422629435719,
+          "max_channel": 207,
+          "different_pixels": 31699,
+          "pixels": 45840
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            38,
+            145,
+            73
+          ],
+          "ssim": 0.9092549714845646,
+          "mae": 7.044642857142857,
+          "max_channel": 121,
+          "different_pixels": 2842,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            43,
+            239,
+            82
+          ],
+          "ssim": 0.7768238529228183,
+          "mae": 10.193951347797501,
+          "max_channel": 143,
+          "different_pixels": 1335,
+          "pixels": 3042
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            43,
+            336,
+            82
+          ],
+          "ssim": 0.7655354981649086,
+          "mae": 10.645299145299145,
+          "max_channel": 143,
+          "different_pixels": 1583,
+          "pixels": 3588
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            38,
+            419,
+            82
+          ],
+          "ssim": 0.8437363056460879,
+          "mae": 9.600427350427351,
+          "max_channel": 207,
+          "different_pixels": 892,
+          "pixels": 3432
+        },
+        "#replay:0": {
+          "xyxy": [
+            696,
+            38,
+            730,
+            72
+          ],
+          "ssim": 0.6740459753206146,
+          "mae": 7.9333910034602075,
+          "max_channel": 163,
+          "different_pixels": 820,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            82,
+            782,
+            126
+          ],
+          "ssim": 0.9769943698580335,
+          "mae": 1.100706013009678,
+          "max_channel": 179,
+          "different_pixels": 2275,
+          "pixels": 33616
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            91,
+            75,
+            117
+          ],
+          "ssim": 0.9837853945567848,
+          "mae": 5.2756410256410255,
+          "max_channel": 62,
+          "different_pixels": 402,
+          "pixels": 988
+        },
+        ".album-number:0": {
+          "xyxy": [
+            734,
+            82,
+            763,
+            116
+          ],
+          "ssim": 0.4417013914099634,
+          "mae": 15.901284651791752,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".toggle:0": {
+          "xyxy": [
+            695,
+            160,
+            733,
+            182
+          ],
+          "ssim": 0.9138692961770292,
+          "mae": 5.492822966507177,
+          "max_channel": 47,
+          "different_pixels": 437,
+          "pixels": 836
+        },
+        ".toggle:1": {
+          "xyxy": [
+            695,
+            343,
+            733,
+            365
+          ],
+          "ssim": 0.9135584919737632,
+          "mae": 5.4952153110047846,
+          "max_channel": 47,
+          "different_pixels": 437,
+          "pixels": 836
+        },
+        ".settings-card:0": {
+          "xyxy": [
+            40,
+            134,
+            760,
+            453
+          ],
+          "ssim": 0.9192442613125898,
+          "mae": 2.516044061302682,
+          "max_channel": 214,
+          "different_pixels": 26829,
+          "pixels": 229680
+        },
+        ".setting-row:0": {
+          "xyxy": [
+            67,
+            141,
+            733,
+            202
+          ],
+          "ssim": 0.9647640602657642,
+          "mae": 2.009755657296641,
+          "max_channel": 203,
+          "different_pixels": 2008,
+          "pixels": 40626
+        },
+        ".setting-row:1": {
+          "xyxy": [
+            67,
+            202,
+            733,
+            263
+          ],
+          "ssim": 0.916315267534042,
+          "mae": 3.3679663269827205,
+          "max_channel": 203,
+          "different_pixels": 4736,
+          "pixels": 40626
+        },
+        ".setting-row:2": {
+          "xyxy": [
+            67,
+            263,
+            733,
+            324
+          ],
+          "ssim": 0.9042349082819667,
+          "mae": 3.2534419665567205,
+          "max_channel": 204,
+          "different_pixels": 4475,
+          "pixels": 40626
+        },
+        ".setting-row:3": {
+          "xyxy": [
+            67,
+            324,
+            733,
+            385
+          ],
+          "ssim": 0.9675499696653933,
+          "mae": 1.9709873808234464,
+          "max_channel": 204,
+          "different_pixels": 1984,
+          "pixels": 40626
+        },
+        ".setting-row:4": {
+          "xyxy": [
+            67,
+            385,
+            733,
+            446
+          ],
+          "ssim": 0.9358946776781961,
+          "mae": 2.744055530940777,
+          "max_channel": 214,
+          "different_pixels": 3114,
+          "pixels": 40626
+        },
+        "#current-template:0": {
+          "xyxy": [
+            553,
+            213,
+            733,
+            251
+          ],
+          "ssim": 0.7899028752266765,
+          "mae": 10.421491228070176,
+          "max_channel": 197,
+          "different_pixels": 3286,
+          "pixels": 6840
+        },
+        "#save-mode:0": {
+          "xyxy": [
+            553,
+            274,
+            733,
+            312
+          ],
+          "ssim": 0.7246671471652376,
+          "mae": 10.05696881091618,
+          "max_channel": 197,
+          "different_pixels": 3132,
+          "pixels": 6840
+        },
+        "kbd:0": {
+          "xyxy": [
+            698,
+            401,
+            733,
+            430
+          ],
+          "ssim": 0.7173393636676307,
+          "mae": 18.313628899835795,
+          "max_channel": 214,
+          "different_pixels": 1015,
+          "pixels": 1015
+        }
+      }
+    },
+    "templates-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9342829390036091,
+      "mae": 4.270839085418464,
+      "max_channel": 253,
+      "different_pixels": 536648,
+      "pixels": 927200,
+      "recorded": 0.9342829390036091,
+      "error": 0.0,
+      "web_sha256": "e6b5a5bc8e377e7406ee824f6a10634d1540ab74aa71f0ed037288bd018cfbe2",
+      "game_sha256": "931429689625a2d3650d0e350039fed544d825695617f25f3125bb2719244c01",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            110,
+            70,
+            1330,
+            144
+          ],
+          "ssim": 0.929111880931155,
+          "mae": 3.32402525476296,
+          "max_channel": 207,
+          "different_pixels": 56773,
+          "pixels": 90280
+        },
+        ".brand:0": {
+          "xyxy": [
+            141,
+            93,
+            281,
+            128
+          ],
+          "ssim": 0.9252300364857947,
+          "mae": 6.289183673469387,
+          "max_channel": 132,
+          "different_pixels": 3468,
+          "pixels": 4900
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            313,
+            101,
+            417,
+            144
+          ],
+          "ssim": 0.903295012852611,
+          "mae": 5.53793977340489,
+          "max_channel": 142,
+          "different_pixels": 1604,
+          "pixels": 4472
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            422,
+            93,
+            541,
+            144
+          ],
+          "ssim": 0.8791328541689207,
+          "mae": 7.359312352391937,
+          "max_channel": 207,
+          "different_pixels": 1236,
+          "pixels": 6069
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            546,
+            101,
+            650,
+            144
+          ],
+          "ssim": 0.8821046628669258,
+          "mae": 6.4054114490161,
+          "max_channel": 141,
+          "different_pixels": 1601,
+          "pixels": 4472
+        },
+        "#replay:0": {
+          "xyxy": [
+            1235,
+            94,
+            1269,
+            128
+          ],
+          "ssim": 0.3943264114353211,
+          "mae": 12.86361014994233,
+          "max_channel": 165,
+          "different_pixels": 782,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            110,
+            144,
+            1330,
+            200
+          ],
+          "ssim": 0.986872177013311,
+          "mae": 0.7472433645589384,
+          "max_channel": 179,
+          "different_pixels": 3096,
+          "pixels": 68320
+        },
+        "#page-title:0": {
+          "xyxy": [
+            141,
+            157,
+            208,
+            187
+          ],
+          "ssim": 0.9617756998932663,
+          "mae": 5.918739635157546,
+          "max_channel": 82,
+          "different_pixels": 502,
+          "pixels": 2010
+        },
+        ".album-number:0": {
+          "xyxy": [
+            1270,
+            144,
+            1299,
+            186
+          ],
+          "ssim": 0.5984143134568957,
+          "mae": 12.801587301587302,
+          "max_channel": 179,
+          "different_pixels": 1127,
+          "pixels": 1218
+        },
+        ".template-library:0": {
+          "xyxy": [
+            190,
+            221,
+            1250,
+            716
+          ],
+          "ssim": 0.9100705490842506,
+          "mae": 6.160668953687821,
+          "max_channel": 253,
+          "different_pixels": 434159,
+          "pixels": 524700
+        },
+        ".library-card:0": {
+          "xyxy": [
+            189,
+            237,
+            525,
+            458
+          ],
+          "ssim": 0.8646853475116227,
+          "mae": 6.999833907922143,
+          "max_channel": 253,
+          "different_pixels": 61651,
+          "pixels": 74256
+        },
+        ".library-card:1": {
+          "xyxy": [
+            553,
+            239,
+            886,
+            456
+          ],
+          "ssim": 0.9454020354558286,
+          "mae": 3.402623821978661,
+          "max_channel": 198,
+          "different_pixels": 56120,
+          "pixels": 72261
+        },
+        ".library-card:2": {
+          "xyxy": [
+            915,
+            237,
+            1251,
+            458
+          ],
+          "ssim": 0.920012179763629,
+          "mae": 4.48910525748761,
+          "max_channel": 194,
+          "different_pixels": 60143,
+          "pixels": 74256
+        },
+        ".library-card:3": {
+          "xyxy": [
+            189,
+            479,
+            525,
+            700
+          ],
+          "ssim": 0.837051856252209,
+          "mae": 8.18157904187316,
+          "max_channel": 211,
+          "different_pixels": 64322,
+          "pixels": 74256
+        },
+        ".library-card:4": {
+          "xyxy": [
+            553,
+            481,
+            886,
+            698
+          ],
+          "ssim": 0.9352612277885463,
+          "mae": 3.9811977876494007,
+          "max_channel": 208,
+          "different_pixels": 56569,
+          "pixels": 72261
+        },
+        ".library-card:5": {
+          "xyxy": [
+            915,
+            479,
+            1251,
+            700
+          ],
+          "ssim": 0.9320362385492453,
+          "mae": 4.942410938734469,
+          "max_channel": 194,
+          "different_pixels": 60649,
+          "pixels": 74256
+        },
+        ".sample:0": {
+          "xyxy": [
+            205,
+            254,
+            508,
+            410
+          ],
+          "ssim": 0.8485719303300755,
+          "mae": 7.483653493554484,
+          "max_channel": 253,
+          "different_pixels": 34666,
+          "pixels": 47268
+        },
+        ".sample:1": {
+          "xyxy": [
+            569,
+            256,
+            870,
+            409
+          ],
+          "ssim": 0.9699687423182611,
+          "mae": 2.2929088948240794,
+          "max_channel": 198,
+          "different_pixels": 29914,
+          "pixels": 46053
+        },
+        ".sample:2": {
+          "xyxy": [
+            932,
+            254,
+            1235,
+            410
+          ],
+          "ssim": 0.9391622857042928,
+          "mae": 3.49003554201574,
+          "max_channel": 189,
+          "different_pixels": 33175,
+          "pixels": 47268
+        },
+        ".sample:3": {
+          "xyxy": [
+            205,
+            496,
+            508,
+            652
+          ],
+          "ssim": 0.8118834038509658,
+          "mae": 8.997637584271247,
+          "max_channel": 211,
+          "different_pixels": 37341,
+          "pixels": 47268
+        },
+        ".sample:4": {
+          "xyxy": [
+            569,
+            498,
+            870,
+            651
+          ],
+          "ssim": 0.9713516471864744,
+          "mae": 2.7305351081000877,
+          "max_channel": 208,
+          "different_pixels": 30389,
+          "pixels": 46053
+        },
+        ".sample:5": {
+          "xyxy": [
+            932,
+            496,
+            1235,
+            652
+          ],
+          "ssim": 0.9521267170635079,
+          "mae": 4.215254858819216,
+          "max_channel": 182,
+          "different_pixels": 33671,
+          "pixels": 47268
+        },
+        ".sample>canvas:0": {
+          "xyxy": [
+            258,
+            255,
+            454,
+            410
+          ],
+          "ssim": 0.7910349780910947,
+          "mae": 10.118531928900593,
+          "max_channel": 253,
+          "different_pixels": 17778,
+          "pixels": 30380
+        },
+        ".sample>canvas:1": {
+          "xyxy": [
+            613,
+            256,
+            826,
+            409
+          ],
+          "ssim": 0.9608408868255021,
+          "mae": 2.1495698957726024,
+          "max_channel": 198,
+          "different_pixels": 16605,
+          "pixels": 32589
+        },
+        ".sample>canvas:2": {
+          "xyxy": [
+            960,
+            255,
+            1207,
+            411
+          ],
+          "ssim": 0.9401737405118377,
+          "mae": 3.6748676424789783,
+          "max_channel": 189,
+          "different_pixels": 24438,
+          "pixels": 38532
+        },
+        ".sample>canvas:3": {
+          "xyxy": [
+            249,
+            497,
+            465,
+            652
+          ],
+          "ssim": 0.7589619172521425,
+          "mae": 11.35189167662286,
+          "max_channel": 207,
+          "different_pixels": 23553,
+          "pixels": 33480
+        },
+        ".sample>canvas:4": {
+          "xyxy": [
+            619,
+            498,
+            822,
+            651
+          ],
+          "ssim": 0.9613047710521757,
+          "mae": 2.7809330628803246,
+          "max_channel": 208,
+          "different_pixels": 15396,
+          "pixels": 31059
+        },
+        ".sample>canvas:5": {
+          "xyxy": [
+            988,
+            497,
+            1179,
+            652
+          ],
+          "ssim": 0.9395316225503011,
+          "mae": 5.212959522603164,
+          "max_channel": 182,
+          "different_pixels": 16008,
+          "pixels": 29605
+        },
+        ".card-name:0": {
+          "xyxy": [
+            207,
+            420,
+            509,
+            446
+          ],
+          "ssim": 0.8153208928611861,
+          "mae": 9.204746136865342,
+          "max_channel": 195,
+          "different_pixels": 7850,
+          "pixels": 7852
+        },
+        ".card-name:1": {
+          "xyxy": [
+            569,
+            422,
+            870,
+            445
+          ],
+          "ssim": 0.8913076852755798,
+          "mae": 6.272665992585103,
+          "max_channel": 193,
+          "different_pixels": 6921,
+          "pixels": 6923
+        },
+        ".card-name:2": {
+          "xyxy": [
+            932,
+            420,
+            1234,
+            446
+          ],
+          "ssim": 0.8108908974470165,
+          "mae": 9.449184921039226,
+          "max_channel": 194,
+          "different_pixels": 7842,
+          "pixels": 7852
+        },
+        ".card-name:3": {
+          "xyxy": [
+            207,
+            662,
+            509,
+            688
+          ],
+          "ssim": 0.769355608470684,
+          "mae": 10.995415180845644,
+          "max_channel": 195,
+          "different_pixels": 7848,
+          "pixels": 7852
+        },
+        ".card-name:4": {
+          "xyxy": [
+            569,
+            664,
+            870,
+            687
+          ],
+          "ssim": 0.8503267544336474,
+          "mae": 8.33261110308633,
+          "max_channel": 194,
+          "different_pixels": 6896,
+          "pixels": 6923
+        },
+        ".card-name:5": {
+          "xyxy": [
+            932,
+            662,
+            1234,
+            688
+          ],
+          "ssim": 0.8225789395670255,
+          "mae": 9.187765325182543,
+          "max_channel": 194,
+          "different_pixels": 7846,
+          "pixels": 7852
+        }
+      }
+    },
+    "templates-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9174649116320053,
+      "mae": 4.995090468336082,
+      "max_channel": 240,
+      "different_pixels": 147999,
+      "pixels": 266760,
+      "recorded": 0.9174649116320053,
+      "error": 0.0,
+      "web_sha256": "5bc7e53708c560c717615a6a2c2a6cfba3a49657ad49e2dcd5982b963e81bea9",
+      "game_sha256": "8c63d47d85e5675a27873b8b680665aa93effdf8fd93c2c7aefae9877daf6b4f",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            12,
+            26,
+            363,
+            85
+          ],
+          "ssim": 0.8866790230831315,
+          "mae": 5.750816875110661,
+          "max_channel": 207,
+          "different_pixels": 13593,
+          "pixels": 20709
+        },
+        ".brand:0": {
+          "xyxy": [
+            21,
+            48,
+            85,
+            71
+          ],
+          "ssim": 0.9525844077892489,
+          "mae": 7.005208333333333,
+          "max_channel": 61,
+          "different_pixels": 1165,
+          "pixels": 1472
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            91,
+            46,
+            141,
+            85
+          ],
+          "ssim": 0.8205826282498229,
+          "mae": 8.562905982905983,
+          "max_channel": 141,
+          "different_pixels": 871,
+          "pixels": 1950
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            144,
+            40,
+            207,
+            85
+          ],
+          "ssim": 0.8927571370950843,
+          "mae": 7.810582010582011,
+          "max_channel": 207,
+          "different_pixels": 646,
+          "pixels": 2835
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            210,
+            46,
+            260,
+            85
+          ],
+          "ssim": 0.8029610949082372,
+          "mae": 8.651794871794872,
+          "max_channel": 141,
+          "different_pixels": 822,
+          "pixels": 1950
+        },
+        "#replay:0": {
+          "xyxy": [
+            296,
+            42,
+            325,
+            76
+          ],
+          "ssim": 0.8187835087471215,
+          "mae": 6.064908722109534,
+          "max_channel": 146,
+          "different_pixels": 716,
+          "pixels": 986
+        },
+        ".topbar:0": {
+          "xyxy": [
+            12,
+            85,
+            363,
+            130
+          ],
+          "ssim": 0.9596931864689718,
+          "mae": 2.107607892793078,
+          "max_channel": 159,
+          "different_pixels": 1623,
+          "pixels": 15795
+        },
+        "#page-title:0": {
+          "xyxy": [
+            27,
+            94,
+            84,
+            120
+          ],
+          "ssim": 0.9524050287942473,
+          "mae": 6.625506072874494,
+          "max_channel": 85,
+          "different_pixels": 412,
+          "pixels": 1482
+        },
+        ".album-number:0": {
+          "xyxy": [
+            324,
+            85,
+            348,
+            119
+          ],
+          "ssim": 0.4119652558828149,
+          "mae": 17.330882352941178,
+          "max_channel": 159,
+          "different_pixels": 756,
+          "pixels": 816
+        },
+        ".template-library:0": {
+          "xyxy": [
+            27,
+            151,
+            348,
+            598
+          ],
+          "ssim": 0.9041237333549531,
+          "mae": 6.936342665189181,
+          "max_channel": 240,
+          "different_pixels": 117405,
+          "pixels": 143487
+        },
+        ".library-card:0": {
+          "xyxy": [
+            26,
+            168,
+            182,
+            299
+          ],
+          "ssim": 0.8224112747211058,
+          "mae": 8.960005219547204,
+          "max_channel": 240,
+          "different_pixels": 17123,
+          "pixels": 20436
+        },
+        ".library-card:1": {
+          "xyxy": [
+            194,
+            169,
+            348,
+            298
+          ],
+          "ssim": 0.926318560581486,
+          "mae": 4.064448471425216,
+          "max_channel": 169,
+          "different_pixels": 15096,
+          "pixels": 19866
+        },
+        ".library-card:2": {
+          "xyxy": [
+            26,
+            309,
+            182,
+            440
+          ],
+          "ssim": 0.915714473850199,
+          "mae": 5.164578847784955,
+          "max_channel": 188,
+          "different_pixels": 16848,
+          "pixels": 20436
+        },
+        ".library-card:3": {
+          "xyxy": [
+            193,
+            309,
+            349,
+            440
+          ],
+          "ssim": 0.921289619115163,
+          "mae": 5.213789391270307,
+          "max_channel": 204,
+          "different_pixels": 16658,
+          "pixels": 20436
+        },
+        ".library-card:4": {
+          "xyxy": [
+            27,
+            451,
+            181,
+            580
+          ],
+          "ssim": 0.9165403688334921,
+          "mae": 4.659468438538206,
+          "max_channel": 208,
+          "different_pixels": 15541,
+          "pixels": 19866
+        },
+        ".library-card:5": {
+          "xyxy": [
+            193,
+            450,
+            349,
+            581
+          ],
+          "ssim": 0.9124809437003928,
+          "mae": 5.591374698244927,
+          "max_channel": 190,
+          "different_pixels": 16598,
+          "pixels": 20436
+        },
+        ".sample:0": {
+          "xyxy": [
+            35,
+            177,
+            172,
+            261
+          ],
+          "ssim": 0.7674865095099749,
+          "mae": 11.382719267755764,
+          "max_channel": 240,
+          "different_pixels": 8204,
+          "pixels": 11508
+        },
+        ".sample:1": {
+          "xyxy": [
+            202,
+            178,
+            338,
+            260
+          ],
+          "ssim": 0.9627758862871566,
+          "mae": 2.539604256336681,
+          "max_channel": 169,
+          "different_pixels": 6402,
+          "pixels": 11152
+        },
+        ".sample:2": {
+          "xyxy": [
+            36,
+            318,
+            173,
+            402
+          ],
+          "ssim": 0.9604135107253088,
+          "mae": 4.229087011933728,
+          "max_channel": 142,
+          "different_pixels": 7936,
+          "pixels": 11508
+        },
+        ".sample:3": {
+          "xyxy": [
+            202,
+            318,
+            339,
+            402
+          ],
+          "ssim": 0.9494642658075801,
+          "mae": 4.202149229521492,
+          "max_channel": 204,
+          "different_pixels": 7743,
+          "pixels": 11508
+        },
+        ".sample:4": {
+          "xyxy": [
+            36,
+            460,
+            172,
+            542
+          ],
+          "ssim": 0.9547917565733259,
+          "mae": 3.2766618842659017,
+          "max_channel": 208,
+          "different_pixels": 6841,
+          "pixels": 11152
+        },
+        ".sample:5": {
+          "xyxy": [
+            202,
+            459,
+            339,
+            543
+          ],
+          "ssim": 0.9384657475885562,
+          "mae": 5.111922141119221,
+          "max_channel": 170,
+          "different_pixels": 7692,
+          "pixels": 11508
+        },
+        ".sample>canvas:0": {
+          "xyxy": [
+            52,
+            177,
+            157,
+            260
+          ],
+          "ssim": 0.7436040974791559,
+          "mae": 13.433199464524765,
+          "max_channel": 240,
+          "different_pixels": 5411,
+          "pixels": 8715
+        },
+        ".sample>canvas:1": {
+          "xyxy": [
+            214,
+            178,
+            328,
+            260
+          ],
+          "ssim": 0.9624840186572742,
+          "mae": 2.1428469547853375,
+          "max_channel": 169,
+          "different_pixels": 4599,
+          "pixels": 9348
+        },
+        ".sample>canvas:2": {
+          "xyxy": [
+            38,
+            318,
+            170,
+            401
+          ],
+          "ssim": 0.9697000521607313,
+          "mae": 3.921960569550931,
+          "max_channel": 142,
+          "different_pixels": 7384,
+          "pixels": 10956
+        },
+        ".sample>canvas:3": {
+          "xyxy": [
+            213,
+            318,
+            329,
+            401
+          ],
+          "ssim": 0.9571925839948037,
+          "mae": 3.826166735909154,
+          "max_channel": 204,
+          "different_pixels": 5863,
+          "pixels": 9628
+        },
+        ".sample>canvas:4": {
+          "xyxy": [
+            50,
+            460,
+            159,
+            542
+          ],
+          "ssim": 0.9535203324353082,
+          "mae": 3.0569851570075333,
+          "max_channel": 208,
+          "different_pixels": 4630,
+          "pixels": 8938
+        },
+        ".sample>canvas:5": {
+          "xyxy": [
+            220,
+            459,
+            322,
+            542
+          ],
+          "ssim": 0.9397961071689599,
+          "mae": 5.35727222615954,
+          "max_channel": 170,
+          "different_pixels": 4651,
+          "pixels": 8466
+        },
+        ".card-name:0": {
+          "xyxy": [
+            36,
+            268,
+            173,
+            290
+          ],
+          "ssim": 0.9240743512431094,
+          "mae": 5.643662906436629,
+          "max_channel": 190,
+          "different_pixels": 3010,
+          "pixels": 3014
+        },
+        ".card-name:1": {
+          "xyxy": [
+            202,
+            269,
+            338,
+            289
+          ],
+          "ssim": 0.9411036820747031,
+          "mae": 4.885294117647059,
+          "max_channel": 123,
+          "different_pixels": 2700,
+          "pixels": 2720
+        },
+        ".card-name:2": {
+          "xyxy": [
+            35,
+            409,
+            172,
+            431
+          ],
+          "ssim": 0.9292277736563688,
+          "mae": 5.856558283565583,
+          "max_channel": 188,
+          "different_pixels": 3005,
+          "pixels": 3014
+        },
+        ".card-name:3": {
+          "xyxy": [
+            203,
+            409,
+            340,
+            431
+          ],
+          "ssim": 0.9259341240153006,
+          "mae": 6.028533510285335,
+          "max_channel": 190,
+          "different_pixels": 3007,
+          "pixels": 3014
+        },
+        ".card-name:4": {
+          "xyxy": [
+            36,
+            551,
+            172,
+            571
+          ],
+          "ssim": 0.9372941081834213,
+          "mae": 5.542524509803922,
+          "max_channel": 188,
+          "different_pixels": 2706,
+          "pixels": 2720
+        },
+        ".card-name:5": {
+          "xyxy": [
+            202,
+            550,
+            339,
+            572
+          ],
+          "ssim": 0.9335741832648187,
+          "mae": 5.246516257465163,
+          "max_channel": 190,
+          "different_pixels": 2996,
+          "pixels": 3014
+        }
+      }
+    },
+    "templates-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9229039976115838,
+      "mae": 4.996521386999882,
+      "max_channel": 215,
+      "different_pixels": 141132,
+      "pixels": 218957,
+      "recorded": 0.9229039976115838,
+      "error": 0.0,
+      "web_sha256": "ec2fa10c7bf4117ce43e2985e1d3b1666b04c44a743792232fa03d42ab3736fd",
+      "game_sha256": "7e3cf07923d9cf11293178f0504cf8a709d1fcf5dc308086218cf524507cedce",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            14,
+            649,
+            60
+          ],
+          "ssim": 0.8819149580637856,
+          "mae": 6.554250212453203,
+          "max_channel": 207,
+          "different_pixels": 20804,
+          "pixels": 29026
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            23,
+            145,
+            58
+          ],
+          "ssim": 0.9027074738140518,
+          "mae": 7.799744897959184,
+          "max_channel": 121,
+          "different_pixels": 3276,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            27,
+            239,
+            60
+          ],
+          "ssim": 0.7404228302934871,
+          "mae": 11.918932918932919,
+          "max_channel": 142,
+          "different_pixels": 1305,
+          "pixels": 2574
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            23,
+            336,
+            60
+          ],
+          "ssim": 0.8157711573580074,
+          "mae": 11.142087739913826,
+          "max_channel": 207,
+          "different_pixels": 1038,
+          "pixels": 3404
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            27,
+            419,
+            60
+          ],
+          "ssim": 0.6946225025966678,
+          "mae": 12.698782698782699,
+          "max_channel": 144,
+          "different_pixels": 1326,
+          "pixels": 2574
+        },
+        "#replay:0": {
+          "xyxy": [
+            563,
+            24,
+            597,
+            58
+          ],
+          "ssim": 0.6688401929806519,
+          "mae": 8.700980392156863,
+          "max_channel": 163,
+          "different_pixels": 951,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            60,
+            649,
+            96
+          ],
+          "ssim": 0.9653092533806852,
+          "mae": 1.707562951223807,
+          "max_channel": 179,
+          "different_pixels": 2117,
+          "pixels": 22716
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            65,
+            94,
+            91
+          ],
+          "ssim": 0.9525844211472548,
+          "mae": 6.626180836707152,
+          "max_channel": 85,
+          "different_pixels": 412,
+          "pixels": 1482
+        },
+        ".album-number:0": {
+          "xyxy": [
+            601,
+            60,
+            630,
+            94
+          ],
+          "ssim": 0.4581160182128454,
+          "mae": 15.999661933739013,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".template-library:0": {
+          "xyxy": [
+            37,
+            117,
+            630,
+            361
+          ],
+          "ssim": 0.9269666141142366,
+          "mae": 5.465499129184751,
+          "max_channel": 215,
+          "different_pixels": 113409,
+          "pixels": 144692
+        },
+        ".library-card:0": {
+          "xyxy": [
+            36,
+            134,
+            225,
+            283
+          ],
+          "ssim": 0.9350546187547356,
+          "mae": 4.192713326941515,
+          "max_channel": 215,
+          "different_pixels": 22289,
+          "pixels": 28161
+        },
+        ".library-card:1": {
+          "xyxy": [
+            240,
+            135,
+            428,
+            282
+          ],
+          "ssim": 0.9405610395494813,
+          "mae": 3.882122352487094,
+          "max_channel": 197,
+          "different_pixels": 21693,
+          "pixels": 27636
+        },
+        ".library-card:2": {
+          "xyxy": [
+            442,
+            134,
+            631,
+            283
+          ],
+          "ssim": 0.9194970296922463,
+          "mae": 4.730123220056106,
+          "max_channel": 172,
+          "different_pixels": 23112,
+          "pixels": 28161
+        },
+        ".library-card:3": {
+          "xyxy": [
+            36,
+            296,
+            225,
+            361
+          ],
+          "ssim": 0.860442151394666,
+          "mae": 7.360873694207028,
+          "max_channel": 200,
+          "different_pixels": 10562,
+          "pixels": 12285
+        },
+        ".library-card:4": {
+          "xyxy": [
+            240,
+            297,
+            428,
+            361
+          ],
+          "ssim": 0.9357790602798319,
+          "mae": 3.631427304964539,
+          "max_channel": 208,
+          "different_pixels": 7642,
+          "pixels": 12032
+        },
+        ".library-card:5": {
+          "xyxy": [
+            442,
+            296,
+            631,
+            361
+          ],
+          "ssim": 0.9360638028263203,
+          "mae": 3.2334011667345,
+          "max_channel": 182,
+          "different_pixels": 8663,
+          "pixels": 12285
+        },
+        ".sample:0": {
+          "xyxy": [
+            47,
+            145,
+            214,
+            242
+          ],
+          "ssim": 0.9601513161795027,
+          "mae": 3.4160133341564296,
+          "max_channel": 215,
+          "different_pixels": 10343,
+          "pixels": 16199
+        },
+        ".sample:1": {
+          "xyxy": [
+            251,
+            146,
+            417,
+            241
+          ],
+          "ssim": 0.9599482588933946,
+          "mae": 2.69283449587825,
+          "max_channel": 197,
+          "different_pixels": 9831,
+          "pixels": 15770
+        },
+        ".sample:2": {
+          "xyxy": [
+            453,
+            145,
+            620,
+            242
+          ],
+          "ssim": 0.9488048518052232,
+          "mae": 4.297960779471984,
+          "max_channel": 156,
+          "different_pixels": 11196,
+          "pixels": 16199
+        },
+        ".sample:3": {
+          "xyxy": [
+            47,
+            307,
+            214,
+            361
+          ],
+          "ssim": 0.8428437887519328,
+          "mae": 7.729762696828565,
+          "max_channel": 200,
+          "different_pixels": 7298,
+          "pixels": 9018
+        },
+        ".sample:4": {
+          "xyxy": [
+            251,
+            308,
+            417,
+            361
+          ],
+          "ssim": 0.9516436032071273,
+          "mae": 2.7828294309312724,
+          "max_channel": 208,
+          "different_pixels": 4408,
+          "pixels": 8798
+        },
+        ".sample:5": {
+          "xyxy": [
+            453,
+            307,
+            620,
+            361
+          ],
+          "ssim": 0.9522977032204185,
+          "mae": 2.126376875877874,
+          "max_channel": 182,
+          "different_pixels": 5400,
+          "pixels": 9018
+        },
+        ".sample>canvas:0": {
+          "xyxy": [
+            70,
+            145,
+            192,
+            241
+          ],
+          "ssim": 0.9618581321894785,
+          "mae": 3.1337943989071038,
+          "max_channel": 215,
+          "different_pixels": 5871,
+          "pixels": 11712
+        },
+        ".sample>canvas:1": {
+          "xyxy": [
+            267,
+            146,
+            400,
+            241
+          ],
+          "ssim": 0.9554882963455366,
+          "mae": 2.457195620630524,
+          "max_channel": 197,
+          "different_pixels": 6701,
+          "pixels": 12635
+        },
+        ".sample>canvas:2": {
+          "xyxy": [
+            460,
+            145,
+            613,
+            242
+          ],
+          "ssim": 0.9612978763428491,
+          "mae": 4.182175504795274,
+          "max_channel": 156,
+          "different_pixels": 9838,
+          "pixels": 14841
+        },
+        ".sample>canvas:3": {
+          "xyxy": [
+            64,
+            307,
+            198,
+            361
+          ],
+          "ssim": 0.8419073539097702,
+          "mae": 8.32960199004975,
+          "max_channel": 200,
+          "different_pixels": 5520,
+          "pixels": 7236
+        },
+        ".sample>canvas:4": {
+          "xyxy": [
+            271,
+            308,
+            397,
+            361
+          ],
+          "ssim": 0.9440993789156359,
+          "mae": 2.5283518019367075,
+          "max_channel": 208,
+          "different_pixels": 2288,
+          "pixels": 6678
+        },
+        ".sample>canvas:5": {
+          "xyxy": [
+            477,
+            307,
+            596,
+            361
+          ],
+          "ssim": 0.9506085272622276,
+          "mae": 1.6676522460836187,
+          "max_channel": 182,
+          "different_pixels": 2808,
+          "pixels": 6426
+        },
+        ".card-name:0": {
+          "xyxy": [
+            48,
+            249,
+            214,
+            272
+          ],
+          "ssim": 0.9414923769476151,
+          "mae": 5.0120481927710845,
+          "max_channel": 191,
+          "different_pixels": 3806,
+          "pixels": 3818
+        },
+        ".card-name:1": {
+          "xyxy": [
+            251,
+            250,
+            417,
+            271
+          ],
+          "ssim": 0.9546037062950647,
+          "mae": 4.557467967106521,
+          "max_channel": 190,
+          "different_pixels": 3483,
+          "pixels": 3486
+        },
+        ".card-name:2": {
+          "xyxy": [
+            453,
+            249,
+            619,
+            272
+          ],
+          "ssim": 0.9399114557243005,
+          "mae": 5.272393923520168,
+          "max_channel": 172,
+          "different_pixels": 3781,
+          "pixels": 3818
+        }
+      }
+    },
+    "templates-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9374104498098057,
+      "mae": 4.4648621417002525,
+      "max_channel": 215,
+      "different_pixels": 266346,
+      "pixels": 424784,
+      "recorded": 0.9374104498098057,
+      "error": 0.0,
+      "web_sha256": "71f0c0aa7ceaff74894e58ad943e5a4271319240536c3450729d478f770937e9",
+      "game_sha256": "792c299478916b1fa6e4ce382833eeb51fe6fb10d1067303cf150579d1952133",
+      "regions": {
+        ".sidebar:0": {
+          "xyxy": [
+            18,
+            22,
+            782,
+            82
+          ],
+          "ssim": 0.8866036699262153,
+          "mae": 5.0997164048865615,
+          "max_channel": 207,
+          "different_pixels": 31570,
+          "pixels": 45840
+        },
+        ".brand:0": {
+          "xyxy": [
+            33,
+            38,
+            145,
+            73
+          ],
+          "ssim": 0.9092549714845646,
+          "mae": 7.044642857142857,
+          "max_channel": 121,
+          "different_pixels": 2842,
+          "pixels": 3920
+        },
+        ".nav-button:0": {
+          "xyxy": [
+            161,
+            43,
+            239,
+            82
+          ],
+          "ssim": 0.7767640444187563,
+          "mae": 10.20249835634451,
+          "max_channel": 143,
+          "different_pixels": 1335,
+          "pixels": 3042
+        },
+        ".nav-button:1": {
+          "xyxy": [
+            244,
+            38,
+            336,
+            82
+          ],
+          "ssim": 0.8415885524225984,
+          "mae": 9.980895915678524,
+          "max_channel": 207,
+          "different_pixels": 1069,
+          "pixels": 4048
+        },
+        ".nav-button:2": {
+          "xyxy": [
+            341,
+            43,
+            419,
+            82
+          ],
+          "ssim": 0.7395335223506408,
+          "mae": 10.851851851851851,
+          "max_channel": 142,
+          "different_pixels": 1350,
+          "pixels": 3042
+        },
+        "#replay:0": {
+          "xyxy": [
+            696,
+            38,
+            730,
+            72
+          ],
+          "ssim": 0.6740459753206146,
+          "mae": 7.9333910034602075,
+          "max_channel": 163,
+          "different_pixels": 820,
+          "pixels": 1156
+        },
+        ".topbar:0": {
+          "xyxy": [
+            18,
+            82,
+            782,
+            126
+          ],
+          "ssim": 0.9757075743057387,
+          "mae": 1.228422973187371,
+          "max_channel": 179,
+          "different_pixels": 2266,
+          "pixels": 33616
+        },
+        "#page-title:0": {
+          "xyxy": [
+            37,
+            91,
+            94,
+            117
+          ],
+          "ssim": 0.9525930379536621,
+          "mae": 6.615609536662168,
+          "max_channel": 85,
+          "different_pixels": 412,
+          "pixels": 1482
+        },
+        ".album-number:0": {
+          "xyxy": [
+            734,
+            82,
+            763,
+            116
+          ],
+          "ssim": 0.45812659831812524,
+          "mae": 16.00912778904665,
+          "max_channel": 179,
+          "different_pixels": 913,
+          "pixels": 986
+        },
+        ".template-library:0": {
+          "xyxy": [
+            37,
+            147,
+            763,
+            492
+          ],
+          "ssim": 0.9375353468224823,
+          "mae": 5.630985746796023,
+          "max_channel": 215,
+          "different_pixels": 211748,
+          "pixels": 250470
+        },
+        ".library-card:0": {
+          "xyxy": [
+            36,
+            164,
+            270,
+            314
+          ],
+          "ssim": 0.94260777832055,
+          "mae": 4.007245963912631,
+          "max_channel": 215,
+          "different_pixels": 29201,
+          "pixels": 35100
+        },
+        ".library-card:1": {
+          "xyxy": [
+            284,
+            165,
+            516,
+            312
+          ],
+          "ssim": 0.941554997368588,
+          "mae": 3.602294940964892,
+          "max_channel": 198,
+          "different_pixels": 28060,
+          "pixels": 34104
+        },
+        ".library-card:2": {
+          "xyxy": [
+            530,
+            164,
+            764,
+            314
+          ],
+          "ssim": 0.929436792845158,
+          "mae": 4.447996201329535,
+          "max_channel": 193,
+          "different_pixels": 30073,
+          "pixels": 35100
+        },
+        ".library-card:3": {
+          "xyxy": [
+            36,
+            326,
+            270,
+            476
+          ],
+          "ssim": 0.9371050438684788,
+          "mae": 4.548205128205129,
+          "max_channel": 207,
+          "different_pixels": 29997,
+          "pixels": 35100
+        },
+        ".library-card:4": {
+          "xyxy": [
+            284,
+            327,
+            516,
+            474
+          ],
+          "ssim": 0.9418726674740615,
+          "mae": 3.8215654077723045,
+          "max_channel": 208,
+          "different_pixels": 28308,
+          "pixels": 34104
+        },
+        ".library-card:5": {
+          "xyxy": [
+            530,
+            326,
+            764,
+            476
+          ],
+          "ssim": 0.9347457960433329,
+          "mae": 4.6699145299145295,
+          "max_channel": 193,
+          "different_pixels": 29916,
+          "pixels": 35100
+        },
+        ".sample:0": {
+          "xyxy": [
+            47,
+            175,
+            258,
+            272
+          ],
+          "ssim": 0.9663596243684376,
+          "mae": 3.1590690705363107,
+          "max_channel": 215,
+          "different_pixels": 14589,
+          "pixels": 20467
+        },
+        ".sample:1": {
+          "xyxy": [
+            295,
+            176,
+            505,
+            271
+          ],
+          "ssim": 0.9721167114017394,
+          "mae": 2.4312280701754387,
+          "max_channel": 198,
+          "different_pixels": 13909,
+          "pixels": 19950
+        },
+        ".sample:2": {
+          "xyxy": [
+            542,
+            175,
+            753,
+            272
+          ],
+          "ssim": 0.955125969393531,
+          "mae": 3.8612074721910066,
+          "max_channel": 156,
+          "different_pixels": 15488,
+          "pixels": 20467
+        },
+        ".sample:3": {
+          "xyxy": [
+            47,
+            337,
+            258,
+            434
+          ],
+          "ssim": 0.9590386494948849,
+          "mae": 3.829107017801013,
+          "max_channel": 207,
+          "different_pixels": 15404,
+          "pixels": 20467
+        },
+        ".sample:4": {
+          "xyxy": [
+            295,
+            338,
+            505,
+            433
+          ],
+          "ssim": 0.9641668075698555,
+          "mae": 2.9477861319966583,
+          "max_channel": 208,
+          "different_pixels": 14173,
+          "pixels": 19950
+        },
+        ".sample:5": {
+          "xyxy": [
+            542,
+            337,
+            753,
+            434
+          ],
+          "ssim": 0.9498154512800628,
+          "mae": 4.18584387876419,
+          "max_channel": 182,
+          "different_pixels": 15316,
+          "pixels": 20467
+        },
+        ".sample>canvas:0": {
+          "xyxy": [
+            92,
+            175,
+            214,
+            271
+          ],
+          "ssim": 0.9619318461555671,
+          "mae": 3.1354735883424407,
+          "max_channel": 215,
+          "different_pixels": 5849,
+          "pixels": 11712
+        },
+        ".sample>canvas:1": {
+          "xyxy": [
+            334,
+            176,
+            467,
+            271
+          ],
+          "ssim": 0.9618509970463199,
+          "mae": 2.211739876005804,
+          "max_channel": 198,
+          "different_pixels": 6596,
+          "pixels": 12635
+        },
+        ".sample>canvas:2": {
+          "xyxy": [
+            571,
+            175,
+            724,
+            272
+          ],
+          "ssim": 0.9612388121937013,
+          "mae": 4.188217325876513,
+          "max_channel": 156,
+          "different_pixels": 9862,
+          "pixels": 14841
+        },
+        ".sample>canvas:3": {
+          "xyxy": [
+            86,
+            337,
+            220,
+            433
+          ],
+          "ssim": 0.9595404500256078,
+          "mae": 3.894123134328358,
+          "max_channel": 207,
+          "different_pixels": 7805,
+          "pixels": 12864
+        },
+        ".sample>canvas:4": {
+          "xyxy": [
+            337,
+            338,
+            463,
+            433
+          ],
+          "ssim": 0.9470180681094801,
+          "mae": 3.0775828460038985,
+          "max_channel": 208,
+          "different_pixels": 6196,
+          "pixels": 11970
+        },
+        ".sample>canvas:5": {
+          "xyxy": [
+            588,
+            337,
+            707,
+            433
+          ],
+          "ssim": 0.9320279836969952,
+          "mae": 5.233922735760971,
+          "max_channel": 182,
+          "different_pixels": 6273,
+          "pixels": 11424
+        },
+        ".card-name:0": {
+          "xyxy": [
+            48,
+            279,
+            258,
+            302
+          ],
+          "ssim": 0.953694016384176,
+          "mae": 4.213250517598344,
+          "max_channel": 161,
+          "different_pixels": 4818,
+          "pixels": 4830
+        },
+        ".card-name:1": {
+          "xyxy": [
+            295,
+            280,
+            505,
+            301
+          ],
+          "ssim": 0.9638782767304775,
+          "mae": 4.05124716553288,
+          "max_channel": 124,
+          "different_pixels": 4408,
+          "pixels": 4410
+        },
+        ".card-name:2": {
+          "xyxy": [
+            541,
+            279,
+            751,
+            302
+          ],
+          "ssim": 0.9513752115032528,
+          "mae": 4.50503795721187,
+          "max_channel": 193,
+          "different_pixels": 4791,
+          "pixels": 4830
+        },
+        ".card-name:3": {
+          "xyxy": [
+            48,
+            441,
+            258,
+            464
+          ],
+          "ssim": 0.9515028824659599,
+          "mae": 4.795928226363009,
+          "max_channel": 161,
+          "different_pixels": 4797,
+          "pixels": 4830
+        },
+        ".card-name:4": {
+          "xyxy": [
+            295,
+            442,
+            505,
+            463
+          ],
+          "ssim": 0.9635440783844533,
+          "mae": 4.252380952380952,
+          "max_channel": 124,
+          "different_pixels": 4391,
+          "pixels": 4410
+        },
+        ".card-name:5": {
+          "xyxy": [
+            541,
+            441,
+            751,
+            464
+          ],
+          "ssim": 0.9539655340110196,
+          "mae": 4.329330572808834,
+          "max_channel": 193,
+          "different_pixels": 4806,
+          "pixels": 4830
+        }
+      }
+    }
+  },
+  "minimum": {
+    "drawer-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9129300980149818,
+      "mae": 4.523143149897536,
+      "max_channel": 215,
+      "different_pixels": 99876,
+      "pixels": 266760,
+      "recorded": 0.9129300980149818,
+      "error": 0.0,
+      "web_sha256": "bd7601caed09a79076a62946f42e47c0d3bfe7b4efd0788d5bf60061c539e13d",
+      "game_sha256": "a6be4728ed1ca2e9eaae4c0ab94976b8b8bd37ed862ddad6d187319dc16ae418",
+      "regions": {}
+    },
+    "drawer-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9180949108055815,
+      "mae": 4.048755387283044,
+      "max_channel": 222,
+      "different_pixels": 81488,
+      "pixels": 218957,
+      "recorded": 0.9180949108055815,
+      "error": 0.0,
+      "web_sha256": "b8083409d8ab5c2e00e75289216718a04c9ee0ab80aadb77ed9a1066164ed601",
+      "game_sha256": "58a010fa528700633bfbf5d0ffb5226a5f66a72dfbba96d9be48b13feb0d6422",
+      "regions": {}
+    },
+    "drawer-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9172008255497484,
+      "mae": 4.438869323389456,
+      "max_channel": 239,
+      "different_pixels": 190847,
+      "pixels": 424784,
+      "recorded": 0.9172008255497484,
+      "error": 0.0,
+      "web_sha256": "4b1d9bb1623abf65909641a757da0f540cd4088b3506cc326a9315744beb3983",
+      "game_sha256": "8130172626272218d411e77c9848101f11b122f70f0ece3823e797b457adde19",
+      "regions": {}
+    },
+    "gallery-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9532953437725716,
+      "mae": 3.4418306010928963,
+      "max_channel": 214,
+      "different_pixels": 504581,
+      "pixels": 927200,
+      "recorded": 0.9532953437725716,
+      "error": 0.0,
+      "web_sha256": "d2916198674b721a7cadd482e6a50317c7b27b8b1e74d3815a4667bd819aefbb",
+      "game_sha256": "9f042a94423e88710b0efce11f1e7cba555a8b02839cf994a65ad0fecca75d9d",
+      "regions": {}
+    },
+    "gallery-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9168789412196241,
+      "mae": 4.275839706102864,
+      "max_channel": 214,
+      "different_pixels": 142422,
+      "pixels": 266760,
+      "recorded": 0.9168789412196241,
+      "error": 0.0,
+      "web_sha256": "92e26c55104c8a2b2ca381484a974d2f0812aad7035a4f42086e65c862b7ca2b",
+      "game_sha256": "4ff233939b9df60eb1ca5a2881ad315850a1132c79033bc726d93b8d46a7e2ff",
+      "regions": {}
+    },
+    "gallery-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9037294989298702,
+      "mae": 5.845895160541415,
+      "max_channel": 214,
+      "different_pixels": 151194,
+      "pixels": 218957,
+      "recorded": 0.9037294989298702,
+      "error": 0.0,
+      "web_sha256": "8a54d30075d4113e31bce315a160fb27c927afe4922fab07a0b890c9145f3e8b",
+      "game_sha256": "7e3b1d1eba495f5b1d312b695797c8617a6f4ce2f11580bf3071170d6579f4c8",
+      "regions": {}
+    },
+    "gallery-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9090595521532694,
+      "mae": 5.029276055595314,
+      "max_channel": 242,
+      "different_pixels": 254550,
+      "pixels": 424784,
+      "recorded": 0.9090595521532694,
+      "error": 0.0,
+      "web_sha256": "4d3784f65da97cc34bf016844c80444b35949041309fad8a4fe96f755518ef1b",
+      "game_sha256": "668f2f8cff5d9c83282d3762183d3a8654f036d7e7076adb2e8e4a043be64ec9",
+      "regions": {}
+    },
+    "maker-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9274248407351809,
+      "mae": 3.6508836640782283,
+      "max_channel": 222,
+      "different_pixels": 365835,
+      "pixels": 927200,
+      "recorded": 0.9274248407351809,
+      "error": 0.0,
+      "web_sha256": "9cadfd6d268a60c9239fe52d7ee6dfcd5105f6f91bfdfaf9862e769d1959049e",
+      "game_sha256": "05cc5435e5c4ea9690dbb3b026b0680374d784a7bf0d18f76091814a95b53c9b",
+      "regions": {}
+    },
+    "maker-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9083170377362828,
+      "mae": 4.81141975308642,
+      "max_channel": 222,
+      "different_pixels": 137142,
+      "pixels": 266760,
+      "recorded": 0.9083170377362828,
+      "error": 0.0,
+      "web_sha256": "766fc60047d1b0d24532ff243b20c511e0eed0b0643477109a2fef7fdc15d596",
+      "game_sha256": "ca3fb0cc2718a1d4e4c10c4c92a6a836b6b26a48b94878c4ea360aec59b22819",
+      "regions": {}
+    },
+    "maker-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9237371117292182,
+      "mae": 3.8822249726354183,
+      "max_channel": 222,
+      "different_pixels": 94614,
+      "pixels": 218957,
+      "recorded": 0.9237371117292182,
+      "error": 0.0,
+      "web_sha256": "06c0e8f8f4e56c560dae62cffd9dda317cc63d4a802e49581d6c87fd25f9d5ab",
+      "game_sha256": "0454d95ad754caeb9afa114bbecdd9816c2210751cc935c7f0e4abc448a2b4ba",
+      "regions": {}
+    },
+    "maker-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9259930494872153,
+      "mae": 3.8072589049179504,
+      "max_channel": 239,
+      "different_pixels": 182205,
+      "pixels": 424784,
+      "recorded": 0.9259930494872153,
+      "error": 0.0,
+      "web_sha256": "6f20b9aad548f00c663521dbe60745c27ce137c39dbfa6cee0be5426d0795f1f",
+      "game_sha256": "40577317a25308de1d3cbbfedb18cf9a9428174d2eb95957a3892d2e3897b32c",
+      "regions": {}
+    },
+    "settings-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.9637343158930479,
+      "mae": 1.6228666954270923,
+      "max_channel": 212,
+      "different_pixels": 137322,
+      "pixels": 927200,
+      "recorded": 0.9637343158930479,
+      "error": 0.0,
+      "web_sha256": "3685234713a4876984dff777e37a1b66ae63f69350021064a0f23602a777d0bd",
+      "game_sha256": "6bbaa1d4c412fc36f34129389a0618aeca38a44e9a51a7e53da3b938720fcbac",
+      "regions": {}
+    },
+    "settings-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9040537614611351,
+      "mae": 4.5683835657519865,
+      "max_channel": 212,
+      "different_pixels": 60233,
+      "pixels": 266760,
+      "recorded": 0.9040537614611351,
+      "error": 0.0,
+      "web_sha256": "89c031600523a3f28d013ea4db26b561d8658a38314aa55c33352a0b2e26d02e",
+      "game_sha256": "f1fd95f111e0582eda2e42c6b8b63fc3561edd7fe27c8e43cd58d1314113beab",
+      "regions": {}
+    },
+    "settings-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9171997565114705,
+      "mae": 3.5072913859798955,
+      "max_channel": 207,
+      "different_pixels": 55392,
+      "pixels": 218957,
+      "recorded": 0.9171997565114705,
+      "error": 0.0,
+      "web_sha256": "5712e5615554273d8ea7481b2bafb8ff9609a03f49f6eb5680e9884c605d8b3c",
+      "game_sha256": "2c61dd0bbdafef2af5d391db6c48c6899d2cd5267297f2c9cd04afd660354c35",
+      "regions": {}
+    },
+    "settings-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9194981004252966,
+      "mae": 3.3172490803168984,
+      "max_channel": 214,
+      "different_pixels": 104061,
+      "pixels": 424784,
+      "recorded": 0.9194981004252966,
+      "error": 0.0,
+      "web_sha256": "26aec1ca9858bf4675846cb93dd99eee18d36919c9052ec095fbca416d2906ab",
+      "game_sha256": "196ed55212819bb0206d9ebf46e61556eaa19ee6c9f594867d128d7a93589542",
+      "regions": {}
+    },
+    "templates-1440": {
+      "xyxy": [
+        110,
+        70,
+        1330,
+        830
+      ],
+      "ssim": 0.934283061287756,
+      "mae": 4.270808886971527,
+      "max_channel": 253,
+      "different_pixels": 536648,
+      "pixels": 927200,
+      "recorded": 0.934283061287756,
+      "error": 0.0,
+      "web_sha256": "e6b5a5bc8e377e7406ee824f6a10634d1540ab74aa71f0ed037288bd018cfbe2",
+      "game_sha256": "d93c0a9014b521c2c4d17b4bf4f832b66dc73f72d587c0b104f5be655d9925b6",
+      "regions": {}
+    },
+    "templates-375": {
+      "xyxy": [
+        12,
+        26,
+        363,
+        786
+      ],
+      "ssim": 0.9174655263990433,
+      "mae": 4.994914280001999,
+      "max_channel": 240,
+      "different_pixels": 147999,
+      "pixels": 266760,
+      "recorded": 0.9174655263990433,
+      "error": 0.0,
+      "web_sha256": "5bc7e53708c560c717615a6a2c2a6cfba3a49657ad49e2dcd5982b963e81bea9",
+      "game_sha256": "053483d58ea16811fa109192dc563d1d65b211143e9deff34b6c98c9e91f466a",
+      "regions": {}
+    },
+    "templates-667": {
+      "xyxy": [
+        18,
+        14,
+        649,
+        361
+      ],
+      "ssim": 0.9229083455919141,
+      "mae": 4.996044885525468,
+      "max_channel": 215,
+      "different_pixels": 141132,
+      "pixels": 218957,
+      "recorded": 0.9229083455919141,
+      "error": 0.0,
+      "web_sha256": "ec2fa10c7bf4117ce43e2985e1d3b1666b04c44a743792232fa03d42ab3736fd",
+      "game_sha256": "2f44169643f19a80a80efcb9abeb7ce9814476eee60e46cab595a2f6a09ca9dc",
+      "regions": {}
+    },
+    "templates-800": {
+      "xyxy": [
+        18,
+        22,
+        782,
+        578
+      ],
+      "ssim": 0.9374109009559608,
+      "mae": 4.464707553329064,
+      "max_channel": 215,
+      "different_pixels": 266346,
+      "pixels": 424784,
+      "recorded": 0.9374109009559608,
+      "error": 0.0,
+      "web_sha256": "71f0c0aa7ceaff74894e58ad943e5a4271319240536c3450729d478f770937e9",
+      "game_sha256": "de4dd1d6792aa27956a4c2a649688221b9f749ac8b1124b40fee30420a0e4ccc",
+      "regions": {}
+    }
+  }
+}

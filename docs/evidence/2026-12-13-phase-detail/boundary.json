@@ -1,0 +1,90 @@
+{
+  "1.20.1-fabric": {
+    "name": "atomlib-Fabric-1.20.1-v0.11.0.jar",
+    "sha256": "c7904232ee2b8838ffa473aee7eb7b458d9ef2df4a97bd1a08d3988826e4ffe3",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "1.20.1-forge": {
+    "name": "atomlib-Forge-1.20.1-v0.11.0.jar",
+    "sha256": "cdff67acecda8d90c6d9f7dabdffa76149d3ce0b73b486dc78c0c944f48872c3",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "1.21.1-fabric": {
+    "name": "atomlib-Fabric-1.21.1-v0.11.0.jar",
+    "sha256": "d34bc0fd9c765edf0e5c2333ba1b1d666f02cb0474f3af18c89f9410b026b382",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "1.21.1-neoforge": {
+    "name": "atomlib-NeoForge-1.21.1-v0.11.0.jar",
+    "sha256": "b0c8146c6d0243d1a2a6a11cfbe28934ba08032b6963f2f238cce3625dbad7e7",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "1.21.11-fabric": {
+    "name": "atomlib-Fabric-1.21.11-v0.11.0.jar",
+    "sha256": "9dc5ae815815e3b70b1022461ea23702713dec25746ada4904cdf55ba1d7e343",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "26.1.2-fabric": {
+    "name": "AtomLib-Fabric-26.1.2-v0.11.0.jar",
+    "sha256": "56096458783cc66eb118b2723d276229a02da692db5a021f198a9b2afb9adadb",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "26.2-fabric": {
+    "name": "AtomLib-Fabric-26.2-v0.11.0.jar",
+    "sha256": "74b77dbf86e75acddec20087b82c025f9971cc72f98f4a3333872781290e8c60",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  },
+  "26.3-fabric": {
+    "name": "AtomLib-Fabric-26.3-v0.11.0.jar",
+    "sha256": "d6c29530d30eb889fac05479c5198cac5cbd1787919ce111427c77cbf39aa5ac",
+    "tests": [
+      "cacheHitDoesNotChargeRasterAndDirectFailureKeepsNestedTimeSeparate()",
+      "failedCallbacksAreMeasuredOnceAndSubsequentPassesRecover()",
+      "animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain()",
+      "actualPathAfterEvictionAndBudgetFallbackIsCountedOnEachDraw()",
+      "enablingAndDisablingMidPlanDoesNotRetainAnEventOrMixSameNameHosts()"
+    ]
+  }
+}

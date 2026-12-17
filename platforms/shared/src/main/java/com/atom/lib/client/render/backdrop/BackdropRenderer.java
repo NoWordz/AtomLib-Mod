@@ -11,6 +11,8 @@ public final class BackdropRenderer implements AutoCloseable {
     private long generation,lastFrame=Long.MIN_VALUE,lastDrawGeneration,validations;private boolean closed;
     private final BackdropBuffers buffers=new BackdropBuffers();private final BackdropPrograms programs=new BackdropPrograms();
     private FramebufferTarget lastDestination;
+    private long filteredGeneration = -1, filterPasses;
+    private float filteredRadius;
     private final boolean indexedViewport;
     public BackdropRenderer() {
         if (context == 0 || !GL.getCapabilities().OpenGL33) throw new IllegalStateException("OpenGL 3.3 context required");
@@ -48,7 +50,28 @@ public final class BackdropRenderer implements AutoCloseable {
         try(var scope=GlStateScope.captureBackdrop()){
             String invalid=validateDestination?validate(destination):null;if(invalid!=null)return skipped(invalid);programs.prepare();normalize();
             int texture=buffers.textures[0];
-            if(style.blurRadius()>0){for(int pass=0;pass<4;pass++){int slot=1+pass%2;glBindFramebuffer(GL_DRAW_FRAMEBUFFER,buffers.fbos[slot]);viewport(0,0,buffers.width,buffers.height);glColorMask(true,true,true,true);glDisable(GL_BLEND);programs.use(programs.filter,texture);float step=(style.blurRadius()/8)*(pass+.5f);glUniform2f(programs.displacement,step/buffers.width,step/buffers.height);glDrawArrays(GL_TRIANGLES,0,3);texture=buffers.textures[slot];}}
+            if (style.blurRadius() > 0) {
+                // Only the same immutable capture and the same sampling grid may reuse the four passes.
+                if (filteredGeneration != generation || filteredRadius != style.blurRadius()) {
+                    filteredGeneration = -1;
+                    for (int pass=0; pass<4; pass++) {
+                        int slot=1+pass%2;
+                        glBindFramebuffer(GL_DRAW_FRAMEBUFFER,buffers.fbos[slot]);
+                        viewport(0,0,buffers.width,buffers.height);
+                        glColorMask(true,true,true,true);
+                        glDisable(GL_BLEND);
+                        programs.use(programs.filter,texture);
+                        float step=(style.blurRadius()/8)*(pass+.5f);
+                        glUniform2f(programs.displacement,step/buffers.width,step/buffers.height);
+                        glDrawArrays(GL_TRIANGLES,0,3);
+                        filterPasses++;
+                        texture=buffers.textures[slot];
+                    }
+                    filteredGeneration = generation;
+                    filteredRadius = style.blurRadius();
+                }
+                texture = buffers.textures[2];
+            }
             glBindFramebuffer(GL_DRAW_FRAMEBUFFER,destination.framebuffer());int count=glGetInteger(GL_MAX_DRAW_BUFFERS);int[] prior=new int[count];for(int i=0;i<count;i++)prior[i]=glGetInteger(GL_DRAW_BUFFER0+i);
             try{
                 glDrawBuffer(GL_COLOR_ATTACHMENT0);viewport((int)output.x(),destination.height()-(int)output.bottom(),(int)output.width(),(int)output.height());
@@ -70,11 +93,7 @@ public final class BackdropRenderer implements AutoCloseable {
     private static boolean same(FramebufferTarget a,FramebufferTarget b){return a.identity()==b.identity()&&a.framebuffer()==b.framebuffer()&&a.colorTexture()==b.colorTexture()&&a.width()==b.width()&&a.height()==b.height();}
     private String validate(FramebufferTarget target){
         validations++;
-        glBindFramebuffer(GL_FRAMEBUFFER,target.framebuffer());if(glCheckFramebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE)return "Host framebuffer incomplete";
-        if(glGetInteger(GL_SAMPLES)!=0)return "Multisample framebuffer unsupported";
-        if(glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE)!=GL_TEXTURE||glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME)!=target.colorTexture())return "Framebuffer attachment identity mismatch";
-        if(glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE)!=0||glGetFramebufferAttachmentParameteri(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_FRAMEBUFFER_ATTACHMENT_LAYERED)!=0)return "Layered/cube attachment unsupported";
-        glActiveTexture(GL_TEXTURE0);glBindTexture(GL_TEXTURE_2D,target.colorTexture());if(glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_INTERNAL_FORMAT)!=GL_RGBA8||glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_WIDTH)!=target.width()||glGetTexLevelParameteri(GL_TEXTURE_2D,0,GL_TEXTURE_HEIGHT)!=target.height())return "Expected reported-size RGBA8 2D texture";return null;
+        return com.atom.lib.client.render.internal.GlTargetValidation.validate(target, true);
     }
     private void normalize(){disableScissor();for(int state:new int[]{GL_DEPTH_TEST,GL_STENCIL_TEST,GL_CULL_FACE,GL_RASTERIZER_DISCARD,GL_FRAMEBUFFER_SRGB,GL_DITHER,GL_SAMPLE_ALPHA_TO_COVERAGE,GL_SAMPLE_COVERAGE,GL_SAMPLE_MASK,GL_COLOR_LOGIC_OP})glDisable(state);int n=glGetInteger(GL_MAX_CLIP_DISTANCES);for(int i=0;i<n;i++)glDisable(GL_CLIP_DISTANCE0+i);glDepthMask(false);glPolygonMode(GL_FRONT_AND_BACK,GL_FILL);}
     private void viewport(int x, int y, int width, int height) {

@@ -4,6 +4,10 @@ AtomLib combines Skija rendering, Yoga layout and optional controls for Minecraf
 
 [Releases](https://github.com/NoWordz/AtomLib-Mod/releases) · [Issues](https://github.com/NoWordz/AtomLib-Mod/issues) · [中文](Home.md)
 
+[Integration choices](choosing-atomlib-en.md) · [Page pipeline](page-pipeline-en.md) · [Build checks](render-check-en.md)
+
+[Development performance panel](performance-panel-en.md) · [Standalone starter](../../templates/README_EN.md)
+
 | I want to… | Read |
 | --- | --- |
 | Install the dependency and start a screen | [Quickstart](quickstart.md) · [Getting started](getting-started.md) |

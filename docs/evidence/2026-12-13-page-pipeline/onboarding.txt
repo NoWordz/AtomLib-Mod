@@ -1,0 +1,11 @@
+Gradle 8.8, JDK 21, offline, no Java plugin or src directory
+atomlib-frontend-checker SHA-256 d4f29d230e19e1e575311afdc6b6ab1257ecbc34ce4065fa3da2c5a609d26e07
+guide SHA-256 cd3218c77d2adbc82a36aac7d0f58d2bd2e43a6dd5e1583bba0d4bd9b0961950
+Installed guide == checked out Markdown == Gradle output (GBK console decoded)
+> Task :atomlibRenderGuide
+BUILD SUCCESSFUL in 1s
+PASS bad
+PASS warn
+PASS good
+PASS missing True
+PASS missing False

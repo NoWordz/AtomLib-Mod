@@ -1,0 +1,13 @@
+package com.niuqu.atomlibstarter.mixin;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.render.state.GuiRenderState;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+/** Borrow exactly the state of this GUI pass, without replacing any vanilla drawing. */
+@Mixin(GuiGraphics.class)
+public interface GuiStateAccess {
+    @Accessor("guiRenderState")
+    GuiRenderState atomlibstarter$state();
+}

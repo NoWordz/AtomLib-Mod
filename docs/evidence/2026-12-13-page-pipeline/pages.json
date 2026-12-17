@@ -1,0 +1,98 @@
+{
+  "1.20.1-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.805,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.312,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.061,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.088,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.124,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.085,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.455,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.215,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.072,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.061
+  },
+  "1.20.1-forge": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.123,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.049,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.057,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.066,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.079,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.059,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.093,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.077,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.039,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.041
+  },
+  "1.21.1-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.21,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.045,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.051,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.103,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.077,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.057,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.068,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.07,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.04,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.031
+  },
+  "1.21.1-neoforge": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.147,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.034,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.045,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.059,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.079,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.057,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.073,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.072,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.038,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.033
+  },
+  "1.21.11-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.122,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.026,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.033,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.042,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.057,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.045,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.057,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.052,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.029,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.025
+  },
+  "26.1.2-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.122,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.038,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.045,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.062,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.098,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.065,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.091,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.089,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.039,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.044
+  },
+  "26.2-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.093,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.026,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.025,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.032,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.054,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.044,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.089,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.039,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.03,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.026
+  },
+  "26.3-fabric": {
+    "pageBudgetKeepsOneResidentAcrossReorderingAndNeverDoublePaints()": 0.103,
+    "diagnoseUngroupedRoundingSeparatelyFromTransparentGroupEquality()": 0.035,
+    "exactThemeEqualityAndEvictionBetweenPrepareAndDraw()": 0.044,
+    "fractionalYAndPartiallyClippedInkAgreeWithFullRepaintAtBothBudgets()": 0.059,
+    "snapshotIdentityAndOnlyChangedInkRepaintsAcrossPositionSizeDensityAndReload()": 0.094,
+    "sameNamesDifferentHostsFailureAndReloadCannotExposeStaleInk()": 0.064,
+    "pageBudgetIsReportedOnlyWhenDiagnosticsAreEnabled(Path)": 0.094,
+    "overlapOrderClipHiddenAndRemovalNeverBakeThePreviousBackground()": 0.083,
+    "failureDoesNotLeakClipsOrPublishAnIncompletePlan()": 0.04,
+    "sharedGeometryScalesDynamicInkAndSupportsExternalTarget()": 0.035
+  }
+}

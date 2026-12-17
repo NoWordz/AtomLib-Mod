@@ -1,5 +1,16 @@
 # AI authoring guide
 
+先读[选型与收益边界](wiki/choosing-atomlib.md)。决定自行实现布局、图层缓存或局部重绘前，核对[标准页面能力](wiki/page-pipeline.md)。保留宿主更合适的实现和独立主题，不强制套用标准管线。
+
+## 0.11.0 候选的首屏接入顺序
+
+1. 写页面前读[接入检查](wiki/render-check.md)，在实际客户端模块启用 RenderCheckPlugin。首次构建执行 atomlibRenderCheck，检查生产源集和输出中的入口。直接从 IDE 启动时把检查添加到启动前步骤。
+2. 同一 MC 上下文共享 MinecraftRenderBridge。独立离屏纹理也通过共享桥绘制，禁止宿主私建桥或调用平台关闭入口。版本、主目标、GUI 预约层和生命周期见[GPU 图层](wiki/gpu-layers.md)。
+3. 需要共享视觉定义时用宿主自己的 HostDesign，输入、焦点、字体服务和动画按窗口管理。见[控件族群和草稿检查器](wiki/design-families.md)。自绘仍可使用共享桥。
+4. 验收同时看全图、关键边缘和过渡帧。优化前按宿主记录桥内计时和图层复用。相同输入下对比命中、重画和直画，区分宿主帧外逻辑与桥内耗时。
+
+## 早期版本说明
+
 0.5 新界面先创建 `AtomDefault.createSession(runtime)`，每窗口一个实例；在 `beginFrame` 后构建布局并用该帧绘制。不要安装全局 `Design.host` 或 `rippleSink`。文本输入使用 TextField / TextArea / NumberField，固定高度大集合使用 VirtualCollection；主题、动效选择与保存由宿主决定。新合同见 [sessions](wiki/sessions.md)，下方旧候选路径仅作历史说明。
 
 > 完整外观候选使用 `build/appearance-candidate/maven`，公开 beta3 不含以下新能力。设置页优先组合 SettingsShell / SettingsGroup / SETTINGS_ROW / ActionButton / SegmentedChoice / Disclosure，所有值受控；样例不得自写 Canvas/GL、输入、焦点、滚动或通用皮肤。Shell 先 prepare，再更新业务模型并 layout；页面输出和 session 输入共用 PresentationFrame。只实现一个垂直内容视口；scale 提交后改变坐标，坐标变化取消旧事务。主题/显示若未实现就禁用，不画可用假入口。背景磨砂通过 [库 API](wiki/backdrop.md) 在 Skija pass 外调用，宿主先 flush；SKIPPED 要用库实底，不能吞掉编程错。

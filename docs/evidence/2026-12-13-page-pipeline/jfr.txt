@@ -1,0 +1,41 @@
+GL wall ms per pass (p50/p95) and sums. Includes cold and failed passes. Painter includes nested library work. caller~ is a stack hint. No GPU timings.
+atomlib_example_b#21732818 layer trail/trail.map passes=1 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=38.792 p95=38.792 total=38.792 painter=1.684 state=0.595 rebuild=0.193 submit=36.265
+atomlib_example_b#21732818 layer trail/trail.switch passes=3 failed=0 contextAttempts=0 rebuildAttempts=3 callbacks=3 submitAttempts=3 p50=1.358 p95=2.712 total=4.914 painter=2.110 state=1.472 rebuild=0.587 submit=0.654
+atomlib_example_b#21732818 main passes=650 failed=0 contextAttempts=0 rebuildAttempts=3 callbacks=650 submitAttempts=650 p50=0.760 p95=1.260 total=540.118 painter=97.065 state=331.293 rebuild=0.419 submit=78.058
+atomlib_example_b#28c880f8 layer trail/trail.map passes=1 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=1.876 p95=1.876 total=1.876 painter=0.940 state=0.364 rebuild=0.128 submit=0.431
+atomlib_example_b#28c880f8 layer trail/trail.switch passes=1 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=2.286 p95=2.286 total=2.286 painter=1.478 state=0.497 rebuild=0.103 submit=0.199
+atomlib_example_b#28c880f8 main passes=215 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=215 submitAttempts=215 p50=0.651 p95=1.693 total=211.990 painter=21.715 state=160.251 rebuild=0.050 submit=21.808
+atomlib_example_b#2a4bff06 layer trail/trail.map passes=1 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=3.292 p95=3.292 total=3.292 painter=1.559 state=0.973 rebuild=0.288 submit=0.448
+atomlib_example_b#2a4bff06 main passes=619 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=619 submitAttempts=619 p50=0.568 p95=0.879 total=396.258 painter=68.851 state=228.279 rebuild=0.146 submit=84.079
+atomlib_example_b#3987554d layer page passes=1 failed=0 contextAttempts=0 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=11.804 p95=11.804 total=11.804 painter=6.709 state=0.537 rebuild=0.201 submit=4.303
+atomlib_example_b#9845a63 main passes=426 failed=0 contextAttempts=0 rebuildAttempts=0 callbacks=426 submitAttempts=426 p50=1.031 p95=1.634 total=463.917 painter=99.038 state=199.910 rebuild=0.000 submit=157.284
+legacy#0 legacy caller~com.atom.chat.AtomChatClient.warmupGl passes=1 failed=0 contextAttempts=1 rebuildAttempts=1 callbacks=1 submitAttempts=1 p50=91.464 p95=91.464 total=91.464 painter=0.011 state=16.968 rebuild=41.757 submit=0.348
+layer atomlib_example_b#21732818 trail/trail.map#6c4fb860 allocate cold count=1
+layer atomlib_example_b#21732818 trail/trail.map#6c4fb860 redraw cold count=1
+layer atomlib_example_b#21732818 trail/trail.map#6c4fb860 release layer close count=1
+layer atomlib_example_b#21732818 trail/trail.map#6c4fb860 reuse unchanged count=649
+layer atomlib_example_b#21732818 trail/trail.switch#6d3d98a1 allocate cold count=1
+layer atomlib_example_b#21732818 trail/trail.switch#6d3d98a1 redraw cold count=1
+layer atomlib_example_b#21732818 trail/trail.switch#6d3d98a1 redraw revision count=2
+layer atomlib_example_b#21732818 trail/trail.switch#6d3d98a1 release layer close count=1
+layer atomlib_example_b#21732818 trail/trail.switch#6d3d98a1 reuse unchanged count=647
+layer atomlib_example_b#28c880f8 trail/trail.map#7b6b812c allocate cold count=1
+layer atomlib_example_b#28c880f8 trail/trail.map#7b6b812c redraw cold count=1
+layer atomlib_example_b#28c880f8 trail/trail.map#7b6b812c release layer close count=1
+layer atomlib_example_b#28c880f8 trail/trail.map#7b6b812c reuse unchanged count=214
+layer atomlib_example_b#28c880f8 trail/trail.switch#219ee0d5 allocate cold count=1
+layer atomlib_example_b#28c880f8 trail/trail.switch#219ee0d5 redraw cold count=1
+layer atomlib_example_b#28c880f8 trail/trail.switch#219ee0d5 release layer close count=1
+layer atomlib_example_b#28c880f8 trail/trail.switch#219ee0d5 reuse unchanged count=214
+layer atomlib_example_b#2a4bff06 trail/trail.map#7b5eced3 allocate cold count=1
+layer atomlib_example_b#2a4bff06 trail/trail.map#7b5eced3 redraw cold count=1
+layer atomlib_example_b#2a4bff06 trail/trail.map#7b5eced3 release layer close count=1
+layer atomlib_example_b#2a4bff06 trail/trail.map#7b5eced3 reuse unchanged count=618
+layer atomlib_example_b#2a4bff06 trail/trail.switch#7036f64a unavailable page budget count=619
+layer atomlib_example_b#3987554d page#42050c9f allocate cold count=1
+layer atomlib_example_b#3987554d page#42050c9f composite premultiplied overlay count=237
+layer atomlib_example_b#3987554d page#42050c9f redraw cold count=1
+layer atomlib_example_b#3987554d page#42050c9f release layer close count=1
+layer atomlib_example_b#3987554d page#42050c9f reuse unchanged count=236
+layer atomlib_example_b#9845a63 trail/trail.map#796fa083 unavailable page budget count=426
+layer atomlib_example_b#9845a63 trail/trail.switch#16e7e1fc unavailable page budget count=426

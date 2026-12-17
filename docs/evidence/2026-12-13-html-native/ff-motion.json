@@ -1,0 +1,233 @@
+{
+  "sources": {
+    "score_motion.py": "dad807c2b1c440510eca4feb03d81041ba1f1206c05a9facc1d28d026b5c7272",
+    "motion.jsonl": "6b4b5678a112e3b040b9099a37c71e535fa2aa80d72f96999a013b1a7162e847",
+    "tracks.json": "839f3ec905949840ae90b4a29aa19dfb468b87253ec0b7f664da22b671157dc9",
+    "motion-scores.json": "cebdba59b7643943ed4efee4f29234dad6c7fb9969dacd1d02a23215c260f2aa",
+    "geometry-comparison.json": "992dcefe5b83d8fde7bbb9e95d06b57b95613899d9b4210591a7ade407e7f8e1"
+  },
+  "geometry_count": 78,
+  "geometry_max": 0.0,
+  "scores": {
+    "enter": {
+      "score": 0.9999998868579755,
+      "reference_ms": 780,
+      "actual_ms": 780,
+      "tracks": {
+        "duration": 1.0,
+        "angle": 0.9999998202261775,
+        "opacity": 0.9999998403477489
+      },
+      "worst_ms": 80,
+      "worst_score": 0.9999987365211229
+    },
+    "hover": {
+      "score": 0.9999995754602355,
+      "reference_ms": 340,
+      "actual_ms": 340,
+      "tracks": {
+        "duration": 1.0,
+        "lift": 0.9999991509204711
+      },
+      "worst_ms": 80,
+      "worst_score": 0.9999984321267298
+    },
+    "photo": {
+      "score": 0.997585969416826,
+      "reference_ms": 560,
+      "actual_ms": 560.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999274073308,
+        "ribbon": 0.9999998392502759,
+        "pageAlpha": 0.9999997833994447,
+        "cx": 0.999706937337093,
+        "width": 0.9734279956807441,
+        "fromAlpha": 0.9977419476421755,
+        "toAlpha": 0.9977420753664143,
+        "photoAlpha": 0.9999994516754744,
+        "oldAlpha": 0.9999999361027638,
+        "tools": 0.9999999199275701,
+        "tray": 0.9999998935012037,
+        "panel": 0.9999998951282474
+      },
+      "worst_ms": 440,
+      "worst_score": 0.9929227362820807
+    },
+    "toggle": {
+      "score": 0.9999999496043852,
+      "reference_ms": 250,
+      "actual_ms": 250,
+      "tracks": {
+        "duration": 1.0,
+        "thumb": 0.9999998992087705
+      },
+      "worst_ms": 80,
+      "worst_score": 0.9999996654288608
+    },
+    "untoggle": {
+      "score": 0.9999993426355338,
+      "reference_ms": 250,
+      "actual_ms": 250,
+      "tracks": {
+        "duration": 1.0,
+        "thumb": 0.9999986852710675
+      },
+      "worst_ms": 200,
+      "worst_score": 0.9999974147023484
+    },
+    "style": {
+      "score": 0.9923329476749597,
+      "reference_ms": 360,
+      "actual_ms": 360.0,
+      "tracks": {
+        "duration": 1.0,
+        "cx": 0.977855087659308,
+        "width": 0.9772774206676037,
+        "fromAlpha": 0.9960689443856103,
+        "toAlpha": 0.9960689443856103,
+        "photoAlpha": 0.9999994996981405,
+        "marker": 0.9990607369284452
+      },
+      "worst_ms": 280,
+      "worst_score": 0.9839211112987166
+    },
+    "back": {
+      "score": 0.9982103637353692,
+      "reference_ms": 560,
+      "actual_ms": 560.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999274073308,
+        "ribbon": 0.9999998392502759,
+        "pageAlpha": 0.9999997833994447,
+        "cx": 0.990215545415245,
+        "width": 0.9946172155227747,
+        "rotation": 0.999998279307162,
+        "fromAlpha": 0.9977419476421755,
+        "toAlpha": 0.9977420753664143,
+        "photoAlpha": 0.9999994516754744,
+        "oldAlpha": 0.9999999361027638
+      },
+      "worst_ms": 120,
+      "worst_score": 0.9948661384179396
+    },
+    "templates": {
+      "score": 0.9999998417864016,
+      "reference_ms": 665,
+      "actual_ms": 665.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999402178018,
+        "ribbon": 0.9999998676178743,
+        "pageAlpha": 0.9999998778424809,
+        "edge": 0.9999995347012863,
+        "pageX": 0.9999998303389657
+      },
+      "worst_ms": 40,
+      "worst_score": 0.9999992555841651
+    },
+    "library": {
+      "score": 0.9931070701614501,
+      "reference_ms": 560,
+      "actual_ms": 560.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999274073308,
+        "ribbon": 0.9999998392502759,
+        "pageAlpha": 0.9999997833994447,
+        "cx": 0.9467884961373267,
+        "width": 0.9681207465606235,
+        "fromAlpha": 0.9977419476421755,
+        "toAlpha": 0.9977420753664143,
+        "photoAlpha": 0.9999994516754744,
+        "oldAlpha": 0.9999999361027638,
+        "tools": 0.9999999199275701,
+        "tray": 0.9999998935012037,
+        "panel": 0.9999998951282474
+      },
+      "worst_ms": 440,
+      "worst_score": 0.9836568142997734
+    },
+    "settings": {
+      "score": 0.9999997931048438,
+      "reference_ms": 490,
+      "actual_ms": 490.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999218232792,
+        "ribbon": 0.9999998268849125,
+        "pageAlpha": 0.999999840255552,
+        "edge": 0.9999993915324514,
+        "pageX": 0.9999997781328676
+      },
+      "worst_ms": 40,
+      "worst_score": 0.9999992555841651
+    },
+    "toast": {
+      "score": 0.9999999435879409,
+      "reference_ms": 180,
+      "actual_ms": 180,
+      "tracks": {
+        "duration": 1.0,
+        "toastY": 0.9999999267375578,
+        "toastAlpha": 0.9999999040262647
+      },
+      "worst_ms": 40,
+      "worst_score": 0.9999997398532096
+    },
+    "gallery": {
+      "score": 0.9999997991164052,
+      "reference_ms": 490,
+      "actual_ms": 490.0,
+      "tracks": {
+        "duration": 1.0,
+        "title": 0.9999999218232792,
+        "ribbon": 0.9999998268849125,
+        "pageAlpha": 0.999999840255552,
+        "edge": 0.99999942760182,
+        "pageX": 0.9999997781328676
+      },
+      "worst_ms": 440,
+      "worst_score": 0.9999993582256789
+    },
+    "show": {
+      "score": 0.9997910862352479,
+      "reference_ms": 420,
+      "actual_ms": 420.0,
+      "tracks": {
+        "duration": 1.0,
+        "drawerX": 0.9991647590274424,
+        "drawerAlpha": 0.9999997110285067,
+        "previewX": 0.9999998748850427
+      },
+      "worst_ms": 0,
+      "worst_score": 0.9987697150619249
+    },
+    "hide": {
+      "score": 0.9999997984378115,
+      "reference_ms": 400,
+      "actual_ms": 400.0,
+      "tracks": {
+        "duration": 1.0,
+        "drawerX": 0.9999995418753302,
+        "drawerAlpha": 0.9999997896443804,
+        "previewX": 0.9999998622315353
+      },
+      "worst_ms": 200,
+      "worst_score": 0.999999333117055
+    },
+    "exit": {
+      "score": 0.9999995812991668,
+      "reference_ms": 245,
+      "actual_ms": 245,
+      "tracks": {
+        "duration": 1.0,
+        "angle": 0.9999989588138414,
+        "opacity": 0.999999785083659
+      },
+      "worst_ms": 200,
+      "worst_score": 0.9999985769202342
+    }
+  }
+}

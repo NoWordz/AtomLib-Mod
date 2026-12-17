@@ -1,0 +1,2948 @@
+{
+  "width": 375,
+  "height": 812,
+  "exact": false,
+  "frame": {
+    "rgb_ssim": 0.8898739476710577,
+    "rgb_mae": 6.779495347564313,
+    "alpha_mae": 0.0,
+    "peak_rgba": 212,
+    "changed": 96132,
+    "pixels": 304500
+  },
+  "regions": {
+    "tab-crown": {
+      "rect": [
+        210,
+        40,
+        50,
+        10
+      ],
+      "rgb_ssim": 0.938402013880462,
+      "rgb_mae": 6.014,
+      "alpha_mae": 0.0,
+      "peak_rgba": 142,
+      "changed": 94,
+      "pixels": 500
+    },
+    "binding": {
+      "rect": [
+        24,
+        76,
+        39,
+        9
+      ],
+      "rgb_ssim": 0.7425258170244552,
+      "rgb_mae": 8.134852801519468,
+      "alpha_mae": 0.0,
+      "peak_rgba": 28,
+      "changed": 351,
+      "pixels": 351
+    },
+    "seam": {
+      "rect": [
+        15,
+        77,
+        345,
+        11
+      ],
+      "rgb_ssim": 0.8224893726620396,
+      "rgb_mae": 6.419762845849802,
+      "alpha_mae": 0.0,
+      "peak_rgba": 98,
+      "changed": 2797,
+      "pixels": 3795
+    },
+    "active-tab": {
+      "rect": [
+        210,
+        40,
+        50,
+        45
+      ],
+      "rgb_ssim": 0.8270497147506065,
+      "rgb_mae": 9.77688888888889,
+      "alpha_mae": 0.0,
+      "peak_rgba": 207,
+      "changed": 564,
+      "pixels": 2250
+    }
+  },
+  "hotspots": {
+    "8": [
+      {
+        "rect": [
+          182,
+          535,
+          8,
+          8
+        ],
+        "peak_xy": [
+          186,
+          537
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.014603543822437184,
+        "rgb_mae": 154.08333333333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 62,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          108,
+          489,
+          8,
+          8
+        ],
+        "peak_xy": [
+          115,
+          489
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.0062332801142438304,
+        "rgb_mae": 148.17708333333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 63,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          135,
+          486,
+          8,
+          8
+        ],
+        "peak_xy": [
+          138,
+          491
+        ],
+        "expected": [
+          253,
+          250,
+          241,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.016312910172685827,
+        "rgb_mae": 146.56770833333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 59,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          239,
+          533,
+          8,
+          8
+        ],
+        "peak_xy": [
+          242,
+          538
+        ],
+        "expected": [
+          251,
+          248,
+          238,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.012519784944804676,
+        "rgb_mae": 145.85416666666666,
+        "alpha_mae": 0.0,
+        "peak_rgba": 210,
+        "changed": 58,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          195,
+          532,
+          8,
+          8
+        ],
+        "peak_xy": [
+          197,
+          535
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.0012153827915437486,
+        "rgb_mae": 144.640625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 61,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          224,
+          532,
+          8,
+          8
+        ],
+        "peak_xy": [
+          224,
+          537
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.014289019886001208,
+        "rgb_mae": 142.40625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 63,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          265,
+          489,
+          8,
+          8
+        ],
+        "peak_xy": [
+          272,
+          490
+        ],
+        "expected": [
+          251,
+          249,
+          239,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.008454381085654182,
+        "rgb_mae": 138.89583333333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 210,
+        "changed": 56,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          307,
+          486,
+          8,
+          8
+        ],
+        "peak_xy": [
+          308,
+          489
+        ],
+        "expected": [
+          250,
+          247,
+          237,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.010932828578472158,
+        "rgb_mae": 131.76041666666666,
+        "alpha_mae": 0.0,
+        "peak_rgba": 209,
+        "changed": 59,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          169,
+          532,
+          8,
+          8
+        ],
+        "peak_xy": [
+          175,
+          536
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": -0.001256214320591556,
+        "rgb_mae": 130.11458333333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 56,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          279,
+          487,
+          8,
+          8
+        ],
+        "peak_xy": [
+          280,
+          492
+        ],
+        "expected": [
+          251,
+          248,
+          238,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.012309846393828767,
+        "rgb_mae": 129.06770833333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 210,
+        "changed": 58,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          95,
+          487,
+          8,
+          8
+        ],
+        "peak_xy": [
+          99,
+          489
+        ],
+        "expected": [
+          251,
+          248,
+          238,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.012124597337320067,
+        "rgb_mae": 125.14583333333333,
+        "alpha_mae": 0.0,
+        "peak_rgba": 210,
+        "changed": 54,
+        "pixels": 64
+      },
+      {
+        "rect": [
+          120,
+          489,
+          8,
+          8
+        ],
+        "peak_xy": [
+          121,
+          494
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.008336387318728315,
+        "rgb_mae": 123.51041666666667,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 59,
+        "pixels": 64
+      }
+    ],
+    "24": [
+      {
+        "rect": [
+          182,
+          521,
+          24,
+          24
+        ],
+        "peak_xy": [
+          183,
+          531
+        ],
+        "expected": [
+          253,
+          250,
+          242,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.2369917014299471,
+        "rgb_mae": 67.0949074074074,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 296,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          105,
+          474,
+          24,
+          24
+        ],
+        "peak_xy": [
+          115,
+          489
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.3060745528953149,
+        "rgb_mae": 58.970486111111114,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 429,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          265,
+          475,
+          24,
+          24
+        ],
+        "peak_xy": [
+          280,
+          497
+        ],
+        "expected": [
+          253,
+          250,
+          241,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.24089300903241107,
+        "rgb_mae": 56.692708333333336,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 390,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          223,
+          521,
+          24,
+          24
+        ],
+        "peak_xy": [
+          224,
+          537
+        ],
+        "expected": [
+          252,
+          249,
+          240,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.25945047162014495,
+        "rgb_mae": 52.739004629629626,
+        "alpha_mae": 0.0,
+        "peak_rgba": 211,
+        "changed": 223,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          67,
+          406,
+          24,
+          24
+        ],
+        "peak_xy": [
+          78,
+          419
+        ],
+        "expected": [
+          244,
+          239,
+          225,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.1984110867716601,
+        "rgb_mae": 49.31944444444444,
+        "alpha_mae": 0.0,
+        "peak_rgba": 203,
+        "changed": 291,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          294,
+          475,
+          24,
+          24
+        ],
+        "peak_xy": [
+          298,
+          491
+        ],
+        "expected": [
+          253,
+          250,
+          241,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.260085370183514,
+        "rgb_mae": 49.43518518518518,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 367,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          42,
+          220,
+          24,
+          24
+        ],
+        "peak_xy": [
+          42,
+          237
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          244,
+          239,
+          226,
+          255
+        ],
+        "rgb_ssim": 0.24977148828000537,
+        "rgb_mae": 46.777199074074076,
+        "alpha_mae": 0.0,
+        "peak_rgba": 203,
+        "changed": 291,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          153,
+          521,
+          24,
+          24
+        ],
+        "peak_xy": [
+          155,
+          537
+        ],
+        "expected": [
+          253,
+          251,
+          242,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.27520383537309423,
+        "rgb_mae": 46.901620370370374,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 202,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          94,
+          344,
+          24,
+          24
+        ],
+        "peak_xy": [
+          107,
+          354
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          245,
+          240,
+          226,
+          255
+        ],
+        "rgb_ssim": 0.24980073433812203,
+        "rgb_mae": 45.657986111111114,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 283,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          166,
+          2,
+          24,
+          24
+        ],
+        "peak_xy": [
+          169,
+          23
+        ],
+        "expected": [
+          60,
+          77,
+          77,
+          255
+        ],
+        "actual": [
+          90,
+          111,
+          130,
+          255
+        ],
+        "rgb_ssim": 0.9110084018102809,
+        "rgb_mae": 37.336226851851855,
+        "alpha_mae": 0.0,
+        "peak_rgba": 53,
+        "changed": 576,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          67,
+          220,
+          24,
+          24
+        ],
+        "peak_xy": [
+          68,
+          237
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          245,
+          240,
+          226,
+          255
+        ],
+        "rgb_ssim": 0.33810599707865857,
+        "rgb_mae": 44.535879629629626,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 291,
+        "pixels": 576
+      },
+      {
+        "rect": [
+          190,
+          2,
+          24,
+          24
+        ],
+        "peak_xy": [
+          190,
+          11
+        ],
+        "expected": [
+          65,
+          82,
+          83,
+          255
+        ],
+        "actual": [
+          93,
+          112,
+          134,
+          255
+        ],
+        "rgb_ssim": 0.920815593090187,
+        "rgb_mae": 35.15393518518518,
+        "alpha_mae": 0.0,
+        "peak_rgba": 51,
+        "changed": 576,
+        "pixels": 576
+      }
+    ],
+    "64": [
+      {
+        "rect": [
+          181,
+          481,
+          64,
+          64
+        ],
+        "peak_xy": [
+          183,
+          531
+        ],
+        "expected": [
+          253,
+          250,
+          242,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.6578560635624706,
+        "rgb_mae": 24.965738932291668,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 774,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          92,
+          480,
+          64,
+          64
+        ],
+        "peak_xy": [
+          138,
+          491
+        ],
+        "expected": [
+          253,
+          250,
+          241,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.6186893480731265,
+        "rgb_mae": 22.901123046875,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 766,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          311,
+          0,
+          64,
+          64
+        ],
+        "peak_xy": [
+          374,
+          41
+        ],
+        "expected": [
+          57,
+          75,
+          75,
+          255
+        ],
+        "actual": [
+          196,
+          185,
+          166,
+          255
+        ],
+        "rgb_ssim": 0.7933917323244101,
+        "rgb_mae": 20.220133463541668,
+        "alpha_mae": 0.0,
+        "peak_rgba": 139,
+        "changed": 3652,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          173,
+          1,
+          64,
+          64
+        ],
+        "peak_xy": [
+          235,
+          61
+        ],
+        "expected": [
+          255,
+          253,
+          245,
+          255
+        ],
+        "actual": [
+          48,
+          78,
+          53,
+          255
+        ],
+        "rgb_ssim": 0.8910347785043208,
+        "rgb_mae": 17.656819661458332,
+        "alpha_mae": 0.0,
+        "peak_rgba": 207,
+        "changed": 2903,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          108,
+          0,
+          64,
+          64
+        ],
+        "peak_xy": [
+          115,
+          61
+        ],
+        "expected": [
+          226,
+          228,
+          209,
+          255
+        ],
+        "actual": [
+          85,
+          99,
+          76,
+          255
+        ],
+        "rgb_ssim": 0.915114082918981,
+        "rgb_mae": 16.455322265625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 141,
+        "changed": 2955,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          254,
+          435,
+          64,
+          64
+        ],
+        "peak_xy": [
+          298,
+          491
+        ],
+        "expected": [
+          253,
+          250,
+          241,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.7566636866199151,
+        "rgb_mae": 19.54150390625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 2526,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          218,
+          231,
+          64,
+          64
+        ],
+        "peak_xy": [
+          220,
+          231
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          238,
+          232,
+          217,
+          255
+        ],
+        "rgb_ssim": 0.6623914778772333,
+        "rgb_mae": 17.848388671875,
+        "alpha_mae": 0.0,
+        "peak_rgba": 197,
+        "changed": 1711,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          41,
+          358,
+          64,
+          64
+        ],
+        "peak_xy": [
+          78,
+          419
+        ],
+        "expected": [
+          244,
+          239,
+          225,
+          255
+        ],
+        "actual": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "rgb_ssim": 0.7870256376323873,
+        "rgb_mae": 17.697265625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 203,
+        "changed": 816,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          41,
+          178,
+          64,
+          64
+        ],
+        "peak_xy": [
+          68,
+          237
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          245,
+          240,
+          226,
+          255
+        ],
+        "rgb_ssim": 0.7864334953403307,
+        "rgb_mae": 15.851969401041666,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 738,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          244,
+          0,
+          64,
+          64
+        ],
+        "peak_xy": [
+          248,
+          62
+        ],
+        "expected": [
+          255,
+          253,
+          245,
+          255
+        ],
+        "actual": [
+          48,
+          78,
+          53,
+          255
+        ],
+        "rgb_ssim": 0.885233653071065,
+        "rgb_mae": 12.318277994791666,
+        "alpha_mae": 0.0,
+        "peak_rgba": 207,
+        "changed": 3333,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          44,
+          0,
+          64,
+          64
+        ],
+        "peak_xy": [
+          107,
+          60
+        ],
+        "expected": [
+          91,
+          105,
+          82,
+          255
+        ],
+        "actual": [
+          186,
+          192,
+          170,
+          255
+        ],
+        "rgb_ssim": 0.9378057999685655,
+        "rgb_mae": 12.403401692708334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 95,
+        "changed": 3387,
+        "pixels": 4096
+      },
+      {
+        "rect": [
+          0,
+          294,
+          64,
+          64
+        ],
+        "peak_xy": [
+          55,
+          297
+        ],
+        "expected": [
+          41,
+          62,
+          52,
+          255
+        ],
+        "actual": [
+          243,
+          238,
+          223,
+          255
+        ],
+        "rgb_ssim": 0.8186039041425928,
+        "rgb_mae": 13.477864583333334,
+        "alpha_mae": 0.0,
+        "peak_rgba": 202,
+        "changed": 2322,
+        "pixels": 4096
+      }
+    ]
+  },
+  "layout": {
+    ".app[0]": {
+      "visible": true,
+      "original": [
+        12,
+        26,
+        351,
+        760
+      ],
+      "whole": {
+        "rect": [
+          12,
+          26,
+          351,
+          760
+        ],
+        "rgb_ssim": 0.9121191302891742,
+        "rgb_mae": 4.440804468436047,
+        "alpha_mae": 0.0,
+        "peak_rgba": 212,
+        "changed": 58392,
+        "pixels": 266760
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            12,
+            26,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.9794992299855695,
+          "rgb_mae": 2.628205128205128,
+          "alpha_mae": 0.0,
+          "peak_rgba": 139,
+          "changed": 2272,
+          "pixels": 2808
+        },
+        "bottom": {
+          "rect": [
+            12,
+            778,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.33895862465549104,
+          "rgb_mae": 14.033594491927825,
+          "alpha_mae": 0.0,
+          "peak_rgba": 120,
+          "changed": 1791,
+          "pixels": 2808
+        },
+        "left": {
+          "rect": [
+            12,
+            26,
+            8,
+            760
+          ],
+          "rgb_ssim": 0.5782736565713842,
+          "rgb_mae": 7.641885964912281,
+          "alpha_mae": 0.0,
+          "peak_rgba": 139,
+          "changed": 3425,
+          "pixels": 6080
+        },
+        "right": {
+          "rect": [
+            355,
+            26,
+            8,
+            760
+          ],
+          "rgb_ssim": 0.5805808328198477,
+          "rgb_mae": 7.590570175438597,
+          "alpha_mae": 0.0,
+          "peak_rgba": 128,
+          "changed": 3421,
+          "pixels": 6080
+        }
+      }
+    },
+    ".sidebar[0]": {
+      "visible": true,
+      "original": [
+        12,
+        26,
+        351,
+        59
+      ],
+      "whole": {
+        "rect": [
+          12,
+          26,
+          351,
+          59
+        ],
+        "rgb_ssim": 0.8856923292451184,
+        "rgb_mae": 5.774140067925378,
+        "alpha_mae": 0.0,
+        "peak_rgba": 207,
+        "changed": 13744,
+        "pixels": 20709
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            12,
+            26,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.9794992299855695,
+          "rgb_mae": 2.628205128205128,
+          "alpha_mae": 0.0,
+          "peak_rgba": 139,
+          "changed": 2272,
+          "pixels": 2808
+        },
+        "bottom": {
+          "rect": [
+            12,
+            77,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.7988876451803258,
+          "rgb_mae": 8.260683760683762,
+          "alpha_mae": 0.0,
+          "peak_rgba": 98,
+          "changed": 2616,
+          "pixels": 2808
+        },
+        "left": {
+          "rect": [
+            12,
+            26,
+            8,
+            59
+          ],
+          "rgb_ssim": 0.5466034194231811,
+          "rgb_mae": 12.11723163841808,
+          "alpha_mae": 0.0,
+          "peak_rgba": 139,
+          "changed": 426,
+          "pixels": 472
+        },
+        "right": {
+          "rect": [
+            355,
+            26,
+            8,
+            59
+          ],
+          "rgb_ssim": 0.5941055500138083,
+          "rgb_mae": 11.92725988700565,
+          "alpha_mae": 0.0,
+          "peak_rgba": 128,
+          "changed": 422,
+          "pixels": 472
+        }
+      }
+    },
+    ".brand[0]": {
+      "visible": true,
+      "original": [
+        21,
+        47.5,
+        64,
+        23
+      ],
+      "whole": {
+        "rect": [
+          21,
+          47,
+          64,
+          24
+        ],
+        "rgb_ssim": 0.9540611775119316,
+        "rgb_mae": 6.72265625,
+        "alpha_mae": 0.0,
+        "peak_rgba": 61,
+        "changed": 1205,
+        "pixels": 1536
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            21,
+            47,
+            64,
+            8
+          ],
+          "rgb_ssim": 0.9773901587041225,
+          "rgb_mae": 2.1399739583333335,
+          "alpha_mae": 0.0,
+          "peak_rgba": 38,
+          "changed": 401,
+          "pixels": 512
+        },
+        "bottom": {
+          "rect": [
+            21,
+            63,
+            64,
+            8
+          ],
+          "rgb_ssim": 0.9408998542399312,
+          "rgb_mae": 7.370442708333333,
+          "alpha_mae": 0.0,
+          "peak_rgba": 61,
+          "changed": 375,
+          "pixels": 512
+        },
+        "left": {
+          "rect": [
+            21,
+            47,
+            8,
+            24
+          ],
+          "rgb_ssim": 0.9648137141281312,
+          "rgb_mae": 5.114583333333333,
+          "alpha_mae": 0.0,
+          "peak_rgba": 39,
+          "changed": 156,
+          "pixels": 192
+        },
+        "right": {
+          "rect": [
+            77,
+            47,
+            8,
+            24
+          ],
+          "rgb_ssim": 0.9459640596064173,
+          "rgb_mae": 8.460069444444445,
+          "alpha_mae": 0.0,
+          "peak_rgba": 47,
+          "changed": 154,
+          "pixels": 192
+        }
+      }
+    },
+    ".nav-button[0]": {
+      "visible": true,
+      "original": [
+        91,
+        46,
+        50,
+        39
+      ],
+      "whole": {
+        "rect": [
+          91,
+          46,
+          50,
+          39
+        ],
+        "rgb_ssim": 0.8205856568929487,
+        "rgb_mae": 8.52017094017094,
+        "alpha_mae": 0.0,
+        "peak_rgba": 141,
+        "changed": 803,
+        "pixels": 1950
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            91,
+            46,
+            50,
+            8
+          ],
+          "rgb_ssim": 0.9492937677573027,
+          "rgb_mae": 2.465,
+          "alpha_mae": 0.0,
+          "peak_rgba": 50,
+          "changed": 112,
+          "pixels": 400
+        },
+        "bottom": {
+          "rect": [
+            91,
+            77,
+            50,
+            8
+          ],
+          "rgb_ssim": 0.934703727264066,
+          "rgb_mae": 7.6658333333333335,
+          "alpha_mae": 0.0,
+          "peak_rgba": 34,
+          "changed": 400,
+          "pixels": 400
+        },
+        "left": {
+          "rect": [
+            91,
+            46,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9596054307337045,
+          "rgb_mae": 3.0277777777777777,
+          "alpha_mae": 0.0,
+          "peak_rgba": 50,
+          "changed": 111,
+          "pixels": 312
+        },
+        "right": {
+          "rect": [
+            133,
+            46,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9572732163753143,
+          "rgb_mae": 3.1196581196581197,
+          "alpha_mae": 0.0,
+          "peak_rgba": 50,
+          "changed": 111,
+          "pixels": 312
+        }
+      }
+    },
+    ".nav-button[1]": {
+      "visible": true,
+      "original": [
+        144,
+        46,
+        63,
+        39
+      ],
+      "whole": {
+        "rect": [
+          144,
+          46,
+          63,
+          39
+        ],
+        "rgb_ssim": 0.8719502500115802,
+        "rgb_mae": 7.209469542802876,
+        "alpha_mae": 0.0,
+        "peak_rgba": 141,
+        "changed": 1050,
+        "pixels": 2457
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            144,
+            46,
+            63,
+            8
+          ],
+          "rgb_ssim": 0.9559706964251945,
+          "rgb_mae": 2.195767195767196,
+          "alpha_mae": 0.0,
+          "peak_rgba": 51,
+          "changed": 127,
+          "pixels": 504
+        },
+        "bottom": {
+          "rect": [
+            144,
+            77,
+            63,
+            8
+          ],
+          "rgb_ssim": 0.9342998732210691,
+          "rgb_mae": 7.619047619047619,
+          "alpha_mae": 0.0,
+          "peak_rgba": 36,
+          "changed": 504,
+          "pixels": 504
+        },
+        "left": {
+          "rect": [
+            144,
+            46,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9584222610920868,
+          "rgb_mae": 3.0833333333333335,
+          "alpha_mae": 0.0,
+          "peak_rgba": 50,
+          "changed": 111,
+          "pixels": 312
+        },
+        "right": {
+          "rect": [
+            199,
+            46,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9555119030279648,
+          "rgb_mae": 3.4348290598290596,
+          "alpha_mae": 0.0,
+          "peak_rgba": 51,
+          "changed": 179,
+          "pixels": 312
+        }
+      }
+    },
+    ".nav-button[2]": {
+      "visible": true,
+      "original": [
+        210,
+        40,
+        50,
+        45
+      ],
+      "whole": {
+        "rect": [
+          210,
+          40,
+          50,
+          45
+        ],
+        "rgb_ssim": 0.8270497147506065,
+        "rgb_mae": 9.77688888888889,
+        "alpha_mae": 0.0,
+        "peak_rgba": 207,
+        "changed": 564,
+        "pixels": 2250
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            210,
+            40,
+            50,
+            8
+          ],
+          "rgb_ssim": 0.9388528391878553,
+          "rgb_mae": 7.1125,
+          "alpha_mae": 0.0,
+          "peak_rgba": 142,
+          "changed": 90,
+          "pixels": 400
+        },
+        "bottom": {
+          "rect": [
+            210,
+            77,
+            50,
+            8
+          ],
+          "rgb_ssim": 0.9541394912465734,
+          "rgb_mae": 2.4033333333333333,
+          "alpha_mae": 0.0,
+          "peak_rgba": 37,
+          "changed": 208,
+          "pixels": 400
+        },
+        "left": {
+          "rect": [
+            210,
+            40,
+            8,
+            45
+          ],
+          "rgb_ssim": 0.8907515334517816,
+          "rgb_mae": 4.940740740740741,
+          "alpha_mae": 0.0,
+          "peak_rgba": 142,
+          "changed": 84,
+          "pixels": 360
+        },
+        "right": {
+          "rect": [
+            252,
+            40,
+            8,
+            45
+          ],
+          "rgb_ssim": 0.8917122563377639,
+          "rgb_mae": 4.963888888888889,
+          "alpha_mae": 0.0,
+          "peak_rgba": 142,
+          "changed": 84,
+          "pixels": 360
+        }
+      }
+    },
+    "#replay[0]": {
+      "visible": true,
+      "original": [
+        296,
+        42,
+        29,
+        34
+      ],
+      "whole": {
+        "rect": [
+          296,
+          42,
+          29,
+          34
+        ],
+        "rgb_ssim": 0.8187835087471215,
+        "rgb_mae": 6.064908722109534,
+        "alpha_mae": 0.0,
+        "peak_rgba": 146,
+        "changed": 716,
+        "pixels": 986
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            296,
+            42,
+            29,
+            8
+          ],
+          "rgb_ssim": 0.9961898303306677,
+          "rgb_mae": 0.4324712643678161,
+          "alpha_mae": 0.0,
+          "peak_rgba": 2,
+          "changed": 170,
+          "pixels": 232
+        },
+        "bottom": {
+          "rect": [
+            296,
+            68,
+            29,
+            8
+          ],
+          "rgb_ssim": 0.9954274044512773,
+          "rgb_mae": 0.375,
+          "alpha_mae": 0.0,
+          "peak_rgba": 2,
+          "changed": 129,
+          "pixels": 232
+        },
+        "left": {
+          "rect": [
+            296,
+            42,
+            8,
+            34
+          ],
+          "rgb_ssim": 0.9311303385361825,
+          "rgb_mae": 2.1188725490196076,
+          "alpha_mae": 0.0,
+          "peak_rgba": 137,
+          "changed": 190,
+          "pixels": 272
+        },
+        "right": {
+          "rect": [
+            317,
+            42,
+            8,
+            34
+          ],
+          "rgb_ssim": 0.9071956002138682,
+          "rgb_mae": 2.185049019607843,
+          "alpha_mae": 0.0,
+          "peak_rgba": 92,
+          "changed": 189,
+          "pixels": 272
+        }
+      }
+    },
+    ".topbar[0]": {
+      "visible": true,
+      "original": [
+        12,
+        85,
+        351,
+        45
+      ],
+      "whole": {
+        "rect": [
+          12,
+          85,
+          351,
+          45
+        ],
+        "rgb_ssim": 0.9616619580207133,
+        "rgb_mae": 1.8360873694207027,
+        "alpha_mae": 0.0,
+        "peak_rgba": 179,
+        "changed": 1632,
+        "pixels": 15795
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            12,
+            85,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.8936541405059284,
+          "rgb_mae": 1.9523979107312441,
+          "alpha_mae": 0.0,
+          "peak_rgba": 137,
+          "changed": 365,
+          "pixels": 2808
+        },
+        "bottom": {
+          "rect": [
+            12,
+            122,
+            351,
+            8
+          ],
+          "rgb_ssim": 0.9951228864093161,
+          "rgb_mae": 0.28038936372269707,
+          "alpha_mae": 0.0,
+          "peak_rgba": 62,
+          "changed": 16,
+          "pixels": 2808
+        },
+        "left": {
+          "rect": [
+            12,
+            85,
+            8,
+            45
+          ],
+          "rgb_ssim": 0.5955608446563102,
+          "rgb_mae": 6.105555555555555,
+          "alpha_mae": 0.0,
+          "peak_rgba": 62,
+          "changed": 45,
+          "pixels": 360
+        },
+        "right": {
+          "rect": [
+            355,
+            85,
+            8,
+            45
+          ],
+          "rgb_ssim": 0.5905706380695234,
+          "rgb_mae": 6.118518518518519,
+          "alpha_mae": 0.0,
+          "peak_rgba": 62,
+          "changed": 45,
+          "pixels": 360
+        }
+      }
+    },
+    "#page-title[0]": {
+      "visible": true,
+      "original": [
+        27,
+        94.5,
+        38.17,
+        26
+      ],
+      "whole": {
+        "rect": [
+          27,
+          94,
+          39,
+          27
+        ],
+        "rgb_ssim": 0.9847147818717733,
+        "rgb_mae": 4.949667616334283,
+        "alpha_mae": 0.0,
+        "peak_rgba": 62,
+        "changed": 402,
+        "pixels": 1053
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            27,
+            94,
+            39,
+            8
+          ],
+          "rgb_ssim": 0.9973434506165022,
+          "rgb_mae": 0.31196581196581197,
+          "alpha_mae": 0.0,
+          "peak_rgba": 18,
+          "changed": 17,
+          "pixels": 312
+        },
+        "bottom": {
+          "rect": [
+            27,
+            113,
+            39,
+            8
+          ],
+          "rgb_ssim": 0.9913069981433069,
+          "rgb_mae": 3.826923076923077,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 112,
+          "pixels": 312
+        },
+        "left": {
+          "rect": [
+            27,
+            94,
+            8,
+            27
+          ],
+          "rgb_ssim": 0.9822195923416372,
+          "rgb_mae": 5.45679012345679,
+          "alpha_mae": 0.0,
+          "peak_rgba": 62,
+          "changed": 95,
+          "pixels": 216
+        },
+        "right": {
+          "rect": [
+            58,
+            94,
+            8,
+            27
+          ],
+          "rgb_ssim": 0.9901982230547323,
+          "rgb_mae": 3.689814814814815,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 70,
+          "pixels": 216
+        }
+      }
+    },
+    ".page-rule[0]": {
+      "visible": true,
+      "original": [
+        81.17,
+        107,
+        226.83,
+        1
+      ],
+      "whole": {
+        "rect": [
+          81,
+          107,
+          227,
+          1
+        ],
+        "rgb_ssim": null,
+        "rgb_mae": 12.958883994126285,
+        "alpha_mae": 0.0,
+        "peak_rgba": 15,
+        "changed": 227,
+        "pixels": 227
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            81,
+            107,
+            227,
+            1
+          ],
+          "rgb_ssim": null,
+          "rgb_mae": 12.958883994126285,
+          "alpha_mae": 0.0,
+          "peak_rgba": 15,
+          "changed": 227,
+          "pixels": 227
+        },
+        "bottom": {
+          "rect": [
+            81,
+            107,
+            227,
+            1
+          ],
+          "rgb_ssim": null,
+          "rgb_mae": 12.958883994126285,
+          "alpha_mae": 0.0,
+          "peak_rgba": 15,
+          "changed": 227,
+          "pixels": 227
+        },
+        "left": {
+          "rect": [
+            81,
+            107,
+            8,
+            1
+          ],
+          "rgb_ssim": null,
+          "rgb_mae": 11.833333333333334,
+          "alpha_mae": 0.0,
+          "peak_rgba": 15,
+          "changed": 8,
+          "pixels": 8
+        },
+        "right": {
+          "rect": [
+            300,
+            107,
+            8,
+            1
+          ],
+          "rgb_ssim": null,
+          "rgb_mae": 13.0,
+          "alpha_mae": 0.0,
+          "peak_rgba": 15,
+          "changed": 8,
+          "pixels": 8
+        }
+      }
+    },
+    ".album-number[0]": {
+      "visible": true,
+      "original": [
+        324,
+        85,
+        24,
+        34
+      ],
+      "whole": {
+        "rect": [
+          324,
+          85,
+          24,
+          34
+        ],
+        "rgb_ssim": 0.36989298753578437,
+        "rgb_mae": 17.211601307189543,
+        "alpha_mae": 0.0,
+        "peak_rgba": 179,
+        "changed": 756,
+        "pixels": 816
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            324,
+            85,
+            24,
+            8
+          ],
+          "rgb_ssim": 0.47497247733280784,
+          "rgb_mae": 11.977430555555555,
+          "alpha_mae": 0.0,
+          "peak_rgba": 137,
+          "changed": 192,
+          "pixels": 192
+        },
+        "bottom": {
+          "rect": [
+            324,
+            111,
+            24,
+            8
+          ],
+          "rgb_ssim": 0.865008144950329,
+          "rgb_mae": 10.835069444444445,
+          "alpha_mae": 0.0,
+          "peak_rgba": 131,
+          "changed": 132,
+          "pixels": 192
+        },
+        "left": {
+          "rect": [
+            324,
+            85,
+            8,
+            34
+          ],
+          "rgb_ssim": 0.5248215273993709,
+          "rgb_mae": 8.432598039215685,
+          "alpha_mae": 0.0,
+          "peak_rgba": 179,
+          "changed": 260,
+          "pixels": 272
+        },
+        "right": {
+          "rect": [
+            340,
+            85,
+            8,
+            34
+          ],
+          "rgb_ssim": 0.5269511631697283,
+          "rgb_mae": 10.080882352941176,
+          "alpha_mae": 0.0,
+          "peak_rgba": 137,
+          "changed": 260,
+          "pixels": 272
+        }
+      }
+    },
+    ".toggle[0]": {
+      "visible": true,
+      "original": [
+        297,
+        162.5,
+        38,
+        22
+      ],
+      "whole": {
+        "rect": [
+          297,
+          162,
+          38,
+          23
+        ],
+        "rgb_ssim": 0.8724010183456663,
+        "rgb_mae": 6.575896262395118,
+        "alpha_mae": 0.0,
+        "peak_rgba": 56,
+        "changed": 463,
+        "pixels": 874
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            297,
+            162,
+            38,
+            8
+          ],
+          "rgb_ssim": 0.7260655551358556,
+          "rgb_mae": 10.608552631578947,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 204,
+          "pixels": 304
+        },
+        "bottom": {
+          "rect": [
+            297,
+            177,
+            38,
+            8
+          ],
+          "rgb_ssim": 0.7855426541030296,
+          "rgb_mae": 6.400219298245614,
+          "alpha_mae": 0.0,
+          "peak_rgba": 56,
+          "changed": 175,
+          "pixels": 304
+        },
+        "left": {
+          "rect": [
+            297,
+            162,
+            8,
+            23
+          ],
+          "rgb_ssim": 0.9110873435913208,
+          "rgb_mae": 7.7644927536231885,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 101,
+          "pixels": 184
+        },
+        "right": {
+          "rect": [
+            327,
+            162,
+            8,
+            23
+          ],
+          "rgb_ssim": 0.8373923422002131,
+          "rgb_mae": 5.226449275362318,
+          "alpha_mae": 0.0,
+          "peak_rgba": 31,
+          "changed": 105,
+          "pixels": 184
+        }
+      }
+    },
+    ".toggle[1]": {
+      "visible": true,
+      "original": [
+        297,
+        348.5,
+        38,
+        22
+      ],
+      "whole": {
+        "rect": [
+          297,
+          348,
+          38,
+          23
+        ],
+        "rgb_ssim": 0.8722299044173272,
+        "rgb_mae": 6.594584286803967,
+        "alpha_mae": 0.0,
+        "peak_rgba": 56,
+        "changed": 463,
+        "pixels": 874
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            297,
+            348,
+            38,
+            8
+          ],
+          "rgb_ssim": 0.7258718388706472,
+          "rgb_mae": 10.643640350877194,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 204,
+          "pixels": 304
+        },
+        "bottom": {
+          "rect": [
+            297,
+            363,
+            38,
+            8
+          ],
+          "rgb_ssim": 0.7852687332563898,
+          "rgb_mae": 6.418859649122807,
+          "alpha_mae": 0.0,
+          "peak_rgba": 56,
+          "changed": 175,
+          "pixels": 304
+        },
+        "left": {
+          "rect": [
+            297,
+            348,
+            8,
+            23
+          ],
+          "rgb_ssim": 0.911215391997842,
+          "rgb_mae": 7.7518115942028984,
+          "alpha_mae": 0.0,
+          "peak_rgba": 42,
+          "changed": 101,
+          "pixels": 184
+        },
+        "right": {
+          "rect": [
+            327,
+            348,
+            8,
+            23
+          ],
+          "rgb_ssim": 0.8354171562776015,
+          "rgb_mae": 5.226449275362318,
+          "alpha_mae": 0.0,
+          "peak_rgba": 31,
+          "changed": 105,
+          "pixels": 184
+        }
+      }
+    },
+    ".settings-card[0]": {
+      "visible": true,
+      "original": [
+        27,
+        140,
+        321,
+        316
+      ],
+      "whole": {
+        "rect": [
+          27,
+          140,
+          321,
+          316
+        ],
+        "rgb_ssim": 0.8869210447380415,
+        "rgb_mae": 5.091078775451187,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 16934,
+        "pixels": 101436
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            27,
+            140,
+            321,
+            8
+          ],
+          "rgb_ssim": 0.9399861685113281,
+          "rgb_mae": 2.269470404984424,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 1635,
+          "pixels": 2568
+        },
+        "bottom": {
+          "rect": [
+            27,
+            448,
+            321,
+            8
+          ],
+          "rgb_ssim": 0.9393982071622345,
+          "rgb_mae": 2.2198857736240916,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 1635,
+          "pixels": 2568
+        },
+        "left": {
+          "rect": [
+            27,
+            140,
+            8,
+            316
+          ],
+          "rgb_ssim": 0.9391909023028205,
+          "rgb_mae": 2.242088607594937,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 1610,
+          "pixels": 2528
+        },
+        "right": {
+          "rect": [
+            340,
+            140,
+            8,
+            316
+          ],
+          "rgb_ssim": 0.9403880996654456,
+          "rgb_mae": 2.2321993670886076,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 1610,
+          "pixels": 2528
+        }
+      }
+    },
+    ".setting-row[0]": {
+      "visible": true,
+      "original": [
+        40,
+        143,
+        295,
+        62
+      ],
+      "whole": {
+        "rect": [
+          40,
+          143,
+          295,
+          62
+        ],
+        "rgb_ssim": 0.8964391945741181,
+        "rgb_mae": 4.849480590486604,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 2106,
+        "pixels": 18290
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            40,
+            143,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9986329360324762,
+          "rgb_mae": 0.17740112994350282,
+          "alpha_mae": 0.0,
+          "peak_rgba": 2,
+          "changed": 590,
+          "pixels": 2360
+        },
+        "bottom": {
+          "rect": [
+            40,
+            197,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9990878699131126,
+          "rgb_mae": 0.1442090395480226,
+          "alpha_mae": 0.0,
+          "peak_rgba": 7,
+          "changed": 109,
+          "pixels": 2360
+        },
+        "left": {
+          "rect": [
+            40,
+            143,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.8869367809585084,
+          "rgb_mae": 7.378360215053763,
+          "alpha_mae": 0.0,
+          "peak_rgba": 201,
+          "changed": 80,
+          "pixels": 496
+        },
+        "right": {
+          "rect": [
+            327,
+            143,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.9271507000005754,
+          "rgb_mae": 1.9637096774193548,
+          "alpha_mae": 0.0,
+          "peak_rgba": 31,
+          "changed": 122,
+          "pixels": 496
+        }
+      }
+    },
+    ".setting-row[1]": {
+      "visible": true,
+      "original": [
+        40,
+        205,
+        295,
+        62
+      ],
+      "whole": {
+        "rect": [
+          40,
+          205,
+          295,
+          62
+        ],
+        "rgb_ssim": 0.8067388728898887,
+        "rgb_mae": 7.782886823400766,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 3574,
+        "pixels": 18290
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            40,
+            205,
+            295,
+            8
+          ],
+          "rgb_ssim": 1.0,
+          "rgb_mae": 0.0,
+          "alpha_mae": 0.0,
+          "peak_rgba": 0,
+          "changed": 0,
+          "pixels": 2360
+        },
+        "bottom": {
+          "rect": [
+            40,
+            259,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9991083659062546,
+          "rgb_mae": 0.14307909604519775,
+          "alpha_mae": 0.0,
+          "peak_rgba": 7,
+          "changed": 108,
+          "pixels": 2360
+        },
+        "left": {
+          "rect": [
+            40,
+            205,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.6488152454841355,
+          "rgb_mae": 16.925403225806452,
+          "alpha_mae": 0.0,
+          "peak_rgba": 203,
+          "changed": 86,
+          "pixels": 496
+        },
+        "right": {
+          "rect": [
+            327,
+            205,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.9071405049161817,
+          "rgb_mae": 2.2936827956989245,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 205,
+          "pixels": 496
+        }
+      }
+    },
+    ".setting-row[2]": {
+      "visible": true,
+      "original": [
+        40,
+        267,
+        295,
+        62
+      ],
+      "whole": {
+        "rect": [
+          40,
+          267,
+          295,
+          62
+        ],
+        "rgb_ssim": 0.8126782639771664,
+        "rgb_mae": 6.303462730089302,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 3243,
+        "pixels": 18290
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            40,
+            267,
+            295,
+            8
+          ],
+          "rgb_ssim": 1.0,
+          "rgb_mae": 0.0,
+          "alpha_mae": 0.0,
+          "peak_rgba": 0,
+          "changed": 0,
+          "pixels": 2360
+        },
+        "bottom": {
+          "rect": [
+            40,
+            321,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9990899201926727,
+          "rgb_mae": 0.14505649717514124,
+          "alpha_mae": 0.0,
+          "peak_rgba": 7,
+          "changed": 109,
+          "pixels": 2360
+        },
+        "left": {
+          "rect": [
+            40,
+            267,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.8117626812151402,
+          "rgb_mae": 11.834677419354838,
+          "alpha_mae": 0.0,
+          "peak_rgba": 200,
+          "changed": 80,
+          "pixels": 496
+        },
+        "right": {
+          "rect": [
+            327,
+            267,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.9088334959865931,
+          "rgb_mae": 2.288978494623656,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 205,
+          "pixels": 496
+        }
+      }
+    },
+    ".setting-row[3]": {
+      "visible": true,
+      "original": [
+        40,
+        329,
+        295,
+        62
+      ],
+      "whole": {
+        "rect": [
+          40,
+          329,
+          295,
+          62
+        ],
+        "rgb_ssim": 0.9102476290343694,
+        "rgb_mae": 4.587825770001823,
+        "alpha_mae": 0.0,
+        "peak_rgba": 204,
+        "changed": 1474,
+        "pixels": 18290
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            40,
+            329,
+            295,
+            8
+          ],
+          "rgb_ssim": 1.0,
+          "rgb_mae": 0.0,
+          "alpha_mae": 0.0,
+          "peak_rgba": 0,
+          "changed": 0,
+          "pixels": 2360
+        },
+        "bottom": {
+          "rect": [
+            40,
+            383,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9990803808854297,
+          "rgb_mae": 0.1444915254237288,
+          "alpha_mae": 0.0,
+          "peak_rgba": 7,
+          "changed": 108,
+          "pixels": 2360
+        },
+        "left": {
+          "rect": [
+            40,
+            329,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.7719280311856248,
+          "rgb_mae": 13.958333333333334,
+          "alpha_mae": 0.0,
+          "peak_rgba": 200,
+          "changed": 85,
+          "pixels": 496
+        },
+        "right": {
+          "rect": [
+            327,
+            329,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.9263451208701013,
+          "rgb_mae": 1.9422043010752688,
+          "alpha_mae": 0.0,
+          "peak_rgba": 31,
+          "changed": 106,
+          "pixels": 496
+        }
+      }
+    },
+    ".setting-row[4]": {
+      "visible": true,
+      "original": [
+        40,
+        391,
+        295,
+        62
+      ],
+      "whole": {
+        "rect": [
+          40,
+          391,
+          295,
+          62
+        ],
+        "rgb_ssim": 0.9238493008766152,
+        "rgb_mae": 3.578221250227811,
+        "alpha_mae": 0.0,
+        "peak_rgba": 203,
+        "changed": 1447,
+        "pixels": 18290
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            40,
+            391,
+            295,
+            8
+          ],
+          "rgb_ssim": 1.0,
+          "rgb_mae": 0.0,
+          "alpha_mae": 0.0,
+          "peak_rgba": 0,
+          "changed": 0,
+          "pixels": 2360
+        },
+        "bottom": {
+          "rect": [
+            40,
+            445,
+            295,
+            8
+          ],
+          "rgb_ssim": 0.9985110186642981,
+          "rgb_mae": 0.1885593220338983,
+          "alpha_mae": 0.0,
+          "peak_rgba": 2,
+          "changed": 590,
+          "pixels": 2360
+        },
+        "left": {
+          "rect": [
+            40,
+            391,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.7691095801667979,
+          "rgb_mae": 11.700940860215054,
+          "alpha_mae": 0.0,
+          "peak_rgba": 202,
+          "changed": 90,
+          "pixels": 496
+        },
+        "right": {
+          "rect": [
+            327,
+            391,
+            8,
+            62
+          ],
+          "rgb_ssim": 0.9318237449611785,
+          "rgb_mae": 2.5188172043010755,
+          "alpha_mae": 0.0,
+          "peak_rgba": 63,
+          "changed": 72,
+          "pixels": 496
+        }
+      }
+    },
+    "#current-template[0]": {
+      "visible": true,
+      "original": [
+        205,
+        216.5,
+        130,
+        38
+      ],
+      "whole": {
+        "rect": [
+          205,
+          216,
+          130,
+          39
+        ],
+        "rgb_ssim": 0.61951177716638,
+        "rgb_mae": 16.314266929651545,
+        "alpha_mae": 0.0,
+        "peak_rgba": 197,
+        "changed": 2701,
+        "pixels": 5070
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            205,
+            216,
+            130,
+            8
+          ],
+          "rgb_ssim": 0.723632930854445,
+          "rgb_mae": 8.266346153846154,
+          "alpha_mae": 0.0,
+          "peak_rgba": 43,
+          "changed": 1022,
+          "pixels": 1040
+        },
+        "bottom": {
+          "rect": [
+            205,
+            247,
+            130,
+            8
+          ],
+          "rgb_ssim": 0.5404615485232807,
+          "rgb_mae": 7.25,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 436,
+          "pixels": 1040
+        },
+        "left": {
+          "rect": [
+            205,
+            216,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9424627838280747,
+          "rgb_mae": 3.4123931623931623,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 199,
+          "pixels": 312
+        },
+        "right": {
+          "rect": [
+            327,
+            216,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9422264975861753,
+          "rgb_mae": 3.426282051282051,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 199,
+          "pixels": 312
+        }
+      }
+    },
+    "#save-mode[0]": {
+      "visible": true,
+      "original": [
+        205,
+        278.5,
+        130,
+        38
+      ],
+      "whole": {
+        "rect": [
+          205,
+          278,
+          130,
+          39
+        ],
+        "rgb_ssim": 0.6102286046615408,
+        "rgb_mae": 13.11051939513478,
+        "alpha_mae": 0.0,
+        "peak_rgba": 197,
+        "changed": 2491,
+        "pixels": 5070
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            205,
+            278,
+            130,
+            8
+          ],
+          "rgb_ssim": 0.7235937945830422,
+          "rgb_mae": 8.267307692307693,
+          "alpha_mae": 0.0,
+          "peak_rgba": 43,
+          "changed": 1022,
+          "pixels": 1040
+        },
+        "bottom": {
+          "rect": [
+            205,
+            309,
+            130,
+            8
+          ],
+          "rgb_ssim": 0.5396870568042398,
+          "rgb_mae": 7.259935897435898,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 436,
+          "pixels": 1040
+        },
+        "left": {
+          "rect": [
+            205,
+            278,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9422770623770367,
+          "rgb_mae": 3.4166666666666665,
+          "alpha_mae": 0.0,
+          "peak_rgba": 41,
+          "changed": 199,
+          "pixels": 312
+        },
+        "right": {
+          "rect": [
+            327,
+            278,
+            8,
+            39
+          ],
+          "rgb_ssim": 0.9422459778710307,
+          "rgb_mae": 3.422008547008547,
+          "alpha_mae": 0.0,
+          "peak_rgba": 40,
+          "changed": 199,
+          "pixels": 312
+        }
+      }
+    },
+    "kbd[0]": {
+      "visible": true,
+      "original": [
+        300.2,
+        407.5,
+        34.8,
+        29
+      ],
+      "whole": {
+        "rect": [
+          300,
+          407,
+          35,
+          30
+        ],
+        "rgb_ssim": 0.793419815281121,
+        "rgb_mae": 7.4603174603174605,
+        "alpha_mae": 0.0,
+        "peak_rgba": 186,
+        "changed": 219,
+        "pixels": 1050
+      },
+      "edges": {
+        "top": {
+          "rect": [
+            300,
+            407,
+            35,
+            8
+          ],
+          "rgb_ssim": 0.7858394842101099,
+          "rgb_mae": 7.751190476190477,
+          "alpha_mae": 0.0,
+          "peak_rgba": 50,
+          "changed": 82,
+          "pixels": 280
+        },
+        "bottom": {
+          "rect": [
+            300,
+            429,
+            35,
+            8
+          ],
+          "rgb_ssim": 0.5048765532590651,
+          "rgb_mae": 11.047619047619047,
+          "alpha_mae": 0.0,
+          "peak_rgba": 186,
+          "changed": 98,
+          "pixels": 280
+        },
+        "left": {
+          "rect": [
+            300,
+            407,
+            8,
+            30
+          ],
+          "rgb_ssim": 0.9591033312326306,
+          "rgb_mae": 4.055555555555555,
+          "alpha_mae": 0.0,
+          "peak_rgba": 63,
+          "changed": 48,
+          "pixels": 240
+        },
+        "right": {
+          "rect": [
+            327,
+            407,
+            8,
+            30
+          ],
+          "rgb_ssim": 0.9589656248031856,
+          "rgb_mae": 4.066666666666666,
+          "alpha_mae": 0.0,
+          "peak_rgba": 63,
+          "changed": 48,
+          "pixels": 240
+        }
+      }
+    }
+  },
+  "sha256": {
+    "reference": "89c031600523a3f28d013ea4db26b561d8658a38314aa55c33352a0b2e26d02e",
+    "actual": "e95dc0657df2261fd418490c12ee08892e41f1aec50da10ce0fe971baa443b37"
+  },
+  "failed": []
+}

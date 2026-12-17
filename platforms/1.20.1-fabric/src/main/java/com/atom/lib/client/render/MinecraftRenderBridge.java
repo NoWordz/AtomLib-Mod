@@ -21,6 +21,8 @@ public final class MinecraftRenderBridge implements AutoCloseable {
     public com.atom.lib.client.render.item.MinecraftItemIcons itemIcons(){RenderSystem.assertOnRenderThread();SkijaRenderBridge.assertOutsideSkijaPass();if(itemIcons==null)itemIcons=new com.atom.lib.client.render.item.MinecraftItemIcons(bridge);return itemIcons;}
     public static void invalidateIfOpen(){RenderSystem.assertOnRenderThread();if(instance!=null)instance.invalidate();}
     private BackdropRenderer backdrop;
+    // Per-screen counters can restart or interleave. Every convenience capture gets a device-local sequence.
+    private long backdropSequence;
     private BackdropRenderer backdrop(){SkijaRenderBridge.assertOutsideSkijaPass();if(backdrop==null)backdrop=new BackdropRenderer();return backdrop;}
     /** GUI-unit convenience; flush host batches before calling. Padding and physical rounding belong to Lib. */
     public BackdropOutcome drawBackdrop(Rect bounds,float pixelsPerUnit,BackdropStyle style,long frameId){
@@ -31,12 +33,29 @@ public final class MinecraftRenderBridge implements AutoCloseable {
         float x=(float)Math.floor(bounds.x()*pixelsPerUnit),y=(float)Math.floor(bounds.y()*pixelsPerUnit);
         var physical=new Rect(x,y,(float)Math.ceil(bounds.right()*pixelsPerUnit)-x,(float)Math.ceil(bounds.bottom()*pixelsPerUnit)-y);
         var scaled=new BackdropStyle(style.blurRadius()*pixelsPerUnit,style.cornerRadius()*pixelsPerUnit,style.opacity(),style.fallbackColor());
-        var target=target();return backdrop().render(target,target,physical,scaled,frameId,maxLuminance);
+        var target=target();return backdrop().render(target,target,physical,scaled,++backdropSequence,maxLuminance);
     }
     /** Explicit source and destination supports a host's own HUD/cache stage. */
-    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId);}
-    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId,float maxLuminance){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,frameId,maxLuminance);}
+    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,++backdropSequence);}
+    public BackdropOutcome drawBackdrop(FramebufferTarget source,FramebufferTarget destination,Rect physicalBounds,BackdropStyle style,long frameId,float maxLuminance){RenderSystem.assertOnRenderThread();return backdrop().render(source,destination,physicalBounds,style,++backdropSequence,maxLuminance);}
     private MinecraftRenderBridge() { }
+
+    /** Share the platform device. Close only the returned lease when the screen or client feature ends. */
+    public static RenderHost openHost(String modId, long maxLayerBytes) {
+        var owner = get();
+        com.atom.lib.client.render.item.MinecraftItemIcons.ensureReloadHook();
+        return owner.bridge.openHost(modId, maxLayerBytes, MinecraftRenderBridge::capabilities, MinecraftRenderBridge::visibleMain);
+    }
+
+    private static RenderCapabilities capabilities() {
+        return GlContext.current() == 0 ? RenderCapabilities.NONE : RenderCapabilities.DIRECT_GL;
+    }
+
+    private static FramebufferTarget visibleMain() {
+        RenderTarget target=Minecraft.getInstance().getMainRenderTarget();
+        if(target.width<=0 || target.height<=0) return null;
+        return target();
+    }
 
     public static MinecraftRenderBridge get() {
         RenderSystem.assertOnRenderThread();
@@ -84,6 +103,6 @@ public final class MinecraftRenderBridge implements AutoCloseable {
         }
     }
     @Override public void close() {
-        RenderSystem.assertOnRenderThread();SkijaRenderBridge.assertOutsideSkijaPass();try{if(itemIcons!=null){itemIcons.close();itemIcons=null;}}finally{try{if(backdrop!=null){backdrop.close();backdrop=null;}}finally{try{bridge.close();}finally{runtime.close();if(instance==this) instance=null;}}}
+        RenderSystem.assertOnRenderThread();SkijaRenderBridge.assertOutsideSkijaPass();try{try{bridge.closeHosts();}finally{if(itemIcons!=null){itemIcons.close();itemIcons=null;}}}finally{try{if(backdrop!=null){backdrop.close();backdrop=null;}}finally{try{bridge.close();}finally{runtime.close();if(instance==this) instance=null;}}}
     }
 }

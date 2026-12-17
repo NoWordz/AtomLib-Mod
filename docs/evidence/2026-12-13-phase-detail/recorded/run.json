@@ -1,0 +1,19 @@
+{
+  "jfr": true,
+  "start": 1797164700.2487662,
+  "mods": {
+    "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+    "atomlib-Fabric-1.21.1-v0.11.0.jar": "d34bc0fd9c765edf0e5c2333ba1b1d666f02cb0474f3af18c89f9410b026b382",
+    "atomlib_example_a-1.21.1-fabric-1.0.0-local.jar": "9732fb867010171dab2b58d3f17e1f80a6d3a92dd143e3813e2a5fa09c72c058",
+    "atomlib_example_b-1.21.1-fabric-1.0.0-local.jar": "757505f233c4f75e234f0326f8361ec78871d23ed96df5dfd7078137d2729794",
+    "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+    "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+    "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+    "framefolio-test-only.jar": "408eff1da5795b5e8cdbae3da48177ab09bd3bc770d7a1c754b65277aa28df66",
+    "starter.jar": "b2c114d6c5a1a71b5383f195e4c476895ab18e2170d5c0f52ce80387a8f93cd4",
+    "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+    "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+  },
+  "end": 1797164796.8266227,
+  "exit": 0
+}

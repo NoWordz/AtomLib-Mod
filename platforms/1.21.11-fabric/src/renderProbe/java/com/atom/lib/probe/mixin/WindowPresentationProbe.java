@@ -10,8 +10,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Minecraft.class)
+@Mixin(value = Minecraft.class, priority = 1100)
 abstract class WindowPresentationProbe {
+    @Inject(method = "close", at = @At("HEAD"))
+    private void atomlib$releaseMarker(CallbackInfo callback) {
+        com.atom.lib.probe.ReservedMarker.close();
+    }
+
     @Inject(method = "runTick", at = @At(value = "INVOKE",
             target = "Lcom/mojang/blaze3d/platform/Window;updateDisplay(Lcom/mojang/blaze3d/TracyFrameCapture;)V"))
     private void atomlib$checkPresentedPixel(CallbackInfo callback) {

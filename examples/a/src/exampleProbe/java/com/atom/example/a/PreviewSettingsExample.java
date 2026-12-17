@@ -3,6 +3,9 @@ package com.atom.example.a;
 
 import com.atom.lib.AtomLibRuntime;
 import com.atom.lib.font.FontRegistry;
+import com.atom.lib.design.HostDesign;
+import com.atom.lib.geometry.Viewport;
+import com.atom.lib.input.PointerEvent;
 import com.atom.lib.geometry.Rect;
 import com.atom.lib.motion.FrameTime;
 import io.github.humbleui.skija.Image;
@@ -62,7 +65,28 @@ public final class PreviewSettingsExample {
                 Files.write(directory.resolve("04-ice-glass-zh.png"), draw(page, screen, backdrop, font, 510, true));
             }
         }
-        System.out.println("PASS independent Preview settings example");
+        try (var runtime=AtomLibRuntime.open("family-example");
+             var a=new FamilyRecipe(runtime,new HostDesign(FamilyRecipe.theme(false)));
+             var b=new FamilyRecipe(runtime,new HostDesign(FamilyRecipe.theme(true)));
+             var screen=Surface.makeRasterN32Premul(320,160)) {
+            var light=family(a,screen,0);
+            var dark=family(b,screen,0);
+            require(!Arrays.equals(light,dark),"Host definitions were shared");
+            Files.write(directory.resolve("family-light.png"),light);
+            Files.write(directory.resolve("family-dark.png"),dark);
+            for(var kind: new PointerEvent.Type[]{PointerEvent.Type.PRESS,PointerEvent.Type.RELEASE})
+                b.input().pointer(new PointerEvent(kind,32,25,0));
+            require(!Arrays.equals(dark,family(b,screen,1)),"Second host did not update");
+            require(Arrays.equals(light,family(a,screen,1)),"Second host changed the first host");
+        }
+        System.out.println("PASS independent Preview settings example and two design owners");
+    }
+
+    private static byte[] family(FamilyRecipe page,Surface surface,long frame) {
+        page.paint(surface.getCanvas(),new Viewport(320,160,1),new FrameTime(frame,frame*16000000L,.016));
+        try (var snapshot=surface.makeImageSnapshot();var png=snapshot.encodeToData()) {
+            return png.getBytes();
+        }
     }
 
     private static byte[] draw(PreviewSettingsPage page, Surface screen, Image backdrop,

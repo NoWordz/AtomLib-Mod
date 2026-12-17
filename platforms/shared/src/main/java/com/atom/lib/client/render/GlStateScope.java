@@ -155,10 +155,10 @@ public final class GlStateScope implements AutoCloseable {
     };
     private static final int[] ITEM_TEXTURE_TARGETS = {GL_TEXTURE_2D, GL_TEXTURE_CUBE_MAP, GL_TEXTURE_BUFFER};
     private static final int[] ITEM_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D, GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_BUFFER};
-    private static final int[] BACKDROP_TEXTURE_UNITS = {0};
-    private static final int[] BACKDROP_TEXTURE_TARGETS = {GL_TEXTURE_2D};
-    private static final int[] BACKDROP_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D};
-    private enum Boundary { FULL, SKIA, VANILLA_ITEM_MODELS, BACKDROP }
+    private static final int[] UNIT_ZERO_2D_TEXTURE_UNITS = {0};
+    private static final int[] UNIT_ZERO_2D_TEXTURE_TARGETS = {GL_TEXTURE_2D};
+    private static final int[] UNIT_ZERO_2D_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D};
+    private enum Boundary { FULL, SKIA, VANILLA_ITEM_MODELS, UNIT_ZERO_2D }
     private static final int[] PIXEL_STORES = {
         GL_PACK_ALIGNMENT, GL_PACK_ROW_LENGTH, GL_PACK_IMAGE_HEIGHT, GL_PACK_SKIP_PIXELS, GL_PACK_SKIP_ROWS, GL_PACK_SKIP_IMAGES, GL_PACK_SWAP_BYTES, GL_PACK_LSB_FIRST,
         GL_UNPACK_ALIGNMENT, GL_UNPACK_ROW_LENGTH, GL_UNPACK_IMAGE_HEIGHT, GL_UNPACK_SKIP_PIXELS, GL_UNPACK_SKIP_ROWS, GL_UNPACK_SKIP_IMAGES, GL_UNPACK_SWAP_BYTES, GL_UNPACK_LSB_FIRST
@@ -265,7 +265,7 @@ public final class GlStateScope implements AutoCloseable {
     private GlStateScope(Boundary boundary, int itemTextureUnits, int itemUniformBindings) {
         boolean skia = boundary == Boundary.SKIA;
         if (context == 0 || !capabilities.OpenGL32) throw new IllegalStateException("A current OpenGL 3.2+ context is required");
-        limits = skia || boundary == Boundary.BACKDROP || SkijaRenderBridge.fastState()
+        limits = skia || boundary == Boundary.UNIT_ZERO_2D || SkijaRenderBridge.fastState()
                 ? cachedLimitsFor(context, capabilities) : null;
         slim = skia && slimSnapshot;
         verifySlim = slim && VERIFY_SLIM;
@@ -279,7 +279,7 @@ public final class GlStateScope implements AutoCloseable {
         // Ganesh (Skia da51f0d60e) switches FBOs without changing their
         // selections. The backdrop restores selections explicitly where it
         // touches a host FBO. Unknown host callbacks keep the full snapshot.
-        if (captureDropped && boundary != Boundary.BACKDROP) {
+        if (captureDropped && boundary != Boundary.UNIT_ZERO_2D) {
             readBuffer = glGetInteger(GL_READ_BUFFER);
             drawBuffers = new int[drawFbo == 0 ? 1 : maxDrawBuffers()];
             for (int i = 0; i < drawBuffers.length; i++) drawBuffers[i] = glGetInteger(GL_DRAW_BUFFER0 + i);
@@ -288,7 +288,7 @@ public final class GlStateScope implements AutoCloseable {
             readBuffer = 0;
             drawBuffers = null;
         }
-        if (boundary == Boundary.BACKDROP && (capabilities.OpenGL41 || capabilities.GL_ARB_viewport_array)) {
+        if (boundary == Boundary.UNIT_ZERO_2D && (capabilities.OpenGL41 || capabilities.GL_ARB_viewport_array)) {
             backdropViewport = new float[4];
             org.lwjgl.opengl.GL41C.glGetFloati_v(GL_VIEWPORT, 0, backdropViewport);
             viewport = null;
@@ -315,7 +315,7 @@ public final class GlStateScope implements AutoCloseable {
             spend(2);
             if(hasIndexedBlend) { for(int j=0;j<blendNames.length;j++) drawBlendFunctions[i][j]=glGetIntegeri(blendNames[j],i);spend(blendNames.length); }
         }
-        if (boundary == Boundary.BACKDROP) {
+        if (boundary == Boundary.UNIT_ZERO_2D) {
             depthRange = null;
         } else {
             depthRange = new double[2];
@@ -344,7 +344,7 @@ public final class GlStateScope implements AutoCloseable {
         if(hasPipeline) spend(1);
         buffers=new int[BUFFER_BINDINGS.length];for(int i=0;i<buffers.length;i++) buffers[i]=glGetInteger(BUFFER_BINDINGS[i]);spend(buffers.length);
         pixelStores=new int[PIXEL_STORES.length];for(int i=0;i<pixelStores.length;i++) pixelStores[i]=glGetInteger(PIXEL_STORES[i]);spend(pixelStores.length);
-        if(captureDropped && boundary != Boundary.BACKDROP) {
+        if(captureDropped && boundary != Boundary.UNIT_ZERO_2D) {
             int count = boundary == Boundary.VANILLA_ITEM_MODELS
                     ? Math.min(maxUniformBufferBindings(), itemUniformBindings) : maxUniformBufferBindings();
             uniformBuffers=new int[count];uniformOffsets=new long[count];uniformSizes=new long[count];
@@ -366,22 +366,22 @@ public final class GlStateScope implements AutoCloseable {
             case FULL -> TEXTURE_TARGETS;
             case SKIA -> profile.targets;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_TARGETS;
-            case BACKDROP -> BACKDROP_TEXTURE_TARGETS;
+            case UNIT_ZERO_2D -> UNIT_ZERO_2D_TEXTURE_TARGETS;
         };
         textureBindingNames = switch (boundary) {
             case FULL -> TEXTURE_BINDINGS;
             case SKIA -> profile.bindings;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_BINDINGS;
-            case BACKDROP -> BACKDROP_TEXTURE_BINDINGS;
+            case UNIT_ZERO_2D -> UNIT_ZERO_2D_TEXTURE_BINDINGS;
         };
         int unitCount = switch (boundary) {
             case SKIA -> profile.units;
-            case BACKDROP -> 1;
+            case UNIT_ZERO_2D -> 1;
             default -> maxCombinedTextureImageUnits();
         };
         int[] tierUnits = switch (boundary) {
             case VANILLA_ITEM_MODELS -> itemUnits(unitCount, itemTextureUnits, activeTexture - GL_TEXTURE0);
-            case BACKDROP -> BACKDROP_TEXTURE_UNITS;
+            case UNIT_ZERO_2D -> UNIT_ZERO_2D_TEXTURE_UNITS;
             default -> scanUnits(unitCount, slim);
         };
         // Verify mode captures every unit so a skipped unit cannot leak, and
@@ -466,8 +466,11 @@ public final class GlStateScope implements AutoCloseable {
     /** Only for controlled Skia operations; arbitrary host GL uses capture(). */
     static GlStateScope captureSkia() { return capture(Boundary.SKIA, 0, 0); }
 
+    /** Fixed fullscreen triangle. Touches only unit zero / 2D and viewport zero, never changes the scissor box. */
+    static GlStateScope captureLayer() { return capture(Boundary.UNIT_ZERO_2D, 0, 0); }
+
     /** For the built-in blur shaders, which only bind unit zero's 2D texture and sampler. */
-    public static GlStateScope captureBackdrop() { return capture(Boundary.BACKDROP, 0, 0); }
+    public static GlStateScope captureBackdrop() { return capture(Boundary.UNIT_ZERO_2D, 0, 0); }
 
     /** For 1.21.11 vanilla models submitted through GlDevice, GlCommandEncoder, and the item atlas. */
     public static GlStateScope captureVanillaItemModels(int declaredUnits, int uniformBindings) {

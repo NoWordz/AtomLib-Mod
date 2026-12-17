@@ -1,0 +1,6 @@
+2026-12-13T17:55:13.901072300+08:00 JDK 21.0.8+9-LTS NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2 3.3.0 NVIDIA 617.42 JNI=<repo>\build\ui-families\recheck\atomlib-skija-e9087d1d228a3b3fe63b6d38b4de3dd04395c2b716994ef0637708f88de9c169\skija.dll
+Dec 13, 2026 5:55:13 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=20342908fd0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+PASS selected tab REDRAWN/REUSED compositeGl twice, identical RGBA
+Dec 13, 2026 5:55:14 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=20342908fd0)

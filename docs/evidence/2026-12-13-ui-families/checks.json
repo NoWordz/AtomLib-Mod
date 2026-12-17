@@ -1,0 +1,231 @@
+{
+  "root": {
+    "_core": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skips": []
+    },
+    "_frontend-checker": {
+      "tests": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skips": []
+    },
+    "_runtime": {
+      "tests": 89,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skips": []
+    },
+    "_ui": {
+      "tests": 238,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "skips": []
+    }
+  },
+  "targets": {
+    "1.20.1-fabric": {
+      "ended": "2026-12-13T17:47:24.586873",
+      "jar": "atomlib-Fabric-1.20.1-v0.11.0.jar",
+      "sha256": "a505a6ec5ab013f44176591a8b0fd616be741764e5006f9eeb166a3b72f6d3e4",
+      "hidden": [
+        {
+          "tests": 141,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "1.20.1-forge": {
+      "ended": "2026-12-13T17:47:43.635155",
+      "jar": "atomlib-Forge-1.20.1-v0.11.0.jar",
+      "sha256": "2e1da812078b1c669a8e326648d410fb531e96e772a2f3e623fed45d23df550a",
+      "hidden": [
+        {
+          "tests": 141,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "1.21.1-fabric": {
+      "ended": "2026-12-13T17:48:17.038862",
+      "jar": "atomlib-Fabric-1.21.1-v0.11.0.jar",
+      "sha256": "6a131c62bbe20a0e4d9ff0669c6874d5880a504c0566d8f4e6fa6467f28c8ff9",
+      "hidden": [
+        {
+          "tests": 141,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "1.21.1-neoforge": {
+      "ended": "2026-12-13T17:48:32.867483",
+      "jar": "atomlib-NeoForge-1.21.1-v0.11.0.jar",
+      "sha256": "096133e3e9b2b5af2960580c760dacffd8d59da03734c979f81c0cc699556884",
+      "hidden": [
+        {
+          "tests": 141,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "1.21.11-fabric": {
+      "ended": "2026-12-13T17:50:09.947780",
+      "jar": "atomlib-Fabric-1.21.11-v0.11.0.jar",
+      "sha256": "7f32655afdac7e2b64fdc21400fbd56100741c8bebc6d38340c224befd45e7d8",
+      "hidden": [
+        {
+          "tests": 141,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "26.1.2-fabric": {
+      "ended": "2026-12-13T17:49:00.697820",
+      "jar": "AtomLib-Fabric-26.1.2-v0.11.0.jar",
+      "sha256": "790021beb1d3764d49731224b25ca0415e110d5a9cc687e1cb66f934b2d50f9b",
+      "hidden": [
+        {
+          "tests": 142,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "26.2-fabric": {
+      "ended": "2026-12-13T17:49:20.131130",
+      "jar": "AtomLib-Fabric-26.2-v0.11.0.jar",
+      "sha256": "376d9751b28c93669f57ad9cff39f4fb501d59f5f85fdd0d1a5e6382b40ad390",
+      "hidden": [
+        {
+          "tests": 142,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    },
+    "26.3-fabric": {
+      "ended": "2026-12-13T17:49:54.162185",
+      "jar": "AtomLib-Fabric-26.3-v0.11.0.jar",
+      "sha256": "c98bde7083bb6d80679cc8dcd1e6a52ac8d985c804530284fe146beff04f3ce1",
+      "hidden": [
+        {
+          "tests": 142,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "skips": [
+            "alternateContextCreationOnTheSameHostContext()"
+          ]
+        },
+        {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "skips": []
+        }
+      ]
+    }
+  },
+  "consumers": [
+    "PASS examples\\a\\1.20.1-forge",
+    "PASS examples\\a\\1.21.1-fabric",
+    "PASS examples\\a\\1.21.1-neoforge",
+    "PASS examples\\b\\1.20.1-forge",
+    "PASS examples\\b\\1.21.1-neoforge",
+    "PASS examples\\b\\1.21.1-fabric",
+    "PASS plain consumer 1.20.1-forge",
+    "PASS plain consumer 1.21.1-fabric",
+    "PASS plain consumer 1.21.1-neoforge",
+    "PASS plain consumer 1.20.1-forge missing ICU"
+  ],
+  "maven": "6a191d027f6b4fc2d76550e457e6752136fec95582ac0b898e4c22e5faeaa712"
+}

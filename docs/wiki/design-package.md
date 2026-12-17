@@ -1,5 +1,7 @@
 # AtomChat design package
 
+要在自己的模组内统一定义语义、材质、控件和动效，请看 [宿主级 UI 族群](design-families.md)。
+
 0.7.2 的集合皮肤扩展保留原有外观和解释器 epoch 1。语义代际与构建追溯指纹的区别、升级规则及旧绑定支持范围见 [API compatibility](../api-contracts.md#frontend-contract-compatibility)；集合扩展接口见 [控件文档](controls.md#072-集合皮肤)。
 
 ## 0.5 安全入口

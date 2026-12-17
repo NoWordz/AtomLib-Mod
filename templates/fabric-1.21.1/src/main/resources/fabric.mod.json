@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "atomlibstarter",
+  "version": "${version}",
+  "name": "Orbit • AtomLib Starter",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.niuqu.atomlibstarter.StarterClient"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "atomlib": "${atomlib}"
+  }
+}

@@ -1,0 +1,3 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.sourceSets.hiddenGlTest.java.srcDir('../../build/bridge-batch/src')
+}

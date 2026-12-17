@@ -1,0 +1,123 @@
+[
+  {
+    "name": "paper",
+    "cssSize": [
+      "120px",
+      "48px"
+    ],
+    "parts": {
+      "fill": "new Solid(0xfffffdf5)",
+      "corners": "new Corners(8f,8f,0f,0f)",
+      "border": "new Border(1f,0xffa6ae95)",
+      "shadows": "java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true))"
+    },
+    "warnings": [],
+    "transitions": [
+      {
+        "property": "color",
+        "duration": "0.16s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.42,0,1,1)"
+      },
+      {
+        "property": "transform",
+        "duration": "0.25s",
+        "delay": "0.05s",
+        "curve": "new CubicBezier(0.32,0.72,0,1)"
+      }
+    ],
+    "surface": "new SurfaceStyle(new Solid(0xfffffdf5),new Corners(8f,8f,0f,0f),new Border(1f,0xffa6ae95),java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true)))"
+  },
+  {
+    "name": "gradient",
+    "cssSize": [
+      "120px",
+      "48px"
+    ],
+    "parts": {
+      "fill": "new LinearGradient(90f,java.util.List.of(new Stop(0f,0xffff0000),new Stop(0.42f,0xff00ff00),new Stop(1f,0xff0000ff)))",
+      "corners": "new Corners(8f,8f,0f,0f)",
+      "border": "new Border(1f,0xffa6ae95)",
+      "shadows": "java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true))"
+    },
+    "warnings": [],
+    "transitions": [
+      {
+        "property": "color",
+        "duration": "0.16s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.42,0,1,1)"
+      },
+      {
+        "property": "transform",
+        "duration": "0.25s",
+        "delay": "0.05s",
+        "curve": "new CubicBezier(0.32,0.72,0,1)"
+      }
+    ],
+    "surface": "new SurfaceStyle(new LinearGradient(90f,java.util.List.of(new Stop(0f,0xffff0000),new Stop(0.42f,0xff00ff00),new Stop(1f,0xff0000ff))),new Corners(8f,8f,0f,0f),new Border(1f,0xffa6ae95),java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true)))"
+  },
+  {
+    "name": "partial",
+    "cssSize": [
+      "120px",
+      "48px"
+    ],
+    "parts": {
+      "fill": null,
+      "corners": "new Corners(8f,8f,0f,0f)",
+      "border": null,
+      "shadows": "java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true))"
+    },
+    "warnings": [
+      "background: texture or multiple layers",
+      "border: different sides"
+    ],
+    "transitions": [
+      {
+        "property": "color",
+        "duration": "0.16s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.42,0,1,1)"
+      },
+      {
+        "property": "transform",
+        "duration": "0.25s",
+        "delay": "0.05s",
+        "curve": "new CubicBezier(0.32,0.72,0,1)"
+      }
+    ],
+    "surface": null
+  },
+  {
+    "name": "inset",
+    "cssSize": [
+      "120px",
+      "48px"
+    ],
+    "parts": {
+      "fill": null,
+      "corners": "new Corners(8f,8f,0f,0f)",
+      "border": "new Border(8f,0xff000000)",
+      "shadows": "java.util.List.of(new Shadow(0f,-3f,6f,0f,0x12354426,false),new Shadow(0f,3f,0f,0f,0xff779567,true))"
+    },
+    "warnings": [
+      "background: gradient origin differs from border box"
+    ],
+    "transitions": [
+      {
+        "property": "color",
+        "duration": "0.16s",
+        "delay": "0s",
+        "curve": "new CubicBezier(0.42,0,1,1)"
+      },
+      {
+        "property": "transform",
+        "duration": "0.25s",
+        "delay": "0.05s",
+        "curve": "new CubicBezier(0.32,0.72,0,1)"
+      }
+    ],
+    "surface": null
+  }
+]

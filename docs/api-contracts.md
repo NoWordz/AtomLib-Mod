@@ -57,10 +57,10 @@ context. Normal drawing uses `drawFrame`; Minecraft content uses `vanillaPass`;
 raw resource preparation uses the synchronous `withFrameAccess` or
 `withContext` lease. Objects returned by a lease are borrowed only for that
 callback. Closing a layout engine or host resource scope never closes the
-shared render bridge. Close the bridge and runtime on the render thread before
-the GL context is destroyed;
-`MinecraftRenderBridge.releaseIfOpen()` does exactly that and is wired to each
-loader's client shutdown, releasing only a bridge that already exists.
+shared render bridge. Only AtomLib's loader shutdown hook calls
+`MinecraftRenderBridge.releaseIfOpen()` on the render thread before GL context
+destruction. A mod closes its own RenderHost, never the platform singleton.
+See [host integration](wiki/render-check.md) for build checks and tracing.
 
 `com.atom.lib.design.atomchat` provides `UiTokens` (sizes, radii, shadow
 constants and colour derivation), `SkiaDraw` (rounded rectangles, shadows,

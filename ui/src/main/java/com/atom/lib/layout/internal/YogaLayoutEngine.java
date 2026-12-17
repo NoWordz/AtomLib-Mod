@@ -49,7 +49,7 @@ public final class YogaLayoutEngine implements LayoutEngine {
             }
         }
         void setMeasure(LayoutNode node){
-            if((measure==null)==(node.measure()==null)&&measureRevision==node.measureRevision()){
+            if(sameMeasure(measure,node.measure())&&measureRevision==node.measureRevision()){
                 measure=node.measure();return;
             }
             measure=node.measure();measureRevision=node.measureRevision();
@@ -172,9 +172,14 @@ public final class YogaLayoutEngine implements LayoutEngine {
         snapshot=new ImmutableLayoutSnapshot(++revision,boxes,order);previous=tree;viewport=nextViewport;intrinsicHeight=naturalHeight;nativeStateValid=true;return snapshot;
     }
 
+    private static boolean sameMeasure(LeafMeasure a, LeafMeasure b) {
+        if (a instanceof LeafMeasure.ByValue || b instanceof LeafMeasure.ByValue)
+            return a instanceof LeafMeasure.ByValue && b instanceof LeafMeasure.ByValue && a.equals(b);
+        return (a == null) == (b == null);
+    }
     private static boolean sameLayout(LayoutNode a,LayoutNode b){
         if(!a.id().equals(b.id())||!a.style().equals(b.style())||a.measureRevision()!=b.measureRevision()
-                ||(a.measure()==null)!=(b.measure()==null)||a.children().size()!=b.children().size())return false;
+                ||!sameMeasure(a.measure(),b.measure())||a.children().size()!=b.children().size())return false;
         for(int i=0;i<a.children().size();i++)if(!sameLayout(a.children().get(i),b.children().get(i)))return false;
         return true;
     }

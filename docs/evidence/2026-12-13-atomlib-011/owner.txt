@@ -1,0 +1,28 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+useMinecraftGl=default
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=26f2909f4c0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+offFirst=false conflict=This GL context already has an AtomLib bridge
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=26f2909f4c0)
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=26f2909f4c0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+PASS shared alternating + wrapped offscreen + reacquire
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=26f2909f4c0)
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=26f2909f4c0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+offFirst=true conflict=This GL context already has an AtomLib bridge
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=26f2909f4c0)
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge ensureContext
+INFO: Created Skija Minecraft GL context via LWJGL (window=26f2909f4c0, renderer=NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2, vendor=NVIDIA Corporation, version=3.3.0 NVIDIA 617.42)
+PASS shared alternating + wrapped offscreen + reacquire
+Dec 13, 2026 1:17:14 PM com.atom.lib.client.render.SkijaRenderBridge close
+INFO: Closed Skija Minecraft GL context (window=26f2909f4c0)
+Picked up JAVA_TOOL_OPTIONS: -Duser.language=en -Duser.country=US
+useMinecraftGl=false
+offFirst=false conflict=This GL context already has an AtomLib bridge
+PASS shared alternating + wrapped offscreen + reacquire
+offFirst=true conflict=This GL context already has an AtomLib bridge
+PASS shared alternating + wrapped offscreen + reacquire

@@ -1,0 +1,248 @@
+{
+  "edit-old": {
+    "run": {
+      "mods": {
+        "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+        "atomlib-Fabric-1.21.1-v0.10.0-hotfix.jar": "e070142faf9e332c56e7a29d5aee858cc22320cd8507d20b00c09864ba0bd5ea",
+        "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+        "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+        "framefolio-test-only.jar": "9fcbcac3aabf2ca1f8f840c9346e6b17c84779c292ceb9cc8ae9b2a9be8160ef",
+        "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+        "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+      },
+      "start": 1797144049.1595533,
+      "exit": 0,
+      "end": 1797144095.083086
+    },
+    "phases": [
+      {
+        "phase": 0,
+        "frames": 264,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 136.607
+      },
+      {
+        "phase": 1,
+        "frames": 210,
+        "readbacks": 2,
+        "png": "0a60496e3dd108e3a47db14eca9650c5e0f205546d8f419ec4509577dd0821f2",
+        "firstPreviewMs": 395.3232,
+        "peakFrameMs": 67.5163
+      },
+      {
+        "phase": 2,
+        "frames": 295,
+        "readbacks": 1,
+        "png": "f92d8aabbe3e81dabd348a263bd7ad8356ccaac370f3f843715083b5aeba08cf",
+        "firstPreviewMs": 27.2017,
+        "peakFrameMs": 27.2017
+      },
+      {
+        "phase": 3,
+        "frames": 298,
+        "readbacks": 1,
+        "png": "f0593da882541d9e5081ba08bf4f1f6b2242d97e33c73ead6f922ff13915aa37",
+        "firstPreviewMs": 16.9665,
+        "peakFrameMs": 16.9665
+      },
+      {
+        "phase": 4,
+        "frames": 314,
+        "readbacks": 1,
+        "png": "331f7c2b19803f7a3c8c679455778e55b7a18eaad6524a994ea012ddd248e0aa",
+        "firstPreviewMs": 15.2987,
+        "peakFrameMs": 15.2987
+      },
+      {
+        "phase": 5,
+        "frames": 304,
+        "readbacks": 1,
+        "png": "bab9c894aff6544c2943aee82ac81f23385e682995816f9491766196067604a9",
+        "firstPreviewMs": 15.4139,
+        "peakFrameMs": 15.4139
+      },
+      {
+        "phase": 6,
+        "frames": 319,
+        "readbacks": 1,
+        "png": "c181a5b5c331ff2290897ebb2cc0ef0bb3567450e4dbeb4bcaaa2dd60272bf14",
+        "firstPreviewMs": 22.7055,
+        "peakFrameMs": 22.7055
+      },
+      {
+        "phase": 7,
+        "frames": 301,
+        "readbacks": 1,
+        "png": "d23b746f05bde695ffa186cd6be360ac9975203e9ebdac9341bc1879d40e3178",
+        "firstPreviewMs": 16.1489,
+        "peakFrameMs": 16.1489
+      },
+      {
+        "phase": 8,
+        "frames": 315,
+        "readbacks": 1,
+        "png": "2f68f9443174f6c14400ec3cddb811d1174affc592a385a7d84808227337d86a",
+        "firstPreviewMs": 20.6888,
+        "peakFrameMs": 20.6888
+      },
+      {
+        "phase": 9,
+        "frames": 306,
+        "readbacks": 1,
+        "png": "f92d8aabbe3e81dabd348a263bd7ad8356ccaac370f3f843715083b5aeba08cf",
+        "firstPreviewMs": 16.7152,
+        "peakFrameMs": 16.7152
+      },
+      {
+        "phase": 10,
+        "frames": 253,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 17.229
+      },
+      {
+        "phase": 11,
+        "frames": 289,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 26.2048
+      },
+      {
+        "phase": 12,
+        "frames": 293,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 13.7085
+      }
+    ]
+  },
+  "edit-new": {
+    "run": {
+      "mods": {
+        "atomchat-Fabric-1.21.1-v1.2.0.jar": "2b5375914c6a85d20878ae96e7c84b0974420678240c80b9863a62defc6fcbe4",
+        "atomlib-Fabric-1.21.1-v0.11.0.jar": "19ebc59a217849036f36f6e9be8d498fd0ae70e6621d5458622be99b5aff7a2f",
+        "cloth-config-15.0.140-fabric.jar": "33894e95da3af59014b39d126586d5241e07ea39f8618763e30dab637405f95f",
+        "fabric-api-0.116.18+1.21.1.jar": "1cb46442dda6d3be9979a2619610eb1c1f6641cd7ed7cb3eec058589ce9eed46",
+        "Framefolio-Fabric-1.21.1-v0.1.0.jar": "83ae851eadd25dc3dbec87810995d1adb8150537f30b5609e70c36102b0b1089",
+        "framefolio-test-only.jar": "9fcbcac3aabf2ca1f8f840c9346e6b17c84779c292ceb9cc8ae9b2a9be8160ef",
+        "worldweaver-21.0.13.jar": "2c408d36e70290b840faec12a963c4b3efb38391de3c87d73228d3ce76bf132d",
+        "yet_another_config_lib_v3-3.8.0+1.21.1-fabric.jar": "c40acefd922dc452cb85af13e5135bd7d8791e04567e21ddcf68ffeb6a11a1a3"
+      },
+      "start": 1797144095.7176902,
+      "exit": 0,
+      "end": 1797144141.6159017
+    },
+    "phases": [
+      {
+        "phase": 0,
+        "frames": 318,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 126.6857
+      },
+      {
+        "phase": 1,
+        "frames": 230,
+        "readbacks": 2,
+        "png": "0a60496e3dd108e3a47db14eca9650c5e0f205546d8f419ec4509577dd0821f2",
+        "firstPreviewMs": 403.9652,
+        "peakFrameMs": 63.9067
+      },
+      {
+        "phase": 2,
+        "frames": 355,
+        "readbacks": 1,
+        "png": "f92d8aabbe3e81dabd348a263bd7ad8356ccaac370f3f843715083b5aeba08cf",
+        "firstPreviewMs": 22.4196,
+        "peakFrameMs": 22.4196
+      },
+      {
+        "phase": 3,
+        "frames": 351,
+        "readbacks": 1,
+        "png": "f0593da882541d9e5081ba08bf4f1f6b2242d97e33c73ead6f922ff13915aa37",
+        "firstPreviewMs": 18.8348,
+        "peakFrameMs": 18.8348
+      },
+      {
+        "phase": 4,
+        "frames": 383,
+        "readbacks": 1,
+        "png": "331f7c2b19803f7a3c8c679455778e55b7a18eaad6524a994ea012ddd248e0aa",
+        "firstPreviewMs": 19.2776,
+        "peakFrameMs": 19.2776
+      },
+      {
+        "phase": 5,
+        "frames": 347,
+        "readbacks": 1,
+        "png": "bab9c894aff6544c2943aee82ac81f23385e682995816f9491766196067604a9",
+        "firstPreviewMs": 18.4105,
+        "peakFrameMs": 20.9807
+      },
+      {
+        "phase": 6,
+        "frames": 335,
+        "readbacks": 1,
+        "png": "c181a5b5c331ff2290897ebb2cc0ef0bb3567450e4dbeb4bcaaa2dd60272bf14",
+        "firstPreviewMs": 24.2238,
+        "peakFrameMs": 24.2238
+      },
+      {
+        "phase": 7,
+        "frames": 343,
+        "readbacks": 1,
+        "png": "d23b746f05bde695ffa186cd6be360ac9975203e9ebdac9341bc1879d40e3178",
+        "firstPreviewMs": 16.0845,
+        "peakFrameMs": 19.0007
+      },
+      {
+        "phase": 8,
+        "frames": 377,
+        "readbacks": 1,
+        "png": "2f68f9443174f6c14400ec3cddb811d1174affc592a385a7d84808227337d86a",
+        "firstPreviewMs": 20.2086,
+        "peakFrameMs": 20.2086
+      },
+      {
+        "phase": 9,
+        "frames": 341,
+        "readbacks": 1,
+        "png": "f92d8aabbe3e81dabd348a263bd7ad8356ccaac370f3f843715083b5aeba08cf",
+        "firstPreviewMs": 19.5288,
+        "peakFrameMs": 19.5288
+      },
+      {
+        "phase": 10,
+        "frames": 300,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 17.1048
+      },
+      {
+        "phase": 11,
+        "frames": 332,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 26.0925
+      },
+      {
+        "phase": 12,
+        "frames": 347,
+        "readbacks": 0,
+        "png": null,
+        "firstPreviewMs": null,
+        "peakFrameMs": 12.0766
+      }
+    ]
+  }
+}

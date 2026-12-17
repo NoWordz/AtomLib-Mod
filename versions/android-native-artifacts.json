@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "0.10.0-hotfix",
+  "release": "0.11.0",
   "platforms": {
     "android-arm64": {
       "skija": {

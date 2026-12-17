@@ -1,0 +1,29 @@
+# Orbital Flight · AtomLib @PLATFORM@ starter
+
+[简体中文](README.md)
+
+Only this optional client example registers **O**. In a world, press O to open, **Space** or the control bar to pause and resume, and **Esc** to close. Reopening starts a new orbit. Rebind O under Controls → Key Binds → Orbit.
+
+## Build and run
+
+1. Copy the entire directory including `gradle/wrapper`. Set `JAVA_HOME` to JDK @JDK@. This project uses Gradle @GRADLE@ and @TOOLS@.
+2. Unpack the AtomLib @ATOM@ Maven development archive. Set `-PatomlibRepo` to the directory directly containing `com/atom/lib`. Check for `atomlib-@KEY@` and `atomlib-frontend-checker`. These commands use a sibling directory named `atomlib-maven`.
+3. Run from the project root. The first build needs public dependencies. Add `--offline` after caching Gradle and all game dependencies.
+
+```sh
+sh ./gradlew -PatomlibRepo=../atomlib-maven build
+sh ./gradlew -PatomlibRepo=../atomlib-maven runClient
+```
+
+On Windows use `.\gradlew.bat "-PatomlibRepo=../atomlib-maven" build`, then replace `build` with `runClient`. @MAPPING@
+
+For a regular installation use `build/libs/atomlibstarter-@VERSION@.jar` alongside the **@PLATFORM@** loader and **AtomLib @ATOM@**@API@. Keep the checker, Maven archive and native libraries out of the mods directory.
+
+## Integration
+
+- [StarterClient](src/main/java/com/niuqu/atomlibstarter/StarterClient.java) registers the input and lifecycle events. It opens the screen only when client natives are ready. @ENTRY@
+- [OrbitScreen](src/main/java/com/niuqu/atomlibstarter/OrbitScreen.java) opens a host, page and stable regions on the shared bridge for each screen. @DRAW@ Clicks use the displayed geometry. Screen removal and client shutdown release resources in reverse ownership order. The platform owns the bridge.
+- [OrbitArt](src/main/java/com/niuqu/atomlibstarter/OrbitArt.java) caches the sky and controls separately. The satellite and trail use `plan.draw` and a screen-local clock. Keep timestamps out of static input values and include the versions of any replaceable assets, fonts and colors.
+- Strict `atomlibRenderCheck` runs before build and launch. Use `atomlibRenderGuide -PatomlibGuideLanguage=en` with the same Maven argument for integration guidance. Recording is off by default.
+
+When adapting this starter, update the Java package, mod ID, entrypoint, language directory, translation keys, `@META@` and the project name in `settings.gradle`. @RENAME@

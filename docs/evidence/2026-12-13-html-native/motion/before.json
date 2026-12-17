@@ -1,0 +1,1786 @@
+{
+  "375": {
+    "maxima": {
+      "pageX": 4.870094828035576e-05,
+      "cosY": 4.7400049429935365e-07,
+      "perspectiveX": 4.453718379607719e-11,
+      "pageAlpha": 3.9608284119196924e-07,
+      "cardY": 4.607258498801059e-05,
+      "cardAlpha": 4.404119450240884e-07,
+      "edgeX": 0.0004843317977076822,
+      "thumb": 4.1581839052895475e-05,
+      "color": 0
+    },
+    "samples": {
+      "page-375-0": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 1.516413219437851e-07,
+          "perspectiveX": 2.893676498503389e-11,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0
+        },
+        "native_sha256": "0e872ed16726e93a4596a5869516237354d44809bfaa24e29a38df6e77a6da85",
+        "coverage": "tracks only"
+      },
+      "page-375-45": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 1.516413219437851e-07,
+          "perspectiveX": 2.893676498503389e-11,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.00046595254974590716
+        },
+        "native_sha256": "0e872ed16726e93a4596a5869516237354d44809bfaa24e29a38df6e77a6da85",
+        "coverage": "tracks only"
+      },
+      "page-375-75": {
+        "errors": {
+          "pageX": 1.0500972109639406e-05,
+          "cosY": 6.571140209743476e-08,
+          "perspectiveX": 2.5696711943089083e-11,
+          "pageAlpha": 7.707263244283169e-09,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.00034968365497434206
+        },
+        "native_sha256": "0e872ed16726e93a4596a5869516237354d44809bfaa24e29a38df6e77a6da85",
+        "coverage": "tracks only"
+      },
+      "page-375-120": {
+        "errors": {
+          "pageX": 4.870094828035576e-05,
+          "cosY": 4.7400049429935365e-07,
+          "perspectiveX": 1.0451676687745631e-11,
+          "pageAlpha": 2.877068966400387e-07,
+          "cardY": 4.607258498801059e-05,
+          "cardAlpha": 4.404119450240884e-07,
+          "edgeX": 0.000374396693075596
+        },
+        "native_sha256": "df53854b63c0ee6e254b71d1f62f83a214bb4bbf8c6d94793d1f495c163624ad",
+        "html_sha256": "9a78fe608a5a2c2739ff72f9b6933966f451d52fb945a196c922a14d1ba54d99",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.48228272232599506,
+          "mae": 54.59866197668805,
+          "max_channel": 250,
+          "different_pixels": 122764,
+          "pixels": 125658
+        },
+        "exposed": null
+      },
+      "page-375-180": {
+        "errors": {
+          "pageX": 1.6064679542182603e-07,
+          "cosY": 3.350667954205022e-08,
+          "perspectiveX": 4.453718379607719e-11,
+          "pageAlpha": 2.471489124467041e-09,
+          "cardY": 4.52300624642632e-06,
+          "cardAlpha": 4.153885418967107e-07,
+          "edgeX": 0.00037679284571368044
+        },
+        "native_sha256": "fc504ae426bbebc596214d5620fc1415f5103bb8eafc04572ee807d25c7486a2",
+        "html_sha256": "438cf0779631ef003def45813a1f050ea26d0f98b70cd04574e82725a075a8bb",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.5277726498011533,
+          "mae": 43.27947020218901,
+          "max_channel": 246,
+          "different_pixels": 117153,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            301,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.983424373751074,
+          "mae": 0.6872067039106146,
+          "max_channel": 25,
+          "different_pixels": 11724,
+          "pixels": 17900
+        }
+      },
+      "page-375-220": {
+        "errors": {
+          "pageX": 5.402740029580855e-06,
+          "cosY": 4.328090597027767e-08,
+          "perspectiveX": 3.696236084877748e-12,
+          "pageAlpha": 6.196000490454878e-09,
+          "cardY": 6.5707281704519e-07,
+          "cardAlpha": 2.5872626763234763e-07,
+          "edgeX": 0.00034974766646200806
+        },
+        "native_sha256": "b4a5eaff41a565dec8cf2b4e5f47a949750fb182f125327e44c053167eb37c4b",
+        "html_sha256": "050792fcf0a46817a19b8514d739b518f3514eaf7570d54851c2fb86ad83fc39",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.6202667707251907,
+          "mae": 34.427347774647586,
+          "max_channel": 243,
+          "different_pixels": 105536,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            255,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9880309238127243,
+          "mae": 0.6816224394785847,
+          "max_channel": 36,
+          "different_pixels": 16644,
+          "pixels": 34368
+        }
+      },
+      "page-375-260": {
+        "errors": {
+          "pageX": 4.348926544217591e-06,
+          "cosY": 4.5071419130238155e-07,
+          "perspectiveX": 1.7910599015729702e-12,
+          "pageAlpha": 3.946318992698039e-07,
+          "cardY": 1.8281070501835472e-07,
+          "cardAlpha": 3.231771830147778e-07,
+          "edgeX": 0.0004843317977076822
+        },
+        "native_sha256": "7d80d0258102fefb803410f22afc29702332f6546fe798914daee4a00be0facb",
+        "html_sha256": "48a5e278eebc4312decf5c9238f671cd2a1150dd9ce1a57a8805aea22290f707",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.7003503561769714,
+          "mae": 25.030882766450738,
+          "max_channel": 242,
+          "different_pixels": 96643,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            206,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9977132158682364,
+          "mae": 0.2810505361844218,
+          "max_channel": 30,
+          "different_pixels": 25831,
+          "pixels": 51910
+        }
+      },
+      "page-375-300": {
+        "errors": {
+          "pageX": 2.914286737931704e-06,
+          "cosY": 2.8559362164060076e-07,
+          "perspectiveX": 4.7453122986724735e-12,
+          "pageAlpha": 3.2087896340016187e-08,
+          "cardY": 4.4950583810710043e-07,
+          "cardAlpha": 1.416941201037858e-07,
+          "edgeX": 0.0001798635741607768
+        },
+        "native_sha256": "bd0747f12b002fff5fa0c8263f218acfff4f05b9a2d8a149ab8a2492d6edc17f",
+        "html_sha256": "86d2717c36415406befc1ed338bf82829ae1474652290d9490a0bbf56d6dd8be",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.7803978516528289,
+          "mae": 16.295187466509628,
+          "max_channel": 240,
+          "different_pixels": 96807,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            158,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9937463255476279,
+          "mae": 0.586640422226725,
+          "max_channel": 25,
+          "different_pixels": 42217,
+          "pixels": 69094
+        }
+      },
+      "page-375-340": {
+        "errors": {
+          "pageX": 2.855861392925263e-07,
+          "cosY": 3.6844747208775175e-07,
+          "perspectiveX": 6.218244047030388e-13,
+          "pageAlpha": 3.582397867241127e-07,
+          "cardY": 1.1283615591883844e-07,
+          "cardAlpha": 1.7293534204654293e-07,
+          "edgeX": 3.0318617916691437e-05
+        },
+        "native_sha256": "070656351f36236302115398114889a0b60c6642e9b7a322adb1fd892e6d3cc4",
+        "html_sha256": "a85221cb54d63b78b549ae5dc339870718d43f748101d7d8478f093eada35256",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.8613837180118757,
+          "mae": 8.800214338389384,
+          "max_channel": 231,
+          "different_pixels": 94906,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            117,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9969463172526046,
+          "mae": 0.40162584156997566,
+          "max_channel": 26,
+          "different_pixels": 54482,
+          "pixels": 83772
+        }
+      },
+      "page-375-380": {
+        "errors": {
+          "pageX": 2.37061157370988e-08,
+          "cosY": 3.5255994546012914e-07,
+          "perspectiveX": 3.987699622278514e-13,
+          "pageAlpha": 1.5421086330125178e-07,
+          "cardY": 2.0682511353564692e-07,
+          "cardAlpha": 2.662874937220394e-07,
+          "edgeX": 3.446460612366309e-05
+        },
+        "native_sha256": "4aaa3293e6c6af61e366f620df1ad6a6c8a63ec49d19318f19f50a1506555212",
+        "html_sha256": "647fe37e098e136342bb20c528954ff98fa8dcc6d9aa3a8344745707bdb98a5e",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9316518078334616,
+          "mae": 3.3827478818167833,
+          "max_channel": 209,
+          "different_pixels": 85998,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            85,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9974756525405959,
+          "mae": 0.35691883339634,
+          "max_channel": 25,
+          "different_pixels": 57096,
+          "pixels": 95228
+        }
+      },
+      "page-375-420": {
+        "errors": {
+          "pageX": 1.2265030380209652e-08,
+          "cosY": 4.18510976984976e-08,
+          "perspectiveX": 4.572205880160616e-13,
+          "pageAlpha": 6.172715427688047e-08,
+          "cardY": 1.1270056318735122e-08,
+          "cardAlpha": 4.061816697431553e-07,
+          "edgeX": 2.7334344942175903e-05
+        },
+        "native_sha256": "e459245f9df4f6e9ed5c814d882a9cdbe110c1a6006f86aafedd99f4f62eca8b",
+        "html_sha256": "11666269f0b05aecd8cd4ade67f4156ec375b001b580bed08859ef6cf566b0fb",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9843631616617831,
+          "mae": 2.301890846583584,
+          "max_channel": 53,
+          "different_pixels": 99545,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            63,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9963570283996517,
+          "mae": 0.7006808659217877,
+          "max_channel": 33,
+          "different_pixels": 77987,
+          "pixels": 103104
+        }
+      },
+      "page-375-460": {
+        "errors": {
+          "pageX": 4.5384680107812825e-08,
+          "cosY": 7.565824633459783e-10,
+          "perspectiveX": 4.652494312837934e-14,
+          "pageAlpha": 3.9608284119196924e-07,
+          "cardY": 1.4111059716548358e-10,
+          "cardAlpha": 6.778561723042031e-08,
+          "edgeX": 1.9807712718922232e-06
+        },
+        "native_sha256": "f250dc8a40bafbca69e36aa71bef7f5162d74af7d9a02f7f0f4fdfd55cc89bfc",
+        "html_sha256": "32850f4f11e478d622abc2dab1dde3813c4729afabda470693aa93e136e6bfe9",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9926716879871927,
+          "mae": 1.812957922827569,
+          "max_channel": 70,
+          "different_pixels": 19863,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            51,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9996785525322842,
+          "mae": 0.07372749844816884,
+          "max_channel": 37,
+          "different_pixels": 5795,
+          "pixels": 107400
+        }
+      },
+      "page-375-475": {
+        "errors": {
+          "pageX": 1.7885395473676846e-09,
+          "cosY": 1.811417682517913e-11,
+          "perspectiveX": 8.133921935867476e-15,
+          "pageAlpha": 2.6612633019507115e-07,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 7.450182969437336e-07
+        },
+        "native_sha256": "07ea7d0dcf65803ae6a045db54c8d51e2f358828fc32d9e8abce68a518f740df",
+        "html_sha256": "0e53eb51cff40042e5d779b2cf2f02a3edf20f64b4c25ae34a2c3bd261b87d5e",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9953105600272062,
+          "mae": 1.7659440704133442,
+          "max_channel": 71,
+          "different_pixels": 18678,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            49,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9996794073457452,
+          "mae": 0.06989406439996547,
+          "max_channel": 37,
+          "different_pixels": 5181,
+          "pixels": 108116
+        }
+      },
+      "page-375-485": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 0.0,
+          "perspectiveX": 0.0,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 2.3472837229476795e-08
+        },
+        "native_sha256": "4c3582951875e18971685cc3679ff10edd9752301ac9a10f7c028e6a8ed282a2",
+        "html_sha256": "5504a35e34194ed9834b2b4d53fc9274a3ac6b8905140cb5908bddf6482ffddc",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9955006415818025,
+          "mae": 1.7065951497981293,
+          "max_channel": 80,
+          "different_pixels": 18143,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            49,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9996791610671828,
+          "mae": 0.0694130995104024,
+          "max_channel": 37,
+          "different_pixels": 4991,
+          "pixels": 108116
+        }
+      },
+      "page-375-490": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 0.0,
+          "perspectiveX": 0.0,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0
+        },
+        "native_sha256": "4c3582951875e18971685cc3679ff10edd9752301ac9a10f7c028e6a8ed282a2",
+        "html_sha256": "80b14de3c8d5b3963d24b5109690d8f34c90dc2f8b07a29a3f8a6704ceaa3239",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9954407715928825,
+          "mae": 1.7106246054104528,
+          "max_channel": 46,
+          "different_pixels": 18143,
+          "pixels": 125658
+        },
+        "exposed": {
+          "xyxy": [
+            48,
+            0,
+            351,
+            358
+          ],
+          "ssim": 0.9996790976738001,
+          "mae": 0.06980167290472064,
+          "max_channel": 37,
+          "different_pixels": 5022,
+          "pixels": 108474
+        }
+      },
+      "forward-375-0": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "5ab64a47ff72d83193e60a75a6a6b45ff84b16043d135d9acfb800b08a45c800",
+        "html_sha256": "d69ccd8a4442bc82faa4587d86b54384b5ee70301157ae7cabb395499843843a",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9971646142679883,
+          "mae": 0.44420289855072465,
+          "max_channel": 12,
+          "different_pixels": 372,
+          "pixels": 1380
+        }
+      },
+      "forward-375-20": {
+        "errors": {
+          "thumb": 3.3646297392664337e-07,
+          "color": 0
+        },
+        "native_sha256": "0fe2ed6cda66f61d307422f50944a6a0ede192536dc3fc1d224ed36b5e517e61",
+        "html_sha256": "d3a22d6c5dd8b3ff8920670e50c1d893d95607555fa90a1413c6b7bd9d92fbd0",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9940745758046492,
+          "mae": 0.6113526570048309,
+          "max_channel": 16,
+          "different_pixels": 477,
+          "pixels": 1380
+        }
+      },
+      "forward-375-40": {
+        "errors": {
+          "thumb": 3.289420925867148e-06,
+          "color": 0
+        },
+        "native_sha256": "b027a44aecc8058a7111a04175a0ddb2062ea8841c1076d039fefd76e88145b2",
+        "html_sha256": "c61334a297cb56b2a4e986a8969fbbf0a6b891581c026cde46063c3764ebd3d8",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9919670659531615,
+          "mae": 0.7222222222222222,
+          "max_channel": 23,
+          "different_pixels": 462,
+          "pixels": 1380
+        }
+      },
+      "forward-375-80": {
+        "errors": {
+          "thumb": 2.1341847771694233e-05,
+          "color": 0
+        },
+        "native_sha256": "eb60e57e9eededeea1cb77d803faa4541ecc01454972c0945d6878fc1846c488",
+        "html_sha256": "d0e8e5b366b75b7c4454f03c313a3620d61f634d25504c3d6ff9eb0f4a739c2d",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9957397537220624,
+          "mae": 0.5799516908212561,
+          "max_channel": 16,
+          "different_pixels": 417,
+          "pixels": 1380
+        }
+      },
+      "forward-375-120": {
+        "errors": {
+          "thumb": 2.2333137202679154e-05,
+          "color": 0
+        },
+        "native_sha256": "2727beb2ded0c52fc8b6d753936094eb7e2281f9bc40ba161c2d38b1f2bfe7e7",
+        "html_sha256": "9dddedaac316eb136b8b5d3e78d10b9d41ec5343afd879982997b04a053f5a24",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9941875379491881,
+          "mae": 0.7429951690821256,
+          "max_channel": 30,
+          "different_pixels": 435,
+          "pixels": 1380
+        }
+      },
+      "forward-375-160": {
+        "errors": {
+          "thumb": 2.943984630476848e-05,
+          "color": 0
+        },
+        "native_sha256": "ee4f7eb4c07dd586adb4fb48548fb930a9b9f5c64edf59aa98839299d2adbcf3",
+        "html_sha256": "18e7535b9ded31dcdeab93f259c835f9d4bd5893f5dd76037f065b62206c489e",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9960602448660368,
+          "mae": 0.5403381642512077,
+          "max_channel": 18,
+          "different_pixels": 409,
+          "pixels": 1380
+        }
+      },
+      "forward-375-200": {
+        "errors": {
+          "thumb": 4.1581839052895475e-05,
+          "color": 0
+        },
+        "native_sha256": "ea4b8e8ace9bcc6a120530a69229d50ccfe14e8c5e8616fbac88359b1af6becf",
+        "html_sha256": "b1244609957d64bc1ad204325c33cd1e9f7f2aa9193a49cfbde40af9454a4e58",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9991602283907935,
+          "mae": 0.33019323671497586,
+          "max_channel": 8,
+          "different_pixels": 394,
+          "pixels": 1380
+        }
+      },
+      "forward-375-240": {
+        "errors": {
+          "thumb": 2.7049084428298897e-05,
+          "color": 0
+        },
+        "native_sha256": "d78c78abbac6138ddd9d15e011cd7e276c2197bb3b33cce4615b07699640cd92",
+        "html_sha256": "34e27e7b1a453139380785645bd2c8db0dda3ee8b5e05dbf40059b056dc0e547",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9992597800314128,
+          "mae": 0.30120772946859903,
+          "max_channel": 10,
+          "different_pixels": 365,
+          "pixels": 1380
+        }
+      },
+      "forward-375-250": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "798328a9ca6193982f3f6b22b71ae10913372aa0c8053287f956cb7cd31381f7",
+        "html_sha256": "97e8ace32279fcd30bc6b17265ec8d3ce1ca892b9b32ecc14b7c8f58d4b19421",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9985801202920518,
+          "mae": 0.40193236714975844,
+          "max_channel": 15,
+          "different_pixels": 365,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-0": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "798328a9ca6193982f3f6b22b71ae10913372aa0c8053287f956cb7cd31381f7",
+        "html_sha256": "34e27e7b1a453139380785645bd2c8db0dda3ee8b5e05dbf40059b056dc0e547",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9992595406279823,
+          "mae": 0.30120772946859903,
+          "max_channel": 10,
+          "different_pixels": 365,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-20": {
+        "errors": {
+          "thumb": 2.9663537025825804e-05,
+          "color": 0
+        },
+        "native_sha256": "1cbcce6e65b13913c951c1dfe94f0651ba96a67ef345f8365ecfc2ce17352d1a",
+        "html_sha256": "14a72f494c775cededa4f249fb62e6bd63613ef440769189a4f8f545dd0667bf",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9948121610270951,
+          "mae": 0.6207729468599034,
+          "max_channel": 19,
+          "different_pixels": 440,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-40": {
+        "errors": {
+          "thumb": 3.2894209249789697e-06,
+          "color": 0
+        },
+        "native_sha256": "55d2df67423e2fdaed08d1517516cc7daec5ed35709c57e4da87b5349da4c9fc",
+        "html_sha256": "e7fed89ce553c05b53c6b84d03b05d3be96f419d53f914ef132d70c492d6389d",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9922760552812897,
+          "mae": 0.7217391304347827,
+          "max_channel": 25,
+          "different_pixels": 456,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-80": {
+        "errors": {
+          "thumb": 1.3418477711191201e-06,
+          "color": 0
+        },
+        "native_sha256": "1f2517428da36fb0a65efbd220990e9040d129eefe34af500e1224b7f5199134",
+        "html_sha256": "3c51c3d6f6c19a30ce5728740f36965baaef7f30e7e0729ac10aaf7823fc5948",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9954315314605728,
+          "mae": 0.5719806763285025,
+          "max_channel": 14,
+          "different_pixels": 445,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-120": {
+        "errors": {
+          "thumb": 3.331372021575518e-07,
+          "color": 0
+        },
+        "native_sha256": "8c23edb3c229c844d2df6ea689b02172c33d8a1584673e5ec1b563144447eb07",
+        "html_sha256": "90f451850ddc21f7435471ab280338a0aff63fb34e6df6dc7af694e6dc50716d",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9930772688547167,
+          "mae": 0.6785024154589372,
+          "max_channel": 20,
+          "different_pixels": 430,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-160": {
+        "errors": {
+          "thumb": 4.398463044064105e-07,
+          "color": 0
+        },
+        "native_sha256": "581dc2c5afe489e319b20fd3f191bec56869fb85232a613cc1533ca8b138c2da",
+        "html_sha256": "34b76a6158b086c7ab9a11d318bbe81d214dc79b2f870ffbc2628f3718a8ac67",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9949617746100111,
+          "mae": 0.5630434782608695,
+          "max_channel": 14,
+          "different_pixels": 415,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-200": {
+        "errors": {
+          "thumb": 1.8160946677059364e-08,
+          "color": 0
+        },
+        "native_sha256": "a0f92b5ab355996cb56e6b3a773d679b3ec40a67498d336263883b9ced3a55eb",
+        "html_sha256": "adf3dcbbdc5ac0268a79877c06c39f3b12c242b86ab0755a9514bc9a337a5909",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9971222213815191,
+          "mae": 0.45603864734299515,
+          "max_channel": 12,
+          "different_pixels": 394,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-240": {
+        "errors": {
+          "thumb": 8.442806582976622e-11,
+          "color": 0
+        },
+        "native_sha256": "7a3e197f25456612477815631884010309c172fae70e8c2d9a2840eed5b712e5",
+        "html_sha256": "d69ccd8a4442bc82faa4587d86b54384b5ee70301157ae7cabb395499843843a",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9971667313827419,
+          "mae": 0.4444444444444444,
+          "max_channel": 12,
+          "different_pixels": 372,
+          "pixels": 1380
+        }
+      },
+      "reverse-375-250": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "5ab64a47ff72d83193e60a75a6a6b45ff84b16043d135d9acfb800b08a45c800",
+        "html_sha256": "ac6c645049b11eac3448708bd1fefc90b6c1c2b1bd1fe3ea7a442fb83bcadfd3",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9958712851435596,
+          "mae": 0.5045893719806763,
+          "max_channel": 17,
+          "different_pixels": 372,
+          "pixels": 1380
+        }
+      }
+    },
+    "reduced_web_only": {
+      "x": 16,
+      "transforms": 0
+    }
+  },
+  "1440": {
+    "maxima": {
+      "pageX": 4.870094828035576e-05,
+      "cosY": 4.7400049429935365e-07,
+      "perspectiveX": 4.453718379607719e-11,
+      "pageAlpha": 3.9608284119196924e-07,
+      "cardY": 4.607258498801059e-05,
+      "cardAlpha": 4.404119450240884e-07,
+      "edgeX": 0.002772752234932341,
+      "thumb": 4.1581839052895475e-05,
+      "color": 0
+    },
+    "samples": {
+      "page-1440-0": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 1.516413219437851e-07,
+          "perspectiveX": 2.893676498503389e-11,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0
+        },
+        "native_sha256": "a0395a9f6bf1f65d2619d0f30af5130aa2d131a531a0b0ecff4599816cb517b0",
+        "coverage": "tracks only"
+      },
+      "page-1440-45": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 1.516413219437851e-07,
+          "perspectiveX": 2.893676498503389e-11,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0025597211131298536
+        },
+        "native_sha256": "a0395a9f6bf1f65d2619d0f30af5130aa2d131a531a0b0ecff4599816cb517b0",
+        "coverage": "tracks only"
+      },
+      "page-1440-75": {
+        "errors": {
+          "pageX": 1.0500972109639406e-05,
+          "cosY": 6.571140209743476e-08,
+          "perspectiveX": 2.5696711943089083e-11,
+          "pageAlpha": 7.707263244283169e-09,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0017190482647038152
+        },
+        "native_sha256": "a0395a9f6bf1f65d2619d0f30af5130aa2d131a531a0b0ecff4599816cb517b0",
+        "coverage": "tracks only"
+      },
+      "page-1440-120": {
+        "errors": {
+          "pageX": 4.870094828035576e-05,
+          "cosY": 4.7400049429935365e-07,
+          "perspectiveX": 1.0451676687745631e-11,
+          "pageAlpha": 2.877068966400387e-07,
+          "cardY": 4.607258498801059e-05,
+          "cardAlpha": 4.404119450240884e-07,
+          "edgeX": 0.002772752234932341
+        },
+        "native_sha256": "5a8b31a73bb1eb2a8ca02ae41ef03e3b3aea9d368c81e18cd589f4e6380eae55",
+        "html_sha256": "c38366a015f222ea15699e2d677b863101c03363d7828cf74b36b4a9eae37d2a",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.653368484963732,
+          "mae": 40.293293237433865,
+          "max_channel": 250,
+          "different_pixels": 319931,
+          "pixels": 322560
+        },
+        "exposed": null
+      },
+      "page-1440-180": {
+        "errors": {
+          "pageX": 1.6064679542182603e-07,
+          "cosY": 3.350667954205022e-08,
+          "perspectiveX": 4.453718379607719e-11,
+          "pageAlpha": 2.471489124467041e-09,
+          "cardY": 4.52300624642632e-06,
+          "cardAlpha": 4.153885418967107e-07,
+          "edgeX": 9.312613042311568e-05
+        },
+        "native_sha256": "89fb0ec0dcb93c15e966b71b140242879926149c1e057ad956694d4a7cc12cad",
+        "html_sha256": "0ab70c9d0ffa8ae36f76e0c2b21c841e4bfaee398831f373d078cf252ec6facf",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.6419716229231066,
+          "mae": 37.70303096064815,
+          "max_channel": 250,
+          "different_pixels": 304915,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            699,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9921616509369295,
+          "mae": 0.42598343685300205,
+          "max_channel": 29,
+          "different_pixels": 14679,
+          "pixels": 28980
+        }
+      },
+      "page-1440-220": {
+        "errors": {
+          "pageX": 5.402740029580855e-06,
+          "cosY": 4.328090597027767e-08,
+          "perspectiveX": 3.696236084877748e-12,
+          "pageAlpha": 6.196000490454878e-09,
+          "cardY": 6.5707281704519e-07,
+          "cardAlpha": 2.5872626763234763e-07,
+          "edgeX": 0.0004464163905595342
+        },
+        "native_sha256": "98e6b47f3da18009de9e88a11207f4ec8b1355766f46a74a2abf392221f447f5",
+        "html_sha256": "ce55ed7b5f5e5cb2b8661e2bcfeb64a75789cb5fb8592a5395e899f16a9266cf",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.6817832086622578,
+          "mae": 36.006160094246034,
+          "max_channel": 250,
+          "different_pixels": 266715,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            539,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9925774272852296,
+          "mae": 0.49216053233520485,
+          "max_channel": 31,
+          "different_pixels": 44321,
+          "pixels": 96180
+        }
+      },
+      "page-1440-260": {
+        "errors": {
+          "pageX": 4.348926544217591e-06,
+          "cosY": 4.5071419130238155e-07,
+          "perspectiveX": 1.7910599015729702e-12,
+          "pageAlpha": 3.946318992698039e-07,
+          "cardY": 1.8281070501835472e-07,
+          "cardAlpha": 3.231771830147778e-07,
+          "edgeX": 0.00036215158638697176
+        },
+        "native_sha256": "92b0bf21d907b4edce409064e5dfc6312cb36185e4aba8059cee737d605f208b",
+        "html_sha256": "d8e00fc64d9fe787177526b7eec03194353152020bec9d8f47e4e8352f4e7102",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.7432325725888514,
+          "mae": 32.92989728009259,
+          "max_channel": 250,
+          "different_pixels": 235795,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            368,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9974450665746947,
+          "mae": 0.2515357142857143,
+          "max_channel": 23,
+          "different_pixels": 84044,
+          "pixels": 168000
+        }
+      },
+      "page-1440-300": {
+        "errors": {
+          "pageX": 2.914286737931704e-06,
+          "cosY": 2.8559362164060076e-07,
+          "perspectiveX": 4.7453122986724735e-12,
+          "pageAlpha": 3.2087896340016187e-08,
+          "cardY": 4.4950583810710043e-07,
+          "cardAlpha": 1.416941201037858e-07,
+          "edgeX": 0.00025802404417163416
+        },
+        "native_sha256": "e12f7f6ea8e1be60a86d4f4933bd7609b2cce5751736481d72debb56f86c7423",
+        "html_sha256": "a18e203726770454d75d24113f5450d4e7ef90e18012e6484daf744e138f8f7f",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.8504166630404835,
+          "mae": 16.75620453042328,
+          "max_channel": 250,
+          "different_pixels": 233992,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            204,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9848861784237176,
+          "mae": 0.7229117415287628,
+          "max_channel": 59,
+          "different_pixels": 150975,
+          "pixels": 236880
+        }
+      },
+      "page-1440-340": {
+        "errors": {
+          "pageX": 2.855861392925263e-07,
+          "cosY": 3.6844747208775175e-07,
+          "perspectiveX": 6.218244047030388e-13,
+          "pageAlpha": 3.582397867241127e-07,
+          "cardY": 1.1283615591883844e-07,
+          "cardAlpha": 1.7293534204654293e-07,
+          "edgeX": 0.0005156373614170207
+        },
+        "native_sha256": "889647d51df84225cf0dcf6732e0fc5eaa8fc4be85fde04f635985adf9ec0fcc",
+        "html_sha256": "ab4ad597fc5afc987ddc57491f7e209322041d0a6b1f65dc4c0e3982d5ed33df",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9820865030455245,
+          "mae": 1.885473503637566,
+          "max_channel": 189,
+          "different_pixels": 202075,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            61,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9959656405843269,
+          "mae": 0.4137569879436923,
+          "max_channel": 28,
+          "different_pixels": 178541,
+          "pixels": 296940
+        }
+      },
+      "page-1440-380": {
+        "errors": {
+          "pageX": 2.37061157370988e-08,
+          "cosY": 3.5255994546012914e-07,
+          "perspectiveX": 3.987699622278514e-13,
+          "pageAlpha": 1.5421086330125178e-07,
+          "cardY": 2.0682511353564692e-07,
+          "cardAlpha": 2.662874937220394e-07,
+          "edgeX": 0.0004274838161535399
+        },
+        "native_sha256": "b5fd277fdf4fecf7b4a325624227a4452cbb29f10e64c7d743b8b3f5dbe8d8cc",
+        "html_sha256": "b9cdb457e257ed8edc53fb6604efbf3f2b4fee90290f39e32c0c59e6f4881a1f",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9971183818520641,
+          "mae": 0.37887421461640214,
+          "max_channel": 33,
+          "different_pixels": 192731,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9971183818520641,
+          "mae": 0.37887421461640214,
+          "max_channel": 33,
+          "different_pixels": 192731,
+          "pixels": 322560
+        }
+      },
+      "page-1440-420": {
+        "errors": {
+          "pageX": 1.2265030380209652e-08,
+          "cosY": 4.18510976984976e-08,
+          "perspectiveX": 4.572205880160616e-13,
+          "pageAlpha": 6.172715427688047e-08,
+          "cardY": 1.1270056318735122e-08,
+          "cardAlpha": 4.061816697431553e-07,
+          "edgeX": 1.8666949202383876e-05
+        },
+        "native_sha256": "0791313333977dc276d6d4d4d83afd59121cfce83eca96c7e632a352f04f9e3b",
+        "html_sha256": "0d99c5a851aec173dc38f8ddcddf217e11ffce64f2c0ed42b743fc496a5ffbbf",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9956117559518498,
+          "mae": 0.6190031828703704,
+          "max_channel": 35,
+          "different_pixels": 220850,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9956117559518498,
+          "mae": 0.6190031828703704,
+          "max_channel": 35,
+          "different_pixels": 220850,
+          "pixels": 322560
+        }
+      },
+      "page-1440-460": {
+        "errors": {
+          "pageX": 4.5384680107812825e-08,
+          "cosY": 7.565824633459783e-10,
+          "perspectiveX": 4.652494312837934e-14,
+          "pageAlpha": 3.9608284119196924e-07,
+          "cardY": 1.4111059716548358e-10,
+          "cardAlpha": 6.778561723042031e-08,
+          "edgeX": 6.875951703122496e-06
+        },
+        "native_sha256": "0658333718478b3c10bf89d460fbdb620d14208585ecb329540ae4aceaa67795",
+        "html_sha256": "ad9c3c42a94309cb43ca5d8a0452575f2121db762abd2f04548019f35af524ab",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998105330900481,
+          "mae": 0.040496858465608465,
+          "max_channel": 37,
+          "different_pixels": 10896,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998105330900481,
+          "mae": 0.040496858465608465,
+          "max_channel": 37,
+          "different_pixels": 10896,
+          "pixels": 322560
+        }
+      },
+      "page-1440-475": {
+        "errors": {
+          "pageX": 1.7885395473676846e-09,
+          "cosY": 1.811417682517913e-11,
+          "perspectiveX": 8.133921935867476e-15,
+          "pageAlpha": 2.6612633019507115e-07,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 5.808895505055034e-06
+        },
+        "native_sha256": "1f774589d285eb95eb671e8c3ce0d18f95066b3b4b5af91174a5069c7fd0cae8",
+        "html_sha256": "afa273fe335a433290ef9fed6c94816806af2c9c4b32ef7bc6a5ac50aa4e2bf0",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120473562119,
+          "mae": 0.03638289517195767,
+          "max_channel": 37,
+          "different_pixels": 8993,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120473562119,
+          "mae": 0.03638289517195767,
+          "max_channel": 37,
+          "different_pixels": 8993,
+          "pixels": 322560
+        }
+      },
+      "page-1440-485": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 0.0,
+          "perspectiveX": 0.0,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 5.28879947059302e-07
+        },
+        "native_sha256": "10bfbe2c622090c0543f395d7c60e64d269f8dce78873d4ad0da586ffb97a2e2",
+        "html_sha256": "e83d9ed744ea3422d3ea514f639a7508b28bb14cf19dc4e445888c5754ba03da",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120316188235,
+          "mae": 0.03622581845238095,
+          "max_channel": 37,
+          "different_pixels": 8785,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120316188235,
+          "mae": 0.03622581845238095,
+          "max_channel": 37,
+          "different_pixels": 8785,
+          "pixels": 322560
+        }
+      },
+      "page-1440-490": {
+        "errors": {
+          "pageX": 0.0,
+          "cosY": 0.0,
+          "perspectiveX": 0.0,
+          "pageAlpha": 0.0,
+          "cardY": 0.0,
+          "cardAlpha": 0.0,
+          "edgeX": 0.0
+        },
+        "native_sha256": "10bfbe2c622090c0543f395d7c60e64d269f8dce78873d4ad0da586ffb97a2e2",
+        "html_sha256": "e83d9ed744ea3422d3ea514f639a7508b28bb14cf19dc4e445888c5754ba03da",
+        "whole": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120316188235,
+          "mae": 0.03622581845238095,
+          "max_channel": 37,
+          "different_pixels": 8785,
+          "pixels": 322560
+        },
+        "exposed": {
+          "xyxy": [
+            0,
+            0,
+            768,
+            420
+          ],
+          "ssim": 0.9998120316188235,
+          "mae": 0.03622581845238095,
+          "max_channel": 37,
+          "different_pixels": 8785,
+          "pixels": 322560
+        }
+      },
+      "forward-1440-0": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "7d7834eed2ead31853bbf4b7d35dfb898823b90d750b7e5c76ef7ca489882ef5",
+        "html_sha256": "3c32acdf8f9371f0025b3c74b86f672f174bd7c3bb3a366fb4133dc5ba03cd45",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9972080414718875,
+          "mae": 0.4405797101449275,
+          "max_channel": 12,
+          "different_pixels": 371,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-20": {
+        "errors": {
+          "thumb": 3.3646297392664337e-07,
+          "color": 0
+        },
+        "native_sha256": "7615c6d2c01a795b662b60eaaa7127f8f6f2fbfa006d507957ad23799717c60b",
+        "html_sha256": "ae8b45a7932542c4b34cbb9697911d353f4df46eb9beeecd6b12fe8d5f4234d8",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9941137454363096,
+          "mae": 0.6079710144927536,
+          "max_channel": 16,
+          "different_pixels": 479,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-40": {
+        "errors": {
+          "thumb": 3.289420925867148e-06,
+          "color": 0
+        },
+        "native_sha256": "caa012274fd64b9a3995675f9df86079ad1a73b70a7f8ca3978049981edd26c6",
+        "html_sha256": "ded6a7c04a3748b8e4f24f7f9db8472fbbe2ab50fe846f92541e014ba793f781",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9919776269337243,
+          "mae": 0.720048309178744,
+          "max_channel": 23,
+          "different_pixels": 457,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-80": {
+        "errors": {
+          "thumb": 2.1341847771694233e-05,
+          "color": 0
+        },
+        "native_sha256": "ff6b6cf05ba031264254e016e7e8abfb4456b11af6b1917cdd52b603bfac1514",
+        "html_sha256": "a6a6f3e0488eb805c2a0487f8e2ef2c45a818350610b69e91d53427baca981b5",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9957464274341458,
+          "mae": 0.577536231884058,
+          "max_channel": 16,
+          "different_pixels": 416,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-120": {
+        "errors": {
+          "thumb": 2.2333137202679154e-05,
+          "color": 0
+        },
+        "native_sha256": "c476aca67e8828d3d54273f0e065d8e26a5f2472c9ec4f3e2d1a3bf02a2453d9",
+        "html_sha256": "a5e1dfe1a06e33e312b174269c414c586981d115f8065c1a2f3d850c5af82b44",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9941959305087128,
+          "mae": 0.740096618357488,
+          "max_channel": 30,
+          "different_pixels": 434,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-160": {
+        "errors": {
+          "thumb": 2.943984630476848e-05,
+          "color": 0
+        },
+        "native_sha256": "9f0674639d07864f1785acb1a105d5f1fc968e1c725f1d7ca21572a0765cd8de",
+        "html_sha256": "66129f639eba62ba68066eedea05cbb27a7b4410f7b049cbd3c563e2498a24f4",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9960713864913667,
+          "mae": 0.538647342995169,
+          "max_channel": 18,
+          "different_pixels": 412,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-200": {
+        "errors": {
+          "thumb": 4.1581839052895475e-05,
+          "color": 0
+        },
+        "native_sha256": "53fdafb22811a35e70953e5a4040206759dc8df4019da96d214fda55b7a17995",
+        "html_sha256": "63cdf5ed534bd66c9ffd67d17f2d1d1a890014994cce32193dab4349532d374e",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9991712148882889,
+          "mae": 0.3285024154589372,
+          "max_channel": 8,
+          "different_pixels": 397,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-240": {
+        "errors": {
+          "thumb": 2.7049084428298897e-05,
+          "color": 0
+        },
+        "native_sha256": "f840001d3d12fff9554288760d1f11aea62ce80eb5ffdd7aa44c81c965b3579d",
+        "html_sha256": "b513b73620b39d325e6df9128f1bc65b8d74aa05a28813f14b02e1fbb34b9efe",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.999271463410582,
+          "mae": 0.2995169082125604,
+          "max_channel": 10,
+          "different_pixels": 368,
+          "pixels": 1380
+        }
+      },
+      "forward-1440-250": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "3adf4f22ce244a601424f512cbdfbaf2c8a8bebec76cf4e1beaa4a63feee793a",
+        "html_sha256": "ce87713b451612c93ea524c72cd0ecfc73a7c7af304d636efb888ac6b24047b1",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9985868684210093,
+          "mae": 0.4007246376811594,
+          "max_channel": 15,
+          "different_pixels": 368,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-0": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "3adf4f22ce244a601424f512cbdfbaf2c8a8bebec76cf4e1beaa4a63feee793a",
+        "html_sha256": "b513b73620b39d325e6df9128f1bc65b8d74aa05a28813f14b02e1fbb34b9efe",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.999271214897797,
+          "mae": 0.2995169082125604,
+          "max_channel": 10,
+          "different_pixels": 368,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-20": {
+        "errors": {
+          "thumb": 2.9663537025825804e-05,
+          "color": 0
+        },
+        "native_sha256": "4e59e635e26e461866226956f19e500399122bfefebb26722f29f9832638ca37",
+        "html_sha256": "6e06d6309cd533db64b971eb7d5816d300232075cfb9b935325e05c856a9b657",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.99482007124842,
+          "mae": 0.6190821256038648,
+          "max_channel": 19,
+          "different_pixels": 440,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-40": {
+        "errors": {
+          "thumb": 3.2894209249789697e-06,
+          "color": 0
+        },
+        "native_sha256": "6c27623b773dffe94707351cfd1dc2ac4ba3d76acd9166bd2f313cc6da32635f",
+        "html_sha256": "ebe56490e778500e541bdc68b592e9e1dc464a0127647cff22e34cfb0d2354d0",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.992292807304159,
+          "mae": 0.7178743961352657,
+          "max_channel": 25,
+          "different_pixels": 455,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-80": {
+        "errors": {
+          "thumb": 1.3418477711191201e-06,
+          "color": 0
+        },
+        "native_sha256": "037d8a550e69b5e17e7947af9591e284e5ac0c89461a5d82c10327400b706b39",
+        "html_sha256": "9cf5be53639af26f0175f7325828b4238a3fae2fe56eb45c1526250782e7da4d",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.995450891355485,
+          "mae": 0.5714975845410628,
+          "max_channel": 14,
+          "different_pixels": 445,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-120": {
+        "errors": {
+          "thumb": 3.331372021575518e-07,
+          "color": 0
+        },
+        "native_sha256": "07b6064829010ffb2c7b235963ec41b1ed93157b84ddb765a9e7a86c93bfab3a",
+        "html_sha256": "1ec8d256a0aa9f33dd2107f50940f701e92df2ed65e73d68d820f85e7bcdfa97",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9931003712110495,
+          "mae": 0.6770531400966183,
+          "max_channel": 20,
+          "different_pixels": 429,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-160": {
+        "errors": {
+          "thumb": 4.398463044064105e-07,
+          "color": 0
+        },
+        "native_sha256": "69e65f9951e178257708ca1034776ed16d1f59326c559cf273d9b2a0caeb5ee2",
+        "html_sha256": "a7a9b74a45801ce3705d5148a6fe883038b8967f1714903d6bf4f25546c02713",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.995006016354249,
+          "mae": 0.5594202898550724,
+          "max_channel": 14,
+          "different_pixels": 414,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-200": {
+        "errors": {
+          "thumb": 1.8160946677059364e-08,
+          "color": 0
+        },
+        "native_sha256": "398fe95278d4a3ad52d18bf7aa1f0731d1ae6e6f217662879633f9130a32016e",
+        "html_sha256": "52fb4a2efdcd338486040f05f35dbdbdc435a9175ffcad1608f8254fc0b5764e",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9971651935313929,
+          "mae": 0.4524154589371981,
+          "max_channel": 12,
+          "different_pixels": 393,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-240": {
+        "errors": {
+          "thumb": 8.442806582976622e-11,
+          "color": 0
+        },
+        "native_sha256": "93e6cab3d7db72f0cfd464dcb23196bb6f191bd70d13b57795cf6f9ccdbe6347",
+        "html_sha256": "3c32acdf8f9371f0025b3c74b86f672f174bd7c3bb3a366fb4133dc5ba03cd45",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9972101756555783,
+          "mae": 0.44082125603864736,
+          "max_channel": 12,
+          "different_pixels": 371,
+          "pixels": 1380
+        }
+      },
+      "reverse-1440-250": {
+        "errors": {
+          "thumb": 0.0,
+          "color": 0
+        },
+        "native_sha256": "7d7834eed2ead31853bbf4b7d35dfb898823b90d750b7e5c76ef7ca489882ef5",
+        "html_sha256": "ccaac7ade0462b183b12570db92bdad610c19831747fbffcfc8ddea798daea0a",
+        "toggle": {
+          "xyxy": [
+            0,
+            0,
+            46,
+            30
+          ],
+          "ssim": 0.9959144142931114,
+          "mae": 0.5009661835748792,
+          "max_channel": 17,
+          "different_pixels": 371,
+          "pixels": 1380
+        }
+      }
+    },
+    "reduced_web_only": {
+      "x": 16,
+      "transforms": 0
+    }
+  }
+}

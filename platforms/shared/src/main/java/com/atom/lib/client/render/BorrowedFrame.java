@@ -20,7 +20,23 @@ public final class BorrowedFrame {
     private final BackendRenderTarget backend;
     private final Surface surface;
     private ArrayList<DeferredImage> pendingImages;
+    // Non-owning, one-entry cache. The layer owns its view. A null deferred image tracks submission only.
+    private GlLayerStorage lastLayer;
+    private Image lastLayerImage;
     private boolean valid=true;
+    private boolean recording;
+    private int colorTexture;
+
+    void setDestination(int texture, boolean recording) {
+        colorTexture = texture;
+        this.recording = recording;
+    }
+
+    void requireLayerDestination(int sourceTexture) {
+        requireActive();
+        if (recording) throw new IllegalStateException("Cannot borrow a layer for detached recording");
+        if (sourceTexture != 0 && sourceTexture == colorTexture) throw new IllegalStateException("Layer feedback loop");
+    }
 
     private record DeferredImage(Image image, Runnable onSubmit) {}
 
@@ -54,6 +70,17 @@ public final class BorrowedFrame {
         pendingImages.add(new DeferredImage(image, onSubmit));
     }
 
+    Image borrowLayer(GlLayerStorage layer, SkijaRenderBridge.TextureResources resources) {
+        requireActive();
+        if (lastLayer != layer) {
+            lastLayerImage = layer.borrow(resources, this);
+            lastLayer = layer;
+        }
+        return lastLayerImage;
+    }
+
+    int pendingImageCount() { return pendingImages == null ? 0 : pendingImages.size(); }
+
     boolean hasPendingImages() { return pendingImages != null; }
 
     void releasePendingImages(Throwable submitFailure) {
@@ -74,5 +101,9 @@ public final class BorrowedFrame {
         }
     }
 
-    void invalidate() { valid=false; }
+    void invalidate() {
+        valid = false;
+        lastLayer = null;
+        lastLayerImage = null;
+    }
 }

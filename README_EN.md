@@ -13,6 +13,12 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+**Planning a 0.11.0 integration?** Share the platform bridge even for offscreen drawing. Choose the optional page renderer for layout and regional caching or keep your own UI framework. [Integration choices](docs/wiki/choosing-atomlib-en.md) · [Page pipeline](docs/wiki/page-pipeline-en.md) · [Build checks](docs/wiki/render-check-en.md)
+
+[Development performance panel](docs/wiki/performance-panel-en.md) · [Standalone starter](templates/README_EN.md)
+
+AtomLib alone adds no screen or key binding. All eight targets have an optional starter mod. Only that mod binds O to its animation demo. The external performance panel reads recordings made explicitly by developers.
+
 ## What it is
 
 AtomLib is a UI library for Minecraft client mod developers. Host mods own their screens, state, and lifecycle.
@@ -23,6 +29,7 @@ AtomLib is a UI library for Minecraft client mod developers. Host mods own their
 - **Window-local sessions** with independent themes, motion and feedback.
 - **Controls and collections** for dialogs, text and numeric editing, and virtual grids and tables.
 - **Collection skins** can supply their own item surfaces, table headers and scrollbars while retaining the default appearance for existing hosts.
+- **Host integration** uses one shared bridge. The 0.11.0 candidate includes [build checks and profiling](docs/wiki/render-check-en.md).
 - **Frontend contracts** that check approved UI design, interactions and feedback using Gradle.
 
 ## Compatibility

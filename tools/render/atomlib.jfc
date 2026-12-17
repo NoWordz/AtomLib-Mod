@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration version="2.0" label="AtomLib render" description="Short development capture with legacy call sites" provider="AtomLib">
+  <event name="com.atomlib.GlBridgePass">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ns</setting>
+    <setting name="stackTrace">true</setting>
+  </event>
+  <event name="com.atomlib.PagePhase">
+    <setting name="enabled">true</setting>
+    <setting name="threshold">0 ns</setting>
+  </event>
+  <event name="com.atomlib.GpuLayer"><setting name="enabled">true</setting></event>
+  <event name="com.atomlib.VulkanGuiBatch"><setting name="enabled">true</setting></event>
+</configuration>

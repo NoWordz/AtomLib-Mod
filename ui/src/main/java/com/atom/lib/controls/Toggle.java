@@ -26,8 +26,13 @@ public final class Toggle extends Control {
         if(!next.enabled())terminate(CancelReason.DISABLED);
         else if(next.checked()!=old.checked())terminate(CancelReason.HOST_OVERRIDE);
     }
-    public LayoutNode node(LayoutStyle style){return context.skin().toggleNode(id(),model,style,context.text(),presentation());}
-    Set<NodeId> slots(){return Set.of(id(),ControlSlots.slot(id(),"title"),ControlSlots.slot(id(),"body"),ControlSlots.slot(id(),"switch"));}
+    public LayoutNode node(LayoutStyle style){
+        if(family!=null)return family.node(id(),style,model.label(),model.description(),0);
+        return context.skin().toggleNode(id(),model,style,context.text(),presentation());}
+    Set<NodeId> slots(){
+        if(family!=null)return Set.of(id(),ControlSlots.slot(id(),"labels"),ControlSlots.slot(id(),"title"),
+                ControlSlots.slot(id(),"body"),ControlSlots.slot(id(),"switch"));
+        return Set.of(id(),ControlSlots.slot(id(),"title"),ControlSlots.slot(id(),"body"),ControlSlots.slot(id(),"switch"));}
     boolean enabled(){return model.enabled();}
     boolean interacting(){return pointer||activation!=null;}
     boolean press(PointerEvent e,PresentationFrame frame){if(e.button()!=0)return false;pressed=true;pointer=true;return true;}
@@ -43,6 +48,7 @@ public final class Toggle extends Control {
     }
     float positionTarget(){return model.checked()?1:0;}
     @Override void advance(FrameTime frame,boolean motion){
+        if(family!=null){super.advance(frame,motion);return;}
         var parameters=context.skin().toggleSpring().orElse(null);
         double elapsed=knobSeen?Math.max(frame.deltaSeconds(),((double)frame.nowNanos()-knobLastSeen)/1_000_000_000d):frame.deltaSeconds();
         if(parameters!=null&&(!knobSeen||elapsed>parameters.staleAfterSeconds()))position=positionTarget();
@@ -59,5 +65,7 @@ public final class Toggle extends Control {
         if(elapsed>parameters.staleAfterSeconds())knobSpring.snapTo(positionTarget());
         else knobSpring.update(new FrameTime(++knobFrame,frame.nowNanos(),frame.deltaSeconds()),motion);
     }
-    void paint(Canvas c,PresentationFrame f,ControlVisual v){context.skin().paintToggle(c,f,id(),model,v,context.text(),presentation(),knobSpring==null?v.position():knobSpring.value());}
+    void paint(Canvas c,PresentationFrame f,ControlVisual v){
+        if(family!=null){family.paint(c,f,this,v,model.checked(),model.label(),model.description(),null);return;}
+        context.skin().paintToggle(c,f,id(),model,v,context.text(),presentation(),knobSpring==null?v.position():knobSpring.value());}
 }

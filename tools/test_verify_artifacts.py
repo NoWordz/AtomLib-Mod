@@ -66,6 +66,8 @@ def fixture(loader='forge', version='0.1.0-beta', yoga='3.3.1'):
     entries.append(('com/atom/lib/fonts/bundled-default-bold.otf', b'OTTOsubsetted Noto Sans SC bold'))
     for resource in (Path(__file__).resolve().parents[1]/'platforms/shared/src/main/resources/assets/atomlib/shaders/backdrop').iterdir():
         entries.append(('assets/atomlib/shaders/backdrop/'+resource.name,resource.read_bytes()))
+    layer='assets/atomlib/shaders/layer/composite.frag'
+    entries.append((layer,(Path(__file__).resolve().parents[1]/'platforms/shared/src/main/resources'/layer).read_bytes()))
     return entries
 
 
@@ -88,6 +90,7 @@ class ArtifactTests(unittest.TestCase):
         original=fixture()
         names=[name for name,_ in original if name.startswith('assets/atomlib/shaders/backdrop/')]
         self.assertEqual(3,len(names))
+        names.append('assets/atomlib/shaders/layer/composite.frag')
         for name in names:
             with self.subTest(resource=name,mutation='missing'):
                 self.reject([(n,b) for n,b in original if n!=name],'required shader')

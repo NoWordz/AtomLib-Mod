@@ -35,11 +35,13 @@ public abstract class HiddenGlFixture {
         if (errors != null) errors.free();
     }
 
+    protected int contextMinorVersion() { return 3; }
+
     @BeforeEach void openHiddenWindow() {
         glfwDefaultWindowHints();
         glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, contextMinorVersion());
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
         window = glfwCreateWindow(64, 64, "AtomLib hidden GL contract", 0, 0);
         assertNotEquals(0, window, "Hidden GLFW context creation failed");

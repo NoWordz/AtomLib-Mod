@@ -33,6 +33,12 @@ public final class MinecraftItemIcons implements AutoCloseable {
         RenderSystem.assertOnRenderThread();
         SkijaRenderBridge.assertOutsideSkijaPass();
         atlas = new ItemIconAtlas(bridge);
+        ensureReloadHook();
+    }
+
+    /** One client listener, also used when a host never requests an item icon. */
+    public static void ensureReloadHook() {
+        RenderSystem.assertOnRenderThread();
         if (!reloadHook) {
             var manager = (ReloadableResourceManager) Minecraft.getInstance().getResourceManager();
             manager.registerReloadListener((ResourceManagerReloadListener) resources -> MinecraftRenderBridge.invalidateIfOpen());

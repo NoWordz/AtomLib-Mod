@@ -1,0 +1,22 @@
+ACB6CC7C90FA50D0B1E9D2D90C6C0CFEACF0FB247B486CD16C7BB6EBDF872A58
+Framefolio-Fabric-1.21.1-v0.1.0.jar AtomLib render check: classes=42 entries=[] risks=1 notes=0
+framefolio.fabric.ui.WorkspacePainter.<init>:20 AL001 private bridge on MC context: use MinecraftRenderBridge.openHost or get, including for offscreen targets
+1050CEE0C11DF015517255BFAFB6866C321F5B3EDDB8C16DA37E937DB5918E9E
+original.jar AtomLib render check: classes=44 entries=[get] risks=0 notes=2
+framefolio.fabric.ui.WorkspacePainter.lambda$draw$0:51 AL101 manual target wrapping: check lifetime and repeated rebuilds, consider drawGlTarget for RGBA8
+framefolio.fabric.ui.WorkspacePainter.lambda$draw$0:57 AL102 manual submit: check ordering and duplicate submissions before removing any
+C5F86174FA55FDA5E9C6FB29CC8BEC6686D9A2D68BAA7F6DF8E19D3DE2A114C9
+Framefolio-Fabric-1.21.1-v0.1.0.jar AtomLib render check: classes=48 entries=[get] risks=0 notes=2
+framefolio.fabric.ui.WorkspacePainter.lambda$draw$0:49 AL101 manual target wrapping: check lifetime and repeated rebuilds, consider drawGlTarget for RGBA8
+framefolio.fabric.ui.WorkspacePainter.lambda$draw$0:55 AL102 manual submit: check ordering and duplicate submissions before removing any
+2B5375914C6A85D20878AE96E7C84B0974420678240C80B9863A62DEFC6FCBE4
+atomchat-Fabric-1.21.1-v1.2.0.jar AtomLib render check: classes=1491 entries=[get] risks=0 notes=9
+com.atom.chat.image.ImageLoader.decodeMessageImage:311 AL103 image readback: check for GPU to CPU copies on the frame path
+com.atom.chat.nav.PageTransitionComposite.compactPicture:289 AL102 manual submit: check ordering and duplicate submissions before removing any
+com.atom.chat.render.GlHudHint.upload:168 AL103 image readback: check for GPU to CPU copies on the frame path
+com.atom.chat.render.ItemIconTextures$Legacy.flush:35 AL102 manual submit: check ordering and duplicate submissions before removing any
+com.atom.chat.render.NativeChatHud.prepare:222 AL103 image readback: check for GPU to CPU copies on the frame path
+com.atom.chat.render.NativeChatHudGpuRows.publish:146 AL101 manual target wrapping: check lifetime and repeated rebuilds, consider drawGlTarget for RGBA8
+com.atom.chat.render.NativeGlyphRaster.prepare:60 AL103 GL readback: check for GPU to CPU copies on the frame path
+com.atom.chat.render.SkiaPipelineWarmup.drawWarmupFrame:126 AL102 manual submit: check ordering and duplicate submissions before removing any
+com.atom.chat.wallpaper.WallpaperImage.raster:70 AL103 image readback: check for GPU to CPU copies on the frame path
