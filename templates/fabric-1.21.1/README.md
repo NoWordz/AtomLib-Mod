@@ -7,7 +7,7 @@
 ## 构建和运行
 
 1. 复制本目录的全部文件，保留 `gradle/wrapper` 和启动脚本。把 `JAVA_HOME` 指向 JDK 21。
-2. 解压 AtomLib 0.11.0 的 Maven 开发输入。让 `-PatomlibRepo` 指向直接包含 `com/atom/lib` 的目录。它应包含 `atomlib-1.21.1-fabric` 与 `atomlib-frontend-checker`。下面假定这个目录与本工程并列，名为 `atomlib-maven`。
+2. 解压 AtomLib 0.11.2 的 Maven 开发输入。让 `-PatomlibRepo` 指向直接包含 `com/atom/lib` 的目录。它应包含 `atomlib-1.21.1-fabric` 与 `atomlib-frontend-checker`。下面假定这个目录与本工程并列，名为 `atomlib-maven`。
 3. 在工程根目录执行以下命令。首次构建需要取得 Gradle、Minecraft、Fabric 及其他公开依赖，本地缓存齐全后可加 `--offline`。
 
 ```powershell
@@ -17,7 +17,7 @@
 
 macOS 和 Linux 可用 `sh ./gradlew -PatomlibRepo=../atomlib-maven build`，把 `build` 换成 `runClient` 即可运行。模板固定 Gradle 8.8、Loom 1.7.4、Yarn 1.21.1+build.3、Loader 0.16.9 和 Fabric API 0.116.13+1.21.1。
 
-开发客户端由 Loom 解析依赖。实际安装时取 `build/libs/atomlibstarter-1.0.0.jar`，并另装匹配的 **AtomLib Fabric 1.21.1 0.11.0** 和 **Fabric API**。不需要把 Maven 输入、检查器或原生库复制到模组目录。
+开发客户端由 Loom 解析依赖。实际安装时取 `build/libs/atomlibstarter-1.0.0.jar`，并另装匹配的 **AtomLib Fabric 1.21.1 0.11.2** 和 **Fabric API**。不需要把 Maven 输入、检查器或原生库复制到模组目录。
 
 ## 接入约定
 

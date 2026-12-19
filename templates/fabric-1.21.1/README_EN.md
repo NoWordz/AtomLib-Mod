@@ -7,7 +7,7 @@ This standalone client mod targets Fabric 1.21.1. Enter a world and press **O**.
 ## Build and run
 
 1. Copy this entire directory, including the launcher scripts and `gradle/wrapper`. Set `JAVA_HOME` to JDK 21.
-2. Unpack the AtomLib 0.11.0 Maven development archive. Point `-PatomlibRepo` at the directory directly containing `com/atom/lib`. Check for both `atomlib-1.21.1-fabric` and `atomlib-frontend-checker`. The commands below assume a sibling directory called `atomlib-maven`.
+2. Unpack the AtomLib 0.11.2 Maven development archive. Point `-PatomlibRepo` at the directory directly containing `com/atom/lib`. Check for both `atomlib-1.21.1-fabric` and `atomlib-frontend-checker`. The commands below assume a sibling directory called `atomlib-maven`.
 3. Run the commands from the project root. The first build needs access to Gradle, Minecraft, Fabric and other public dependencies. Add `--offline` once those dependencies are cached.
 
 ```sh
@@ -17,7 +17,7 @@ sh ./gradlew -PatomlibRepo=../atomlib-maven runClient
 
 On Windows use `.\gradlew.bat "-PatomlibRepo=../atomlib-maven" build`, then replace `build` with `runClient`. This project pins Gradle 8.8, Loom 1.7.4, Yarn 1.21.1+build.3, Loader 0.16.9 and Fabric API 0.116.13+1.21.1.
 
-Loom resolves dependencies for the development client. For a regular installation, use `build/libs/atomlibstarter-1.0.0.jar` alongside **AtomLib Fabric 1.21.1 0.11.0** and **Fabric API**. Keep the Maven archive, checker and native libraries out of the mods directory.
+Loom resolves dependencies for the development client. For a regular installation, use `build/libs/atomlibstarter-1.0.0.jar` alongside **AtomLib Fabric 1.21.1 0.11.2** and **Fabric API**. Keep the Maven archive, checker and native libraries out of the mods directory.
 
 ## How it works
 

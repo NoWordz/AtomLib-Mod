@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.11.2
+
+- 修复部分旧版 Intel 显卡驱动上打开 Module-Shop 等界面时的崩溃。
+
+----
+
+- Fixed a crash when opening screens such as Module-Shop on some older Intel graphics drivers.
+
 ## v0.11.0
 
 - 开发期性能面板可分项查看缓存、重画、纹理借用和合成。八端独立模板演示持续动画，示例按键仅随模板提供。

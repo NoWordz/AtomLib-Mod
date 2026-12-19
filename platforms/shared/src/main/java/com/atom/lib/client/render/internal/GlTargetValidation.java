@@ -2,8 +2,6 @@
 package com.atom.lib.client.render.internal;
 
 import com.atom.lib.client.render.FramebufferTarget;
-import org.lwjgl.opengl.GL;
-import org.lwjgl.opengl.GL45C;
 import static org.lwjgl.opengl.GL33C.*;
 
 /** Called inside a captured scope. Leaves the validated FBO and texture bound on unit zero. */
@@ -20,10 +18,7 @@ public final class GlTargetValidation {
         if (color(GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_CUBE_MAP_FACE) != 0 ||
                 color(GL_FRAMEBUFFER_ATTACHMENT_LAYERED) != 0 || color(GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER) != 0 ||
                 color(GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL) != 0) return "Expected a level-zero 2D attachment";
-        var caps = GL.getCapabilities();
-        if ((caps.OpenGL45 || caps.GL_ARB_direct_state_access) &&
-                GL45C.glGetTextureParameteri(target.colorTexture(), GL45C.GL_TEXTURE_TARGET) != GL_TEXTURE_2D)
-            return "Expected a 2D texture";
+        // Binding checks the target without the GL_TEXTURE_TARGET query rejected by some Intel drivers.
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, target.colorTexture());
         if (glGetInteger(GL_TEXTURE_BINDING_2D) != target.colorTexture() ||

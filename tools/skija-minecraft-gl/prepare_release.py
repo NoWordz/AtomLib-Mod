@@ -18,7 +18,7 @@ from package import OFFICIAL_MOD_SHA256, stock_jar
 
 UPSTREAM = "0.143.18"
 PATCHED = UPSTREAM + "-mcgl"
-REUSED_NATIVE_RELEASE = {"0.10.0-hotfix": "0.10.0", "0.11.0": "0.10.0"}
+REUSED_NATIVE_RELEASE = {"0.10.0-hotfix": "0.10.0", "0.11.0": "0.10.0", "0.11.2": "0.10.0"}
 BASE = "https://github.com/NoWordz/AtomLib-Mod/releases/download"
 DESKTOP_LOCKS = {
     "default": "versions/native-artifacts.json",

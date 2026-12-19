@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.11.2
+
+**修复**
+
+- 使用二维纹理绑定结果验证颜色附件，修复旧版 Intel OpenGL 驱动在打开 Module-Shop 等界面时触发的渲染崩溃。
+
+----
+
+**Fixed**
+
+- Validate color attachments through the 2D texture binding to avoid a rendering crash on older Intel OpenGL drivers when opening screens such as Module-Shop.
+
 ## v0.11.0
 
 **新增**
