@@ -185,6 +185,11 @@ jobs:
         env:
           JAVA_HOME: ${{ steps.java21.outputs.path }}
         run: python tools/skija-minecraft-gl/prepare_release.py --inputs build/skija-native-inputs --output "$env:ATOMLIB_SKIJA_HOST_GL"
+      - name: Publish checker and core before example configuration
+        shell: pwsh
+        env:
+          JAVA_HOME: ${{ steps.java17.outputs.path }}
+        run: .\gradlew.bat :core:publishMavenJavaPublicationToTestRepository :frontend-checker:publishMavenJavaPublicationToTestRepository --no-daemon --console=plain
       - name: Build platforms and verify example consumers
         shell: pwsh
         run: |

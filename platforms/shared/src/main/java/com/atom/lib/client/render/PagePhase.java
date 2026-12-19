@@ -27,6 +27,8 @@ final class PagePhase extends Event {
     String page;
     int pageIdentity;
     String phase;
+    private transient long started;
+    @Timespan(Timespan.NANOSECONDS) long elapsedNanos;
     @Timespan(Timespan.NANOSECONDS) long layoutNanos;
     @Timespan(Timespan.NANOSECONDS) long buildNanos;
     @Timespan(Timespan.NANOSECONDS) long dynamicNanos;
@@ -52,7 +54,14 @@ final class PagePhase extends Event {
         event.pageIdentity = System.identityHashCode(page);
         event.phase = phase;
         event.begin();
+        event.started = System.nanoTime();
         return event;
+    }
+
+    // JFR ticks can have a different time base from the nanoTime phase counters.
+    void finish() {
+        elapsedNanos = System.nanoTime() - started;
+        commit();
     }
 
     void presented(PaintCache.Path path) {

@@ -66,7 +66,8 @@ public final class RenderPanel {
                 double t = start.getEpochSecond()*1000d + start.getNano()/1e6;
                 var host = e.hasField("host") ? e.getString("host") : null;
                 var id = e.hasField("hostIdentity") ? Integer.toHexString(e.getInt("hostIdentity")) : null;
-                long duration = e.getDuration().toNanos();
+                long duration = type.equals("PagePhase") && e.hasField("elapsedNanos")
+                        ? e.getLong("elapsedNanos") : e.getDuration().toNanos();
                 switch (type) {
                     case "PagePhase" -> row(out,t,"P",host,id,duration,e.getString("phase"),e.getBoolean("success"),
                         e.getString("page"),Integer.toHexString(e.getInt("pageIdentity")),

@@ -323,7 +323,7 @@ public final class PageRenderer implements AutoCloseable {
         } finally {
             busy = false;
             activePhase = null;
-            if (event != null) event.commit();
+            if (event != null) event.finish();
         }
     }
 
@@ -363,7 +363,7 @@ public final class PageRenderer implements AutoCloseable {
         } finally {
             busy = false;
             activePhase = null;
-            if (event != null) event.commit();
+            if (event != null) event.finish();
         }
     }
 

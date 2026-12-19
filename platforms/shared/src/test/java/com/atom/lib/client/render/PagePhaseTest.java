@@ -75,7 +75,8 @@ class PagePhaseTest extends HiddenGlFixture {
         }
         if (dynamic == 0) assertEquals(0, painting);
         if (regions == 0) assertEquals(0, local);
-        assertTrue(e.getDuration().toNanos() >= layout + build + painting + local + cache + raster + borrow + composite, "Overlapping phase timings");
+        assertFalse(e.getDuration().isNegative());
+        assertTrue(e.getDuration("elapsedNanos").toNanos() >= layout + build + painting + local + cache + raster + borrow + composite, "Overlapping phase timings");
     }
 
     @Test void animatedOverlayAndChangingTileDoNotChargeTheStablePainterAgain() throws Exception {
