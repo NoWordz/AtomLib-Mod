@@ -161,9 +161,12 @@ jobs:
             launch=(xvfb-run -a java)
             export LIBGL_ALWAYS_SOFTWARE=1
           fi
-          "${launch[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
-            -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke \
-            | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
+          {
+            "${launch[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
+              -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke
+            "${launch[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
+              -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke preloaded
+          } | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
       - uses: actions/upload-artifact@v4
         with:
           name: skija-mcgl-${{ matrix.os }}-${{ matrix.arch }}

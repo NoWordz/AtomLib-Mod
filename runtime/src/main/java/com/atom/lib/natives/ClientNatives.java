@@ -34,6 +34,7 @@ public final class ClientNatives {
                                           Runnable loadYoga) {
         if (client != null) return;
         client = new Client(gameDirectory, hostYoga, configureYoga, loadYoga);
+        status = new Status(State.PREPARING, "", "", null);
         try {
             NativePlatform platform = NativePlatform.detect();
             if (platform.os().equals("windows")) {
@@ -93,20 +94,14 @@ public final class ClientNatives {
     }
 
     private static void prepareWindowsSkija(NativePlatform platform) throws IOException {
-        synchronized (Library.class) {
-            if (System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null && !hasHostSkija()) {
-                System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
-            }
-            hostSkija = hasHostSkija();
-            var bundled = NativeManifest.bundledWindowsSkija(platform);
-            if (bundled == null) return; // Source and experiment builds use Skija's upstream resource loader.
-            if (hostSkija) {
-                loadSkija();
-            } else {
-                Path library = NativeCache.installWindowsSkija(bundled, Duration.ofSeconds(10));
-                loadSkijaFile(library);
-            }
+        boolean configured = hasConfiguredSkija();
+        var bundled = NativeManifest.bundledWindowsSkija(platform);
+        if (!configured && System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null) {
+            System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
         }
+        if (bundled == null && !configured) return;
+        Path prepared = configured ? null : NativeCache.installWindowsSkija(bundled, Duration.ofSeconds(10));
+        initializeSkija(prepared);
     }
 
     private static void schedule(NativePlatform platform, Source source, Path zip) {
@@ -123,15 +118,14 @@ public final class ClientNatives {
         try {
             Source source = selection == null ? Source.valueOf(
                     System.getProperty("atomlib.natives.source", "auto").strip().toUpperCase(Locale.ROOT)) : selection;
-            boolean skijaProvided = hasHostSkija();
-            hostSkija = skijaProvided;
+            boolean skijaProvided = hasConfiguredSkija();
+            Path preparedSkija = null;
             boolean yogaProvided = configuration.hostYoga().getAsBoolean();
             var experimentalSkija = !skijaProvided && Boolean.getBoolean("atomlib.skija.useMinecraftGl")
                     ? NativeManifest.bundledExperimentalSkija(platform) : null;
             if (experimentalSkija != null) {
                 var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());
-                var library = cache.installBundled(experimentalSkija, Duration.ofSeconds(10));
-                System.setProperty(SKIJA_DIRECTORY_PROPERTY, library.getParent().toString());
+                preparedSkija = cache.installBundled(experimentalSkija, Duration.ofSeconds(10));
                 skijaProvided = true;
             }
             if (!skijaProvided || !yogaProvided || zip != null) {
@@ -147,7 +141,7 @@ public final class ClientNatives {
                 for (var library : libraries.entrySet()) {
                     Path directory = library.getValue().getParent();
                     if (library.getKey().isSkija()) {
-                        if (!hasHostSkija()) System.setProperty(SKIJA_DIRECTORY_PROPERTY, directory.toString());
+                        preparedSkija = library.getValue();
                     } else {
                         configuration.configureYoga().accept(directory);
                     }
@@ -155,7 +149,7 @@ public final class ClientNatives {
             }
             status = new Status(State.PREPARING, platform.id(), "Loading Skija and Yoga", null);
             initializing = true;
-            loadSkija();
+            initializeSkija(preparedSkija);
             configuration.loadYoga().run();
             status = new Status(State.AVAILABLE, platform.id(), "", null);
             LOGGER.log(System.Logger.Level.INFO, "AtomLib native libraries ready for {0}", platform.id());
@@ -166,13 +160,20 @@ public final class ClientNatives {
 
     /** Load Skija and remember the selected file without guessing about a preloaded host library. */
     public static void loadSkija() {
+        requireAvailable();
+        initializeSkija(null);
+    }
+
+    private static void initializeSkija(Path prepared) {
         synchronized (Library.class) {
             if (Library._loaded) {
                 if (skijaLibrary == null) hostSkija = true;
                 return;
             }
             String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
-            if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) {
+            if (prepared != null) {
+                loadSkijaFile(prepared);
+            } else if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) {
                 Library._loadFromLibraryPath();
                 hostSkija = true;
             } else if (directory != null) {
@@ -197,8 +198,9 @@ public final class ClientNatives {
         }
     }
 
-    private static boolean hasHostSkija() {
-        if (Library._loaded || "true".equals(System.getProperty("skija.loadFromLibraryPath"))) return true;
+    // Only inspect configuration and files until the native cache is ready.
+    private static boolean hasConfiguredSkija() {
+        if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) return true;
         String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
         if (directory == null) return false;
         // Skija tries an explicit directory before its bundled resources and does not recover from a missing file there.

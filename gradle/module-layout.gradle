@@ -150,6 +150,11 @@ if (!project.hasProperty('atomlibTargetKey')) {
         }
     }
     def dist = tasks.register('distributionJar', Jar) {
+        doFirst {
+            if (!atomlibSkijaHostGl && !atomlibSkijaExperiment) {
+                throw new GradleException('Set ATOMLIB_SKIJA_HOST_GL to the staged Skija resolver inputs before building an installation JAR.')
+            }
+        }
         dependsOn production
         if (atomlibTarget.loader == 'forge') dependsOn 'reobfJarJar'
         def loaderLabel = [forge: 'Forge', fabric: 'Fabric', neoforge: 'NeoForge'][atomlibTarget.loader]

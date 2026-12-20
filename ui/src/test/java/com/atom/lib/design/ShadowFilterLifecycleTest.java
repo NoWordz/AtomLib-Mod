@@ -17,9 +17,8 @@ class ShadowFilterLifecycleTest {
             var release=assertDoesNotThrow(()->SkiaDraw.class.getMethod("releaseShadowFilters"));
             Field cacheField=SkiaDraw.class.getDeclaredField("BLUR_FILTERS");cacheField.setAccessible(true);
             @SuppressWarnings("unchecked") var cache=(Map<Float,MaskFilter>)cacheField.get(null);
-            Field paintField=SkiaDraw.class.getDeclaredField("SHADOW_PAINT");paintField.setAccessible(true);
-            Paint paint=(Paint)paintField.get(null);
             SkiaDraw.drawRoundedShadow(surface.getCanvas(),4,4,16,16,3,2.718f,0xff000000);
+            Paint paint=shadowPaint();
             var owned=cache.get(2.718f);assertNotNull(owned);assertTrue(owned.getRefCount()>=2);
             release.invoke(null);
             assertTrue(owned.isClosed());assertTrue(cache.isEmpty());assertNull(paint.getMaskFilter());
@@ -33,11 +32,9 @@ class ShadowFilterLifecycleTest {
             Field cacheField=SkiaDraw.class.getDeclaredField("BLUR_FILTERS");
             cacheField.setAccessible(true);
             @SuppressWarnings("unchecked") var cache=(Map<Float,MaskFilter>)cacheField.get(null);
-            Field paintField=SkiaDraw.class.getDeclaredField("SHADOW_PAINT");
-            paintField.setAccessible(true);
-            Paint paint=(Paint)paintField.get(null);
             float first=3.111f;
             SkiaDraw.drawRoundedShadow(surface.getCanvas(),4,4,16,16,3,first,0xff000000);
+            Paint paint=shadowPaint();
             MaskFilter owned=cache.get(first);
             assertNotNull(owned);
             assertTrue(owned.getRefCount()>=2,"Paint retains a separate native reference");
@@ -53,5 +50,12 @@ class ShadowFilterLifecycleTest {
                         "Drawing must still work after eviction");
             }
         }
+    }
+
+    private static Paint shadowPaint() throws Exception {
+        var paintHolder = Class.forName(SkiaDraw.class.getName() + "$Paints");
+        Field paint = paintHolder.getDeclaredField("SHADOW");
+        paint.setAccessible(true);
+        return (Paint) paint.get(null);
     }
 }

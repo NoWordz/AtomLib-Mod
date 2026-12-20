@@ -7,13 +7,14 @@ import com.atom.lib.natives.ClientNatives;
 import io.github.humbleui.skija.impl.Library;
 
 import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
 /** Separate process, so JUnit order cannot conceal eager native loading. */
 public final class NativeLoadingProbe {
     public static void main(String[] args) throws Exception {
         if (args.length > 0) {
-            prepareColdCache(Path.of(args[0]), args[1], args[2]);
+            prepareColdCache(Path.of(args[0]), args[1], args[2], args.length > 3);
             return;
         }
         System.out.println("before=" + Library._loaded);
@@ -27,7 +28,7 @@ public final class NativeLoadingProbe {
         System.out.println("afterClose=" + Library._loaded);
     }
 
-    private static void prepareColdCache(Path gameDirectory, String osName, String osVersion) throws InterruptedException {
+    private static void prepareColdCache(Path gameDirectory, String osName, String osVersion, boolean withoutSkija) throws InterruptedException {
         System.setProperty("os.name", osName);
         System.setProperty("os.arch", "aarch64");
         System.setProperty("os.version", osVersion);
@@ -36,7 +37,28 @@ public final class NativeLoadingProbe {
         System.clearProperty("skija.loadFromLibraryPath");
         System.setProperty("skija.library.path", gameDirectory.resolve("missing").toString());
         System.setProperty("atomlib.natives.source", "offline");
-        ClientNatives.start(gameDirectory, () -> true, ignored -> {}, () -> {});
+        var enteredPreparation = new CountDownLatch(1);
+        var continuePreparation = new CountDownLatch(1);
+        ClientNatives.start(gameDirectory, () -> {
+            if (withoutSkija) {
+                enteredPreparation.countDown();
+                try {
+                    if (!continuePreparation.await(5, TimeUnit.SECONDS)) throw new AssertionError("Probe was not released");
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(interrupted);
+                }
+            }
+            return true;
+        }, ignored -> {}, () -> {});
+        if (withoutSkija) {
+            try {
+                if (!enteredPreparation.await(5, TimeUnit.SECONDS)) throw new AssertionError(NativePreparation.status());
+                probeRejectedLoad();
+            } finally {
+                continuePreparation.countDown();
+            }
+        }
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
         while (NativePreparation.status().state() == NativePreparation.State.PREPARING
                 && System.nanoTime() < deadline) Thread.sleep(10);
@@ -45,7 +67,20 @@ public final class NativeLoadingProbe {
         System.out.println("platform=" + status.platform());
         System.out.println("retryable=" + status.retryable());
         System.out.println("detail=" + status.detail());
-        System.out.println("loaded=" + Library._loaded);
+        if (withoutSkija) {
+            probeRejectedLoad();
+        } else {
+            System.out.println("loaded=" + Library._loaded);
+        }
         System.out.println("skijaPath=" + System.getProperty("skija.library.path"));
+    }
+
+    private static void probeRejectedLoad() {
+        try {
+            ClientNatives.loadSkija();
+            throw new AssertionError("Skija load was allowed before native preparation succeeded");
+        } catch (IllegalStateException expected) {
+            System.out.println("loadRejected=" + expected.getMessage());
+        }
     }
 }

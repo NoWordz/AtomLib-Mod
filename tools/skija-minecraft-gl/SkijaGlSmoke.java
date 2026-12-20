@@ -7,11 +7,13 @@ import io.github.humbleui.skija.Bitmap;
 import io.github.humbleui.skija.ColorType;
 import io.github.humbleui.skija.Surface;
 import io.github.humbleui.skija.SurfaceOrigin;
+import io.github.humbleui.skija.impl.Library;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.Platform;
 
 import java.nio.ByteBuffer;
+import java.nio.file.Path;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -22,8 +24,15 @@ import static org.lwjgl.opengl.GL33C.*;
 public final class SkijaGlSmoke {
     public static void main(String[] args) {
         if (!SkijaGlEntrypoints.enabled()) throw new AssertionError("Host OpenGL must be enabled by default");
+        boolean preloaded = args.length > 0 && "preloaded".equals(args[0]);
+        if (preloaded) {
+            Path path = Path.of(System.getProperty("skija.library.path"), System.mapLibraryName("skija"));
+            Library._loadFromFile(path.toFile());
+        }
         ClientNatives.loadSkija();
-        if (ClientNatives.skijaLibrary() == null) throw new AssertionError("Expected the staged Skija JNI");
+        if ((ClientNatives.skijaLibrary() == null) != preloaded) {
+            throw new AssertionError("Unexpected ownership of the staged Skija JNI");
+        }
         if (Platform.get() == Platform.MACOSX) {
             drawOnMac();
             return;

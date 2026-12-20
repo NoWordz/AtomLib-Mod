@@ -41,6 +41,15 @@ class RuntimeLoadingTest {
                 "Native cache missing or damaged", "loaded=false")) assertTrue(output.contains(expected), output);
     }
 
+    @Test void coldOfflineCacheFailsBeforeResolvingSkijaClasses(@TempDir Path game) throws Exception {
+        Set<String> classpath = preparationClasspath();
+        classpath.remove(Path.of(Library.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
+        String output = runProbe(classpath, game.toString(), "Linux", "6.8.0-desktop", "without-skija");
+        for (String expected : List.of("state=FAILED", "retryable=true", "Native cache missing or damaged",
+                "loadRejected=AtomLib native preparation is still running",
+                "loadRejected=AtomLib native preparation failed")) assertTrue(output.contains(expected), output);
+    }
+
     @Test void missingSkijaOverrideDoesNotSuppressTheBundledWindowsLibrary(@TempDir Path game) throws Exception {
         String output = runProbe(preparationClasspath(), game.toString(), "Windows 11", "10.0");
         for (String expected : List.of("platform=windows-arm64", "state=AVAILABLE", "skijaPath=null"))

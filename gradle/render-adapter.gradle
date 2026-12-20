@@ -4,12 +4,12 @@ if (extensions.extraProperties.has('atomlibRenderAdapterApplied')) return
 ext.atomlibRenderAdapterApplied = true
 def renderVersions = findProperty('atomlibTarget')
 if (renderVersions == null) throw new GradleException('render-adapter requires an AtomLib platform root')
-def renderLwjgl = renderVersions.yoga
+def renderLwjgl = renderVersions.lwjgl ?: renderVersions.yoga
 apply from: '../../gradle/test-natives.gradle'
 sourceSets {
     main {
         java.srcDir '../shared/src/main/java'
-        def skijaSources = atomlibSkijaHostGl ? 'skijaHostGl' : atomlibSkijaExperiment ? 'skijaExperiment' : 'skijaPublished'
+        def skijaSources = atomlibSkijaExperiment ? 'skijaExperiment' : 'skijaHostGl'
         java.srcDir "../shared/src/${skijaSources}/java"
         if (renderVersions.loader != 'fabric') java.srcDir '../shared/src/mojmap/java'
         resources.srcDir '../shared/src/main/resources'
@@ -40,13 +40,17 @@ dependencies {
         if (atomlibTestNatives) hiddenGlTestRuntimeOnly "org.lwjgl:${module}:${renderLwjgl}:${atomlibTestNatives.lwjgl}"
     }
     if (atomlibTestNatives) {
-        hiddenGlTestRuntimeOnly "org.lwjgl:lwjgl-yoga:${renderLwjgl}:${atomlibTestNatives.lwjgl}"
+        hiddenGlTestRuntimeOnly "org.lwjgl:lwjgl-yoga:${renderVersions.yoga}:${atomlibTestNatives.lwjgl}"
         hiddenGlTestRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${atomlibSkijaVersion(atomlibTestNatives.skija)}"
     }
     hiddenGlTestImplementation platform("org.junit:junit-bom:${rootProject.dependencyVersions.junit}")
     hiddenGlTestImplementation 'org.junit.jupiter:junit-jupiter'
     hiddenGlTestImplementation 'org.joml:joml:1.10.5'
     hiddenGlTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+def skijaPath = providers.systemProperty('skija.library.path').orNull
+if (skijaPath == null && atomlibSkijaHostGl && atomlibTestNatives?.skija?.startsWith('skija-windows-')) {
+    skijaPath = new File(atomlibWindowsSkija, atomlibTestNatives.skija.substring('skija-'.length())).absolutePath
 }
 tasks.register('hiddenGlTest', Test) {
     group = 'verification'
@@ -56,15 +60,9 @@ tasks.register('hiddenGlTest', Test) {
     useJUnitPlatform { excludeTags 'broken-shader' }
     maxParallelForks = 1
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
-    def resolverSetting = providers.systemProperty('atomlib.skija.useMinecraftGl').orNull
-    if (resolverSetting != null) systemProperty 'atomlib.skija.useMinecraftGl', resolverSetting
     systemProperty 'atomlib.skija.measureContextCreation',
         providers.systemProperty('atomlib.skija.measureContextCreation').getOrElse('false')
     if (atomlibSkijaHostGl || atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'
-    def skijaPath = providers.systemProperty('skija.library.path').orNull
-    if (skijaPath == null && atomlibSkijaHostGl && atomlibTestNatives?.skija?.startsWith('skija-windows-')) {
-        skijaPath = new File(atomlibWindowsSkija, atomlibTestNatives.skija.substring('skija-'.length())).absolutePath
-    }
     if (skijaPath != null) systemProperty 'skija.library.path', skijaPath
     def evidenceRoot = providers.gradleProperty('atomlibRenderEvidence').map { rootProject.file(it).absolutePath }
         .getOrElse(rootProject.file('../../docs/evidence/appearance-replication-and-backdrop/gl/'+rootProject.name).absolutePath)
@@ -92,6 +90,7 @@ tasks.register('hiddenGlBrokenShaderTest', Test) {
     testClassesDirs = sourceSets.hiddenGlTest.output.classesDirs
     classpath = files(brokenShaderResources) + sourceSets.hiddenGlTest.runtimeClasspath
     useJUnitPlatform { includeTags 'broken-shader' }
+    if (skijaPath != null) systemProperty 'skija.library.path', skijaPath
     maxParallelForks = 1
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
     testLogging { events 'passed', 'failed', 'skipped'; exceptionFormat = 'full' }

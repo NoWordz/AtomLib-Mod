@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.11.3
+
+**修复**
+
+- Minecraft 1.20.1 的 Forge 和 Fabric 安装包统一使用 Yoga 3.3.3，适配桌面与安卓启动器的 LWJGL。
+- 原生库准备完成后才初始化 Skija。Minecraft 的 OpenGL 绘制使用当前上下文的函数解析器。
+
+----
+
+**Fixed**
+
+- Both Minecraft 1.20.1 distributions bundle Yoga 3.3.3 for desktop and Android launcher LWJGL compatibility.
+- Initialize Skija after native preparation. Minecraft OpenGL rendering uses the current context's function resolver.
+
 ## v0.11.2
 
 **修复**

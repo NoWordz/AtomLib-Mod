@@ -4,10 +4,10 @@
 // 3.3.3, so bytecode compiled against 3.3.1 throws NoSuchMethodError on a
 // 3.3.3 runtime. Yoga 3.x later removed that API altogether. Independent
 // platform builds set atomlibTarget
-// (gradle/atomlib-dependencies.gradle); the root build tests against 3.3.1,
-// the version pinned for 1.20.1-forge.
+// (gradle/atomlib-dependencies.gradle); the root build uses the 1.20.1 binding.
 apply from: '../gradle/test-natives.gradle'
-def yogaVersion = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga : '3.3.1'
+def yogaVersion = rootProject.ext.has('atomlibTarget') ? rootProject.ext.atomlibTarget.yoga : '3.3.3'
+def coreVersion = rootProject.ext.has('atomlibTarget') ? (rootProject.ext.atomlibTarget.lwjgl ?: yogaVersion) : '3.3.1'
 def generateYogaDirty = tasks.register('generateYogaDirty') {
     def bridgeDir = layout.buildDirectory.dir('generated/yoga-dirty')
     inputs.property('yogaVersion', yogaVersion)
@@ -59,10 +59,10 @@ dependencies {
     api project(':runtime')
     compileOnly "org.lwjgl:lwjgl:${yogaVersion}"
     compileOnly "org.lwjgl:lwjgl-yoga:${yogaVersion}"
-    testImplementation "org.lwjgl:lwjgl:${yogaVersion}"
+    testImplementation "org.lwjgl:lwjgl:${coreVersion}"
     testImplementation "org.lwjgl:lwjgl-yoga:${yogaVersion}"
     if (atomlibTestNatives) {
-        testRuntimeOnly "org.lwjgl:lwjgl:${yogaVersion}:${atomlibTestNatives.lwjgl}"
+        testRuntimeOnly "org.lwjgl:lwjgl:${coreVersion}:${atomlibTestNatives.lwjgl}"
         testRuntimeOnly "org.lwjgl:lwjgl-yoga:${yogaVersion}:${atomlibTestNatives.lwjgl}"
         testRuntimeOnly "io.github.humbleui:${atomlibTestNatives.skija}:${rootProject.dependencyVersions.skija}"
     }

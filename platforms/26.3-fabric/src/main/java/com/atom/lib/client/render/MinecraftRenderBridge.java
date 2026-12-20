@@ -8,6 +8,7 @@ import com.atom.lib.geometry.Rect;
 import com.atom.lib.client.render.backdrop.*;
 import com.atom.lib.client.render.item.MinecraftItemIcons;
 import com.mojang.renderpearl.backend.opengl.GlTexture;
+import org.lwjgl.sdl.SDLVideo;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import io.github.humbleui.skija.Image;
@@ -19,7 +20,7 @@ import net.minecraft.client.Minecraft;
 public final class MinecraftRenderBridge implements AutoCloseable {
     private static MinecraftRenderBridge instance;
     private final RuntimeHandle runtime=AtomLibRuntime.open("atomlib-minecraft-render");
-    private final SkijaRenderBridge bridge=new SkijaRenderBridge(runtime);
+    private final SkijaRenderBridge bridge=new SkijaRenderBridge(runtime, SDLVideo::SDL_GL_GetProcAddress);
     private VulkanGuiBackend vulkan;
     public static void invalidateIfOpen(){RenderSystem.assertOnRenderThread();if(instance!=null)instance.invalidate();}
     private MinecraftItemIcons itemIcons;

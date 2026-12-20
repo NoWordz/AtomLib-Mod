@@ -90,7 +90,17 @@ tasks.named('processResources') {
             index.add("${key}.file.sha256=${digest.digest().encodeHex()}")
         }
         if (hostWindows != null) {
-            parser.parse(new File(hostWindows, 'index.json')).each { key, item -> writeArtifact(key, item) }
+            def windowsIndex = parser.parse(new File(hostWindows, 'index.json'))
+            ['windows-x64', 'windows-arm64'].each { platform ->
+                ['hostSkija': 'skija.dll', 'hostSkijaIcu': 'icudtl.dat'].each { kind, library ->
+                    def key = "${platform}.${kind}"
+                    def item = windowsIndex[key]
+                    if (item?.file?.path != "META-INF/atomlib/skija-host-gl/${platform}/${library}") {
+                        throw new GradleException("Missing or invalid Skija resolver entry: ${key}")
+                    }
+                    writeArtifact(key, item)
+                }
+            }
         }
         new File(destinationDir, 'META-INF/atomlib/native-artifacts.properties').setText(index.join('\n') + '\n', 'UTF-8')
     }

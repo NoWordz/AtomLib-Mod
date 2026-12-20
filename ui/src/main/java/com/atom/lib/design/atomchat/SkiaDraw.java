@@ -1,5 +1,6 @@
 package com.atom.lib.design.atomchat;
 
+import com.atom.lib.natives.ClientNatives;
 import io.github.humbleui.skija.Canvas;
 import io.github.humbleui.skija.ClipMode;
 import io.github.humbleui.skija.Color;
@@ -26,7 +27,7 @@ public final class SkiaDraw {
 
     public static void drawRoundedRect(Canvas canvas, float x, float y, float width, float height, float radius, int color) {
         canvas.drawRRect(RRect.makeXYWH(x, y, width, height, radius),
-                SHARED_PAINT.setColor(color).setMode(PaintMode.FILL));
+                sharedPaint().setColor(color).setMode(PaintMode.FILL));
     }
 
     /**
@@ -38,7 +39,6 @@ public final class SkiaDraw {
      * Render-thread only, like the rest of the draw path.
      */
     private static final java.util.Map<Float, MaskFilter> BLUR_FILTERS = new java.util.HashMap<>();
-    private static final Paint SHADOW_PAINT = new Paint().setAntiAlias(true);
     private static final int MAX_SHADOW_IMAGES = 48;
     private static final int SHADOW_SUPERSAMPLE = 2;
     private static final Map<ShadowKey, Image> SHADOW_IMAGES =
@@ -68,16 +68,24 @@ public final class SkiaDraw {
      * call, dozens per frame across the whole UI. Every property a draw needs
      * is set immediately before it — mode and stroke width ride over from the
      * previous call, so fill paths must set FILL back explicitly. Same
-     * one-native-handle-for-life, render-thread-only trade as SHADOW_PAINT.
+     * one-native-handle-for-life, render-thread-only trade as Paints.SHADOW.
      * The RRect/Rect arguments stay per-call factories on purpose: the pinned
      * types artifact (io.github.humbleui:types:0.1.1) declares Rect/RRect
      * fields final with no setters, so those are not reusable.
      */
-    private static final Paint SHARED_PAINT = new Paint().setAntiAlias(true);
+    private static final class Paints {
+        static final Paint SHARED = new Paint().setAntiAlias(true);
+        static final Paint SHADOW = new Paint().setAntiAlias(true);
+    }
+
+    private static Paint sharedPaint() {
+        ClientNatives.requireAvailable();
+        return Paints.SHARED;
+    }
 
     /** Render-thread only; call when all users of the shared shadow cache have stopped drawing. */
     public static void releaseShadowFilters() {
-        SHADOW_PAINT.setMaskFilter(null);
+        if (!BLUR_FILTERS.isEmpty()) Paints.SHADOW.setMaskFilter(null);
         BLUR_FILTERS.values().forEach(MaskFilter::close);
         BLUR_FILTERS.clear();
         SHADOW_IMAGES.values().forEach(Image::close);
@@ -85,6 +93,7 @@ public final class SkiaDraw {
     }
 
     public static void drawRoundedShadow(Canvas canvas, float x, float y, float width, float height, float radius, float blur, int color) {
+        ClientNatives.requireAvailable();
         if (!directShadow && width > 0.0F && height > 0.0F && blur > 0.0F) {
             Image shadow = shadowImage(width, height, radius, blur, color);
             if (shadow != null) {
@@ -114,7 +123,7 @@ public final class SkiaDraw {
             BLUR_FILTERS.put(blur, filter);
         }
         canvas.drawRRect(RRect.makeXYWH(x + blur * 0.5F, y + blur * 0.5F, width, height, radius),
-                SHADOW_PAINT.setColor(color).setMaskFilter(filter));
+                Paints.SHADOW.setColor(color).setMaskFilter(filter));
     }
 
     private static Image shadowImage(float width, float height, float radius,
@@ -191,7 +200,7 @@ public final class SkiaDraw {
      */
     public static void drawRing(Canvas canvas, float cx, float cy, float radius, float strokeWidth, int color) {
         canvas.drawOval(Rect.makeXYWH(cx - radius, cy - radius, radius * 2.0F, radius * 2.0F),
-                SHARED_PAINT.setColor(color).setMode(PaintMode.STROKE).setStrokeWidth(strokeWidth));
+                sharedPaint().setColor(color).setMode(PaintMode.STROKE).setStrokeWidth(strokeWidth));
     }
 
     /**
@@ -206,7 +215,7 @@ public final class SkiaDraw {
         canvas.drawRRect(RRect.makeXYWH(x + inset, y + inset,
                         Math.max(0.0F, width - strokeWidth), Math.max(0.0F, height - strokeWidth),
                         Math.max(0.0F, radius - inset)),
-                SHARED_PAINT.setColor(color).setMode(PaintMode.STROKE).setStrokeWidth(strokeWidth));
+                sharedPaint().setColor(color).setMode(PaintMode.STROKE).setStrokeWidth(strokeWidth));
     }
 
     public static void drawRoundedImage(Canvas canvas, Image image, float x, float y, float width, float height, float radius) {
@@ -217,6 +226,7 @@ public final class SkiaDraw {
         if (image == null) {
             return;
         }
+        ClientNatives.requireAvailable();
         canvas.save();
         try {
             canvas.clipRRect(RRect.makeXYWH(x, y, width, height, radius), ClipMode.INTERSECT, true);
@@ -226,7 +236,7 @@ public final class SkiaDraw {
             // the shared paint must go back to the fresh-Paint default
             // (opaque black) instead of inheriting the last fill's colour.
             canvas.drawImageRect(image, src, dst, mode,
-                    SHARED_PAINT.setColor(0xFF000000).setMode(PaintMode.FILL), false);
+                    sharedPaint().setColor(0xFF000000).setMode(PaintMode.FILL), false);
         } finally {
             canvas.restore();
         }
@@ -245,6 +255,7 @@ public final class SkiaDraw {
         if (image == null || width <= 0.0F || height <= 0.0F) {
             return;
         }
+        ClientNatives.requireAvailable();
         canvas.save();
         try {
             clip(canvas, x, y, width, height, radius);
@@ -274,6 +285,7 @@ public final class SkiaDraw {
         if (snapshot == null) {
             return;
         }
+        ClientNatives.requireAvailable();
         canvas.save();
         try {
             clip(canvas, x, y, width, height, radius);
@@ -289,6 +301,7 @@ public final class SkiaDraw {
     }
 
     public static void clip(Canvas canvas, float x, float y, float width, float height, float radius) {
+        ClientNatives.requireAvailable();
         canvas.clipRRect(RRect.makeXYWH(x, y, width, height, radius), ClipMode.INTERSECT, true);
     }
 
@@ -316,6 +329,7 @@ public final class SkiaDraw {
         if (width <= 0.0F || height <= 0.0F) {
             return;
         }
+        ClientNatives.requireAvailable();
         try (Shader shader = Shader.makeLinearGradient(x, y, x, y + height,
                 new int[]{topColor, bottomColor}, new float[]{0.0F, 1.0F});
              Paint paint = new Paint().setAntiAlias(true).setShader(shader)) {

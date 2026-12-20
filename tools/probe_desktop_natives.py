@@ -130,7 +130,7 @@ def probe(target, jars, platform, directory, bundles=None):
     if bundles is not None and not windows:
         bundle, verified_libraries = select_bundle(jar, bundles, platform, target['yoga'], game)
     classpath = embedded_classpath(jar, directory)
-    classpath.extend(lwjgl_classpath(target['yoga'], PLATFORMS[platform], directory))
+    classpath.extend(lwjgl_classpath(target.get('lwjgl', target['yoga']), PLATFORMS[platform], directory))
     classpath_arg = os.pathsep.join(map(str, classpath))
     print(f'=== {jar.name} on {platform}, Java {java_version} ===', flush=True)
     subprocess.run([jdk / f'javac{suffix}', '-cp', classpath_arg, '-d', directory,

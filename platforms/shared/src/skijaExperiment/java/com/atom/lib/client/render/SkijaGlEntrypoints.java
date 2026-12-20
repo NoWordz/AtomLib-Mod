@@ -13,7 +13,7 @@ final class SkijaGlEntrypoints {
     private SkijaGlEntrypoints() {}
 
     static boolean enabled() {
-        return Boolean.parseBoolean(System.getProperty("atomlib.skija.useMinecraftGl", "true"));
+        return true;
     }
 
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
@@ -25,15 +25,17 @@ final class SkijaGlEntrypoints {
                         && provider.getClass().getName().equals("org.lwjgl.opengl.GL$1")) {
                     String name = library.getName();
                     if ("opengl32.dll".equalsIgnoreCase(name) || "opengl32".equalsIgnoreCase(name)) {
+                        checkAddress("glGetString", provider.getFunctionAddress("glGetString"), capabilities.glGetString);
+                        checkAddress("glBindFramebuffer", provider.getFunctionAddress("glBindFramebuffer"), capabilities.glBindFramebuffer);
                         var context = makeWindowsContext(
                                 library.address(), capabilities.glGetString, capabilities.glBindFramebuffer);
                         if (context != null) return context;
                     }
                 }
-                checkAddress("glGetString", provider.getFunctionAddress("glGetString"), capabilities.glGetString);
-                checkAddress("glBindFramebuffer", provider.getFunctionAddress("glBindFramebuffer"), capabilities.glBindFramebuffer);
                 resolver = provider::getFunctionAddress;
             }
+            checkAddress("glGetString", resolver.applyAsLong("glGetString"), capabilities.glGetString);
+            checkAddress("glBindFramebuffer", resolver.applyAsLong("glBindFramebuffer"), capabilities.glBindFramebuffer);
             var hostGl = resolver;
             // A GLX provider can return non-callable stubs for EGL queries.
             // The bridge borrows OpenGL from LWJGL, without borrowing an EGL display.

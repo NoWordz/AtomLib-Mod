@@ -34,7 +34,6 @@ import static org.lwjgl.opengl.GL33C.*;
  */
 public final class SkijaRenderBridge implements AutoCloseable {
     private static final Map<Long,SkijaRenderBridge> OWNERS = new HashMap<>();
-    private static final boolean USE_MINECRAFT_GL = SkijaGlEntrypoints.enabled();
     private static final ThreadLocal<Boolean> PAINTING = ThreadLocal.withInitial(() -> false);
     /**
      * P0-1: all 11 effective GL state bits of skija-shared 0.143.18
@@ -148,7 +147,6 @@ public final class SkijaRenderBridge implements AutoCloseable {
     private final Thread thread = Thread.currentThread();
     private final Object textureOwnerIdentity = new Object();
     private DirectContext context;
-    private boolean minecraftGlContext;
     private GLCapabilities capabilities;
     private long window;
     private BackendRenderTarget backend;
@@ -547,41 +545,18 @@ public final class SkijaRenderBridge implements AutoCloseable {
             OWNERS.put(now,this);
         }
         try {
-            if (USE_MINECRAFT_GL) {
-                try {
-                    context = SkijaGlEntrypoints.makeContext(currentCapabilities, glResolver);
-                    minecraftGlContext = true;
-                } catch (IllegalStateException failure) {
-                    if (!missingHostResolver(failure)) throw failure;
-                    System.getLogger("AtomLib").log(System.Logger.Level.WARNING,
-                            "The host supplied a Skija native without the LWJGL resolver; using its default OpenGL interface");
-                    context = DirectContext.makeGL();
-                }
-            } else {
-                context = DirectContext.makeGL();
-            }
+            ClientNatives.requireAvailable();
+            context = SkijaGlEntrypoints.makeContext(currentCapabilities, glResolver);
             window = now;
             capabilities = currentCapabilities;
         } catch(RuntimeException | Error e) {
             synchronized(OWNERS) { OWNERS.remove(now,this); }
-            if (USE_MINECRAFT_GL) {
-                System.getLogger("AtomLib").log(System.Logger.Level.ERROR, "Skija Minecraft GL context creation failed", e);
-            }
+            System.getLogger("AtomLib").log(System.Logger.Level.ERROR, "Skija Minecraft GL context creation failed", e);
             throw e;
         }
-        if (minecraftGlContext) {
-            System.getLogger("AtomLib").log(System.Logger.Level.INFO,
-                    "Created Skija Minecraft GL context via LWJGL (window={0}, renderer={1}, vendor={2}, version={3})",
-                    Long.toHexString(window), glGetString(GL_RENDERER), glGetString(GL_VENDOR), glGetString(GL_VERSION));
-        }
-    }
-    private static boolean missingHostResolver(IllegalStateException failure) {
-        if (!ClientNatives.usesHostSkija() || !(failure.getCause() instanceof UnsatisfiedLinkError missing)) {
-            return false;
-        }
-        String symbol = String.valueOf(missing.getMessage());
-        return symbol.startsWith("Skija host supplied no ") || symbol.contains("DirectContext._nMakeGLWithResolver")
-                || symbol.contains("DirectContext._nMakeGLWithWindowsModule");
+        System.getLogger("AtomLib").log(System.Logger.Level.INFO,
+                "Created Skija Minecraft GL context via LWJGL (window={0}, renderer={1}, vendor={2}, version={3})",
+                Long.toHexString(window), glGetString(GL_RENDERER), glGetString(GL_VENDOR), glGetString(GL_VERSION));
     }
 
     private static boolean sameTarget(FramebufferTarget a,FramebufferTarget b) {
@@ -633,10 +608,8 @@ public final class SkijaRenderBridge implements AutoCloseable {
                         context=null;closed=true;
                         synchronized(OWNERS) { OWNERS.remove(window,this); }
                     }
-                    if (minecraftGlContext) {
-                        System.getLogger("AtomLib").log(System.Logger.Level.INFO,
-                                "Closed Skija Minecraft GL context (window={0})", Long.toHexString(window));
-                    }
+                    System.getLogger("AtomLib").log(System.Logger.Level.INFO,
+                            "Closed Skija Minecraft GL context (window={0})", Long.toHexString(window));
                 }
             }
         }
