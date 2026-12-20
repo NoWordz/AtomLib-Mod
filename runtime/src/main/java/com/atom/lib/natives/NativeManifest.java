@@ -27,7 +27,11 @@ final class NativeManifest {
         }
     }
 
-    record Archive(Blob blob, List<URI> sources, List<Entry> entries) {
+    record Archive(Blob blob, List<URI> sources, List<Entry> entries, boolean offlineBundleLayout) {
+        Archive(Blob blob, List<URI> sources, List<Entry> entries) {
+            this(blob, sources, entries, true);
+        }
+
         Archive {
             sources = List.copyOf(sources);
             entries = List.copyOf(entries);
@@ -75,7 +79,11 @@ final class NativeManifest {
                     + required("yogaVersion") + ")");
         }
         if (platform.os().equals("android")) {
-            return new Plan(skijaProvided ? List.of() : List.of(artifact(skija)), null,
+            var skijaArchive = artifact(skija);
+            // The published native JAR is itself a ZIP. Import the exact pinned
+            // bytes, and continue to use the Yoga binary bundled in the mod.
+            var offline = new Archive(skijaArchive.blob(), List.of(), skijaArchive.entries(), false);
+            return new Plan(skijaProvided ? List.of() : List.of(skijaArchive), offline,
                     yogaProvided ? null : entry(yoga));
         }
         var artifacts = new ArrayList<Archive>();

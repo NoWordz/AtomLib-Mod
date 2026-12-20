@@ -46,6 +46,21 @@ def read_native_index(jar):
     return index
 
 
+def verify_download_order(platform, artifact):
+    urls = artifact['urls']
+    if artifact['version'].endswith('-mcgl'):
+        origin = 'https://github.com/NoWordz/AtomLib-Mod/releases/download/'
+        if (len(urls) < 2 or not urls[-1].startswith(origin)
+                or not urls[-1].endswith('/' + artifact['name'])
+                or any(not url.startswith('https://') or url.startswith('https://github.com/')
+                       or not url.endswith('/' + urls[-1]) for url in urls[:-1])):
+            raise ValueError(f'{platform}: expected Skija mirrors before the GitHub release asset')
+    elif artifact.get('name', '').startswith('lwjgl-yoga-'):
+        if (len(urls) < 2 or not urls[0].startswith('https://maven.aliyun.com/')
+                or not urls[-1].startswith('https://repo.maven.apache.org/')):
+            raise ValueError(f'{platform}: expected Aliyun before Maven Central for Yoga')
+
+
 def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
     expected = json.loads((native_manifest or _NATIVE_LOCK).read_text(encoding='utf-8'))
     if version != expected['release']:
@@ -65,6 +80,7 @@ def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
             raise ValueError(f'native manifest lacks Yoga {yoga} for {platform}')
         artifacts = {'skija': plan['skija'], **{f'yoga.{key}': val for key, val in plan['yoga'].items()}}
         for name, artifact in artifacts.items():
+            verify_download_order(platform, artifact)
             fields = {field: artifact[field] for field in ('size', 'sha256') if field in artifact}
             fields.update(urls=','.join(artifact['urls']))
             fields.update({field: artifact['file'][field] for field in ('path', 'packPath')})
@@ -91,6 +107,7 @@ def verify_android_natives(jar, entries, version, skija, yoga, android_native_ma
     for platform, plan in expected['platforms'].items():
         if plan['skija']['version'] != skija or not plan['skija']['urls']:
             raise ValueError(f'Android Skija source invalid for {platform}')
+        verify_download_order(platform, plan['skija'])
         for key, artifact in (('skija', plan['skija']), (f'yoga.{yoga}', plan['yoga'][yoga])):
             fields = {field: artifact[field] for field in ('size', 'sha256') if field in artifact}
             if 'urls' in artifact:

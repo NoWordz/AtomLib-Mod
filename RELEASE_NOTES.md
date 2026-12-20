@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.11.4
+
+- Android、macOS 和 Linux 优先从镜像下载原生库。下载失败可在主菜单「AtomLib 原生库」重试，或导入 Android 原生 JAR、桌面离线 ZIP。Windows 解压失败可导入同版安装 JAR。
+- 复用其他模组已加载的 Skija。优先使用 Minecraft 的 OpenGL 接口，缺少解析器或接口不受支持时才尝试 Skija 默认的系统 OpenGL 接口。
+
+----
+
+- Android, macOS and Linux try mirrors before the original native download. Retry from **AtomLib native libraries** or import the Android native JAR or desktop ZIP. Windows can recover from an intact installation JAR of the same version.
+- Reuse Skija loaded by another mod. Prefer Minecraft's OpenGL interface and try Skija's system GL only when the resolver is unavailable or the interface is unsupported.
+
 ## v0.11.3
 
 - 修复 Zalith Launcher 2.9.3 上 Forge 1.20.1 的 AtomLib 界面初始化错误。Minecraft 1.20.1 的 Forge 和 Fabric 安装包统一使用 Yoga 3.3.3。

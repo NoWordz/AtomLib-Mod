@@ -68,7 +68,7 @@ class NativeCacheTest {
             cache.prepare(List.of(artifact), null, null, NativePreparation.Source.AUTO,
                     Duration.ofSeconds(8), ignored -> {});
             assertArrayEquals(LIBRARY, Files.readAllBytes(file));
-            assertEquals(1, mirrorCalls.get());
+            assertEquals(2, mirrorCalls.get());
             assertEquals(2, centralCalls.get());
         } finally {
             server.stop(0);
@@ -92,6 +92,24 @@ class NativeCacheTest {
                 Duration.ofSeconds(8), ignored -> {});
         assertArrayEquals(LIBRARY, Files.readAllBytes(installed.get(entry)));
         assertEquals(installed, cache.prepare(List.of(requested), bundle, null, NativePreparation.Source.OFFLINE,
+                Duration.ofSeconds(8), ignored -> {}));
+    }
+
+    @Test void importsThePublishedAndroidSkijaArchiveWithoutNetworkAccess() throws Exception {
+        var entry = new NativeManifest.Entry(ENTRY, PACK_ENTRY, blob(LIBRARY));
+        byte[] jar = archive(ENTRY, LIBRARY);
+        var artifact = new NativeManifest.Archive(blob(jar), List.of(), List.of(entry));
+        var offline = new NativeManifest.Archive(blob(jar), List.of(), List.of(entry), false);
+        var cache = new NativeCache(temp.resolve("cache"), "android-arm64");
+        Path imported = temp.resolve("skija.jar");
+        Files.write(imported, archive(ENTRY, new byte[]{4, 3, 2}));
+        assertThrows(IOException.class, () -> cache.prepare(List.of(artifact), offline, imported,
+                NativePreparation.Source.OFFLINE, Duration.ofSeconds(8), ignored -> {}));
+        Files.write(imported, jar);
+        var installed = cache.prepare(List.of(artifact), offline, imported, NativePreparation.Source.OFFLINE,
+                Duration.ofSeconds(8), ignored -> {});
+        assertArrayEquals(LIBRARY, Files.readAllBytes(installed.get(entry)));
+        assertEquals(installed, cache.prepare(List.of(artifact), offline, null, NativePreparation.Source.OFFLINE,
                 Duration.ofSeconds(8), ignored -> {}));
     }
 
@@ -151,7 +169,7 @@ class NativeCacheTest {
             try (var response = exchange.getResponseBody()) {
                 response.write(jar, 0, 1);
                 response.flush();
-                unblock.await(12, TimeUnit.SECONDS);
+                unblock.await(30, TimeUnit.SECONDS);
             } catch (IOException ignored) {
                 // The stalled response must be abandoned before the next source.
             } catch (InterruptedException interrupted) {
@@ -178,9 +196,9 @@ class NativeCacheTest {
             var artifact = new NativeManifest.Archive(blob(jar),
                     List.of(url(server, "/stalled"), url(server, "/short"), url(server, "/wrong"), url(server, "/missing")),
                     List.of(entry));
-            // Leave room for connection setup before the five-second body idle timer fires.
+            // Leave room for connection setup before the body idle timer fires.
             var error = assertThrows(IOException.class, () -> new NativeCache(temp, "linux-x64")
-                    .prepare(List.of(artifact), null, null, NativePreparation.Source.AUTO, Duration.ofSeconds(48), ignored -> {}));
+                    .prepare(List.of(artifact), null, null, NativePreparation.Source.AUTO, Duration.ofSeconds(80), ignored -> {}));
             assertTrue(error.getMessage().contains("stalled"), error.getMessage());
             assertTrue(error.getMessage().contains("ended early"), error.getMessage());
             assertTrue(error.getMessage().contains("checksum mismatch"), error.getMessage());
@@ -193,6 +211,37 @@ class NativeCacheTest {
             unblock.countDown();
             server.stop(0);
             executor.shutdownNow();
+        }
+    }
+
+    @Test void windowsImportsOnlyMatchingDllAndIcuTogether() throws Exception {
+        byte[] dll = temp.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        var library = new NativeManifest.Entry("win/skija.dll", "skija/win/skija.dll", blob(dll));
+        var icu = new NativeManifest.Entry("win/icudtl.dat", "skija/win/icudtl.dat", blob(LIBRARY));
+        var plan = new NativeManifest.WindowsSkija(library, icu);
+        Path jar = temp.resolve("AtomLib.jar");
+        Path directory = Path.of(System.getProperty("java.io.tmpdir"), "atomlib-skija-" + library.blob().sha256());
+        try {
+            for (boolean damaged : List.of(true, false)) {
+                try (var out = new ZipOutputStream(Files.newOutputStream(jar))) {
+                    out.putNextEntry(new ZipEntry(icu.jarPath()));
+                    out.write(LIBRARY);
+                    out.putNextEntry(new ZipEntry(library.jarPath()));
+                    out.write(damaged ? new byte[dll.length] : dll);
+                }
+                if (damaged) {
+                    assertThrows(IOException.class, () -> NativeCache.installWindowsSkija(plan, jar, Duration.ofSeconds(5)));
+                    assertFalse(Files.exists(directory.resolve("icudtl.dat")));
+                } else {
+                    Path installed = NativeCache.installWindowsSkija(plan, jar, Duration.ofSeconds(5));
+                    assertArrayEquals(dll, Files.readAllBytes(installed));
+                    assertArrayEquals(LIBRARY, Files.readAllBytes(installed.resolveSibling("icudtl.dat")));
+                }
+            }
+        } finally {
+            Files.deleteIfExists(directory.resolve("skija.dll"));
+            Files.deleteIfExists(directory.resolve("icudtl.dat"));
+            Files.deleteIfExists(directory);
         }
     }
 
@@ -210,6 +259,7 @@ class NativeCacheTest {
             var platform = NativePlatform.detect("Linux", architecture, "OpenJDK", "", true);
             var plan = NativeManifest.load(platform, false, false);
             assertEquals(1, plan.artifacts().size());
+            assertFalse(plan.bundle().offlineBundleLayout());
             var skija = plan.artifacts().get(0);
             assertEquals(List.of("maven.aliyun.com", "repo.maven.apache.org"),
                     skija.sources().stream().map(URI::getHost).toList());

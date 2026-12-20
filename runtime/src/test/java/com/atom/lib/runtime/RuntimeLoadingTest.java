@@ -16,6 +16,21 @@ import static org.junit.jupiter.api.Assertions.*;
 class RuntimeLoadingTest {
     @Test void classLoadingDoesNotInitializeNativeAndCloseDoesNotUnload() throws Exception {
         Set<String> classpath = probeClasspath();
+        addHostNative(classpath);
+        String output = runProbe(classpath);
+        for (String expected : List.of("before=false", "afterClasses=false", "opened=true", "afterClose=true"))
+            assertTrue(output.contains(expected), output);
+    }
+
+    @Test void hostAlreadyLoadedWithoutPathNeedsNoOfflineDownload(@TempDir Path game) throws Exception {
+        var classpath = preparationClasspath();
+        addHostNative(classpath);
+        String output = runProbe(classpath, game.toString(), "Linux", "6.8.0-desktop", "host-first");
+        for (String expected : List.of("state=AVAILABLE", "loaded=true", "skijaPath=null"))
+            assertTrue(output.contains(expected), output);
+    }
+
+    private static void addHostNative(Set<String> classpath) throws Exception {
         // Locate the native jar without changing production startup or relying on global library paths.
         boolean windows = System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows");
         String arch = Set.of("aarch64", "arm64").contains(System.getProperty("os.arch")) ? "arm64" : "x64";
@@ -25,13 +40,13 @@ class RuntimeLoadingTest {
         assertNotNull(resource, "Current-platform native test runtime must be configured");
         var nativeJar = (java.net.JarURLConnection) resource.openConnection();
         classpath.add(Path.of(nativeJar.getJarFileURL().toURI()).toString());
-        String output = runProbe(classpath);
-        for (String expected : List.of("before=false", "afterClasses=false", "opened=true", "afterClose=true"))
-            assertTrue(output.contains(expected), output);
     }
 
     @Test void launcherOsVersionSelectsAndroidWithoutLauncherEnvironment(@TempDir Path game) throws Exception {
-        String output = runProbe(preparationClasspath(), game.toString(), "Linux", "Android-17");
+        String output = runProbe(preparationClasspath(), game.toString(), "Linux", "Android-17", "android-cold");
+        var trace = java.nio.file.Files.readString(game.resolve("class-load.log"));
+        assertTrue(trace.contains("com.atom.lib.natives.ClientNatives"));
+        assertFalse(trace.contains("io.github.humbleui.skija.impl.Library source:"));
         assertTrue(output.contains("platform=android-arm64"), output);
     }
 
@@ -75,8 +90,10 @@ class RuntimeLoadingTest {
         boolean windows = File.separatorChar == '\\';
         var command = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"), "bin", windows ? "java.exe" : "java").toString(),
                 "-cp", String.join(File.pathSeparator, classpath), NativeLoadingProbe.class.getName()));
+        if (args.length > 3 && args[3].equals("android-cold")) command.add(1, "-Xlog:class+load=info:file=class-load.log");
         command.addAll(List.of(args));
         var builder = new ProcessBuilder(command).redirectErrorStream(true);
+        if (args.length > 3 && args[3].equals("android-cold")) builder.directory(new File(args[0]));
         for (String hint : List.of("POJAV_NATIVEDIR", "FCL_NATIVEDIR", "ZALITH_VERSION_CODE", "ANDROID_ROOT"))
             builder.environment().remove(hint);
         Process process = builder.start();

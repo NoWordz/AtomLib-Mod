@@ -244,6 +244,32 @@ jobs:
           path: build/skija-host-gl/downloads/*.jar
           if-no-files-found: error
 
+  native-recovery:
+    name: Native mirror and offline import (${{ matrix.os }})
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [android, linux, macos]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '25' }
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: atomlib-{platform-jars,native-bundles,skija-downloads}
+          path: build/recovery
+      - name: Prepare isolated Android client storage and Linux host JNI
+        if: matrix.os == 'android'
+        run: |
+          sudo install -d -o "$(id -u)" -g "$(id -g)" /data
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libfontconfig1 libfreetype6
+          curl -fsSL --retry 3 https://repo.maven.apache.org/maven2/io/github/humbleui/skija-linux-x64/0.143.18/skija-linux-x64-0.143.18.jar -o build/recovery/linux-host.jar
+      - run: python3 tools/probe_native_recovery.py build/recovery ${{ matrix.os }}
+
   desktop-natives:
     name: Desktop natives (${{ matrix.platform }})
     needs: package
@@ -253,6 +279,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - platform: windows-x64
+            runner: windows-latest
+            architecture: x64
+            distribution: temurin
+            python: python
+          - platform: linux-x64
+            runner: ubuntu-24.04
+            architecture: x64
+            distribution: temurin
+            python: python3
           - platform: macos-x64
             runner: macos-15-intel
             architecture: x64

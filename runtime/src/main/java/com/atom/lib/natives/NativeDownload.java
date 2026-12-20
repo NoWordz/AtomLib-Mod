@@ -22,9 +22,9 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
 
 final class NativeDownload {
-    private static final Duration IDLE_TIMEOUT = Duration.ofSeconds(5);
+    private static final Duration IDLE_TIMEOUT = Duration.ofSeconds(15);
     private final HttpClient client = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(3))
+            .connectTimeout(Duration.ofSeconds(8))
             .followRedirects(HttpClient.Redirect.NEVER)
             .build();
 
@@ -33,7 +33,9 @@ final class NativeDownload {
         var activity = new AtomicLong(System.nanoTime());
         try (var body = new BoundedFile(target, size, activity)) {
             while (true) {
-                var request = HttpRequest.newBuilder(uri).GET().timeout(IDLE_TIMEOUT).build();
+                // await enforces both idle and total deadlines, including response headers.
+                // A request timeout would also abort healthy long transfers on newer JDKs.
+                var request = HttpRequest.newBuilder(uri).GET().build();
                 boolean releaseSource = uri.equals(source);
                 var transfer = client.sendAsync(request, response -> {
                     if (response.statusCode() == 302 && releaseSource) {
@@ -95,7 +97,9 @@ final class NativeDownload {
         } catch (ExecutionException failed) {
             Throwable cause = failed.getCause();
             if (cause instanceof UncheckedIOException wrapped) throw wrapped.getCause();
-            throw new IOException(cause.getMessage(), cause);
+            String detail = cause.getMessage();
+            if (detail == null || detail.isBlank()) detail = cause.getClass().getSimpleName();
+            throw new IOException(detail, cause);
         }
     }
 

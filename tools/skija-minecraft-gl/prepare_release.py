@@ -18,8 +18,24 @@ from package import OFFICIAL_MOD_SHA256, stock_jar
 
 UPSTREAM = "0.143.18"
 PATCHED = UPSTREAM + "-mcgl"
-REUSED_NATIVE_RELEASE = {"0.10.0-hotfix": "0.10.0", "0.11.0": "0.10.0", "0.11.2": "0.10.0", "0.11.3": "0.10.0"}
+REUSED_NATIVE_RELEASE = {"0.10.0-hotfix": "0.10.0", "0.11.0": "0.10.0", "0.11.2": "0.10.0", "0.11.3": "0.10.0", "0.11.4": "0.10.0"}
 BASE = "https://github.com/NoWordz/AtomLib-Mod/releases/download"
+# Full downloads of the pinned archives were checked against their SHA-256.
+# Preserve this order per archive. The canonical GitHub URL stays last.
+HK_PROXY = "https://hk.gh-proxy.org/"
+FASTGIT = "https://fastgit.cc/"
+VERIFIED_MIRRORS = {
+    "android-arm64": (HK_PROXY, FASTGIT),
+    "android-x64": (FASTGIT,),
+    "linux-x64": (FASTGIT, HK_PROXY),
+    "linux-arm64": (HK_PROXY,),
+    "macos-x64": (HK_PROXY, FASTGIT),
+    "macos-arm64": (FASTGIT, HK_PROXY),
+}
+
+def native_urls(platform, canonical):
+    return [*(mirror + canonical for mirror in VERIFIED_MIRRORS[platform]), canonical]
+
 DESKTOP_LOCKS = {
     "default": "versions/native-artifacts.json",
     "26.1.2-fabric": "platforms/26.1.2-fabric/native-artifacts.json",
@@ -69,7 +85,7 @@ def native_archive(library, platform, archives, version, published, local_publis
     return {
         "name": name,
         "version": PATCHED,
-        "urls": [url],
+        "urls": native_urls(platform, url),
         **digest,
         "file": {"path": path, "packPath": f"skija/{PATCHED}/{library.name}", **identity(data)},
     }

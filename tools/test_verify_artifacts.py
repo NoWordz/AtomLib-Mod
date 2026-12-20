@@ -8,7 +8,7 @@ import warnings
 import zipfile
 from pathlib import Path
 
-from verify_artifacts import verify_artifact, verify_pom, verify_module_metadata
+from verify_artifacts import verify_download_order, verify_artifact, verify_pom, verify_module_metadata
 
 
 def jar(entries):
@@ -104,6 +104,15 @@ class ArtifactTests(unittest.TestCase):
     def reject(self, entries, marker, **kwargs):
         errors=self.check_entries(entries, **kwargs)
         self.assertTrue(any(marker in e for e in errors), errors)
+
+    def test_release_skija_cannot_silently_drop_mirrors(self):
+        name = 'skija-android-arm64-0.143.18-mcgl.jar'
+        origin = 'https://github.com/NoWordz/AtomLib-Mod/releases/download/v0.10.0/' + name
+        mirror = 'https://mirror.example/' + origin
+        for urls in ([origin], [origin, mirror], [origin, origin], [mirror + '.bad', origin]):
+            with self.subTest(urls=urls), self.assertRaisesRegex(ValueError, 'Skija mirrors'):
+                verify_download_order('android-arm64', dict(version='0.143.18-mcgl', name=name, urls=urls))
+        verify_download_order('android-arm64', dict(version='0.143.18-mcgl', name=name, urls=[mirror, origin]))
 
     def test_valid_three_platform_distributions(self):
         for loader,yoga in [('forge','3.3.1'),('fabric','3.3.3'),('neoforge','3.3.3')]:

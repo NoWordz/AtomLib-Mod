@@ -22,7 +22,7 @@ public final class NativePreparation {
         }
 
         public boolean supportsOfflineImport() {
-            return !platform.startsWith("android-");
+            return platform.startsWith("windows-") || platform.startsWith("android-") || platform.startsWith("linux-") || platform.startsWith("macos-");
         }
     }
 
@@ -34,6 +34,6 @@ public final class NativePreparation {
     /** Retries a failed client preparation with an explicitly selected source. */
     public static boolean retry(Source source) { return ClientNatives.retry(source); }
 
-    /** Starts offline import when preparation has failed. The path is a local ZIP. */
+    /** Starts offline import when preparation has failed. The path is a local ZIP or JAR. */
     public static boolean importBundle(Path zip) { return ClientNatives.importBundle(zip); }
 }

@@ -555,7 +555,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
             throw e;
         }
         System.getLogger("AtomLib").log(System.Logger.Level.INFO,
-                "Created Skija Minecraft GL context via LWJGL (window={0}, renderer={1}, vendor={2}, version={3})",
+                "Created Skija GL context for Minecraft (window={0}, renderer={1}, vendor={2}, version={3})",
                 Long.toHexString(window), glGetString(GL_RENDERER), glGetString(GL_VENDOR), glGetString(GL_VERSION));
     }
 

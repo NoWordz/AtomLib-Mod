@@ -29,6 +29,24 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.lwjgl.opengl.GL33C.*;
 
 final class SkijaRenderBridgeTest extends HiddenGlFixture {
+    @Test
+    @EnabledOnOs(OS.WINDOWS)
+    void unsupportedMinecraftInterfaceFallsBackOnCurrentFramebuffer() {
+        var target = framebuffer(16, 16);
+        var provider = GL.getFunctionProvider();
+        var calls = new AtomicInteger();
+        try (var runtime = AtomLibRuntime.open("gl-rejected-interface");
+             var bridge = new SkijaRenderBridge(runtime, name -> {
+                 calls.incrementAndGet();
+                 // Keep the identity checks valid, but omit a required drawing function.
+                 return name.equals("glDrawArrays") ? 0 : provider.getFunctionAddress(name);
+             })) {
+            bridge.draw(target, canvas -> canvas.clear(0xff123456));
+            assertTrue(calls.get() > 2);
+            assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));
+        }
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"glGetString", "glBindFramebuffer", "callback exception"})
     @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")

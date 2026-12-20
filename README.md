@@ -59,7 +59,7 @@ AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组
 | macOS、glibc Linux | x64、ARM64 | 后台下载，校验后缓存供离线使用 |
 | Android | x64、ARM64 | 0.8.2 起后台下载 Skija，Yoga 随安装 JAR 提供 |
 
-首次下载默认先尝试阿里云 Maven 镜像，失败后回退到 Maven Central。准备失败时，从 Minecraft 主菜单打开 **AtomLib 原生库** 重试。macOS 和 Linux 也可导入发行页上对应的离线 ZIP。Android 游戏内兼容性仍待实机验证。使用 16 KiB 内存页并关闭 4 KiB 兼容模式的设备无法加载当前的上游 Android Skija。专用服务器跳过原生库准备。
+0.11.4 会按清单顺序尝试 Skija 原生文件镜像，最后才请求 GitHub。macOS 和 Linux 的 Yoga 先用阿里云镜像，再用 Maven Central，Windows 原生库随安装包提供，解压失败时可导入同版本的完整安装 JAR。准备失败时，在主菜单打开 **AtomLib 原生库** 重试。macOS 和 Linux 可导入发行页上对应的离线 ZIP。Android 可导入对应 JVM 架构的 `skija-android-*-mcgl.jar`，把文件保存在本地即可。专用服务器跳过原生库准备。
 
 ## 开发与构建
 

@@ -31,9 +31,23 @@ public final class PackagedNativeProbe {
         System.out.printf("%s %s, JVM %s, native source %s%n", System.getProperty("os.name"),
                 System.getProperty("os.arch"), Runtime.version(), source);
 
+        String temp = System.getProperty("java.io.tmpdir");
+        boolean windowsImport = mode.equals("windows-import");
+        if (windowsImport) {
+            // A regular file blocks extraction without modifying the installation JAR.
+            Path blocked = java.nio.file.Files.createFile(Path.of(temp, "blocked"));
+            System.setProperty("java.io.tmpdir", blocked.toString());
+        }
         ClientNatives.start(game, YogaNatives::hasConfiguredNative, YogaNatives::usePreparedNative,
                 YogaNatives::initializePreparedNative);
         NativePreparation.Status status = awaitPreparation();
+        if (windowsImport) {
+            System.setProperty("java.io.tmpdir", temp);
+            if (!status.retryable() || !NativePreparation.importBundle(Path.of(args[4]))) {
+                throw new AssertionError("Expected recovery after blocked Windows extraction: " + status);
+            }
+            status = awaitPreparation();
+        }
         if (mode.equals("cold-offline") || mode.equals("import")) {
             if (!platform.equals(status.platform()) || status.state() != NativePreparation.State.FAILED
                     || !status.detail().startsWith("Native cache missing or damaged.")) {

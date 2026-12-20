@@ -37,7 +37,14 @@ final class SkijaGlEntrypoints {
 
     static DirectContext makeContext(GLCapabilities capabilities, ToLongFunction<String> resolver) {
         try {
-            if (!bound) bind();
+            if (!bound) {
+                try {
+                    bind();
+                } catch (ResolverUnavailable missing) {
+                    if (!ClientNatives.usesHostSkija()) throw missing;
+                    return systemContext(missing, capabilities);
+                }
+            }
             if (resolver == null) {
                 var provider = GL.getFunctionProvider();
                 // Only the stock LWJGL provider for opengl32 uses this native shortcut.
@@ -47,9 +54,15 @@ final class SkijaGlEntrypoints {
                     if ("opengl32.dll".equalsIgnoreCase(name) || "opengl32".equalsIgnoreCase(name)) {
                         checkAddress("glGetString", provider.getFunctionAddress("glGetString"), capabilities.glGetString);
                         checkAddress("glBindFramebuffer", provider.getFunctionAddress("glBindFramebuffer"), capabilities.glBindFramebuffer);
-                        var context = makeWindowsContext(
-                                library.address(), capabilities.glGetString, capabilities.glBindFramebuffer);
-                        if (context != null) return context;
+                        try {
+                            var context = makeWindowsContext(
+                                    library.address(), capabilities.glGetString, capabilities.glBindFramebuffer);
+                            if (context != null) return context;
+                        } catch (IllegalStateException rejected) {
+                            if (!interfaceRejected(rejected)) throw rejected;
+                            // The generic Minecraft resolver may still provide the missing entry points.
+                            System.getLogger("AtomLib").log(System.Logger.Level.DEBUG, "WGL shortcut rejected", rejected);
+                        }
                     }
                 }
                 resolver = provider::getFunctionAddress;
@@ -60,12 +73,42 @@ final class SkijaGlEntrypoints {
             // A GLX provider can return non-callable stubs for EGL queries.
             // The bridge borrows OpenGL from LWJGL, without borrowing an EGL display.
             Stats.onNativeCall();
-            long address = _nMakeGLWithResolver(name ->
-                    name.startsWith("gl") && !name.startsWith("glX") ? hostGl.applyAsLong(name) : 0);
-            if (address == 0) throw new IllegalStateException("Skija rejected the host GL interface");
+            long address;
+            try {
+                address = _nMakeGLWithResolver(name ->
+                        name.startsWith("gl") && !name.startsWith("glX") ? hostGl.applyAsLong(name) : 0);
+            } catch (IllegalStateException rejected) {
+                // The native interface builder reports unsupported GL via this diagnostic.
+                // Do not turn address mismatches or resolver callback failures into fallback.
+                if (!interfaceRejected(rejected)) throw rejected;
+                return systemContext(rejected, capabilities);
+            }
+            if (address == 0) return systemContext(new IllegalStateException("Skija rejected the host GL interface"), capabilities);
             return new DirectContext(address);
         } catch (LinkageError mismatch) {
             throw new IllegalStateException("Minecraft OpenGL requires the matching AtomLib Skija Java and native libraries", mismatch);
+        }
+    }
+
+    private static boolean interfaceRejected(IllegalStateException failure) {
+        return failure.getMessage() != null && failure.getMessage().startsWith("Skija rejected the host GL interface");
+    }
+
+    private static final class ResolverUnavailable extends UnsatisfiedLinkError {
+        ResolverUnavailable(String reason) { super(reason); }
+    }
+
+    private static DirectContext systemContext(Throwable failure, GLCapabilities expected) {
+        try {
+            if (GL.getCapabilities() != expected || org.lwjgl.opengl.GL11C.glGetString(org.lwjgl.opengl.GL11C.GL_VERSION) == null) {
+                throw new IllegalStateException("Minecraft GL context is no longer current");
+            }
+            System.getLogger("AtomLib").log(System.Logger.Level.WARNING,
+                    "Minecraft GL resolver unavailable; trying Skija's default GL on the current context: " + failure);
+            return DirectContext.makeGL();
+        } catch (RuntimeException | LinkageError fallback) {
+            fallback.addSuppressed(failure);
+            throw fallback;
         }
     }
 
@@ -86,13 +129,13 @@ final class SkijaGlEntrypoints {
     private static void bindPreloaded() {
         String configured = System.getProperty("skija.library.path");
         if (configured == null) {
-            throw new UnsatisfiedLinkError("Skija was already loaded without an explicit native path for the Minecraft GL resolver");
+            throw new ResolverUnavailable("Skija was already loaded without an explicit native path for the Minecraft GL resolver");
         }
         String path;
         try {
             path = Path.of(configured, System.mapLibraryName("skija")).toRealPath().toString();
         } catch (IOException failure) {
-            var missing = new UnsatisfiedLinkError("Cannot resolve the preloaded Skija native in " + configured);
+            var missing = new ResolverUnavailable("Cannot resolve the preloaded Skija native in " + configured);
             missing.initCause(failure);
             throw missing;
         }
@@ -133,7 +176,7 @@ final class SkijaGlEntrypoints {
     }
 
     private static long requireLoaded(long module, String path) {
-        if (module == 0) throw new UnsatisfiedLinkError("Configured Skija native is not loaded: " + path);
+        if (module == 0) throw new ResolverUnavailable("Configured Skija native is not loaded: " + path);
         return module;
     }
 
@@ -141,14 +184,14 @@ final class SkijaGlEntrypoints {
         try (var stack = MemoryStack.stackPush()) {
             boolean windows = Platform.get() == Platform.WINDOWS;
             long resolver = symbols.applyAsLong("Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver");
-            if (resolver == 0) throw new UnsatisfiedLinkError("Loaded Skija does not export the Minecraft GL resolver");
+            if (resolver == 0) throw new ResolverUnavailable("Loaded Skija does not export the Minecraft GL resolver");
 
             var methods = JNINativeMethod.malloc(windows ? 2 : 1, stack);
             methods.get(0).set(stack.UTF8("_nMakeGLWithResolver"),
                     stack.UTF8("(Ljava/util/function/ToLongFunction;)J"), resolver);
             if (windows) {
                 long wgl = symbols.applyAsLong("Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule");
-                if (wgl == 0) throw new UnsatisfiedLinkError("Loaded Skija does not export the Windows GL resolver");
+                if (wgl == 0) throw new ResolverUnavailable("Loaded Skija does not export the Windows GL resolver");
                 methods.get(1).set(stack.UTF8("_nMakeGLWithWindowsModule"), stack.UTF8("(JJJ)J"), wgl);
             }
             if (JNINativeInterface.RegisterNatives(SkijaGlEntrypoints.class, methods) != JNINativeInterface.JNI_OK) {

@@ -53,11 +53,17 @@ final class NativeCache {
         return installBundled(entry, entry.cachePath(root), timeout);
     }
 
-    static Path installWindowsSkija(NativeManifest.WindowsSkija skija, Duration timeout) throws IOException {
+    static Path installWindowsSkija(NativeManifest.WindowsSkija skija, Path offlineJar, Duration timeout) throws IOException {
         // Skija's Windows loader uses the temporary directory to stay within
         // Windows DLL path limits even when the game is installed deeply.
         Path directory = Path.of(System.getProperty("java.io.tmpdir"), "atomlib-skija-" + skija.library().blob().sha256())
                 .toAbsolutePath();
+        if (offlineJar != null) {
+            // Installation JARs differ by loader. Verify both payloads against the running mod's manifest.
+            extract(offlineJar, List.of(skija.icu(), skija.library()), false,
+                    entry -> directory.resolve(entry.library()), System.nanoTime() + timeout.toNanos());
+            return directory.resolve(skija.library().library());
+        }
         installBundled(skija.icu(), directory.resolve(skija.icu().library()), timeout);
         return installBundled(skija.library(), directory.resolve(skija.library().library()), timeout);
     }
@@ -107,8 +113,7 @@ final class NativeCache {
                 }
                 if (missing.isEmpty()) return result;
                 if (mode == NativePreparation.Source.OFFLINE) {
-                throw new IOException(bundle == null ? "Native cache missing or damaged. Select an online source."
-                        : "Native cache missing or damaged. Import the matching offline ZIP.");
+                    throw new IOException("Native cache missing or damaged. Import the matching offline native package.");
                 }
                 var download = new NativeDownload();
                 if (bundle != null && !bundle.sources().isEmpty()) {
@@ -117,7 +122,7 @@ final class NativeCache {
                     for (int i = 0; i < missing.size(); i++) {
                         remaining(deadline);
                         long remaining = deadline - System.nanoTime();
-                        long reserve = Math.min(TimeUnit.SECONDS.toNanos(8), remaining / missing.size());
+                        long reserve = Math.min(TimeUnit.SECONDS.toNanos(40), remaining / (missing.size() - i));
                         long archiveDeadline = deadline - (missing.size() - i - 1) * reserve;
                         download(missing.get(i), false, mode, archiveDeadline, download, progress);
                     }
@@ -139,15 +144,15 @@ final class NativeCache {
     }
 
     private void importBundle(Archive bundle, Path zip, long deadline, Consumer<String> progress) throws IOException {
-        if (bundle == null) throw new IOException("No matching offline native bundle");
-        if (!Files.isRegularFile(zip)) throw new IOException("Offline ZIP does not exist: " + zip);
-        progress.accept("Verifying offline ZIP");
+        if (bundle == null) throw new IOException("No matching offline native package");
+        if (!Files.isRegularFile(zip)) throw new IOException("Offline native package does not exist: " + zip);
+        progress.accept("Verifying offline native package");
         Path copy = Files.createTempFile(root, ".import-", ".part");
         try {
             try (InputStream input = Files.newInputStream(zip)) {
                 verifyStream(input, copy, bundle.blob(), deadline);
             }
-            extract(copy, bundle, true, deadline);
+            extract(copy, bundle, bundle.offlineBundleLayout(), deadline);
         } finally {
             Files.deleteIfExists(copy);
         }
@@ -156,9 +161,9 @@ final class NativeCache {
     private void download(Archive archive, boolean bundle, NativePreparation.Source mode, long deadline,
                           NativeDownload download, Consumer<String> progress) throws IOException, InterruptedException {
         var urls = archive.sources();
-        List<Integer> order = sourceOrder(mode, urls.size(), bundle);
+        List<Integer> order = sourceOrder(mode, urls, bundle);
         if (order.isEmpty()) throw new IOException("No configured native download for " + mode
-                + ". Import the matching offline ZIP.");
+                + ". Import the matching offline native package.");
         List<String> failures = new ArrayList<>();
         for (int source = 0; source < order.size(); source++) {
             int index = order.get(source);
@@ -174,7 +179,6 @@ final class NativeCache {
                 download.fetch(uri, staged, archive.blob().size(), attemptDeadline);
                 if (!verified(staged, archive.blob(), attemptDeadline)) throw new IOException("Archive checksum mismatch");
                 extract(staged, archive, bundle, attemptDeadline);
-                rememberSource(index);
                 return;
             } catch (IOException failure) {
                 failures.add(uri.getHost() + ": " + failure.getMessage());
@@ -185,35 +189,33 @@ final class NativeCache {
         throw new IOException("Native download failed. " + String.join("; ", failures));
     }
 
-    private void rememberSource(int index) {
-        try {
-            Files.writeString(root.resolve(".source"), Integer.toString(index));
-        } catch (IOException ignored) {
-            // Failure to remember the source does not invalidate the installed library.
-        }
-    }
-
-    private List<Integer> sourceOrder(NativePreparation.Source mode, int count, boolean bundle) {
-        if (mode == NativePreparation.Source.MIRROR) return !bundle && count > 0 ? List.of(0) : List.of();
-        if (mode == NativePreparation.Source.CENTRAL) return !bundle && count > 1 ? List.of(1) : List.of();
-        int preferred = 0;
-        try {
-            if (count > 1) preferred = Integer.parseInt(Files.readString(root.resolve(".source")).strip());
-        } catch (IOException | NumberFormatException ignored) {
-            // The source preference can be rebuilt on the next successful install.
-        }
+    private List<Integer> sourceOrder(NativePreparation.Source mode, List<URI> urls, boolean bundle) {
+        if (bundle && mode != NativePreparation.Source.AUTO) return List.of();
+        // Use the manifest order for each artifact. A successful GitHub fallback
+        // must not promote GitHub ahead of a mirror on the next transfer.
         var order = new ArrayList<Integer>();
-        if (preferred >= 0 && preferred < count) order.add(preferred);
-        for (int index = 0; index < count; index++) if (index != preferred) order.add(index);
+        for (int index = 0; index < urls.size(); index++) {
+            String host = urls.get(index).getHost();
+            boolean central = "repo.maven.apache.org".equalsIgnoreCase(host);
+            boolean mirror = !central && !"github.com".equalsIgnoreCase(host);
+            if (mode == NativePreparation.Source.AUTO
+                    || mode == NativePreparation.Source.MIRROR && mirror
+                    || mode == NativePreparation.Source.CENTRAL && central) order.add(index);
+        }
         return order;
     }
 
     private void extract(Path archive, Archive manifest, boolean bundle, long deadline) throws IOException {
+        extract(archive, manifest.entries(), bundle, entry -> entry.cachePath(root), deadline);
+    }
+
+    private static void extract(Path archive, List<Entry> required, boolean bundle,
+                                java.util.function.Function<Entry, Path> destination, long deadline) throws IOException {
         Map<Path, Path> stagedFiles = new LinkedHashMap<>();
         try (ZipFile zip = new ZipFile(archive.toFile())) {
             Set<String> allowed = new HashSet<>();
             var names = new HashSet<String>();
-            for (Entry entry : manifest.entries()) allowed.add(bundle ? entry.packPath() : entry.jarPath());
+            for (Entry entry : required) allowed.add(bundle ? entry.packPath() : entry.jarPath());
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
                 var entry = entries.nextElement();
@@ -224,8 +226,8 @@ final class NativeCache {
                     throw new IOException("Unexpected or duplicate native archive entry: " + name);
                 }
             }
-            for (Entry entry : manifest.entries()) {
-                Path target = entry.cachePath(root);
+            for (Entry entry : required) {
+                Path target = destination.apply(entry);
                 String path = bundle ? entry.packPath() : entry.jarPath();
                 var member = zip.getEntry(path);
                 if (member == null || member.isDirectory() || member.getSize() != entry.blob().size()) {

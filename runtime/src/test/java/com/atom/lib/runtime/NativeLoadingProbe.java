@@ -14,7 +14,9 @@ import java.util.concurrent.TimeUnit;
 public final class NativeLoadingProbe {
     public static void main(String[] args) throws Exception {
         if (args.length > 0) {
-            prepareColdCache(Path.of(args[0]), args[1], args[2], args.length > 3);
+            String mode = args.length > 3 ? args[3] : "cold";
+            if (mode.equals("host-first")) Library.load();
+            prepareColdCache(Path.of(args[0]), args[1], args[2], mode);
             return;
         }
         System.out.println("before=" + Library._loaded);
@@ -28,14 +30,16 @@ public final class NativeLoadingProbe {
         System.out.println("afterClose=" + Library._loaded);
     }
 
-    private static void prepareColdCache(Path gameDirectory, String osName, String osVersion, boolean withoutSkija) throws InterruptedException {
+    private static void prepareColdCache(Path gameDirectory, String osName, String osVersion, String mode) throws InterruptedException {
+        boolean withoutSkija = mode.equals("without-skija");
         System.setProperty("os.name", osName);
         System.setProperty("os.arch", "aarch64");
         System.setProperty("os.version", osVersion);
         System.setProperty("java.runtime.name", "OpenJDK");
         System.clearProperty("atomlib.natives.platform");
         System.clearProperty("skija.loadFromLibraryPath");
-        System.setProperty("skija.library.path", gameDirectory.resolve("missing").toString());
+        if (mode.equals("host-first")) System.clearProperty("skija.library.path");
+        else System.setProperty("skija.library.path", gameDirectory.resolve("missing").toString());
         System.setProperty("atomlib.natives.source", "offline");
         var enteredPreparation = new CountDownLatch(1);
         var continuePreparation = new CountDownLatch(1);
@@ -69,7 +73,7 @@ public final class NativeLoadingProbe {
         System.out.println("detail=" + status.detail());
         if (withoutSkija) {
             probeRejectedLoad();
-        } else {
+        } else if (!mode.equals("android-cold")) {
             System.out.println("loaded=" + Library._loaded);
         }
         System.out.println("skijaPath=" + System.getProperty("skija.library.path"));

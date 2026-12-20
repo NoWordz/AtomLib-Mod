@@ -32,10 +32,26 @@ Open the runtime from client code after `NativePreparation.status().state()`
 reports `AVAILABLE`. Use `NativePreparationScreen.whenReady(parent, factory)`
 to defer creating a screen until Skija and Yoga are ready.
 
-On macOS and Linux, set the JVM property `atomlib.natives.source` to `mirror`,
-`central` or `offline` to override the default `auto` mode. In offline mode
-with an empty cache, import the matching release ZIP as-is from **AtomLib
-native libraries** in the title screen. Select the ZIP for your OS and JVM architecture. Fabric 26.1.2 and 26.2 share the Fabric 26.1.2 native ZIP. Fabric 26.3 uses its own Fabric 26.3 native ZIP. The Windows natives are included in the installation JAR.
+Keep the official dependency names and versions visible to loaders. Never publish a
+custom suffix on shared Java dependencies. Keep Yoga 3.3.3 on both 1.20.1 targets:
+Android launchers can replace Minecraft’s LWJGL core. Prepare Android files before
+initializing Skija JNI. If a transfer fails, reuse an already loaded binding only
+when Yoga is ready; a rejected offline import must still report its error.
+
+The shared Skija and Yoga bindings use their upstream versions. Only the native
+Skija payload carries the Minecraft GL resolver. AtomLib uses Minecraft GL first;
+if the shared native lacks that resolver or rejects the interface, it tries
+Skija's default GL and logs the reason. A mismatched function address is an error.
+
+In auto mode, Skija native mirrors precede GitHub. Yoga uses Aliyun then Maven Central.
+Use `atomlib.natives.source=offline` to verify and use local files only.
+Open **AtomLib native libraries** on the title screen to retry or import a
+package. On macOS and Linux, choose the release ZIP for your OS and JVM
+architecture. Fabric 26.1.2 and 26.2 share the Fabric 26.1.2 ZIP, and Fabric
+26.3 has its own. On Android, select the matching `skija-android-*-mcgl.jar`
+without extracting it. On Windows, retry extraction or import an intact installation JAR of the same version.
+`mirror` limits downloads to mirrors. `central` selects Maven Central and
+requires the release Skija file to be in the cache already.
 
 ## Runtime and rendering
 

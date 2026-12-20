@@ -3,8 +3,8 @@
   "atomlib.natives.waiting": "Preparing native libraries for %s…",
   "atomlib.natives.failed": "Could not prepare native libraries for %s",
   "atomlib.natives.restart": "Native initialization failed. Restart Minecraft after fixing the cause.",
-  "atomlib.natives.zip": "Path to the AtomLib offline ZIP",
-  "atomlib.natives.import": "Import ZIP",
+  "atomlib.natives.zip": "Offline package path (ZIP or JAR)",
+  "atomlib.natives.import": "Import offline package",
   "atomlib.natives.retry": "Retry",
   "atomlib.natives.bad_path": "Enter a valid local file path."
 }

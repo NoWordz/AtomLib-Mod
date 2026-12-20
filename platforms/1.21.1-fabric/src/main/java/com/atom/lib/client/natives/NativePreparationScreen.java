@@ -42,7 +42,7 @@ public final class NativePreparationScreen extends Screen {
     @Override protected void init() {
         int fieldWidth = Math.min(width - 24, 300);
         String previous = zip == null ? "" : zip.getText();
-        Text zipLabel = translatableWithFallback("atomlib.natives.zip", "Path to the AtomLib offline ZIP");
+        Text zipLabel = translatableWithFallback("atomlib.natives.zip", "Path to the AtomLib offline ZIP or JAR");
         zip = new TextFieldWidget(textRenderer, (width - fieldWidth) / 2, height / 2, fieldWidth, 20, zipLabel);
         zip.setPlaceholder(zipLabel);
         zip.setMaxLength(4096);
@@ -53,7 +53,7 @@ public final class NativePreparationScreen extends Screen {
             inputError = null;
             NativePreparation.retry();
         }).dimensions(retryX, height / 2 + 25, 100, 20).build());
-        importZip = addDrawableChild(ButtonWidget.builder(translatableWithFallback("atomlib.natives.import", "Import ZIP"), button -> importZip())
+        importZip = addDrawableChild(ButtonWidget.builder(translatableWithFallback("atomlib.natives.import", "Import package"), button -> importZip())
                 .dimensions(width / 2 + 3, height / 2 + 25, 100, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.back"), button -> close())
                 .dimensions(width / 2 - 50, height / 2 + 50, 100, 20).build());

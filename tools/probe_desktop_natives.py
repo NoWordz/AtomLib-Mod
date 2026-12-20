@@ -74,11 +74,11 @@ def select_bundle(jar, bundles, platform, yoga_version, game):
 def run_probe(java, classpath, game, platform, java_version, directory, mode,
               bundle=None, verified_libraries=None):
     directory.mkdir()
-    source = 'offline' if mode in ('cold-offline', 'import') else mode
+    source = 'offline' if mode in ('cold-offline', 'import', 'windows-import') else mode
     windows = platform.startswith('windows-')
     # A launcher can leave a path to a native it no longer supplies.
     extra_properties = [f'-Dskija.library.path={directory / "missing-skija"}'] if windows or mode == 'auto' else []
-    import_args = [str(bundle)] if mode == 'import' else []
+    import_args = [str(bundle)] if mode in ('import', 'windows-import') else []
     result = subprocess.run(
         [java, f'-Djava.io.tmpdir={directory}', f'-Djava.library.path={directory}',
          f'-Datomlib.natives.source={source}', *extra_properties, '-Xlog:library=info', '-cp', classpath,
@@ -137,10 +137,10 @@ def probe(target, jars, platform, directory, bundles=None):
                     ROOT / 'tools/native-probe/PackagedNativeProbe.java'], check=True, timeout=90)
 
     # Each mode uses a fresh JVM. The verified instance cache survives into warm offline.
-    modes = ('offline',) if windows else ('cold-offline', 'import' if bundle else 'auto', 'offline')
+    modes = ('offline', 'windows-import') if windows else ('cold-offline', 'import' if bundle else 'auto', 'offline')
     for mode in modes:
         run_probe(jdk / f'java{suffix}', os.pathsep.join((str(directory), classpath_arg)),
-                  game, platform, java_version, directory / mode, mode, bundle, verified_libraries)
+                  game, platform, java_version, directory / mode, mode, jar if windows else bundle, verified_libraries)
 
 
 def main():

@@ -57,7 +57,7 @@ Download the JAR for your Minecraft version and loader and put it in the instanc
 | macOS, glibc Linux | x64, ARM64 | Downloaded in the background and cached for offline use |
 | Android | x64, ARM64 | From 0.8.2, Skija downloads in the background and Yoga ships in the installation JAR |
 
-The first download tries the Aliyun Maven mirror by default, then falls back to Maven Central. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry. On macOS and Linux, you can also import the matching offline ZIP from the release. In-game Android compatibility still needs device testing. Devices with 16 KiB pages and 4 KiB compatibility mode disabled cannot load the current upstream Android Skija. Dedicated servers skip native preparation.
+0.11.4 tries the configured Skija native mirrors in order and use GitHub as the last source. On macOS and Linux, Yoga uses Aliyun first and Maven Central second. Windows ships its native libraries in the installation JAR. If extraction fails, import an intact installation JAR of the same version. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry. On macOS and Linux, import the matching offline ZIP from the release. On Android, import the matching `skija-android-*-mcgl.jar` saved on the device. Dedicated servers skip native preparation.
 
 ## Development
 
