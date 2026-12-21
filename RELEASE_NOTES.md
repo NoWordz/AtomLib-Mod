@@ -1,5 +1,17 @@
 # Release Notes
 
+## v0.11.5
+
+- Windows、Linux、macOS 和 Android 改用官方 Skija 0.143.18，安装包不再依赖 MCGL 补丁库。
+- Android 使用启动器指定的图形库时，AtomLib 只调整自己加载的 Skija，保留其他模组已接管的图形接口。
+- Skija 优先从阿里云下载，依次回退到 Maven Central 和 HumbleUI GitHub，Android 离线导入请使用对应架构的官方 JAR。
+
+----
+
+- Windows, Linux, macOS and Android now use official Skija 0.143.18 without the MCGL patch.
+- On Android, AtomLib routes only its own Skija library through the launcher and preserves graphics interfaces owned by other mods.
+- Skija downloads try Aliyun, Maven Central and then HumbleUI GitHub. For offline Android installs, import the official JAR for your architecture.
+
 ## v0.11.4
 
 - Android、macOS 和 Linux 优先从镜像下载原生库。下载失败可在主菜单「AtomLib 原生库」重试，或导入 Android 原生 JAR、桌面离线 ZIP。Windows 解压失败可导入同版安装 JAR。

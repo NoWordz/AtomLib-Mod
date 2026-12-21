@@ -38,20 +38,25 @@ Android launchers can replace Minecraft’s LWJGL core. Prepare Android files be
 initializing Skija JNI. If a transfer fails, reuse an already loaded binding only
 when Yoga is ready; a rejected offline import must still report its error.
 
-The shared Skija and Yoga bindings use their upstream versions. Only the native
-Skija payload carries the Minecraft GL resolver. AtomLib uses Minecraft GL first;
-if the shared native lacks that resolver or rejects the interface, it tries
-Skija's default GL and logs the reason. A mismatched function address is an error.
+AtomLib uses upstream Skija 0.143.18, with no backend selector. Windows includes
+both Windows native architectures and ICU. Android bundles Yoga. For downloaded
+Skija JARs, AUTO tries Aliyun, Maven Central, then the HumbleUI GitHub release.
+On Linux and macOS, Yoga uses Aliyun, Maven Central, then a verified desktop ZIP
+from GitHub. Use `atomlib.natives.source=offline` for local files only.
 
-In auto mode, Skija native mirrors precede GitHub. Yoga uses Aliyun then Maven Central.
-Use `atomlib.natives.source=offline` to verify and use local files only.
+On Android only, when the launcher specifies a GL library, AtomLib tries to
+route its own newly loaded Skija GL/EGL imports through that library before
+creating a context. Host-owned libraries are left alone. An unsupported provider
+is logged and leaves Skija on its default GL interface. A failed page update
+stops preparation and requires a restart.
+
 Open **AtomLib native libraries** on the title screen to retry or import a
 package. On macOS and Linux, choose the release ZIP for your OS and JVM
 architecture. Fabric 26.1.2 and 26.2 share the Fabric 26.1.2 ZIP, and Fabric
-26.3 has its own. On Android, select the matching `skija-android-*-mcgl.jar`
+26.3 has its own. On Android, select the matching `skija-android-*-0.143.18.jar`
 without extracting it. On Windows, retry extraction or import an intact installation JAR of the same version.
 `mirror` limits downloads to mirrors. `central` selects Maven Central and
-requires the release Skija file to be in the cache already.
+does not use GitHub.
 
 ## Runtime and rendering
 

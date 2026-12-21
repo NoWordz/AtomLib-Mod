@@ -5,6 +5,10 @@ New AtomLib-authored material is licensed under the Apache License, Version 2.0.
 Third-party material and permitted AtomChat adaptations retain their own licenses.
 This NOTICE does not relicense AtomChat, Tuui, third-party libraries, or assets.
 
+Android GL routing adapts SkijaGlRedirector from MuoniumPlayer, Copyright 2026 MuoniumPlayer Team.
+Apache License 2.0; adapted for AtomLib native ownership and mapping checks.
+https://github.com/zihe114514/MuoniumPlayer-multiversion/tree/9068ce7c052a09e5563a2272ff79704e9d5d5c6c
+
 Design acknowledgements (0.5.0):
 ar_zhe / Module Shop: adaptive grids, tables and input/interaction design reference.
 Muonium Player: rendering ideas and render-state/frame-cost investigation reference.

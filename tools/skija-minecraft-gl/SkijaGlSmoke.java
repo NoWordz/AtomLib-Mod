@@ -23,7 +23,6 @@ import static org.lwjgl.opengl.GL33C.*;
 /** Runs on the real driver of each native build host without starting Minecraft. */
 public final class SkijaGlSmoke {
     public static void main(String[] args) {
-        if (!SkijaGlEntrypoints.enabled()) throw new AssertionError("Host OpenGL must be enabled by default");
         boolean preloaded = args.length > 0 && "preloaded".equals(args[0]);
         if (preloaded) {
             Path path = Path.of(System.getProperty("skija.library.path"), System.mapLibraryName("skija"));
@@ -122,7 +121,7 @@ public final class SkijaGlSmoke {
                 for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
                     if (pixels.getColor(x, y) != 0xff2468ac) throw new IllegalStateException("Wrong output pixel");
                 }
-                if (countResolver && calls.get() == 0) throw new IllegalStateException("LWJGL resolver was not used");
+                if (countResolver && calls.get() == 0) throw new IllegalStateException("Host address validation did not run");
                 if (glGetError() != GL_NO_ERROR) throw new IllegalStateException("Invalid GL operation");
                 System.out.printf("PASS Windows/macOS/Linux host GL, 256 pixels, counted lookups=%d%n", calls.get());
             }

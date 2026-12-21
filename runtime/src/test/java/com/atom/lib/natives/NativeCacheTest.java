@@ -75,6 +75,48 @@ class NativeCacheTest {
         }
     }
 
+    @Test void autoUsesDesktopBundleOnlyAfterIndividualYogaSourcesFail() throws Exception {
+        var entry = new NativeManifest.Entry("libyoga.so", "yoga/1/libyoga.so", blob(LIBRARY));
+        byte[] jar = archive(entry.jarPath(), LIBRARY);
+        byte[] zip = archive(entry.packPath(), LIBRARY);
+        var calls = new java.util.concurrent.CopyOnWriteArrayList<String>();
+        var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/", exchange -> {
+            String path = exchange.getRequestURI().getPath();
+            calls.add(path);
+            if (path.equals("/bundle") || path.equals("/good")) {
+                byte[] payload = path.equals("/bundle") ? zip : jar;
+                exchange.sendResponseHeaders(200, payload.length);
+                try (var output = exchange.getResponseBody()) { output.write(payload); }
+            } else {
+                exchange.sendResponseHeaders(503, -1);
+                exchange.close();
+            }
+        });
+        server.start();
+        try {
+            var bundle = new NativeManifest.Archive(blob(zip), List.of(url(server, "/bundle")), List.of(entry));
+            var cache = new NativeCache(temp, "linux-x64");
+            var unavailable = new NativeManifest.Archive(blob(jar),
+                    List.of(url(server, "/mirror"), url(server, "/origin")), List.of(entry));
+            var timeout = Duration.ofSeconds(8);
+            assertThrows(IOException.class, () -> cache.prepare(List.of(unavailable), bundle, null,
+                    NativePreparation.Source.MIRROR, timeout, ignored -> {}));
+            assertFalse(calls.contains("/bundle"));
+            calls.clear();
+            var installed = cache.prepare(List.of(unavailable), bundle, null, NativePreparation.Source.AUTO, timeout, ignored -> {});
+            assertEquals(List.of("/mirror", "/origin", "/bundle"), calls);
+            assertArrayEquals(LIBRARY, Files.readAllBytes(installed.get(entry)));
+            calls.clear();
+            var good = new NativeManifest.Archive(blob(jar), List.of(url(server, "/good")), List.of(entry));
+            new NativeCache(temp, "macos-x64").prepare(List.of(good), bundle, null,
+                    NativePreparation.Source.AUTO, timeout, ignored -> {});
+            assertEquals(List.of("/good"), calls);
+        } finally {
+            server.stop(0);
+        }
+    }
+
     @Test void importsTheSameCacheEntryAndRejectsArchiveTraversal() throws Exception {
         var entry = new NativeManifest.Entry(ENTRY, PACK_ENTRY, blob(LIBRARY));
         byte[] zip = archive(PACK_ENTRY, LIBRARY);
@@ -113,10 +155,13 @@ class NativeCacheTest {
                 Duration.ofSeconds(8), ignored -> {}));
     }
 
-    @Test void releaseAssetRedirectIsLimitedToThisRepositoryAndTheGithubAssetHost() {
+    @Test void releaseAssetRedirectIsLimitedToTrustedRepositoriesAndTheGithubAssetHost() {
         var release = URI.create("https://github.com/NoWordz/AtomLib-Mod/releases/download/v0.10.0/skija.jar");
         var asset = URI.create("https://release-assets.githubusercontent.com/example?signature=1");
         assertEquals(asset, NativeDownload.releaseAssetRedirect(release, asset.toString()));
+        var upstream = URI.create("https://github.com/HumbleUI/Skija/releases/download/0.143.18/skija-linux-x64-0.143.18.jar");
+        assertEquals(asset, NativeDownload.releaseAssetRedirect(upstream, asset.toString()));
+        assertNull(NativeDownload.releaseAssetRedirect(upstream, "https://example.org/skija.jar"));
         assertNull(NativeDownload.releaseAssetRedirect(release, "http://release-assets.githubusercontent.com/example"));
         assertNull(NativeDownload.releaseAssetRedirect(release, "https://release-assets.githubusercontent.com.evil.test/example"));
         assertNull(NativeDownload.releaseAssetRedirect(release, "/relative"));
@@ -203,6 +248,8 @@ class NativeCacheTest {
             assertTrue(error.getMessage().contains("ended early"), error.getMessage());
             assertTrue(error.getMessage().contains("checksum mismatch"), error.getMessage());
             assertTrue(error.getMessage().contains("404"), error.getMessage());
+            assertTrue(error.getMessage().contains("expected " + jar.length + " bytes"), error.getMessage());
+            assertTrue(error.getMessage().contains(" ms): HTTP 404"), error.getMessage());
             assertFalse(Files.exists(entry.cachePath(temp.resolve("linux-x64"))));
             try (var paths = Files.walk(temp)) {
                 assertTrue(paths.noneMatch(path -> path.getFileName().toString().endsWith(".part")));

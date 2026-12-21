@@ -27,7 +27,7 @@ SHIPPED_SHADERS = {f'assets/atomlib/shaders/{name}':(_SHADER_ROOT/name).read_byt
                                 'layer/composite.frag')}
 _NATIVE_LOCK = Path(__file__).resolve().parents[1] / 'versions/native-artifacts.json'
 _ANDROID_LOCK = _NATIVE_LOCK.with_name('android-native-artifacts.json')
-_WINDOWS_SKIJA_ROOT = 'META-INF/atomlib/skija-host-gl/'
+_WINDOWS_SKIJA_ROOT = 'META-INF/atomlib/skija/'
 _EXPERIMENTAL_SKIJA_ROOT = 'META-INF/atomlib/experimental-skija/'
 _EXPERIMENTAL_SKIJA_SYMBOL = b'Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithResolver'
 _WGL_SYMBOL = b'Java_io_github_humbleui_skija_DirectContext__1nMakeGLWithWindowsModule'
@@ -55,6 +55,10 @@ def verify_download_order(platform, artifact):
                 or any(not url.startswith('https://') or url.startswith('https://github.com/')
                        or not url.endswith('/' + urls[-1]) for url in urls[:-1])):
             raise ValueError(f'{platform}: expected Skija mirrors before the GitHub release asset')
+    elif urls[-1].startswith('https://github.com/HumbleUI/'):
+        name = f"skija-{platform}-{artifact['version']}.jar"
+        if not urls[0].startswith('https://maven.aliyun.com/') or urls[-1] != f"https://github.com/HumbleUI/Skija/releases/download/{artifact['version']}/{name}":
+            raise ValueError(f'{platform}: invalid upstream Skija mirror or release URL')
     elif artifact.get('name', '').startswith('lwjgl-yoga-'):
         if (len(urls) < 2 or not urls[0].startswith('https://maven.aliyun.com/')
                 or not urls[-1].startswith('https://repo.maven.apache.org/')):
@@ -88,6 +92,10 @@ def verify_native_manifest(jar, version, skija, yoga, native_manifest=None):
             if any(index.get(f'{platform}.{name}.{field}') != str(value) for field, value in fields.items()):
                 raise ValueError(f'native index differs from the lock for {platform}.{name}')
         bundle = plan['bundle']
+        if native_manifest and plan['skija']['urls'][-1].startswith('https://github.com/HumbleUI/'):
+            origin = 'https://github.com/NoWordz/AtomLib-Mod/releases/download/v0.9.0'
+            if bundle['urls'] != [origin + '/' + bundle['name']]:
+                raise ValueError(f'{platform}: expected matching GitHub release ZIP for Yoga fallback')
         bundle_fields = dict(size=bundle['size'], sha256=bundle['sha256'], urls=','.join(bundle['urls']),
                              entries=','.join(f'{platform}.{name}' for name in artifacts))
         if any(index.get(f'{platform}.bundle.{field}') != str(value) for field, value in bundle_fields.items()):
@@ -193,12 +201,17 @@ def verify_windows_skija(jar, entries, version):
                 raise ValueError(f'missing or duplicate Windows Skija resource: {path}')
             data = jar.read(path)
             prefix = f'{platform}.{item}'
-            fields = {'path': path, 'packPath': f'skija/host-gl/{version}/{name}',
+            fields = {'path': path, 'packPath': f'skija/{version}/{name}',
                       'file.size': str(len(data)), 'file.sha256': hashlib.sha256(data).hexdigest()}
             if not all(index.get(f'{prefix}.{key}') == value for key, value in fields.items()):
                 raise ValueError(f'Windows Skija resource differs from its index: {path}')
             if name == 'skija.dll':
-                verify_experimental_native(data, platform, name)
+                machine = 0x8664 if platform == 'windows-x64' else 0xaa64
+                pe = int.from_bytes(data[0x3c:0x40], 'little')
+                if (int.from_bytes(data[pe+4:pe+6], 'little') != machine or
+                        b'Java_io_github_humbleui_skija_DirectContext__1nMakeGL' not in pe_export_names(data)
+                        or _EXPERIMENTAL_SKIJA_SYMBOL in data):
+                    raise ValueError(f'Not an upstream Windows Skija DLL: {platform}')
             elif data[2:4] != b'\xda\x27':
                 raise ValueError(f'Windows Skija ICU resource has an invalid header: {path}')
     if expected != {name for name in entries if name.startswith(_WINDOWS_SKIJA_ROOT) and not name.endswith('/')}:
@@ -304,14 +317,14 @@ def pe_export_names(data):
 def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', types='0.2.0', yoga='3.3.1',
                     consumer=False, java=None, native_manifest=None, skija_experiment=None,
                     skija_experiment_arm64=False, skija_bundled_platforms=None, android_native_manifest=None,
-                    skija_host_gl=False):
+                    official_skija=False):
     errors, classes, nested, modules = [], {}, {}, {}
     path = Path(path)
     expected = expected_dependencies(skija, types, yoga, skija_experiment=skija_experiment,
                                      skija_experiment_arm64=skija_experiment_arm64)
-    if skija_host_gl:
+    if official_skija:
         expected = {name: spec for name, spec in expected.items() if not name.startswith('skija-windows-')}
-    native_skija_version = f'{skija}-mcgl' if skija_host_gl else skija_experiment or skija
+    native_skija_version = skija_experiment or skija
     platform_java = java if java is not None else (17 if loader == 'forge' else 21)
 
     def error(message):
@@ -391,7 +404,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                     elif depth or consumer or name not in _ANDROID_YOGA:
                         error(f'unsupported native: {here}')
                 elif name.lower().endswith('.dll'):
-                    if skija_host_gl and not depth and not consumer and name.startswith(_WINDOWS_SKIJA_ROOT):
+                    if official_skija and not depth and not consumer and name.startswith(_WINDOWS_SKIJA_ROOT):
                         continue  # Verify the private, indexed resources together below.
                     arch = 'arm64' if '/arm64/' in name else 'x64' if '/x64/' in name else None
                     wanted = 0xaa64 if arch == 'arm64' else 0x8664
@@ -414,7 +427,7 @@ def verify_artifact(path, *, loader, version='0.1.0-beta', skija='0.143.18', typ
                 verify_android_natives(z, entries, version,
                                        native_skija_version if android_native_manifest else skija,
                                        yoga, android_native_manifest)
-                if skija_host_gl:
+                if official_skija:
                     verify_windows_skija(z, entries, native_skija_version)
                 if skija_experiment:
                     verify_experimental_inventory(z, entries, skija_bundled_platforms)
@@ -583,7 +596,7 @@ def main():
     parser.add_argument('--version', default='0.3.0')
     parser.add_argument('--java', type=int)
     parser.add_argument('--skija', default='0.143.18')
-    parser.add_argument('--skija-host-gl', action='store_true')
+    parser.add_argument('--official-skija', action='store_true')
     parser.add_argument('--skija-experiment')
     parser.add_argument('--skija-experiment-arm64', action='store_true')
     parser.add_argument('--skija-bundled-platform', action='append')
@@ -600,7 +613,7 @@ def main():
                              yoga=args.yoga, consumer=args.consumer, java=args.java, native_manifest=args.native_manifest,
                              skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64,
                              skija_bundled_platforms=args.skija_bundled_platform,
-                             android_native_manifest=args.android_native_manifest, skija_host_gl=args.skija_host_gl)
+                             android_native_manifest=args.android_native_manifest, official_skija=args.official_skija)
     if args.pom:
         errors += verify_pom(args.pom, skija=args.skija, types=args.types, yoga=args.yoga, icu=args.icu,
                              skija_experiment=args.skija_experiment, skija_experiment_arm64=args.skija_experiment_arm64)

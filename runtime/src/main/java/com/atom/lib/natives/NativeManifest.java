@@ -47,12 +47,6 @@ final class NativeManifest {
         return read().plan(platform, skijaProvided, yogaProvided);
     }
 
-    static Entry bundledExperimentalSkija(NativePlatform platform) throws IOException {
-        var manifest = read();
-        String key = platform.id() + ".experimentalSkija";
-        return manifest.properties.containsKey(key + ".path") ? manifest.entry(key) : null;
-    }
-
     static WindowsSkija bundledWindowsSkija(NativePlatform platform) throws IOException {
         var manifest = read();
         String key = platform.id() + ".hostSkija";

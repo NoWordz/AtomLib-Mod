@@ -109,12 +109,14 @@ public final class ClientNatives {
             initializeSkija(null);
             return;
         }
-        boolean configured = hasConfiguredSkija();
+        String previous = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
+        boolean configured = hasConfiguredSkija(previous);
         var bundled = NativeManifest.bundledWindowsSkija(platform);
-        if (!configured && System.getProperty(SKIJA_DIRECTORY_PROPERTY) != null) {
-            System.clearProperty(SKIJA_DIRECTORY_PROPERTY);
+        if (bundled == null && !configured) {
+            // Development classpath: allow upstream resource discovery without clearing a new override.
+            if (previous != null) System.getProperties().remove(SKIJA_DIRECTORY_PROPERTY, previous);
+            return;
         }
-        if (bundled == null && !configured) return;
         Path prepared = configured ? null : NativeCache.installWindowsSkija(bundled, zip, Duration.ofSeconds(10));
         initializeSkija(prepared);
     }
@@ -142,13 +144,6 @@ public final class ClientNatives {
             boolean skijaProvided = hasConfiguredSkija() || (!android && alreadyLoaded());
             Path preparedSkija = null;
             boolean yogaProvided = configuration.hostYoga().getAsBoolean();
-            var experimentalSkija = !skijaProvided && Boolean.getBoolean("atomlib.skija.useMinecraftGl")
-                    ? NativeManifest.bundledExperimentalSkija(platform) : null;
-            if (experimentalSkija != null) {
-                var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());
-                preparedSkija = cache.installBundled(experimentalSkija, Duration.ofSeconds(10));
-                skijaProvided = true;
-            }
             if (!skijaProvided || !yogaProvided || zip != null) {
                 var plan = NativeManifest.load(platform, skijaProvided, yogaProvided);
                 var cache = new NativeCache(platform.cacheDirectory(configuration.gameDirectory()), platform.id());
@@ -180,7 +175,17 @@ public final class ClientNatives {
             }
             status = new Status(State.PREPARING, platform.id(), "Loading Skija and Yoga", null);
             initializing = true;
-            initializeSkija(preparedSkija);
+            // Library.load() uses this monitor too. Keep JNI loading and routing together.
+            synchronized (Library.class) {
+                initializeSkija(preparedSkija);
+                if (android && !System.getProperty("org.lwjgl.opengl.libname", "").isBlank()) {
+                    if (preparedSkija != null && preparedSkija.toRealPath().equals(skijaLibrary) && !hostSkija) {
+                        SkijaGlRedirector.afterLibraryLoad(skijaLibrary);
+                    } else {
+                        LOGGER.log(System.Logger.Level.WARNING, "Host owns Skija; leaving its GL routing unchanged");
+                    }
+                }
+            }
             configuration.loadYoga().run();
             status = new Status(State.AVAILABLE, platform.id(), "", null);
             LOGGER.log(System.Logger.Level.INFO, "AtomLib native libraries ready for {0}", platform.id());
@@ -198,22 +203,46 @@ public final class ClientNatives {
     private static void initializeSkija(Path prepared) {
         synchronized (Library.class) {
             if (Library._loaded) {
-                if (skijaLibrary == null) hostSkija = true;
+                if (skijaLibrary == null && !hostSkija) {
+                    hostSkija = true;
+                    LOGGER.log(System.Logger.Level.WARNING,
+                            "Reusing preloaded Skija; host JNI path and version unknown, binding: {0}",
+                            Library.class.getResource("Library.class"));
+                }
                 return;
             }
             String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
-            if (prepared != null) {
+            // Recheck overrides after the download, under the official loader lock.
+            if (prepared != null && !hasConfiguredSkija(directory)) {
+                checkManagedBinding();
                 loadSkijaFile(prepared);
+                LOGGER.log(System.Logger.Level.INFO, "Managed Skija 0.143.18 JNI: {0}, binding: {1}",
+                        skijaLibrary, Library.class.getResource("Library.class"));
             } else if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) {
+                LOGGER.log(System.Logger.Level.INFO, "Using host Skija from java.library.path (version unverified)");
                 Library._loadFromLibraryPath();
                 hostSkija = true;
             } else if (directory != null) {
-                loadSkijaFile(Path.of(directory, System.mapLibraryName("skija")));
+                Path configured = Path.of(directory, System.mapLibraryName("skija"));
+                LOGGER.log(System.Logger.Level.INFO, "Using host Skija JNI {0} (version unverified)", configured);
+                loadSkijaFile(configured);
                 hostSkija = true;
             } else {
                 Library.load();
                 hostSkija = true;
             }
+        }
+    }
+
+    // 0.143.17 passes four floats; the packaged 0.143.18 JNI expects a Rect.
+    // Inspect the resolved class without triggering its static native loader.
+    static void checkManagedBinding() {
+        try {
+            io.github.humbleui.skija.Path.class.getDeclaredMethod("_nFillWithPaint",
+                    long.class, long.class, long.class, io.github.humbleui.types.Rect.class, float[].class);
+        } catch (NoSuchMethodException incompatible) {
+            throw new LinkageError("Incompatible Skija Java binding for AtomLib JNI (requires 0.143.18 Path ABI): "
+                    + io.github.humbleui.skija.Path.class.getResource("Path.class"), incompatible);
         }
     }
 
@@ -242,8 +271,11 @@ public final class ClientNatives {
     }
 
     private static boolean hasConfiguredSkija() {
+        return hasConfiguredSkija(System.getProperty(SKIJA_DIRECTORY_PROPERTY));
+    }
+
+    private static boolean hasConfiguredSkija(String directory) {
         if ("true".equals(System.getProperty("skija.loadFromLibraryPath"))) return true;
-        String directory = System.getProperty(SKIJA_DIRECTORY_PROPERTY);
         if (directory == null) return false;
         // Skija tries an explicit directory before its bundled resources and does not recover from a missing file there.
         try {

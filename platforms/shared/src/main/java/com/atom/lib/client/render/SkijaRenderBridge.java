@@ -33,6 +33,11 @@ import static org.lwjgl.opengl.GL33C.*;
  * framebuffer and its Canvas are borrowed; the host retains attachment ownership.
  */
 public final class SkijaRenderBridge implements AutoCloseable {
+    private static final boolean TRACE_GL = Boolean.getBoolean("atomlib.traceGlFrame");
+
+    private static void trace(String phase) {
+        System.getLogger("AtomLib").log(System.Logger.Level.INFO, "GL frame: " + phase);
+    }
     private static final Map<Long,SkijaRenderBridge> OWNERS = new HashMap<>();
     private static final ThreadLocal<Boolean> PAINTING = ThreadLocal.withInitial(() -> false);
     /**
@@ -339,6 +344,9 @@ public final class SkijaRenderBridge implements AutoCloseable {
             diagnostics.targetReason = invalidated ? "invalidated" : current == null ? "cold"
                     : sameTarget(target, current) ? "retained" : "switched";
         }
+        boolean tracing = TRACE_GL && (context == null || invalidated || !sameTarget(target, current));
+        if (tracing) trace("capture fbo=" + target.framebuffer() + " texture=" + target.colorTexture()
+                + " size=" + target.width() + "x" + target.height() + " borrowed=" + borrowed);
         PAINTING.set(true);
         try {
             GlStateScope scope = captureFrameState(fullState, diagnostics);
@@ -356,8 +364,9 @@ public final class SkijaRenderBridge implements AutoCloseable {
                         if (previous == null) external.put(target.identity(), new Lease(host, generation, target, stencil));
                         else if (previous.stencil != stencil) throw new IllegalStateException("Stencil changed without release");
                     }
-                    paintFrame(target, painter, recording, scope, diagnostics, host != null);
+                    paintFrame(target, painter, recording, scope, diagnostics, host != null, tracing);
                 } finally {
+                    if (tracing) trace("restore");
                     if (diagnostics != null) restoreStarted = System.nanoTime();
                 }
             } finally {
@@ -366,6 +375,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
                     diagnostics.restoreNativeCalls = scope.restoreNativeCalls();
                 }
             }
+            if (tracing) trace("complete");
             if (diagnostics != null) diagnostics.success = true;
         } finally {
             PAINTING.remove();
@@ -389,7 +399,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
     }
 
     private void paintFrame(FramebufferTarget target, BorrowedFramePainter painter, boolean recording,
-                            GlStateScope scope, GlBridgeDiagnostics diagnostics, boolean checkedSubmit) {
+                            GlStateScope scope, GlBridgeDiagnostics diagnostics, boolean checkedSubmit, boolean tracing) {
         long normalizeStarted = diagnostics == null ? 0 : System.nanoTime();
         try {
             scope.normalizePixelTransfer(diagnostics);
@@ -398,6 +408,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
         }
         if (diagnostics != null) diagnostics.contextCreated = context == null;
         ensureContext();
+        if (tracing) trace("reset fast=" + fastState);
         boolean fastReset = fastState;
         if (diagnostics != null) diagnostics.fastState = fastReset;
         long resetStarted = diagnostics == null ? 0 : System.nanoTime();
@@ -424,11 +435,13 @@ public final class SkijaRenderBridge implements AutoCloseable {
                 if (diagnostics != null) diagnostics.rebuildNanos = System.nanoTime() - started;
             }
         }
+        if (tracing) trace("prepare surface recording=" + recording);
         if (!recording) surface.notifyContentWillChange(ContentChangeMode.RETAIN);
         var frame = new BorrowedFrame(context, backend, surface);
         frame.setDestination(target.colorTexture(), recording);
         Throwable failure = null;
         try {
+            if (tracing) trace("paint");
             session.paint(canvas -> {
                 long started = diagnostics == null ? 0 : System.nanoTime();
                 try { painter.paint(canvas, frame); }
@@ -446,6 +459,7 @@ public final class SkijaRenderBridge implements AutoCloseable {
         } finally {
             frame.invalidate();
             try {
+                if (tracing) trace("submit");
                 submitFrame(frame, recording, diagnostics, checkedSubmit);
             } catch (RuntimeException | Error submitFailure) {
                 if (failure == null) throw submitFailure;
@@ -566,13 +580,16 @@ public final class SkijaRenderBridge implements AutoCloseable {
         // P0-2 limits cache is consulted only on the fast path. The legacy path
         // must not do this extra work (byte-for-byte identical to the original).
         if(fastState) GlStateScope.invalidateLimits();
+        if (TRACE_GL) trace("validate FBO");
         String issue = GlTargetValidation.validate(target, false);
         if (issue != null) throw new IllegalArgumentException(issue);
         int samples = glGetInteger(GL_SAMPLES);
         int stencil = GlTargetValidation.stencilBits();
         dropSurface();
+        if (TRACE_GL) trace("make backend samples=" + samples + " stencil=" + stencil);
         BackendRenderTarget nextBackend=BackendRenderTarget.makeGL(target.width(),target.height(),samples,stencil,target.framebuffer(),GL_RGBA8);
         try {
+            if (TRACE_GL) trace("wrap surface");
             Surface next=Surface.wrapBackendRenderTarget(context,nextBackend,SurfaceOrigin.BOTTOM_LEFT,ColorType.RGBA_8888,ColorSpace.getSRGB());
             backend=nextBackend;surface=next;session=new RenderSession(runtime,next.getCanvas());current=target;invalidated=false;
         } catch(RuntimeException | Error e) { nextBackend.close();throw e; }

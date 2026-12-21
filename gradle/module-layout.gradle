@@ -151,16 +151,16 @@ if (!project.hasProperty('atomlibTargetKey')) {
     }
     def dist = tasks.register('distributionJar', Jar) {
         doFirst {
-            if (!atomlibSkijaHostGl && !atomlibSkijaExperiment) {
-                throw new GradleException('Set ATOMLIB_SKIJA_HOST_GL to the staged Skija resolver inputs before building an installation JAR.')
+            if (!atomlibOfficialSkija) {
+                throw new GradleException('Set ATOMLIB_OFFICIAL_SKIJA to the staged official Skija inputs before building an installation JAR.')
             }
         }
         dependsOn production
         if (atomlibTarget.loader == 'forge') dependsOn 'reobfJarJar'
         def loaderLabel = [forge: 'Forge', fabric: 'Fabric', neoforge: 'NeoForge'][atomlibTarget.loader]
         def baseName = atomlibTarget.remap == false ? 'AtomLib' : 'atomlib'
-        archiveFileName = "${baseName}-${loaderLabel}-${atomlibTarget.minecraft}-v${project.version}${atomlibSkijaExperimentSuffix}.jar"
-        if (atomlibSkijaExperimentSuffix) destinationDirectory = layout.buildDirectory.dir('experiment-libs')
+        archiveFileName = "${baseName}-${loaderLabel}-${atomlibTarget.minecraft}-v${project.version}.jar"
+
         archiveClassifier = ''
         from({ zipTree(production.get().archiveFile.get().asFile) }) {
             exclude 'META-INF/MANIFEST.MF'
@@ -196,7 +196,7 @@ if (!project.hasProperty('atomlibTargetKey')) {
     publishing {
         publications {
             mavenJava(MavenPublication) {
-                artifactId = "atomlib-${atomlibTargetKey}${atomlibSkijaExperimentSuffix}"
+                artifactId = "atomlib-${atomlibTargetKey}"
                 from components.java
                 pom {
                     name = "AtomLib ${atomlibTargetKey}"
@@ -255,19 +255,10 @@ if (!project.hasProperty('atomlibTargetKey')) {
         if (project.hasProperty('atomlibNativeManifest')) {
             args '--native-manifest', atomlibNativeManifest
         }
-        if (atomlibSkijaHostGl) {
-            args '--android-native-manifest', atomlibAndroidNativeManifest, '--skija-host-gl'
+        if (atomlibOfficialSkija) {
+            args '--android-native-manifest', atomlibAndroidNativeManifest, '--official-skija'
         }
-        if (atomlibSkijaExperiment) {
-            args '--skija-experiment', atomlibSkijaVersion('skija-shared')
-            if (atomlibSkijaVersion('skija-windows-arm64') != dependencyVersions.skija) {
-                args '--skija-experiment-arm64'
-            }
-            def bundled = providers.gradleProperty('atomlibSkijaExperimentNatives').orNull?.trim()
-            if (bundled) {
-                file(bundled).eachDir { platform -> args '--skija-bundled-platform', platform.name }
-            }
-        }
+
     }
     tasks.named('check') { dependsOn 'verifyArtifact' }
 }

@@ -116,15 +116,33 @@ final class NativeCache {
                     throw new IOException("Native cache missing or damaged. Import the matching offline native package.");
                 }
                 var download = new NativeDownload();
-                if (bundle != null && !bundle.sources().isEmpty()) {
-                    download(bundle, true, mode, deadline, download, progress);
-                } else {
-                    for (int i = 0; i < missing.size(); i++) {
-                        remaining(deadline);
-                        long remaining = deadline - System.nanoTime();
-                        long reserve = Math.min(TimeUnit.SECONDS.toNanos(40), remaining / (missing.size() - i));
-                        long archiveDeadline = deadline - (missing.size() - i - 1) * reserve;
+                for (int i = 0; i < missing.size(); i++) {
+                    remaining(deadline);
+                    long remaining = deadline - System.nanoTime();
+                    long reserve = Math.min(TimeUnit.SECONDS.toNanos(40), remaining / (missing.size() - i));
+                    long archiveDeadline = deadline - (missing.size() - i - 1) * reserve;
+                    // Skija already ends at GitHub. Yoga is small and published on Maven;
+                    // reserve time for the larger signed-off release ZIP only for Yoga.
+                    boolean fallback = mode == NativePreparation.Source.AUTO && bundle != null
+                            && !bundle.sources().isEmpty() && !missing.get(i).entries().get(0).isSkija();
+                    if (!fallback) {
                         download(missing.get(i), false, mode, archiveDeadline, download, progress);
+                        continue;
+                    }
+                    long now = System.nanoTime();
+                    long primaryDeadline = now + Math.min(TimeUnit.SECONDS.toNanos(40), (archiveDeadline - now) / 2);
+                    try {
+                        download(missing.get(i), false, mode, primaryDeadline, download, progress);
+                    } catch (IOException primary) {
+                        if (Thread.currentThread().isInterrupted()) throw primary;
+                        try {
+                            download(bundle, true, mode, deadline, download,
+                                    detail -> progress.accept(primary.getMessage() + " | " + detail));
+                            break; // The verified bundle contains all desktop libraries.
+                        } catch (IOException failure) {
+                            failure.addSuppressed(primary);
+                            throw failure;
+                        }
                     }
                 }
                 return result;
@@ -163,7 +181,7 @@ final class NativeCache {
         var urls = archive.sources();
         List<Integer> order = sourceOrder(mode, urls, bundle);
         if (order.isEmpty()) throw new IOException("No configured native download for " + mode
-                + ". Import the matching offline native package.");
+                + " (" + archive.entries().get(0).library() + "). Use AUTO or import the matching offline native package.");
         List<String> failures = new ArrayList<>();
         for (int source = 0; source < order.size(); source++) {
             int index = order.get(source);
@@ -172,16 +190,19 @@ final class NativeCache {
                     + "Fetching " + (bundle ? "native bundle" : archive.entries().get(0).library())
                     + " from " + uri.getHost());
             Path staged = Files.createTempFile(root, ".download-", ".part");
+            long now = System.nanoTime();
+            long budget = (deadline - now) / (order.size() - source);
             try {
                 // Keep time for the fallbacks even when a slow transfer still reports progress.
-                long now = System.nanoTime();
-                long attemptDeadline = now + (deadline - now) / (order.size() - source);
+                long attemptDeadline = now + budget;
                 download.fetch(uri, staged, archive.blob().size(), attemptDeadline);
                 if (!verified(staged, archive.blob(), attemptDeadline)) throw new IOException("Archive checksum mismatch");
                 extract(staged, archive, bundle, attemptDeadline);
                 return;
             } catch (IOException failure) {
-                failures.add(uri.getHost() + ": " + failure.getMessage());
+                failures.add(uri.getHost() + " (expected " + archive.blob().size()
+                        + " bytes, " + TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - now) + "/"
+                        + TimeUnit.NANOSECONDS.toMillis(budget) + " ms): " + failure.getMessage());
             } finally {
                 Files.deleteIfExists(staged);
             }

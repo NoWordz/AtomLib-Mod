@@ -9,8 +9,7 @@ apply from: '../../gradle/test-natives.gradle'
 sourceSets {
     main {
         java.srcDir '../shared/src/main/java'
-        def skijaSources = atomlibSkijaExperiment ? 'skijaExperiment' : 'skijaHostGl'
-        java.srcDir "../shared/src/${skijaSources}/java"
+        java.srcDir '../shared/src/skijaHostGl/java'
         if (renderVersions.loader != 'fabric') java.srcDir '../shared/src/mojmap/java'
         resources.srcDir '../shared/src/main/resources'
     }
@@ -49,7 +48,7 @@ dependencies {
     hiddenGlTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 def skijaPath = providers.systemProperty('skija.library.path').orNull
-if (skijaPath == null && atomlibSkijaHostGl && atomlibTestNatives?.skija?.startsWith('skija-windows-')) {
+if (skijaPath == null && atomlibOfficialSkija && atomlibTestNatives?.skija?.startsWith('skija-windows-')) {
     skijaPath = new File(atomlibWindowsSkija, atomlibTestNatives.skija.substring('skija-'.length())).absolutePath
 }
 tasks.register('hiddenGlTest', Test) {
@@ -62,7 +61,7 @@ tasks.register('hiddenGlTest', Test) {
     systemProperty 'junit.jupiter.execution.parallel.enabled', 'false'
     systemProperty 'atomlib.skija.measureContextCreation',
         providers.systemProperty('atomlib.skija.measureContextCreation').getOrElse('false')
-    if (atomlibSkijaHostGl || atomlibSkijaExperiment) jvmArgs '-Xlog:library=debug'
+    if (atomlibOfficialSkija) jvmArgs '-Xlog:library=debug'
     if (skijaPath != null) systemProperty 'skija.library.path', skijaPath
     def evidenceRoot = providers.gradleProperty('atomlibRenderEvidence').map { rootProject.file(it).absolutePath }
         .getOrElse(rootProject.file('../../docs/evidence/appearance-replication-and-backdrop/gl/'+rootProject.name).absolutePath)

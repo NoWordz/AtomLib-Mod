@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  skija-natives:
+  official-gl:
     uses: ./.github/workflows/skija-host-gl.yml
 
   source:
@@ -124,7 +124,6 @@ jobs:
           if-no-files-found: error
 
   hidden-gl:
-    needs: skija-natives
     # Windows runners have no OpenGL driver beyond GDI Generic 1.1, so a 3.3
     # core context cannot be created there. Linux runners run the same tests
     # under Xvfb with Mesa llvmpipe, matching AtomChat's Linux CI practice.
@@ -145,17 +144,13 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.target == '1.20.1-forge' && '17' || '21' }}
       - uses: gradle/actions/setup-gradle@v6
-      - uses: actions/download-artifact@v8
-        with:
-          name: skija-mcgl-linux-x64
-          path: build/skija-gl-test
       - name: Real hidden GLFW/OpenGL round trips
         working-directory: platforms/${{ matrix.target }}
         run: |
           chmod +x gradlew
           # GLFW disconnects from X11 between test classes. Keep Xvfb from
           # resetting before the next class reconnects.
-          xvfb-run -a -s '-screen 0 1280x1024x24 -noreset' ./gradlew hiddenGlTest hiddenGlBrokenShaderTest "-Dskija.library.path=$GITHUB_WORKSPACE/build/skija-gl-test" --no-daemon --console=plain
+          xvfb-run -a -s '-screen 0 1280x1024x24 -noreset' ./gradlew hiddenGlTest hiddenGlBrokenShaderTest --no-daemon --console=plain
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -164,10 +159,9 @@ jobs:
           if-no-files-found: error
 
   package:
-    needs: skija-natives
     runs-on: windows-latest
     env:
-      ATOMLIB_SKIJA_HOST_GL: ${{ github.workspace }}/build/skija-host-gl
+      ATOMLIB_OFFICIAL_SKIJA: ${{ github.workspace }}/build/official-skija
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -181,15 +175,11 @@ jobs:
         uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "25" }
       - uses: gradle/actions/setup-gradle@v6
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: skija-mcgl-*
-          path: build/skija-native-inputs
       - name: Stage Skija and checksum-verified offline bundles
         shell: pwsh
         env:
           JAVA_HOME: ${{ steps.java21.outputs.path }}
-        run: python tools/skija-minecraft-gl/prepare_release.py --inputs build/skija-native-inputs --output "$env:ATOMLIB_SKIJA_HOST_GL"
+        run: python tools/skija-minecraft-gl/prepare_release.py --output "$env:ATOMLIB_OFFICIAL_SKIJA"
       - name: Publish checker and core before example configuration
         shell: pwsh
         env:
@@ -236,12 +226,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: atomlib-native-bundles
-          path: build/skija-host-gl/bundles/*.zip
+          path: build/official-skija/bundles/*.zip
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: atomlib-skija-downloads
-          path: build/skija-host-gl/downloads/*.jar
+          path: build/official-skija/downloads/*.jar
           if-no-files-found: error
 
   native-recovery:

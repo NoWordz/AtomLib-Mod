@@ -3,6 +3,9 @@ apply from: '../gradle/native-manifest.gradle'
 
 def skijaVersion = rootProject.findProperty('atomlibSkijaVersion') ?: { String name -> rootProject.dependencyVersions.skija }
 dependencies {
+    // Minecraft supplies JNA; do not bundle a second native dispatcher.
+    compileOnly 'net.java.dev.jna:jna:5.14.0'
+    testImplementation 'net.java.dev.jna:jna:5.14.0'
     api project(':core')
     api "io.github.humbleui:skija-shared:${skijaVersion('skija-shared')}"
     api "io.github.humbleui:types:${rootProject.dependencyVersions.types}"

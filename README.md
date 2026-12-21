@@ -59,7 +59,7 @@ AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组
 | macOS、glibc Linux | x64、ARM64 | 后台下载，校验后缓存供离线使用 |
 | Android | x64、ARM64 | 0.8.2 起后台下载 Skija，Yoga 随安装 JAR 提供 |
 
-0.11.4 会按清单顺序尝试 Skija 原生文件镜像，最后才请求 GitHub。macOS 和 Linux 的 Yoga 先用阿里云镜像，再用 Maven Central，Windows 原生库随安装包提供，解压失败时可导入同版本的完整安装 JAR。准备失败时，在主菜单打开 **AtomLib 原生库** 重试。macOS 和 Linux 可导入发行页上对应的离线 ZIP。Android 可导入对应 JVM 架构的 `skija-android-*-mcgl.jar`，把文件保存在本地即可。专用服务器跳过原生库准备。
+本分支使用官方 Skija，依次尝试阿里云、Maven Central、HumbleUI GitHub。macOS 和 Linux 的 Yoga 先用阿里云镜像，再用 Maven Central，Windows 原生库随安装包提供，解压失败时可导入同版本的完整安装 JAR。准备失败时，在主菜单打开 **AtomLib 原生库** 重试。macOS 和 Linux 可导入发行页上对应的离线 ZIP。Android 可导入对应 JVM 架构的 `skija-android-*-0.143.18.jar`，把文件保存在本地即可。专用服务器跳过原生库准备。
 
 ## 开发与构建
 
@@ -72,7 +72,7 @@ AtomLib 是供 Minecraft 客户端模组开发者使用的 UI 库。宿主模组
 | 项目或贡献者 | 用途或贡献 |
 | --- | --- |
 | [ar_zhe / Module Shop](https://github.com/Ar-Zhe/Module-Shop) | 网格、表格与输入设计参考 |
-| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | 渲染与 OpenGL 状态捕获参考 |
+| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | 渲染参考与 Android GL 重定向代码来源 |
 | [AtomChat](https://github.com/NoWordz/AtomChat-Mod) | UI 原语、主题配色与交互设计 |
 | [Skija](https://github.com/HumbleUI/Skija)、[HumbleUI Types](https://github.com/HumbleUI/Types) | 绘制与几何类型 |
 | [Yoga](https://www.yogalayout.dev/)、[LWJGL](https://www.lwjgl.org/) | 布局引擎及原生绑定 |

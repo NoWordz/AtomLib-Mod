@@ -59,13 +59,17 @@ final class NativeDownload {
                 if (response.statusCode() == 200) return;
                 uri = releaseAssetRedirect(source, response.headers().firstValue("Location").orElse(""));
                 if (uri == null) throw new IOException("HTTP 302 from native source");
+                // The validated redirect is progress. The absolute attempt deadline still applies.
+                activity.set(System.nanoTime());
             }
         }
     }
 
     static URI releaseAssetRedirect(URI source, String location) {
-        if (!isHttpsHost(source, "github.com") ||
-                !source.getPath().startsWith("/NoWordz/AtomLib-Mod/releases/download/")) return null;
+        if (!isHttpsHost(source, "github.com")) return null;
+        String path = source.getRawPath();
+        if (!path.startsWith("/NoWordz/AtomLib-Mod/releases/download/") &&
+                !path.startsWith("/HumbleUI/Skija/releases/download/")) return null;
         try {
             URI target = URI.create(location);
             return isHttpsHost(target, "release-assets.githubusercontent.com") ? target : null;

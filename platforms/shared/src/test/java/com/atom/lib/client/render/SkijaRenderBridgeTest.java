@@ -14,14 +14,10 @@ import io.github.humbleui.skija.Image;
 import io.github.humbleui.skija.SurfaceOrigin;
 import io.github.humbleui.types.Rect;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIf;
-import org.junit.jupiter.api.condition.EnabledOnOs;
-import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL;
-import org.lwjgl.system.SharedLibrary;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -30,26 +26,23 @@ import static org.lwjgl.opengl.GL33C.*;
 
 final class SkijaRenderBridgeTest extends HiddenGlFixture {
     @Test
-    @EnabledOnOs(OS.WINDOWS)
-    void unsupportedMinecraftInterfaceFallsBackOnCurrentFramebuffer() {
+    void upstreamSkijaDoesNotRequestPrivateResolverFunctions() {
         var target = framebuffer(16, 16);
         var provider = GL.getFunctionProvider();
-        var calls = new AtomicInteger();
-        try (var runtime = AtomLibRuntime.open("gl-rejected-interface");
+        var names = new java.util.ArrayList<String>();
+        try (var runtime = AtomLibRuntime.open("gl-official");
              var bridge = new SkijaRenderBridge(runtime, name -> {
-                 calls.incrementAndGet();
-                 // Keep the identity checks valid, but omit a required drawing function.
-                 return name.equals("glDrawArrays") ? 0 : provider.getFunctionAddress(name);
+                 names.add(name);
+                 return provider.getFunctionAddress(name);
              })) {
             bridge.draw(target, canvas -> canvas.clear(0xff123456));
-            assertTrue(calls.get() > 2);
+            assertEquals(java.util.List.of("glGetString", "glBindFramebuffer"), names);
             assertArrayEquals(new int[]{18, 52, 86, 255}, pixel(target, 8, 8));
         }
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"glGetString", "glBindFramebuffer", "callback exception"})
-    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
     void explicitResolverFailureRestoresStateAndReleasesOwnershipForRetry(String failureKind) {
         var target = framebuffer(16, 16);
         int hostProgram = program();
@@ -109,16 +102,13 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
     }
 
     @Test
-    @EnabledOnOs(OS.WINDOWS)
-    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
-    void nativeWindowsResolverRejectsAnAddressOutsideTheCurrentCapabilities() {
-        var provider = (SharedLibrary) GL.getFunctionProvider();
-        var caps = GL.getCapabilities();
+    void officialWindowsInterfaceRejectsMismatchedFramebufferAddress() {
         var target = framebuffer(16, 16);
-        try (var runtime = AtomLibRuntime.open("wgl-address-mismatch")) {
+        var caps = GL.getCapabilities();
+        try (var runtime = AtomLibRuntime.open("gl-address-mismatch")) {
             var failure = assertThrows(IllegalStateException.class, () ->
-                    SkijaGlEntrypoints.makeWindowsContext(provider.address(), caps.glGetString,
-                            caps.glBindFramebuffer + 1));
+                    SkijaGlEntrypoints.makeContext(caps, name -> name.equals("glBindFramebuffer")
+                            ? caps.glBindFramebuffer + 1 : caps.glGetString));
             assertTrue(failure.getMessage().contains("glBindFramebuffer"), failure::toString);
             try (var bridge = new SkijaRenderBridge(runtime)) {
                 bridge.draw(target, canvas -> canvas.clear(0xff123456));
@@ -128,7 +118,6 @@ final class SkijaRenderBridgeTest extends HiddenGlFixture {
     }
 
     @Test
-    @EnabledIf("com.atom.lib.client.render.SkijaGlEntrypoints#enabled")
     void explicitBridgeRebindsAfterClosingThePreviousContextOwner() {
         long originalWindow = GlContext.current();
         var originalCapabilities = GL.getCapabilities();

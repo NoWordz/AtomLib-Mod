@@ -1,8 +1,6 @@
-name: Skija host OpenGL native libraries
+name: Official Skija OpenGL smoke
 
 on:
-  push:
-    branches: [codex/atomlib-cross-platform-mc-gl]
   workflow_dispatch:
   workflow_call:
 
@@ -22,111 +20,18 @@ jobs:
           - {os: macos, arch: arm64, runner: macos-15, library: libskija.dylib}
           - {os: linux, arch: x64, runner: ubuntu-22.04, library: libskija.so}
           - {os: linux, arch: arm64, runner: ubuntu-22.04-arm, library: libskija.so}
-          - {os: windows, arch: x64, runner: windows-2025-vs2026, library: skija.dll}
-          - {os: windows, arch: arm64, runner: windows-2025-vs2026, library: skija.dll}
-          - {os: android, arch: x64, runner: ubuntu-24.04, library: libskija.so}
-          - {os: android, arch: arm64, runner: ubuntu-24.04, library: libskija.so}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        if: matrix.os != 'android'
         with:
           distribution: temurin
           java-version: '21'
-          architecture: ${{ matrix.os == 'windows' && 'x64' || matrix.arch }}
+          architecture: ${{ matrix.arch }}
       - name: Install Linux build and display libraries
         if: matrix.os == 'linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends clang cmake ninja-build libgl-dev libegl-dev libfontconfig1-dev libfreetype6-dev xvfb xauth
-      - name: Install Android NDK and build tools
-        if: matrix.os == 'android'
-        env:
-          NDK_VERSION: '27.3.13750724'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake ninja-build
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION"
-          echo "SKIJA_ANDROID_NDK=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
-      - name: Fetch patched Skija and Skia libraries
-        shell: bash
-        env:
-          ABI: ${{ matrix.arch }}
-          SYSTEM: ${{ matrix.os }}
-        run: |
-          set -euo pipefail
-          if [ "$SYSTEM" = windows ]; then
-            RUNNER_TEMP="$(cygpath -u "$RUNNER_TEMP")"
-            GITHUB_WORKSPACE="$(cygpath -u "$GITHUB_WORKSPACE")"
-          fi
-          git clone -c core.autocrlf=false --quiet --depth 1 --branch 0.143.18 https://github.com/HumbleUI/Skija.git "$RUNNER_TEMP/skija"
-          test "$(git -C "$RUNNER_TEMP/skija" rev-parse HEAD)" = 44c99d7a92fe68a29b3233f8ca55b0d29d8f6f68
-          git -C "$RUNNER_TEMP/skija" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/skija-minecraft-gl/skija.patch"
-          tag=m143-da51f0d60e-5
-          curl --fail --location --retry 3 -o "$RUNNER_TEMP/skia.zip" \
-            "https://github.com/HumbleUI/SkiaBuild/releases/download/$tag/Skia-$tag-$SYSTEM-Release-$ABI.zip"
-          if [ "$SYSTEM" != windows ]; then
-            unzip -q "$RUNNER_TEMP/skia.zip" -d "$RUNNER_TEMP/skia"
-          fi
-      - name: Build patched Skija for Linux or macOS
-        if: matrix.os == 'linux' || matrix.os == 'macos'
-        shell: bash
-        env:
-          ABI: ${{ matrix.arch }}
-          SYSTEM: ${{ matrix.os }}
-        run: |
-          set -euo pipefail
-          extra=()
-          if [ "$SYSTEM" = macos ]; then
-            machine="$ABI"
-            if [ "$ABI" = x64 ]; then machine=x86_64; fi
-            extra=(-DCMAKE_OSX_ARCHITECTURES="$machine" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
-            library=libskija.dylib
-          else
-            library=libskija.so
-          fi
-          cmake -G Ninja -S "$RUNNER_TEMP/skija/platform" -B "$RUNNER_TEMP/native" \
-            -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ \
-            -DSKIA_DIR="$RUNNER_TEMP/skia" -DSKIA_ARCH="$ABI" "${extra[@]}"
-          cmake --build "$RUNNER_TEMP/native" --parallel 3
-          mkdir -p "artifacts/$SYSTEM-$ABI"
-          cp "$RUNNER_TEMP/native/$library" "artifacts/$SYSTEM-$ABI/"
-          file "artifacts/$SYSTEM-$ABI/$library"
-          shasum -a 256 "artifacts/$SYSTEM-$ABI/$library"
-      - name: Build and verify Windows DLL
-        if: matrix.os == 'windows'
-        shell: pwsh
-        env:
-          ABI: ${{ matrix.arch }}
-        run: |
-          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
-          $component = if ($env:ABI -eq 'arm64') { 'Microsoft.VisualStudio.Component.VC.Tools.ARM64' } else { 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
-          $env:VS_ROOT = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires $component -property installationPath
-          if ($LASTEXITCODE -ne 0 -or !$env:VS_ROOT) { throw "Visual Studio 2026 C++ toolset unavailable for $env:ABI" }
-          # The current MSVC STL requires Clang 22; the runner's global LLVM is older.
-          $llvmName = 'clang+llvm-22.1.8-x86_64-pc-windows-msvc.tar.xz'
-          $llvmArchive = Join-Path $env:RUNNER_TEMP $llvmName
-          $llvmDir = Join-Path $env:RUNNER_TEMP 'skija-llvm'
-          $llvmUrl = "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.8/$llvmName"
-          curl.exe --fail --location --retry 3 --output $llvmArchive $llvmUrl
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $llvmArchive).Hash -ne 'd96c2cc1736f4eb7fa43cb9bbdf56d93551a9ae0a9aadb9c99c3c3b2b712a234') {
-            throw 'LLVM 22.1.8 archive SHA-256 mismatch'
-          }
-          New-Item -ItemType Directory -Path $llvmDir | Out-Null
-          tar.exe -xf $llvmArchive -C $llvmDir --strip-components 1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $env:SKIJA_CLANG_CL = Join-Path $llvmDir 'bin/clang-cl.exe'
-          if (!(Test-Path -LiteralPath $env:SKIJA_CLANG_CL -PathType Leaf)) { throw 'Pinned clang-cl is missing from the archive' }
-          Expand-Archive -LiteralPath "$env:RUNNER_TEMP/skia.zip" -DestinationPath "$env:RUNNER_TEMP/skia"
-          & "$env:GITHUB_WORKSPACE/tools/skija-minecraft-gl/build-windows.cmd"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build and verify Android shared library
-        if: matrix.os == 'android'
-        shell: bash
-        env:
-          ABI: ${{ matrix.arch }}
-        run: bash tools/skija-minecraft-gl/build-android.sh
+          sudo apt-get install -y --no-install-recommends libgl1 libegl1 libfontconfig1 libfreetype6 xvfb xauth
       - name: Draw and read pixels through the resolved GL interface
         if: matrix.os == 'linux' || matrix.os == 'macos'
         shell: bash
@@ -141,6 +46,23 @@ jobs:
             curl --fail --location --retry 3 -o "$RUNNER_TEMP/jars/$2" "$base/$1/$2"
           }
           fetch io/github/humbleui/skija-shared/0.143.18 skija-shared-0.143.18.jar
+          fetch net/java/dev/jna/jna/5.14.0 jna-5.14.0.jar
+          fetch "io/github/humbleui/skija-$SYSTEM-$ABI/0.143.18" "skija-$SYSTEM-$ABI-0.143.18.jar"
+          python3 - "$SYSTEM-$ABI" "$RUNNER_TEMP/jars" <<'PY'
+          import hashlib, json, pathlib, sys, zipfile
+          platform, directory = sys.argv[1:]
+          spec = json.loads(pathlib.Path('versions/native-artifacts.json').read_text())['platforms'][platform]['skija']
+          archive = pathlib.Path(directory) / spec['name']
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != spec['sha256']:
+              raise ValueError('Upstream Skija archive mismatch')
+          with zipfile.ZipFile(archive) as jar:
+              data = jar.read(spec['file']['path'])
+          if hashlib.sha256(data).hexdigest() != spec['file']['sha256']:
+              raise ValueError('Upstream Skija native mismatch')
+          dest = pathlib.Path('artifacts') / platform / pathlib.Path(spec['file']['path']).name
+          dest.parent.mkdir(parents=True, exist_ok=True)
+          dest.write_bytes(data)
+          PY
           fetch io/github/humbleui/types/0.2.0 types-0.2.0.jar
           fetch org/jetbrains/annotations/24.0.1 annotations-24.0.1.jar
           lwjgl=3.3.3
@@ -167,8 +89,3 @@ jobs:
             "${launch[@]}" -Dskija.library.path="$PWD/artifacts/$SYSTEM-$ABI" \
               -cp "$RUNNER_TEMP/classes:$RUNNER_TEMP/jars/*" com.atom.lib.client.render.SkijaGlSmoke preloaded
           } | tee "artifacts/$SYSTEM-$ABI/gl-smoke.log"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: skija-mcgl-${{ matrix.os }}-${{ matrix.arch }}
-          path: artifacts/${{ matrix.os }}-${{ matrix.arch }}/${{ matrix.library }}
-          if-no-files-found: error

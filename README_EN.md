@@ -57,7 +57,7 @@ Download the JAR for your Minecraft version and loader and put it in the instanc
 | macOS, glibc Linux | x64, ARM64 | Downloaded in the background and cached for offline use |
 | Android | x64, ARM64 | From 0.8.2, Skija downloads in the background and Yoga ships in the installation JAR |
 
-0.11.4 tries the configured Skija native mirrors in order and use GitHub as the last source. On macOS and Linux, Yoga uses Aliyun first and Maven Central second. Windows ships its native libraries in the installation JAR. If extraction fails, import an intact installation JAR of the same version. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry. On macOS and Linux, import the matching offline ZIP from the release. On Android, import the matching `skija-android-*-mcgl.jar` saved on the device. Dedicated servers skip native preparation.
+This branch uses upstream Skija and tries Aliyun, Maven Central, then HumbleUI GitHub. On macOS and Linux, Yoga uses Aliyun first and Maven Central second. Windows ships its native libraries in the installation JAR. If extraction fails, import an intact installation JAR of the same version. If preparation fails, open **AtomLib native libraries** from the Minecraft title screen to retry. On macOS and Linux, import the matching offline ZIP from the release. On Android, import the matching `skija-android-*-0.143.18.jar` saved on the device. Dedicated servers skip native preparation.
 
 ## Development
 
@@ -70,7 +70,7 @@ Your mod owns its screens, state and lifecycle. Use the local Maven archive from
 | Project or contributor | Use or contribution |
 | --- | --- |
 | [ar_zhe / Module Shop](https://github.com/Ar-Zhe/Module-Shop) | Grid, table, and input design references |
-| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | Rendering and OpenGL state capture references |
+| [Muonium Player](https://github.com/zihe114514/MuoniumPlayer-multiversion) | Rendering reference and Android GL redirector source |
 | [AtomChat](https://github.com/NoWordz/AtomChat-Mod) | UI primitives, themes, and interaction design |
 | [Skija](https://github.com/HumbleUI/Skija), [HumbleUI Types](https://github.com/HumbleUI/Types) | Drawing and geometry types |
 | [Yoga](https://www.yogalayout.dev/), [LWJGL](https://www.lwjgl.org/) | Layout engine and native bindings |
