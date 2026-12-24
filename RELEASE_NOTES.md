@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.11.6
+
+- 针对部分使用 MobileGlues 2.0.1·Dev1 和 ANGLE 的 Mali-G76 设备，加入进入世界时可能崩溃的兼容处理。
+
+----
+
+- Added a workaround for a possible crash when entering a world on some Mali-G76 devices running MobileGlues 2.0.1·Dev1 with ANGLE.
+
 ## v0.11.5
 
 - Windows、Linux、macOS 和 Android 改用官方 Skija 0.143.18，安装包不再依赖 MCGL 补丁库。

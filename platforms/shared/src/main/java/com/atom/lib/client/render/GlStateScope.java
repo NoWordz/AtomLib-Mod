@@ -42,7 +42,43 @@ public final class GlStateScope implements AutoCloseable {
      */
     private static final AtomicLong LIMIT_QUERY_COUNT = new AtomicLong();
     private static volatile Limits cachedLimits;
-    private record SkiaTextures(long context, GLCapabilities capabilities, int units, int[] targets, int[] bindings,
+    record Driver(long context, GLCapabilities capabilities, boolean omitRectangle) {
+        static Driver identify(long context, GLCapabilities capabilities, String version, String renderer) {
+            // Exact GL strings from the crash report. Vulkan here describes ANGLE, not the game backend.
+            boolean affected = "4.0.0 MobileGlues 2.0.1\u00b7Dev1".equals(version)
+                    && "Mali-G76 | ANGLE | Vulkan 1.1.97 | OpenGL ES 3.2".equals(renderer);
+            return new Driver(context, capabilities, affected);
+        }
+    }
+    private static volatile Driver cachedDriver;
+    private static final java.util.concurrent.atomic.AtomicBoolean reportedMobileGlues = new java.util.concurrent.atomic.AtomicBoolean();
+
+    private static Driver driver(long context, GLCapabilities capabilities) {
+        Driver cached = cachedDriver;
+        if (cached != null && cached.context == context && cached.capabilities == capabilities) return cached;
+        Driver fresh = Driver.identify(context, capabilities, glGetString(GL_VERSION), glGetString(GL_RENDERER));
+        if (fresh.omitRectangle && reportedMobileGlues.compareAndSet(false, true)) {
+            System.getLogger(GlStateScope.class.getName()).log(System.Logger.Level.INFO,
+                    "MobileGlues 2.0.1 Dev1 with ANGLE/GLES 3.2: skipping rectangle texture queries and binds in FULL/SKIA (driver crash workaround)");
+        }
+        cachedDriver = fresh;
+        return fresh;
+    }
+
+    record TexturePairs(int[] targets, int[] bindings) {
+        TexturePairs withoutRectangle() {
+            int[] keptTargets = new int[targets.length - 1];
+            int[] keptBindings = new int[keptTargets.length];
+            for (int i = 0, j = 0; i < targets.length; i++) {
+                if (targets[i] == GL_TEXTURE_RECTANGLE) continue;
+                keptTargets[j] = targets[i];
+                keptBindings[j++] = bindings[i];
+            }
+            return new TexturePairs(keptTargets, keptBindings);
+        }
+    }
+
+    private record SkiaTextures(Driver driver, int units, TexturePairs pairs,
                                 boolean external) {}
     private static volatile SkiaTextures cachedSkiaTextures;
 
@@ -70,18 +106,24 @@ public final class GlStateScope implements AutoCloseable {
     private static volatile int lastCaptureCalls, lastRestoreCalls;
     private static volatile String lastSlimViolation;
 
-    private static SkiaTextures skiaTextures(long context, GLCapabilities capabilities) {
+    static TexturePairs skiaPairs(boolean external, boolean omitRectangle) {
+        int[] targets=external ? new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE,0x8D65} : new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE};
+        int[] bindings=external ? new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE,0x8D67} : new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE};
+        TexturePairs pairs = new TexturePairs(targets, bindings);
+        return omitRectangle ? pairs.withoutRectangle() : pairs;
+    }
+
+    private static SkiaTextures skiaTextures(Driver driver) {
         SkiaTextures cached=cachedSkiaTextures;
-        if(cached!=null && cached.context==context && cached.capabilities==capabilities) return cached;
+        if(cached != null && cached.driver == driver) return cached;
         boolean external=false;
         for(int i=0,n=glGetInteger(GL_NUM_EXTENSIONS);i<n;i++)
             if("GL_OES_EGL_image_external".equals(glGetStringi(GL_EXTENSIONS,i))) external=true;
         // Skia da51f0d60e: GrGLCaps.cpp:496-497, GrGLGpu.h:524,
         // GrGLGpu.cpp:3015-3026,3062-3080. Includes the scratch/upload unit.
-        int[] targets=external ? new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE,0x8D65} : new int[]{GL_TEXTURE_2D,GL_TEXTURE_RECTANGLE};
-        int[] bindings=external ? new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE,0x8D67} : new int[]{GL_TEXTURE_BINDING_2D,GL_TEXTURE_BINDING_RECTANGLE};
         // GrGLCaps.cpp:495-497 pins kMaxSaneSamplers to 32 in this Skia revision.
-        SkiaTextures fresh=new SkiaTextures(context,capabilities,Math.min(32,glGetInteger(GL_MAX_TEXTURE_IMAGE_UNITS)),targets,bindings,external);
+        SkiaTextures fresh=new SkiaTextures(driver, Math.min(32, glGetInteger(GL_MAX_TEXTURE_IMAGE_UNITS)),
+                skiaPairs(external, driver.omitRectangle), external);
         cachedSkiaTextures=fresh;
         return fresh;
     }
@@ -153,6 +195,7 @@ public final class GlStateScope implements AutoCloseable {
         GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_RECTANGLE, GL_TEXTURE_BINDING_BUFFER,
         GL_TEXTURE_BINDING_2D_MULTISAMPLE, GL_TEXTURE_BINDING_2D_MULTISAMPLE_ARRAY
     };
+    private static final TexturePairs FULL_NO_RECTANGLE = new TexturePairs(TEXTURE_TARGETS, TEXTURE_BINDINGS).withoutRectangle();
     private static final int[] ITEM_TEXTURE_TARGETS = {GL_TEXTURE_2D, GL_TEXTURE_CUBE_MAP, GL_TEXTURE_BUFFER};
     private static final int[] ITEM_TEXTURE_BINDINGS = {GL_TEXTURE_BINDING_2D, GL_TEXTURE_BINDING_CUBE_MAP, GL_TEXTURE_BINDING_BUFFER};
     private static final int[] UNIT_ZERO_2D_TEXTURE_UNITS = {0};
@@ -361,16 +404,17 @@ public final class GlStateScope implements AutoCloseable {
         } else { uniformBuffers=null;uniformOffsets=null;uniformSizes=null; }
         activeTexture=glGetInteger(GL_ACTIVE_TEXTURE);spend(1);
         hasSamplers=limits != null ? limits.hasSamplers : (capabilities.OpenGL33 || capabilities.GL_ARB_sampler_objects);
-        SkiaTextures profile=skia ? skiaTextures(context,capabilities) : null;
+        Driver driver = skia || boundary == Boundary.FULL ? driver(context, capabilities) : null;
+        SkiaTextures profile = skia ? skiaTextures(driver) : null;
         textureTargets = switch (boundary) {
-            case FULL -> TEXTURE_TARGETS;
-            case SKIA -> profile.targets;
+            case FULL -> driver.omitRectangle ? FULL_NO_RECTANGLE.targets : TEXTURE_TARGETS;
+            case SKIA -> profile.pairs.targets;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_TARGETS;
             case UNIT_ZERO_2D -> UNIT_ZERO_2D_TEXTURE_TARGETS;
         };
         textureBindingNames = switch (boundary) {
-            case FULL -> TEXTURE_BINDINGS;
-            case SKIA -> profile.bindings;
+            case FULL -> driver.omitRectangle ? FULL_NO_RECTANGLE.bindings : TEXTURE_BINDINGS;
+            case SKIA -> profile.pairs.bindings;
             case VANILLA_ITEM_MODELS -> ITEM_TEXTURE_BINDINGS;
             case UNIT_ZERO_2D -> UNIT_ZERO_2D_TEXTURE_BINDINGS;
         };

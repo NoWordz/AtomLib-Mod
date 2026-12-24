@@ -1,5 +1,19 @@
 # AtomLib status
 
+## 2026-12-24 · 0.11.6 MobileGlues 兼容处理
+
+八端安装包版本及五份原生清单已同步。仅当 GL_VERSION 和 GL_RENDERER 与反馈日志完全一致时，FULL 与 SKIA 同步跳过矩形纹理查询及绑定。保留其他目标、采样器和原生 Vulkan 分流，不依赖额外模组。
+
+Windows 隐藏窗口 GL：八端合计 1332 项通过，零失败，8 项可选的上下文计时未启用。新增 48 项通过，26.2、26.3 成品 JAR 均通过 Vulkan 离屏像素检查。尚缺原机崩溃栈及同配置进世界、聊天、切换世界和退出复测，未确认原机矩形纹理状态安全性。
+
+## 2026-12-23 · 0.11.5 已发布
+
+[GitHub Latest](https://github.com/NoWordz/AtomLib-Mod/releases/tag/v0.11.5) 标签指向 6b595b1。[构建和测试](https://github.com/NoWordz/AtomLib-Mod/actions/runs/50836377404) 21/21 通过，28 个附件可匿名访问。[CurseForge](https://www.curseforge.com/minecraft/mc-mods/atomlib/files/all) 八个安装包均已公开，提交回执的 SHA-256 与 GitHub 一致。
+
+四个平台统一使用官方 Skija 0.143.18，正式构建不再依赖 MCGL 补丁。桌面使用官方 GL 初始化；Android 仅在启动器指定图形库时尝试重定向由 AtomLib 加载的 Skija，保留其他模组已接管的接口。外部下载顺序为阿里云、Maven Central、HumbleUI GitHub。
+
+Android x64 模拟器通过五组共存绘制验证。用户已确认版本可发布，原反馈的 Mali-G76 + MobileGlues ANGLE 组合没有单独的真机复测记录。
+
 ## 2026-12-20 · 0.11.4 原生库恢复
 
 八个安装目标保留 0.11.3 的 1.20.1 Yoga 3.3.3 与 Android 冷启动顺序。补齐镜像、重试和离线导入，恢复已加载官方 Skija 的兼容路径。参见[原生库设计约定](wiki/getting-started.md#client-natives)。

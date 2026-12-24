@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.11.6
+
+**修复**
+
+- 在 Mali-G76 上使用 MobileGlues 2.0.1·Dev1（ANGLE、Vulkan 1.1.97、OpenGL ES 3.2）时，跳过矩形纹理的状态查询和绑定，规避进入世界时可能发生的崩溃。
+
+----
+
+**Fixed**
+
+- Skip rectangle texture queries and binds on Mali-G76 with MobileGlues 2.0.1·Dev1 (ANGLE, Vulkan 1.1.97, OpenGL ES 3.2) to work around a possible crash when entering a world.
+
 ## v0.11.5
 
 **更改**
